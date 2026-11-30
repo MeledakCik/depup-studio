@@ -7,6 +7,7 @@ import { SkillExample } from "./SkillExamples";
 import "./skills.css";
 
 const repo = "https://github.com/MeledakCik/skill-ai-deepresearch";
+const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 const skill = "deep-research-council";
 const platformFolders = [
   ["OpenCode", ".opencode"],
@@ -168,7 +169,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             <div className="skill-nav-title"><Library size={17} aria-hidden /> AI Skills</div>
             <a href="#overview" className="skill-current"><BookOpen size={16} aria-hidden /> Deep Research Council</a>
             <nav aria-label={t.contents}>{contents}</nav>
-            <a className="skill-source" href={repo}>GitHub <ArrowUpRight size={14} aria-hidden /></a>
+            <a className="skill-source" href={repo} {...externalLinkProps}>GitHub <ArrowUpRight size={14} aria-hidden /></a>
           </div>
         </aside>
         <main className="skill-content" id="overview" tabIndex={-1}>
@@ -180,8 +181,8 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
           <h1>Deep Research Council</h1>
           <p className="skill-lead">{t.intro}</p>
           <div className="skill-actions">
-            <a className="skill-primary" href={`${repo}/archive/refs/heads/main.zip`}><ArrowDownToLine size={16} aria-hidden /> {t.download}</a>
-            <a href={repo}>{t.source} <ArrowUpRight size={15} aria-hidden /></a>
+            <a className="skill-primary" href={`${repo}/archive/refs/heads/main.zip`} {...externalLinkProps}><ArrowDownToLine size={16} aria-hidden /> {t.download}</a>
+            <a href={repo} {...externalLinkProps}>{t.source} <ArrowUpRight size={15} aria-hidden /></a>
           </div>
           <p>{t.method}</p>
           <SkillExample lang={lang} title={t.first} prompt={t.prompt} />
@@ -204,7 +205,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
               <div className="skill-group" key={title}>
                 <h3>{t.groups[index][0]}</h3>
                 <p>{t.groups[index][1]}</p>
-                <ul>{skills.map(({ name, id, descriptions }) => <li key={id}><a href={`${repo}/tree/main/skills/${id}`}><span className="skill-name"><strong>{name}</strong><code>{id}</code></span><span>{descriptions[lang]}</span><ArrowUpRight size={14} aria-hidden /></a></li>)}</ul>
+                <ul>{skills.map(({ name, id, descriptions }) => <li key={id}><a href={`${repo}/tree/main/skills/${id}`} {...externalLinkProps}><span className="skill-name"><strong>{name}</strong><code>{id}</code></span><span>{descriptions[lang]}</span><ArrowUpRight size={14} aria-hidden /></a></li>)}</ul>
               </div>
             ))}
           </section>
@@ -215,14 +216,14 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
               {platformFolders.map(([name, root]) => {
                 const path = `${root}/skills/${skill}`;
                 const instruction = name === "OpenCode" ? t.openCodeStep : name === "Codex" ? t.codexStep : t.claudeStep;
-                return <div key={name}><dt>{name}</dt><dd><p>{instruction}</p><a href={`${repo}/tree/main/${path}`} aria-label={`${name} · ${t.folder} · ${path}`}><code>{path}</code><ArrowUpRight size={14} aria-hidden /></a></dd></div>;
+                return <div key={name}><dt>{name}</dt><dd><p>{instruction}</p><a href={`${repo}/tree/main/${path}`} aria-label={`${name} · ${t.folder} · ${path}`} {...externalLinkProps}><code>{path}</code><ArrowUpRight size={14} aria-hidden /></a></dd></div>;
               })}
             </dl>
-            <a className="skill-official" href="https://opencode.ai/docs/skills/">{t.openCodeDocs} <ArrowUpRight size={14} aria-hidden /></a>
+            <a className="skill-official" href="https://opencode.ai/docs/skills/" {...externalLinkProps}>{t.openCodeDocs} <ArrowUpRight size={14} aria-hidden /></a>
             <details className="skill-chat">
               <summary>{t.chat}<ChevronDown size={16} aria-hidden /></summary>
               <p>{t.chatStep}</p>
-              <a href={`${repo}/blob/main/adapters/chatgpt/INSTRUCTIONS.md`}>{t.adapter} <ArrowUpRight size={14} aria-hidden /></a>
+              <a href={`${repo}/blob/main/adapters/chatgpt/INSTRUCTIONS.md`} {...externalLinkProps}>{t.adapter} <ArrowUpRight size={14} aria-hidden /></a>
             </details>
             <div className="skill-activate"><h3>{t.activateTitle}</h3><p>{t.activate}</p></div>
             <p className="skill-install-note">{t.platformNote}</p>
@@ -239,7 +240,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
               { icon: Folder, label: t.guides, detail: t.guidesDetail, path: `tree/main/skills/${skill}/references` },
               { icon: Terminal, label: t.all, detail: t.allDetail, path: "tree/main/skills" },
             ].map(({ icon: Icon, label, detail, path }) => (
-              <a className="skill-reference" key={path} href={`${repo}/${path}`}>
+              <a className="skill-reference" key={path} href={`${repo}/${path}`} {...externalLinkProps}>
                 <Icon size={19} aria-hidden /><span><strong>{label}</strong><small>{detail}</small></span><ArrowUpRight size={16} aria-hidden />
               </a>
             ))}
