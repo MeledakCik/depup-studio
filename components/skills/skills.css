@@ -100,7 +100,11 @@
 .skill-mobile-nav { display: none; }
 .skill-skip { position: fixed; z-index: 20; top: .5rem; left: .5rem; padding: .65rem 1rem; background: white; transform: translateY(-160%); }
 .skill-skip:focus { transform: none; }
-.skill-docs :focus-visible { outline: 2px solid #4087e8; outline-offset: 2px; }
+.skill-docs :is(a, button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid #4087e8;
+  outline-offset: 2px;
+}
+.skill-content#overview:focus-visible { outline: none; }
 @media (max-width: 767px) {
   .skill-layout { display: block; }
   .skill-sidebar { display: none; }
