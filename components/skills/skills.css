@@ -104,6 +104,7 @@
   outline: 2px solid #4087e8;
   outline-offset: 2px;
 }
+.skill-content#overview:focus,
 .skill-content#overview:focus-visible { outline: none; }
 @media (max-width: 767px) {
   .skill-layout { display: block; }

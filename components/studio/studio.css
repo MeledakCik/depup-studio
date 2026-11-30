@@ -92,6 +92,8 @@ html:has(.st-root) {
   will-change: transform;
   /* Already soft radial gradients: no blur filter, which was the most expensive thing on the page. */
 }
+.st-hero :is(.st-blob, .st-spark) { animation-play-state: paused; }
+.st-hero.is-visible :is(.st-blob, .st-spark) { animation-play-state: running; }
 .st-blob-a {
   width: 46vw; height: 46vw; left: -8vw; top: 4%;
   background: radial-gradient(closest-side, rgba(92, 225, 255, 0.95), rgba(92, 225, 255, 0.45) 45%, rgba(92, 225, 255, 0) 100%);
@@ -245,25 +247,49 @@ html:has(.st-root) {
     radial-gradient(ellipse at 64% 50%, #e2deff, transparent 58%);
 }
 
-html:has(.st-root:not([data-motion="full"])) { scroll-behavior: auto; }
+html:has(.st-root:is([data-motion="pending"], [data-motion="static"])) { scroll-behavior: auto; }
 
-.st-root:not([data-motion="full"]) *,
-.st-root:not([data-motion="full"]) *::before,
-.st-root:not([data-motion="full"]) *::after {
+.st-root:is([data-motion="pending"], [data-motion="static"]) *,
+.st-root:is([data-motion="pending"], [data-motion="static"]) *::before,
+.st-root:is([data-motion="pending"], [data-motion="static"]) *::after {
   animation: none !important;
   transition: none !important;
   will-change: auto;
 }
-.st-root:not([data-motion="full"]) :is(.st-reveal, .st-word, .st-rise) {
+.st-root:is([data-motion="pending"], [data-motion="static"]) :is(.st-reveal, .st-word, .st-rise) {
   opacity: 1;
   transform: none;
   filter: none;
 }
-.st-root:not([data-motion="full"]) :is(.backdrop-blur-xl, .backdrop-blur-md) {
+.st-root:is([data-motion="pending"], [data-motion="static"]) :is(.backdrop-blur-xl, .backdrop-blur-md) {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.st-root:not([data-motion="full"]) header { background-color: #f6f8fc; }
+.st-root:is([data-motion="pending"], [data-motion="static"]) header { background-color: #f6f8fc; }
+
+/* Keep the hero alive on phones while trimming costly filters and repainting effects. */
+@media (max-width: 767px), (pointer: coarse) {
+  .st-root .st-reveal {
+    filter: none;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity .55s var(--st-ease), transform .55s var(--st-ease);
+    transition-delay: calc(var(--d, 0ms) * .35);
+  }
+  .st-root .st-reveal.is-in { filter: none; }
+  .st-root .st-swap { animation-duration: .55s; }
+  .st-root .st-shimmer { animation: none; background-position-x: 32%; }
+  .st-root .st-orb { box-shadow: none; }
+  .st-root :is(.backdrop-blur-xl, .backdrop-blur-md) {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .st-root header { background-color: #f6f8fc; }
+  .st-blob-a { animation-duration: 36s; }
+  .st-blob-b { animation-duration: 40s; }
+  .st-blob-c { animation-duration: 44s; }
+  .st-blob-d { animation-duration: 42s; }
+  .st-spark { animation-duration: 9s; filter: none; }
+}
 
 /* Reserve the desktop scroll scene before its JS arrives so fragment links land correctly. */
 @media (scripting: enabled) and (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

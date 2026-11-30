@@ -2,24 +2,50 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, X } from "lucide-react";
+import { isLiteMotionDevice } from "@/lib/motion";
 import { ACCENT_HEX, type SystemItem } from "@/lib/studio-data";
 import { AppIcon, APP_LOGOS, safeHref, SmartLink } from "./studio-ui";
 
-function animateInView(element: HTMLElement, draw: (elapsed: number) => void, rootMargin = "0px") {
+function animateInView(
+  element: HTMLElement,
+  draw: (elapsed: number) => void,
+  rootMargin = "0px",
+  frameInterval = 0,
+  onActive?: (active: boolean) => void,
+) {
   let frame = 0;
+  let timer: number | undefined;
   let previous = 0;
   let inView = false;
+  const request = () => {
+    if (frame || timer !== undefined || !inView || document.hidden) return;
+    if (frameInterval > 0) {
+      // Leave roughly one display refresh for requestAnimationFrame after the delay.
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        if (inView && !document.hidden) frame = requestAnimationFrame(tick);
+      }, Math.max(0, frameInterval - 16));
+    } else {
+      frame = requestAnimationFrame(tick);
+    }
+  };
   const tick = (now: number) => {
+    frame = 0;
     draw(previous ? Math.min(64, now - previous) : 16);
     previous = now;
-    frame = requestAnimationFrame(tick);
+    request();
   };
   const sync = () => {
-    if (inView && !document.hidden) {
-      if (!frame) frame = requestAnimationFrame(tick);
+    const active = inView && !document.hidden;
+    onActive?.(active);
+    if (active) {
+      request();
     } else {
       cancelAnimationFrame(frame);
-      frame = previous = 0;
+      if (timer !== undefined) window.clearTimeout(timer);
+      frame = 0;
+      timer = undefined;
+      previous = 0;
     }
   };
   const observer = new IntersectionObserver(([entry]) => {
@@ -32,6 +58,8 @@ function animateInView(element: HTMLElement, draw: (elapsed: number) => void, ro
     observer.disconnect();
     document.removeEventListener("visibilitychange", sync);
     cancelAnimationFrame(frame);
+    if (timer !== undefined) window.clearTimeout(timer);
+    onActive?.(false);
   };
 }
 
@@ -126,6 +154,7 @@ export function HeroAurora({ onUnavailable }: { onUnavailable: () => void }) {
     const ctx = canvas?.getContext("2d");
     if (!host || !canvas) return;
     if (!ctx) { onUnavailable(); return; }
+    const lite = isLiteMotionDevice();
     let W = 0;
     let H = 0;
     let DPR = 1;
@@ -158,17 +187,21 @@ export function HeroAurora({ onUnavailable }: { onUnavailable: () => void }) {
       out.getContext("2d")!.drawImage(c, pad, pad, src.width, src.height, 0, 0, src.width, src.height);
       return out;
     };
-    const sprites = CLOUD_LAYERS.map((L, li) => [0, 1, 2, 3].map((k) => bake(makeCloudSprite(900 + li * 31 + k * 7, L.tint), L.blur)));
+    const spriteCount = lite ? 2 : 4;
+    const sprites = CLOUD_LAYERS.map((L, li) =>
+      Array.from({ length: spriteCount }, (_, k) => bake(makeCloudSprite(900 + li * 31 + k * 7, L.tint), L.blur))
+    );
     const rndC = seeded(31337);
-    const clouds = CLOUD_LAYERS.map((L, li) =>
-      Array.from({ length: L.count }, (_, k) => ({
-        x: (k + rndC() * 0.6) / L.count,
+    const clouds = CLOUD_LAYERS.map((L, li) => {
+      const count = lite ? Math.max(3, Math.ceil(L.count * 0.55)) : L.count;
+      return Array.from({ length: count }, (_, k) => ({
+        x: (k + rndC() * 0.6) / count,
         dy: (rndC() - 0.5) * 0.05,
         s: 0.8 + rndC() * 0.5,
-        img: sprites[li][Math.floor(rndC() * 4)],
+        img: sprites[li][Math.floor(rndC() * spriteCount)],
         flip: rndC() < 0.5,
-      }))
-    );
+      }));
+    });
 
     const draw = () => {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -228,13 +261,13 @@ export function HeroAurora({ onUnavailable }: { onUnavailable: () => void }) {
 
     size();
     draw();
-    const stop = animateInView(host, tick);
+    const stop = animateInView(host, tick, "0px", lite ? 1000 / 30 : 0, (active) => host.classList.toggle("is-visible", active));
     window.addEventListener("resize", size);
-    window.addEventListener("pointermove", onMove, { passive: true });
+    if (!lite) window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       stop();
       window.removeEventListener("resize", size);
-      window.removeEventListener("pointermove", onMove);
+      if (!lite) window.removeEventListener("pointermove", onMove);
     };
   }, [onUnavailable]);
 
@@ -242,7 +275,7 @@ export function HeroAurora({ onUnavailable }: { onUnavailable: () => void }) {
     <div
       ref={wrapRef}
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] min-h-[640px] overflow-hidden"
+      className="st-hero pointer-events-none absolute inset-x-0 top-0 h-[100svh] min-h-[640px] overflow-hidden"
       style={{ maskImage: "linear-gradient(to bottom, #000 90%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 90%, transparent)" }}
     >
       <div ref={blobsRef} className="absolute inset-0 will-change-transform">
@@ -385,6 +418,7 @@ export function Constellation({ systems, onUnavailable }: { systems: SystemItem[
     const ctx = canvas?.getContext("2d");
     if (!section || !stage || !canvas) return;
     if (!ctx) { onUnavailable(); return; }
+    const lite = isLiteMotionDevice();
 
     let cur = 0;
     let yawT = 0;
@@ -399,14 +433,14 @@ export function Constellation({ systems, onUnavailable }: { systems: SystemItem[
     let orbitScale = 1;
     const F = 900;
     let nodes: { a: number; r: number; ex: number; ey: number }[] = [];
-    const galaxy = makeGalaxy(2600, 0);
+    const galaxy = lite ? makeGalaxy(700, 0, 70) : makeGalaxy(2600, 0);
     const dustImgs = ["120,200,255", "60,120,255", "150,110,255"].map(makeBlob);
-    const blobs = NEBULA.map((b) => ({ ...b, img: makeBlob(b.c) }));
+    const blobs = lite ? [] : NEBULA.map((b) => ({ ...b, img: makeBlob(b.c) }));
 
     // Click effects: shockwaves that push stars, spark bursts and a black-hole flare.
     type Puff = { a: number; d: number; s: number; o: number; c: number };
     const waves: { x: number; y: number; t: number; power: number; color: string; puffs: Puff[] }[] = [];
-    const clickImgs = ["160,225,255", "90,150,255", "170,140,255"].map(makeBlob);
+    const clickImgs = lite ? dustImgs : ["160,225,255", "90,150,255", "170,140,255"].map(makeBlob);
     const WAVE_MS = 1500;
     let clickR = 170;
     const waveRadius = (age: number, power: number) => clickR * power * (1 - Math.pow(1 - Math.min(1, age / WAVE_MS), 3));
@@ -421,9 +455,9 @@ export function Constellation({ systems, onUnavailable }: { systems: SystemItem[
     let sparks: { x: number; y: number; vx: number; vy: number; life: number; color: string }[] = [];
     let flare = 0;
     fx.current.wave = (x, y, power = 1, color = HOLO) => {
-      waves.push({ x, y, t: time, power, color, puffs: makePuffs(9) });
+      waves.push({ x, y, t: time, power, color, puffs: makePuffs(lite ? 5 : 9) });
       if (waves.length > 5) waves.shift();
-      const count = Math.round(18 * power);
+      const count = Math.round((lite ? 10 : 18) * power);
       for (let k = 0; k < count; k++) {
         const a = Math.random() * Math.PI * 2;
         const v = (0.03 + Math.random() * 0.13) * power;
@@ -445,7 +479,7 @@ export function Constellation({ systems, onUnavailable }: { systems: SystemItem[
       G = small ? Math.max(W, H) * 0.55 : Math.max(W * 0.5, 620);
       BH = small ? 28 : 52;
       clickR = small ? 110 : 170;
-      DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+      DPR = lite ? 1 : Math.min(window.devicePixelRatio || 1, 1.75);
       canvas.width = Math.round(W * DPR);
       canvas.height = Math.round(H * DPR);
       canvas.style.width = `${W}px`;
@@ -478,12 +512,12 @@ export function Constellation({ systems, onUnavailable }: { systems: SystemItem[
     };
 
     // Accretion disk rings: random dash pattern per ring gives moving streaks.
-    const RINGS = 52;
+    const RINGS = lite ? 24 : 52;
     const diskRings = Array.from({ length: RINGS }, (_, k) => {
       const rnd = seeded(7 + k * 13);
       return { u: k / (RINGS - 1), dash: 1.2 + rnd() * 2.2, gap: 0.02 + rnd() * 0.12, phase: rnd() * 1000 };
     });
-    const HALO = 22;
+    const HALO = lite ? 10 : 22;
     const haloRings = Array.from({ length: HALO }, (_, k) => {
       const rnd = seeded(101 + k * 7);
       return { u: k / (HALO - 1), dash: 1.4 + rnd() * 2.4, gap: 0.02 + rnd() * 0.1, phase: rnd() * 1000 };
@@ -824,7 +858,7 @@ export function Constellation({ systems, onUnavailable }: { systems: SystemItem[
     cur = targetProgress();
     render();
 
-    const stop = animateInView(section, tick, "200px 0px");
+    const stop = animateInView(section, tick, "200px 0px", lite ? 1000 / 30 : 0);
     const onResize = () => {
       computeLayout();
       render();

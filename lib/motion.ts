@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-const richMotionQuery = "(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+const motionQuery = "(prefers-reduced-motion: no-preference)";
 
 function deviceHints() {
   return navigator as Navigator & {
@@ -12,21 +12,23 @@ function deviceHints() {
 }
 
 export function motionEnabled() {
+  return window.matchMedia(motionQuery).matches;
+}
+
+// Low-powered devices keep motion, but use lighter scene settings and a lower frame rate.
+export function isLiteMotionDevice() {
   const { connection, deviceMemory, hardwareConcurrency } = deviceHints();
-  return window.matchMedia(richMotionQuery).matches
-    && (hardwareConcurrency || 8) > 4
-    && (deviceMemory ?? 8) > 4
-    && !connection?.saveData;
+  return window.matchMedia("(max-width: 767px), (pointer: coarse)").matches
+    || (hardwareConcurrency ?? 8) <= 4
+    || (deviceMemory ?? 8) <= 4
+    || Boolean(connection?.saveData);
 }
 
 function subscribe(notify: () => void) {
-  const media = window.matchMedia(richMotionQuery);
-  const { connection } = deviceHints();
+  const media = window.matchMedia(motionQuery);
   media.addEventListener("change", notify);
-  connection?.addEventListener("change", notify);
   return () => {
     media.removeEventListener("change", notify);
-    connection?.removeEventListener("change", notify);
   };
 }
 
