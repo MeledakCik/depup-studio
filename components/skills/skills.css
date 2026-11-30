@@ -1,0 +1,85 @@
+.skill-docs {
+  --ink: #152037;
+  --muted: #505f75;
+  --line: #dce3ed;
+  --blue: #0057c3;
+  min-height: 100vh;
+  background: #fff;
+  color: var(--ink);
+}
+.skill-width { max-width: 75rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+.skill-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: white; }
+.skill-header > div, .skill-brand, .skill-brand a, .skill-actions, .skill-nav-title,
+.skill-current, .skill-source, .skill-crumb, .skill-actions a, .skill-paths a,
+.skill-example-head, .skill-example-head > span, .skill-example button, .skill-chat a { display: flex; align-items: center; gap: .55rem; }
+.skill-header > div { min-height: 4rem; justify-content: space-between; }
+.skill-brand { gap: .8rem; font-size: .9rem; }
+.skill-brand a { font: 700 1rem var(--font-display); letter-spacing: -.035em; }
+.skill-brand b { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: .5rem; color: white; background: var(--blue); font-size: .95rem; }
+.skill-brand > span:first-of-type { color: #aeb8c7; }
+.skill-brand > span:last-child { color: var(--muted); }
+.skill-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+.skill-sidebar { border-right: 1px solid var(--line); padding-right: 1.5rem; }
+.skill-sidebar-inner { position: sticky; top: 6.75rem; margin-top: 2.75rem; font-size: .88rem; }
+.skill-nav-title { font-weight: 650; margin-bottom: 1rem; }
+.skill-current { color: #084da3; background: #edf4ff; padding: .7rem .65rem; border-radius: .55rem; font-weight: 600; }
+.skill-docs nav ul { list-style: none; padding: 0; margin: .45rem 0 0 1.1rem; border-left: 1px solid var(--line); }
+.skill-docs nav li a { display: block; padding: .45rem 1rem; color: var(--muted); }
+.skill-docs nav li a:hover, .skill-source:hover { color: var(--blue); }
+.skill-source { width: fit-content; margin-top: 1.6rem; color: var(--muted); }
+.skill-content { min-width: 0; max-width: 48rem; padding: 3.5rem 0 6rem; }
+.skill-crumb { font-size: .8rem; color: var(--blue); font-weight: 550; }
+.skill-crumb span { color: #aeb8c7; margin-inline: .1rem; }
+.skill-docs h1, .skill-docs h2 { font-family: var(--font-display); font-weight: 650; text-wrap: balance; }
+.skill-docs h1 { margin: .95rem 0 .9rem; font-size: clamp(2.65rem, 5vw, 4.25rem); letter-spacing: -.06em; line-height: 1.04; }
+.skill-docs h2 { margin: 0 0 .9rem; font-size: clamp(1.65rem, 3vw, 2rem); letter-spacing: -.045em; line-height: 1.15; }
+.skill-content p { color: var(--muted); line-height: 1.72; }
+.skill-content .skill-lead { max-width: 44rem; font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; }
+.skill-actions { gap: .65rem 1.35rem; flex-wrap: wrap; margin: 1.5rem 0 2.5rem; }
+.skill-actions a, .skill-chat a { min-height: 2.75rem; font-size: .9rem; font-weight: 600; color: var(--blue); }
+.skill-actions .skill-primary { padding: .65rem 1rem; border-radius: .55rem; background: var(--blue); color: white; }
+.skill-primary:hover { background: #064899; }
+.skill-content section { margin-top: 2.75rem; border-top: 1px solid var(--line); padding-top: 2.25rem; }
+.skill-example { margin-top: 1rem; overflow: hidden; border-radius: .7rem; background: #111e34; color: #eaf2ff; }
+.skill-example-head { justify-content: space-between; padding: .35rem .8rem .35rem 1.05rem; border-bottom: 1px solid #344158; color: #bed0eb; font-size: .8rem; }
+.skill-example button { min-height: 2.75rem; padding-inline: .45rem; cursor: pointer; border-radius: .3rem; color: #edf5ff; }
+.skill-example button:hover { background: #263750; }
+.skill-example p { color: #edf4ff; padding: 1.1rem 1.2rem 1.3rem; font: .88rem/1.7 var(--font-obs-mono); }
+.skill-example small { display: block; padding: 0 1.2rem 1rem; color: #c5d5eb; }
+.skill-paths { border: 1px solid var(--line); border-radius: .65rem; margin-top: 1rem; }
+.skill-paths > div { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; gap: .5rem; padding: .75rem 1rem; }
+.skill-paths > div + div, .skill-reference + .skill-reference { border-top: 1px solid var(--line); }
+.skill-paths dt { font-size: .9rem; font-weight: 650; }
+.skill-paths dd { min-width: 0; }
+.skill-paths a { width: fit-content; max-width: 100%; color: var(--blue); }
+.skill-paths a:hover, .skill-chat a:hover { text-decoration: underline; }
+.skill-paths code { overflow-wrap: anywhere; font: .8rem/1.55 var(--font-obs-mono); }
+.skill-paths a svg, .skill-reference > svg { flex: none; }
+.skill-chat { padding: .35rem 0; margin-top: .6rem; }
+.skill-docs summary { display: flex; align-items: center; gap: .5rem; cursor: pointer; min-height: 2.75rem; font-size: .9rem; font-weight: 600; }
+.skill-docs summary::-webkit-details-marker { display: none; }
+.skill-docs details[open] > summary > svg:last-child { transform: rotate(180deg); }
+.skill-chat a { width: fit-content; }
+.skill-reference { display: flex; align-items: center; gap: 1rem; padding: 1rem .2rem; }
+.skill-reference:hover strong { color: var(--blue); }
+.skill-reference > svg:first-child { color: var(--blue); }
+.skill-reference > svg:last-child { margin-left: auto; color: var(--muted); }
+.skill-reference strong, .skill-reference small { display: block; }
+.skill-reference strong { font-size: .95rem; }
+.skill-reference small { margin-top: .2rem; color: var(--muted); font-size: .85rem; }
+.skill-mobile-nav { display: none; }
+.skill-skip { position: fixed; z-index: 20; top: .5rem; left: .5rem; padding: .65rem 1rem; background: white; transform: translateY(-160%); }
+.skill-skip:focus { transform: none; }
+.skill-docs :focus-visible { outline: 2px solid #4087e8; outline-offset: 2px; }
+@media (max-width: 767px) {
+  .skill-layout { display: block; }
+  .skill-sidebar { display: none; }
+  .skill-content { padding: 0 0 4rem; }
+  .skill-mobile-nav { display: block; border-bottom: 1px solid var(--line); margin-bottom: 1.75rem; }
+  .skill-mobile-nav summary { min-height: 3rem; }
+  .skill-mobile-nav summary svg:last-child { margin-left: auto; }
+  .skill-mobile-nav nav { margin-bottom: .75rem; }
+  .skill-mobile-nav nav li a { min-height: 2.75rem; }
+  .skill-actions { margin-bottom: 1.75rem; }
+  .skill-paths > div { grid-template-columns: 1fr; gap: .15rem; }
+}

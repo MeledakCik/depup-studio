@@ -1,5 +1,7 @@
 "use client";
 
+import { useMotionEnabled } from "@/lib/motion";
+
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 
 type SceneMotion = "parallax" | "hero" | "closing";
@@ -30,13 +32,13 @@ export function ScrollScene({
   style,
   ...props
 }: ScrollSceneProps) {
+  const animated = useMotionEnabled();
   const sceneRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const scene = sceneRef.current;
-    if (!scene) return;
+    if (!scene || !animated) return;
 
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
     const reset = () => {
@@ -51,10 +53,6 @@ export function ScrollScene({
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        if (preference.matches) {
-          reset();
-          return;
-        }
 
         const top = documentTop(scene) - window.scrollY;
         const height = Math.max(1, scene.offsetHeight);
@@ -84,23 +82,17 @@ export function ScrollScene({
       });
     };
 
-    const handleMotionPreference = () => {
-      if (preference.matches) reset();
-      else update();
-    };
-
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    preference.addEventListener("change", handleMotionPreference);
 
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
-      preference.removeEventListener("change", handleMotionPreference);
+      reset();
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [intensity, motion]);
+  }, [animated, intensity, motion]);
 
   return (
     <div

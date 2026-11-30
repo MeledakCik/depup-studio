@@ -99,6 +99,7 @@ export function ProductFooter({ lang = "id" }: { lang?: Lang }) {
                 <a href={localePath(p.path, lang)} className="text-text-secondary hover:text-text-primary">{p.name}</a>
               </li>
             ))}
+            <li><a href={localePath("/skills", lang)} className="text-text-secondary hover:text-text-primary">AI Skills</a></li>
           </ul>
         </nav>
         <nav aria-label="Legal">

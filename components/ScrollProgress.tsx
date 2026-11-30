@@ -1,13 +1,16 @@
 "use client";
 
+import { useMotionEnabled } from "@/lib/motion";
+
 import { useEffect, useRef } from "react";
 
 export function ScrollProgress() {
+  const animated = useMotionEnabled();
   const progressRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const bar = progressRef.current;
-    if (!bar) return;
+    if (!bar || !animated) return;
     let frame = 0;
 
     const update = () => {
@@ -32,7 +35,8 @@ export function ScrollProgress() {
       contentObserver.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [animated]);
 
+  if (!animated) return null;
   return <div ref={progressRef} className="studio-scroll-progress" aria-hidden="true" />;
 }

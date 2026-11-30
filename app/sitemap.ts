@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [abs("/opengraph-image"), ...products.map((p) => abs(`/updates/${p.id}.webp`))],
     },
+    ...localized("/skills", { lastModified: new Date("2026-11-30"), changeFrequency: "monthly", priority: 0.8 }),
     ...products.flatMap((p) =>
       localized(p.path, {
         lastModified: UPDATED,

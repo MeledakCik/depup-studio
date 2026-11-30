@@ -233,63 +233,39 @@ html:has(.st-root) {
   transform: translate3d(4px, 0, 0);
 }
 
-/* Static nebula used instead of the canvas clouds on phones (see isLite in StudioHome). */
-.st-nebula {
-  display: none;
+/* Static artwork also serves as the first paint before motion is enabled. */
+.st-static-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(48rem, 100%);
+  pointer-events: none;
   background:
-    radial-gradient(45% 30% at 22% 52%, rgba(31, 111, 235, 0.38), transparent 70%),
-    radial-gradient(40% 28% at 80% 60%, rgba(124, 77, 255, 0.32), transparent 70%),
-    radial-gradient(35% 22% at 52% 68%, rgba(92, 225, 255, 0.26), transparent 70%),
-    radial-gradient(60% 35% at 45% 35%, rgba(11, 58, 140, 0.45), transparent 75%),
-    radial-gradient(30% 20% at 15% 72%, rgba(160, 120, 255, 0.22), transparent 70%);
+    radial-gradient(ellipse at 0% 15%, #c3e8ff, transparent 45%),
+    radial-gradient(ellipse at 100% 18%, #cad5ff, transparent 48%),
+    radial-gradient(ellipse at 64% 50%, #e2deff, transparent 58%);
 }
 
-/* Phones and touch screens: keep the look, drop the expensive parts.
-   - reveals/swaps fade and rise without animating a blur filter
-   - background blobs and the headline shimmer hold still
-   - frosted glass becomes solid, since backdrop-filter re-renders while scrolling */
-@media (max-width: 767px), (pointer: coarse) {
-  /* Shorter, smaller and less staggered on phones so content keeps up with the finger. */
-  .st-reveal {
-    filter: none;
-    transform: translate3d(0, 14px, 0);
-    transition: opacity 0.5s var(--st-ease), transform 0.5s var(--st-ease);
-    transition-delay: calc(var(--d, 0ms) * 0.35);
-  }
-  .st-reveal.is-in { filter: none; }
-  @keyframes st-swap {
-    from { opacity: 0; transform: translate3d(0, 12px, 0); }
-    to { opacity: 1; transform: none; }
-  }
-  .st-blob { animation: none; }
-  .st-shimmer { animation: none; background-position-x: 30%; }
-  .st-spark { animation-duration: 9s; }
-  .st-root .backdrop-blur-xl,
-  .st-root .backdrop-blur-md { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .st-root header.backdrop-blur-xl { background-color: rgba(246, 248, 252, 0.97); }
-  .st-orb { box-shadow: none; }
-  .st-nebula { display: block; }
-}
+html:has(.st-root:not([data-motion="full"])) { scroll-behavior: auto; }
 
-@media (prefers-reduced-motion: reduce) {
-  html:has(.st-root) {
-    scroll-behavior: auto;
-  }
-  .st-reveal,
-  .st-rise,
-  .st-word {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    transition: none !important;
-  }
-  .st-swap,
-  .st-blob,
-  .st-spark,
-  .st-shimmer {
-    animation: none !important;
-  }
-  .st-lift:hover {
-    transform: none;
-  }
+.st-root:not([data-motion="full"]) *,
+.st-root:not([data-motion="full"]) *::before,
+.st-root:not([data-motion="full"]) *::after {
+  animation: none !important;
+  transition: none !important;
+  will-change: auto;
+}
+.st-root:not([data-motion="full"]) :is(.st-reveal, .st-word, .st-rise) {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.st-root:not([data-motion="full"]) :is(.backdrop-blur-xl, .backdrop-blur-md) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.st-root:not([data-motion="full"]) header { background-color: #f6f8fc; }
+
+/* Reserve the desktop scroll scene before its JS arrives so fragment links land correctly. */
+@media (scripting: enabled) and (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .st-root:not([data-motion="static"]) .st-scene-slot { min-height: 330vh; }
 }

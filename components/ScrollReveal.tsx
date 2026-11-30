@@ -1,5 +1,7 @@
 "use client";
 
+import { useMotionEnabled } from "@/lib/motion";
+
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 interface ScrollRevealProps {
@@ -10,12 +12,13 @@ interface ScrollRevealProps {
 }
 
 export function ScrollReveal({ children, className = "", delay = 0, variant = "rise" }: ScrollRevealProps) {
+  const animated = useMotionEnabled();
   const elementRef = useRef<HTMLDivElement | null>(null);
   const [visibility, setVisibility] = useState<"pending" | "hidden" | "shown">("pending");
 
   useEffect(() => {
     const element = elementRef.current;
-    if (!element) return;
+    if (!element || !animated) return;
     document.documentElement.dataset.scrollMotionReady = "true";
 
     if (!("IntersectionObserver" in window)) {
@@ -40,13 +43,13 @@ export function ScrollReveal({ children, className = "", delay = 0, variant = "r
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [animated]);
 
   return (
     <div
       ref={elementRef}
       className={`${className}${visibility === "shown" ? " is-shown" : ""}`}
-      data-scroll-reveal={visibility}
+      data-scroll-reveal={animated ? visibility : "shown"}
       data-scroll-reveal-variant={variant}
       style={{ "--scroll-reveal-delay": `${delay}ms` } as CSSProperties}
     >
