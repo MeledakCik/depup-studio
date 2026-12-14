@@ -37,6 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["/privacy", ...products.filter((p) => p.privacyHostedHere).map((p) => p.privacy)].map(
       (path): Entry => ({ url: abs(path), lastModified: UPDATED, changeFrequency: "yearly", priority: 0.3 }),
     ),
-    { url: abs(CIKHARMES.privacy), lastModified: new Date("2026-12-14"), changeFrequency: "yearly", priority: 0.3 },
+    { url: abs(CIKHARMES.privacy), lastModified: new Date("2026-12-15"), changeFrequency: "yearly", priority: 0.3 },
   ];
 }

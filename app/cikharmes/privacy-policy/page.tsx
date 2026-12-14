@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 // Isi kebijakan ini sama dengan docs/kebijakan-privasi.md di repositori CikHarmes Agent. Ubah keduanya bersamaan.
-const UPDATED = "14 Desember 2026";
+const UPDATED = "15 Desember 2026";
 
 const sections: PolicySection[] = [
   {
@@ -86,6 +86,28 @@ const sections: PolicySection[] = [
     ),
   },
   {
+    id: "laporan",
+    title: "Laporan masalah aplikasi",
+    body: (
+      <>
+        <p>
+          Kalau aplikasi mengalami error atau berhenti mendadak, laporan singkat dikirim otomatis saat kamu sedang masuk. Kamu
+          bisa mematikannya di Pengaturan, bagian Pembaruan dan laporan masalah.
+        </p>
+        <ul>
+          <li>Isinya hanya versi aplikasi, versi Windows, jenis dan kode error, nomor baris di kode aplikasi CikHarmes, dan jumlah kejadian.</li>
+          <li>Pesan error, isi chat, nama file, lokasi folder, dan nama proyek tidak ikut.</li>
+          <li>Server memeriksa akunmu supaya laporan tidak bisa dikirim sembarang orang, tetapi akunmu tidak disimpan bersama laporan. Karena itu laporan tidak bisa dicari atau dihapus per akun.</li>
+        </ul>
+        <p>Untuk mencegah penyalahgunaan, server juga menghitung jumlah permintaan tiap akun dalam bentuk kode acak.</p>
+        <p>
+          Untuk pembaruan, aplikasi memeriksa versi baru di GitHub. GitHub menerima alamat IP kamu seperti saat membuka situs
+          lain.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "model-ai",
     title: "Model AI yang kamu pilih",
     body: (
@@ -113,7 +135,12 @@ const sections: PolicySection[] = [
   {
     id: "perubahan",
     title: "Perubahan",
-    body: <p>Kalau kegunaan data berubah, versi kebijakan ikut berubah dan izin untuk melatih model ditanyakan lagi.</p>,
+    body: (
+      <p>
+        Tanggal di atas berubah setiap kali kebijakan ini diperbarui. Kalau kegunaan contoh latihan berubah, izin untuk melatih
+        model ditanyakan lagi. Versi izin latihan model saat ini: 2026-12-14.
+      </p>
+    ),
   },
   {
     id: "kontak",
@@ -136,9 +163,10 @@ export default function CikHarmesPrivacyPolicyPage() {
         "Isi file, kode sumber, sandi, dan API key tidak disimpan di server kami.",
         "Ingatan dan catatan proyek disimpan ke akunmu dalam bentuk terenkripsi, dan bisa dimatikan.",
         "Izin untuk melatih model CikHarmes mati sejak awal.",
+        "Laporan error singkat dikirim otomatis tanpa isi chat atau nama file, dan bisa dimatikan.",
         "Data proyek di cloud bisa dihapus kapan saja dari Pengaturan.",
       ]}
-      englishSummary="CikHarmes Agent runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes, tools and practice scores are stored encrypted in Turso (not end-to-end encrypted). Short example requests are used to train the CikHarmes model only if you opt in. Requests are sent to the AI provider you choose. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
+      englishSummary="CikHarmes Agent runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes, tools and practice scores are stored encrypted in Turso (not end-to-end encrypted). Short example requests are used to train the CikHarmes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests are sent to the AI provider you choose. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
       sections={sections}
     />
   );
