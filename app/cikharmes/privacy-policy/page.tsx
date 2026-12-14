@@ -1,0 +1,145 @@
+import type { Metadata } from "next";
+import { PolicyPage, type PolicySection } from "@/components/PolicyPage";
+import { CIKHARMES, STUDIO } from "@/lib/products";
+
+export const metadata: Metadata = {
+  title: "Kebijakan Privasi — CikHarmes Agent",
+  description:
+    "Data yang tetap di laptop, yang tersimpan ke akun, dan yang hanya dipakai dengan izin saat kamu memakai CikHarmes Agent untuk Windows.",
+  alternates: { canonical: CIKHARMES.privacy },
+};
+
+// Isi kebijakan ini sama dengan docs/kebijakan-privasi.md di repositori CikHarmes Agent. Ubah keduanya bersamaan.
+const UPDATED = "14 Desember 2026";
+
+const sections: PolicySection[] = [
+  {
+    id: "lingkup",
+    title: "Lingkup",
+    body: (
+      <p>
+        Kebijakan ini berlaku untuk <strong>{CIKHARMES.name}</strong>, aplikasi Windows yang dikembangkan oleh {STUDIO.name}.
+        CikHarmes Agent berjalan di laptop kamu. Halaman ini menjelaskan data apa yang tetap di laptop, apa yang disimpan ke
+        akun, dan apa yang hanya dipakai kalau kamu mengizinkan.
+      </p>
+    ),
+  },
+  {
+    id: "tidak-disimpan",
+    title: "Yang tidak pernah kami simpan di server",
+    body: (
+      <ul>
+        <li>API key, sandi, token, kode verifikasi, dan cookie</li>
+        <li>
+          Isi chat dan jawaban model, kecuali contoh permintaan singkat kalau kamu mengizinkannya (lihat{" "}
+          <a href="#izin">bagian izin</a> di bawah)
+        </li>
+        <li>Isi file, kode sumber, nama file, dan lokasi folder</li>
+        <li>Tangkapan layar dan isi halaman dari Browser kerja atau Chrome</li>
+      </ul>
+    ),
+  },
+  {
+    id: "akun",
+    title: "Yang tersimpan ke akunmu",
+    body: (
+      <>
+        <p>
+          Bagian ini aktif otomatis setelah kamu masuk, supaya laptop lain dengan akun yang sama ikut mengenal proyekmu. Kamu
+          bisa mematikannya di Pengaturan, bagian Data proyek.
+        </p>
+        <ul>
+          <li><strong>Akun.</strong> Alamat email dan nama dari Google, disimpan di Supabase untuk proses masuk.</li>
+          <li><strong>Statistik penggunaan.</strong> Nama model, perkiraan jumlah token, jumlah pemakaian alat, dan status berhasil atau gagal, disimpan di Supabase.</li>
+          <li><strong>Ingatan proyek.</strong> Bahasa pemrograman dan jumlah filenya, teknologi umum yang dipakai, jenis skrip dan folder umum, jumlah file tes, serta hitungan pemeriksaan yang berhasil. Semuanya dipilih dari daftar istilah tetap, jadi nama paket pribadi tidak ikut.</li>
+          <li><strong>Catatan proyek.</strong> Hanya catatan yang kamu setujui di jendela Simpan catatan. Catatan yang terlihat memuat sandi, tautan, email, atau nomor panjang ditolak.</li>
+          <li><strong>Tool dan latihan.</strong> Nama pintasan, langkahnya, topik riset singkat, dan skor latihan.</li>
+        </ul>
+        <p>
+          Ingatan, catatan, tool, dan latihan disimpan di Turso dalam bentuk terenkripsi. Server memegang kunci enkripsinya,
+          jadi ini bukan enkripsi ujung ke ujung.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "izin",
+    title: "Yang hanya dipakai dengan izinmu",
+    body: (
+      <>
+        <p>
+          Pilihan <strong>Bantu latih model CikHarmes</strong> mati sejak awal. Kalau kamu menyalakannya, aplikasi menyimpan
+          contoh permintaan singkat yang berhasil dikerjakan oleh alat baca bawaan. Contohnya “cek file dan skrip” beserta nama
+          langkah yang cocok.
+        </p>
+        <ul>
+          <li>Contoh yang memuat sandi, tautan, email, nomor panjang, atau lokasi folder dibuang sebelum dikirim.</li>
+          <li>Email, nama, dan nama proyek tidak ikut dalam kumpulan data latihan.</li>
+          <li>Contoh dari banyak pengguna dapat digabung untuk melatih model CikHarmes.</li>
+          <li>Penyaring otomatis bisa saja keliru. Jangan menulis informasi pribadi di permintaan singkat kalau pilihan ini menyala.</li>
+        </ul>
+        <p>
+          Saat kamu mematikannya, contoh milikmu dihapus dari server pada sinkronisasi berikutnya. Contoh yang sudah terlanjur
+          dipakai melatih sebuah model tidak bisa ditarik dari model itu, tetapi tidak dipakai lagi untuk latihan berikutnya.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "model-ai",
+    title: "Model AI yang kamu pilih",
+    body: (
+      <p>
+        Permintaan, potongan percakapan yang terkait, ingatan proyek, dan catatan yang cocok dikirim ke penyedia model yang kamu
+        pilih, misalnya ChatGPT, Claude, Gemini, Groq, atau OpenRouter. Penyedia itu punya kebijakannya sendiri. Model lokal
+        lewat Ollama berjalan di laptopmu.
+      </p>
+    ),
+  },
+  {
+    id: "hapus",
+    title: "Menghapus data",
+    body: (
+      <ul>
+        <li><strong>Hapus data cloud</strong> di Pengaturan menghapus ingatan proyek, catatan, tool, skor, dan contoh latihan milik akunmu di semua proyek. Penyimpanan ke akun lalu berhenti sampai kamu menyalakannya lagi.</li>
+        <li>Data di laptop tetap ada. Hapus lewat Lupakan memori di bagian Training atau dengan mencopot aplikasi.</li>
+        <li>
+          Akun dan statistik penggunaan belum bisa dihapus dari aplikasi. Minta penghapusannya lewat email ke{" "}
+          <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a> dari alamat email akunmu.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    id: "perubahan",
+    title: "Perubahan",
+    body: <p>Kalau kegunaan data berubah, versi kebijakan ikut berubah dan izin untuk melatih model ditanyakan lagi.</p>,
+  },
+  {
+    id: "kontak",
+    title: "Kontak",
+    body: (
+      <p>
+        Pertanyaan terkait privasi: <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>. Pengembang: {STUDIO.name},{" "}
+        {STUDIO.city}.
+      </p>
+    ),
+  },
+];
+
+export default function CikHarmesPrivacyPolicyPage() {
+  return (
+    <PolicyPage
+      product={CIKHARMES.name}
+      updated={UPDATED}
+      summary={[
+        "Isi file, kode sumber, sandi, dan API key tidak disimpan di server kami.",
+        "Ingatan dan catatan proyek disimpan ke akunmu dalam bentuk terenkripsi, dan bisa dimatikan.",
+        "Izin untuk melatih model CikHarmes mati sejak awal.",
+        "Data proyek di cloud bisa dihapus kapan saja dari Pengaturan.",
+      ]}
+      englishSummary="CikHarmes Agent runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes, tools and practice scores are stored encrypted in Turso (not end-to-end encrypted). Short example requests are used to train the CikHarmes model only if you opt in. Requests are sent to the AI provider you choose. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
+      sections={sections}
+    />
+  );
+}

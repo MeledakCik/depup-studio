@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { LanguageSuggest, LanguageSwitch } from "@/components/LanguageSwitch";
 import { localePath, type Lang } from "@/lib/i18n";
-import { PRODUCTS, STUDIO } from "@/lib/products";
+import { CIKHARMES, PRODUCTS, STUDIO } from "@/lib/products";
 
 const CHROME = {
   id: {
@@ -117,6 +117,7 @@ export function ProductFooter({ lang = "id" }: { lang?: Lang }) {
                 </a>
               </li>
             ))}
+            <li><a href={CIKHARMES.privacy} className="text-text-secondary hover:text-text-primary">{t.privacyOf(CIKHARMES.name)}</a></li>
           </ul>
         </nav>
       </div>

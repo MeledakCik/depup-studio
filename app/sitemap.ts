@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { LANGS, languageAlternates, localePath } from "@/lib/i18n";
-import { PRODUCTS, STUDIO } from "@/lib/products";
+import { CIKHARMES, PRODUCTS, STUDIO } from "@/lib/products";
 
 // Bump when page content meaningfully changes, so crawlers see a real signal instead of "changed every build".
 const UPDATED = new Date("2026-11-27");
@@ -37,5 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["/privacy", ...products.filter((p) => p.privacyHostedHere).map((p) => p.privacy)].map(
       (path): Entry => ({ url: abs(path), lastModified: UPDATED, changeFrequency: "yearly", priority: 0.3 }),
     ),
+    { url: abs(CIKHARMES.privacy), lastModified: new Date("2026-12-14"), changeFrequency: "yearly", priority: 0.3 },
   ];
 }

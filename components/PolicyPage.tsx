@@ -24,7 +24,8 @@ export function PolicyPage({
   englishSummary,
 }: {
   product: string;
-  productHref: string;
+  /** Halaman produk untuk tautan kembali; tanpa ini tautannya menuju beranda studio. */
+  productHref?: string;
   updated: string;
   summary: string[];
   sections: PolicySection[];
@@ -33,7 +34,7 @@ export function PolicyPage({
   return (
     <main lang="id" className="min-h-screen bg-surface text-text-primary">
       <ScrollProgress />
-      <ProductHeader backHref={productHref} backLabel={product} links={<a href="/privacy" className="hidden text-sm text-text-secondary hover:text-text-primary md:inline">Pusat Privasi</a>} />
+      <ProductHeader backHref={productHref} backLabel={productHref ? product : undefined} links={<a href="/privacy" className="hidden text-sm text-text-secondary hover:text-text-primary md:inline">Pusat Privasi</a>} />
 
       <div className="mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-16">
         <div className="max-w-3xl">

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { ProductFooter, ProductHeader } from "@/components/ProductChrome";
-import { PRODUCTS, STUDIO } from "@/lib/products";
+import { CIKHARMES, PRODUCTS, STUDIO } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Pusat Privasi — Depup Studio",
-  description: "Kebijakan privasi semua produk Depup Studio: Depup Office, Sentinel ID, dan Depup Cloud.",
+  description: "Kebijakan privasi semua produk Depup Studio: Depup Office, Sentinel ID, Depup Cloud, dan CikHarmes Agent.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -13,10 +13,16 @@ const notes: Record<string, string> = {
   office: "Aplikasi offline: tanpa akun, tanpa iklan, tanpa analitik. Berkas tetap di perangkat Anda.",
   sentinel: "Audit pasif untuk domain milik Anda. Hasil scan terhapus otomatis 30 menit.",
   cloud: "Layanan dengan akun (Masuk dengan Google). Kebijakannya dikelola di domain layanan depup.cloud.",
+  cikharmes: "Agen AI untuk Windows. Isi file dan sandi tidak disimpan di server, dan izin melatih model mati sejak awal.",
 };
 
 export default function PrivacyHubPage() {
-  const products = [PRODUCTS.office, PRODUCTS.sentinel, PRODUCTS.cloud];
+  const products = [
+    PRODUCTS.office,
+    PRODUCTS.sentinel,
+    PRODUCTS.cloud,
+    { id: "cikharmes", name: CIKHARMES.name, privacy: CIKHARMES.privacy, privacyHostedHere: true },
+  ];
   return (
     <main lang="id" className="min-h-screen bg-surface text-text-primary">
       <ProductHeader />
@@ -30,7 +36,7 @@ export default function PrivacyHubPage() {
           dapat dikirim ke <a className="text-primary underline underline-offset-2 hover:no-underline" href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>.
         </p>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
           {products.map((p) => (
             <a
               key={p.id}

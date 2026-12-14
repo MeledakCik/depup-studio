@@ -46,6 +46,12 @@ export const STUDIO = {
   city: "Bandung, Indonesia",
 } as const;
 
+/** Aplikasi Windows yang masih beta: belum punya halaman produk di sini, hanya kebijakan privasinya. */
+export const CIKHARMES = {
+  name: "CikHarmes Agent",
+  privacy: "/cikharmes/privacy-policy",
+} as const;
+
 export const OFFICE_PACKAGE = "cloud.depup.office";
 export const OFFICE_PLAY_URL = `https://play.google.com/store/apps/details?id=${OFFICE_PACKAGE}`;
 
