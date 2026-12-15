@@ -3,13 +3,13 @@ import { PolicyPage, type PolicySection } from "@/components/PolicyPage";
 import { CIKHARMES, STUDIO } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Kebijakan Privasi — CikHarmes Agent",
+  title: "Kebijakan Privasi — Cik Hermes",
   description:
-    "Data yang tetap di laptop, yang tersimpan ke akun, dan yang hanya dipakai dengan izin saat kamu memakai CikHarmes Agent untuk Windows.",
+    "Data yang tetap di laptop, yang tersimpan ke akun, dan yang hanya dipakai dengan izin saat kamu memakai Cik Hermes untuk Windows.",
   alternates: { canonical: CIKHARMES.privacy },
 };
 
-// Isi kebijakan ini sama dengan docs/kebijakan-privasi.md di repositori CikHarmes Agent. Ubah keduanya bersamaan.
+// Isi kebijakan ini sama dengan docs/kebijakan-privasi.md di repositori Cik Hermes. Ubah keduanya bersamaan.
 const UPDATED = "15 Desember 2026";
 
 const sections: PolicySection[] = [
@@ -19,7 +19,7 @@ const sections: PolicySection[] = [
     body: (
       <p>
         Kebijakan ini berlaku untuk <strong>{CIKHARMES.name}</strong>, aplikasi Windows yang dikembangkan oleh {STUDIO.name}.
-        CikHarmes Agent berjalan di laptop kamu. Halaman ini menjelaskan data apa yang tetap di laptop, apa yang disimpan ke
+        Cik Hermes berjalan di laptop kamu. Halaman ini menjelaskan data apa yang tetap di laptop, apa yang disimpan ke
         akun, dan apa yang hanya dipakai kalau kamu mengizinkan.
       </p>
     ),
@@ -70,14 +70,14 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          Pilihan <strong>Bantu latih model CikHarmes</strong> mati sejak awal. Kalau kamu menyalakannya, aplikasi menyimpan
+          Pilihan <strong>Bantu latih model Cik Hermes</strong> mati sejak awal. Kalau kamu menyalakannya, aplikasi menyimpan
           contoh permintaan singkat yang berhasil dikerjakan oleh alat baca bawaan. Contohnya “cek file dan skrip” beserta nama
           langkah yang cocok.
         </p>
         <ul>
           <li>Contoh yang memuat sandi, tautan, email, nomor panjang, atau lokasi folder dibuang sebelum dikirim.</li>
           <li>Email, nama, dan nama proyek tidak ikut dalam kumpulan data latihan.</li>
-          <li>Contoh dari banyak pengguna dapat digabung untuk melatih model CikHarmes.</li>
+          <li>Contoh dari banyak pengguna dapat digabung untuk melatih model Cik Hermes.</li>
           <li>Penyaring otomatis bisa saja keliru. Jangan menulis informasi pribadi di permintaan singkat kalau pilihan ini menyala.</li>
         </ul>
         <p>
@@ -97,7 +97,7 @@ const sections: PolicySection[] = [
           bisa mematikannya di Pengaturan, bagian Pembaruan dan laporan masalah.
         </p>
         <ul>
-          <li>Isinya hanya versi aplikasi, versi Windows, jenis dan kode error, nomor baris di kode aplikasi CikHarmes, dan jumlah kejadian.</li>
+          <li>Isinya hanya versi aplikasi, versi Windows, jenis dan kode error, nomor baris di kode aplikasi Cik Hermes, dan jumlah kejadian.</li>
           <li>Pesan error, isi chat, nama file, lokasi folder, dan nama proyek tidak ikut.</li>
           <li>Server memeriksa akunmu supaya laporan tidak bisa dikirim sembarang orang, tetapi akunmu tidak disimpan bersama laporan. Karena itu laporan tidak bisa dicari atau dihapus per akun.</li>
         </ul>
@@ -125,7 +125,7 @@ const sections: PolicySection[] = [
           penyedia yang sudah kamu sambungkan di laptop itu sesuai jenis tugas, dan jawabannya selalu menyebut penyedia yang
           menjawab. Kalau penyedia itu kehabisan kuota atau belum login, aplikasi bertanya dulu sebelum mengirim permintaan yang
           sama ke penyedia lain. Selama kuota itu masih habis, permintaan berikutnya langsung memakai penyedia lain yang sudah
-          kamu sambungkan. Permintaan tidak dikirim ke server CikHarmes.
+          kamu sambungkan. Permintaan tidak dikirim ke server Cik Hermes.
         </p>
         <p>
           Login ChatGPT dan GitHub Copilot ditangani aplikasi resmi mereka (Codex CLI dan Copilot CLI) di laptopmu. API key yang
@@ -137,7 +137,7 @@ const sections: PolicySection[] = [
           bar tanya cepat diperlakukan sama seperti chat di jendela utama.
         </p>
         <p>
-          Suara yang kamu ucapkan ke CikHarmes dikenali di laptopmu dengan model Whisper dan tidak dikirim ke server. Teks
+          Suara yang kamu ucapkan ke Cik Hermes dikenali di laptopmu dengan model Whisper dan tidak dikirim ke server. Teks
           hasilnya diperlakukan sama seperti chat yang kamu ketik. Fitur “Hai Cik” memakai pengenal suara offline Windows yang
           hanya mencari kata itu, tanpa menyimpan rekaman. Model suara diunduh sekali dari Hugging Face, yang menerima alamat IP
           seperti unduhan biasa.
@@ -209,11 +209,11 @@ export default function CikHarmesPrivacyPolicyPage() {
         "Isi file, kode sumber, sandi, dan API key tidak disimpan di server kami.",
         "Ingatan dan catatan proyek disimpan ke akunmu dalam bentuk terenkripsi, dan bisa dimatikan.",
         "Pertanyaan soal hal terbaru dicari lewat Bing dan Google News, dan bisa dimatikan.",
-        "Izin untuk melatih model CikHarmes mati sejak awal.",
+        "Izin untuk melatih model Cik Hermes mati sejak awal.",
         "Laporan error singkat dikirim otomatis tanpa isi chat atau nama file, dan bisa dimatikan.",
         "Data proyek di cloud bisa dihapus kapan saja dari Pengaturan.",
       ]}
-      englishSummary="CikHarmes Agent runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes and tools are stored encrypted in Turso (not end-to-end encrypted), while practice scores and tool counts are stored as plain numbers under a pseudonymous ID. Short example requests are used to train the CikHarmes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests, and the parts of files and tool results needed for a project task, are sent to the AI provider you choose. Questions about changing facts, such as prices or news, are also searched on Bing and Google News; you can turn this off in Settings. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
+      englishSummary="Cik Hermes runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes and tools are stored encrypted in Turso (not end-to-end encrypted), while practice scores and tool counts are stored as plain numbers under a pseudonymous ID. Short example requests are used to train the Cik Hermes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests, and the parts of files and tool results needed for a project task, are sent to the AI provider you choose. Questions about changing facts, such as prices or news, are also searched on Bing and Google News; you can turn this off in Settings. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
       sections={sections}
     />
   );

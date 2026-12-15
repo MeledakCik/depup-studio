@@ -48,7 +48,7 @@ export const STUDIO = {
 
 /** Aplikasi Windows yang masih beta: belum punya halaman produk di sini, hanya kebijakan privasinya. */
 export const CIKHARMES = {
-  name: "CikHarmes Agent",
+  name: "Cik Hermes",
   privacy: "/cikharmes/privacy-policy",
 } as const;
 

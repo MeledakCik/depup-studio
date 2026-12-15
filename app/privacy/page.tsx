@@ -5,7 +5,7 @@ import { CIKHARMES, PRODUCTS, STUDIO } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Pusat Privasi — Depup Studio",
-  description: "Kebijakan privasi semua produk Depup Studio: Depup Office, Sentinel ID, Depup Cloud, dan CikHarmes Agent.",
+  description: "Kebijakan privasi semua produk Depup Studio: Depup Office, Sentinel ID, Depup Cloud, dan Cik Hermes.",
   alternates: { canonical: "/privacy" },
 };
 
