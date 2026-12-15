@@ -54,10 +54,11 @@ const sections: PolicySection[] = [
           <li><strong>Statistik penggunaan.</strong> Nama model, perkiraan jumlah token, jumlah pemakaian alat, dan status berhasil atau gagal, disimpan di Supabase.</li>
           <li><strong>Ingatan proyek.</strong> Bahasa pemrograman dan jumlah filenya, teknologi umum yang dipakai, jenis skrip dan folder umum, jumlah file tes, serta hitungan pemeriksaan yang berhasil. Semuanya dipilih dari daftar istilah tetap, jadi nama paket pribadi tidak ikut.</li>
           <li><strong>Catatan proyek.</strong> Hanya catatan yang kamu setujui di jendela Simpan catatan. Catatan yang terlihat memuat sandi, tautan, email, atau nomor panjang ditolak.</li>
-          <li><strong>Tool dan latihan.</strong> Nama pintasan, langkahnya, topik riset singkat, dan skor latihan.</li>
+          <li><strong>Tool dan latihan.</strong> Nama pintasan, langkahnya, topik riset singkat, skor latihan, dan berapa kali tiap tool dipakai dan berhasil. Argumen dan keluaran tool, misalnya isi file atau perintah terminal, tidak ikut. Tool yang menyaring kata dari nama file tetap di laptop.</li>
         </ul>
         <p>
-          Ingatan, catatan, tool, dan latihan disimpan di Turso dalam bentuk terenkripsi. Server memegang kunci enkripsinya,
+          Ingatan, catatan, dan tool disimpan di Turso dalam bentuk terenkripsi. Skor latihan serta hitungan pemakaian tool
+          disimpan sebagai angka biasa, dengan identitas akun dan proyek yang disamarkan. Server memegang kunci enkripsinya,
           jadi ini bukan enkripsi ujung ke ujung.
         </p>
       </>
@@ -122,7 +123,8 @@ const sections: PolicySection[] = [
           Model bawaan <strong>Cik Hermes</strong> bukan model terpisah. Untuk tiap permintaan, Cik Hermes memilih salah satu
           penyedia yang sudah kamu sambungkan di laptop itu sesuai jenis tugas, dan jawabannya selalu menyebut penyedia yang
           menjawab. Kalau penyedia itu kehabisan kuota atau belum login, aplikasi bertanya dulu sebelum mengirim permintaan yang
-          sama ke penyedia lain. Permintaan tidak dikirim ke server CikHarmes.
+          sama ke penyedia lain. Selama kuota itu masih habis, permintaan berikutnya langsung memakai penyedia lain yang sudah
+          kamu sambungkan. Permintaan tidak dikirim ke server CikHarmes.
         </p>
         <p>
           Login ChatGPT dan GitHub Copilot ditangani aplikasi resmi mereka (Codex CLI dan Copilot CLI) di laptopmu. API key yang
@@ -138,6 +140,25 @@ const sections: PolicySection[] = [
           hasilnya diperlakukan sama seperti chat yang kamu ketik. Fitur “Hai Cik” memakai pengenal suara offline Windows yang
           hanya mencari kata itu, tanpa menyimpan rekaman. Model suara diunduh sekali dari Hugging Face, yang menerima alamat IP
           seperti unduhan biasa.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "pencarian-web",
+    title: "Pencarian web",
+    body: (
+      <>
+        <p>
+          Kalau kamu bertanya soal hal yang berubah, misalnya harga, berita, jadwal, atau versi terbaru, aplikasi mencari
+          jawabannya di web dari laptopmu. Teks pertanyaan itu dikirim ke Bing dan Google News, dan beberapa halaman hasilnya
+          dibuka tanpa cookie atau login. Mereka menerima alamat IP kamu seperti saat membuka situs lain. Ringkasan hasilnya
+          disimpan di proyek di laptop dan diteruskan ke model yang menjawab.
+        </p>
+        <p>
+          Pertanyaan yang menyebut proyek, file, akun, atau data pribadi, atau yang memuat sandi, tautan, email, atau nomor
+          panjang, tidak dicari di web secara otomatis. Penyaring ini bisa keliru. Sesi privat tidak memakai pencarian ini. Kamu
+          bisa mematikan pencarian otomatis dengan mematikan Mode pintar di Pengaturan.
         </p>
       </>
     ),
@@ -186,11 +207,12 @@ export default function CikHarmesPrivacyPolicyPage() {
       summary={[
         "Isi file, kode sumber, sandi, dan API key tidak disimpan di server kami.",
         "Ingatan dan catatan proyek disimpan ke akunmu dalam bentuk terenkripsi, dan bisa dimatikan.",
+        "Pertanyaan soal hal terbaru dicari lewat Bing dan Google News, dan bisa dimatikan.",
         "Izin untuk melatih model CikHarmes mati sejak awal.",
         "Laporan error singkat dikirim otomatis tanpa isi chat atau nama file, dan bisa dimatikan.",
         "Data proyek di cloud bisa dihapus kapan saja dari Pengaturan.",
       ]}
-      englishSummary="CikHarmes Agent runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes, tools and practice scores are stored encrypted in Turso (not end-to-end encrypted). Short example requests are used to train the CikHarmes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests are sent to the AI provider you choose. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
+      englishSummary="CikHarmes Agent runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes and tools are stored encrypted in Turso (not end-to-end encrypted), while practice scores and tool counts are stored as plain numbers under a pseudonymous ID. Short example requests are used to train the CikHarmes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests are sent to the AI provider you choose. Questions about changing facts, such as prices or news, are also searched on Bing and Google News; you can turn this off in Settings. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
       sections={sections}
     />
   );
