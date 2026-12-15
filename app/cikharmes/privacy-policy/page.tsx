@@ -111,11 +111,18 @@ const sections: PolicySection[] = [
     id: "model-ai",
     title: "Model AI yang kamu pilih",
     body: (
-      <p>
-        Permintaan, potongan percakapan yang terkait, ingatan proyek, dan catatan yang cocok dikirim ke penyedia model yang kamu
-        pilih, misalnya ChatGPT, Claude, Gemini, Groq, atau OpenRouter. Penyedia itu punya kebijakannya sendiri. Model lokal
-        lewat Ollama berjalan di laptopmu.
-      </p>
+      <>
+        <p>
+          Permintaan, potongan percakapan yang terkait, ingatan proyek, dan catatan yang cocok dikirim ke penyedia model yang
+          kamu pilih, misalnya ChatGPT, Claude, Gemini, Groq, atau OpenRouter. Penyedia itu punya kebijakannya sendiri. Model
+          lokal lewat Ollama berjalan di laptopmu.
+        </p>
+        <p>
+          Aksi cepat Windows (volume, kecerahan, Wi-Fi, musik, buka aplikasi, kunci, tidur dan screenshot) berjalan di laptopmu
+          dan tidak dikirim ke model atau server. Screenshot hanya disimpan di folder Pictures\Screenshots. Pertanyaan biasa dari
+          bar tanya cepat diperlakukan sama seperti chat di jendela utama.
+        </p>
+      </>
     ),
   },
   {
