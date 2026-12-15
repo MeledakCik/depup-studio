@@ -50,6 +50,7 @@ const sections: PolicySection[] = [
         </p>
         <ul>
           <li><strong>Akun.</strong> Alamat email dan nama dari Google, disimpan di Supabase untuk proses masuk.</li>
+          <li><strong>Perangkat dan sesi.</strong> Nama komputer, versi aplikasi, jenis sistem operasi, waktu terakhir dipakai, dan nama penyedia model yang tersambung di tiap laptop (misalnya &ldquo;Codex&rdquo; atau &ldquo;Claude&rdquo;), disimpan di Supabase supaya kamu bisa mengecek sesi di semua laptop. Laptop dikenali dengan kode acak yang disimpan dalam bentuk hash. Login, token, dan API key penyedia model tidak ikut. Kamu bisa menghapus perangkat dari daftar atau mengeluarkan perangkat lain di Pengaturan, bagian Akun.</li>
           <li><strong>Statistik penggunaan.</strong> Nama model, perkiraan jumlah token, jumlah pemakaian alat, dan status berhasil atau gagal, disimpan di Supabase.</li>
           <li><strong>Ingatan proyek.</strong> Bahasa pemrograman dan jumlah filenya, teknologi umum yang dipakai, jenis skrip dan folder umum, jumlah file tes, serta hitungan pemeriksaan yang berhasil. Semuanya dipilih dari daftar istilah tetap, jadi nama paket pribadi tidak ikut.</li>
           <li><strong>Catatan proyek.</strong> Hanya catatan yang kamu setujui di jendela Simpan catatan. Catatan yang terlihat memuat sandi, tautan, email, atau nomor panjang ditolak.</li>
@@ -114,8 +115,18 @@ const sections: PolicySection[] = [
       <>
         <p>
           Permintaan, potongan percakapan yang terkait, ingatan proyek, dan catatan yang cocok dikirim ke penyedia model yang
-          kamu pilih, misalnya ChatGPT, Claude, Gemini, Groq, atau OpenRouter. Penyedia itu punya kebijakannya sendiri. Model
-          lokal lewat Ollama berjalan di laptopmu.
+          kamu pilih, misalnya ChatGPT, GitHub Copilot, Claude, Gemini, DeepSeek, Mistral, Grok, Groq, atau OpenRouter.
+          Penyedia itu punya kebijakannya sendiri. Model lokal lewat Ollama berjalan di laptopmu.
+        </p>
+        <p>
+          Model bawaan <strong>Cik Hermes</strong> bukan model terpisah. Untuk tiap permintaan, Cik Hermes memilih salah satu
+          penyedia yang sudah kamu sambungkan di laptop itu sesuai jenis tugas, dan jawabannya selalu menyebut penyedia yang
+          menjawab. Kalau penyedia itu kehabisan kuota atau belum login, aplikasi bertanya dulu sebelum mengirim permintaan yang
+          sama ke penyedia lain. Permintaan tidak dikirim ke server CikHarmes.
+        </p>
+        <p>
+          Login ChatGPT dan GitHub Copilot ditangani aplikasi resmi mereka (Codex CLI dan Copilot CLI) di laptopmu. API key yang
+          kamu tempel disimpan terenkripsi di laptop itu saja dan hanya diteruskan ke penyedianya sendiri.
         </p>
         <p>
           Aksi cepat Windows (volume, kecerahan, Wi-Fi, musik, buka aplikasi, kunci, tidur dan screenshot) berjalan di laptopmu
