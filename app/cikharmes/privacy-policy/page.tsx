@@ -110,6 +110,28 @@ const sections: PolicySection[] = [
     ),
   },
   {
+    id: "ingatan-pengingat",
+    title: "Ingatan tentang kamu dan pengingat",
+    body: (
+      <>
+        <p>
+          Cik Hermes mengingat hal yang kamu ceritakan sendiri di chat, misalnya nama panggilan, kebiasaan, aplikasi favorit,
+          dan gaya jawaban yang kamu suka. Ingatan ini disimpan terenkripsi di laptop dan tidak disinkronkan ke akun.
+        </p>
+        <ul>
+          <li>Ingatan yang cocok ikut dikirim ke penyedia model yang menjawab, bersama permintaanmu.</li>
+          <li>Sandi, token, tautan, email, dan nomor panjang ditolak. Soal kesehatan, agama, keuangan, dan hubungan pribadi hanya disimpan kalau kamu memintanya dengan kata “ingat”.</li>
+          <li>Kamu bisa melihat, menghapus, atau mematikannya di Pengaturan, bagian Ingatan.</li>
+        </ul>
+        <p>
+          Pengingat, alarm, dan timer juga disimpan terenkripsi di laptop saja. Kalimat pengingat yang dikenali aplikasi tidak
+          dikirim ke model. Kalimat yang tidak dikenali diperlakukan seperti chat biasa. Setelah pengingat tersimpan, isinya
+          hanya ikut ke model kalau kamu menanyakannya lewat kalimat yang dijawab model.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "model-ai",
     title: "Model AI yang kamu pilih",
     body: (
@@ -170,7 +192,7 @@ const sections: PolicySection[] = [
     body: (
       <ul>
         <li><strong>Hapus data cloud</strong> di Pengaturan menghapus ingatan proyek, catatan, tool, skor, dan contoh latihan milik akunmu di semua proyek. Penyimpanan ke akun lalu berhenti sampai kamu menyalakannya lagi.</li>
-        <li>Data di laptop tetap ada. Hapus lewat Lupakan memori di bagian Training atau dengan mencopot aplikasi.</li>
+        <li>Data di laptop tetap ada. Hapus lewat Lupakan memori di bagian Training, lewat bagian Ingatan untuk ingatan tentang kamu dan pengingat, atau dengan mencopot aplikasi.</li>
         <li>
           Akun dan statistik penggunaan belum bisa dihapus dari aplikasi. Minta penghapusannya lewat email ke{" "}
           <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a> dari alamat email akunmu.
@@ -208,12 +230,13 @@ export default function CikHarmesPrivacyPolicyPage() {
       summary={[
         "Isi file, kode sumber, sandi, dan API key tidak disimpan di server kami.",
         "Ingatan dan catatan proyek disimpan ke akunmu dalam bentuk terenkripsi, dan bisa dimatikan.",
+        "Ingatan tentang kamu dan pengingat tetap di laptop. Ingatan yang cocok ikut dikirim ke model yang menjawab.",
         "Pertanyaan soal hal terbaru dicari lewat Bing dan Google News, dan bisa dimatikan.",
         "Izin untuk melatih model Cik Hermes mati sejak awal.",
         "Laporan error singkat dikirim otomatis tanpa isi chat atau nama file, dan bisa dimatikan.",
         "Data proyek di cloud bisa dihapus kapan saja dari Pengaturan.",
       ]}
-      englishSummary="Cik Hermes runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes and tools are stored encrypted in Turso (not end-to-end encrypted), while practice scores and tool counts are stored as plain numbers under a pseudonymous ID. Short example requests are used to train the Cik Hermes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests, and the parts of files and tool results needed for a project task, are sent to the AI provider you choose. Questions about changing facts, such as prices or news, are also searched on Bing and Google News; you can turn this off in Settings. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
+      englishSummary="Cik Hermes runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes and tools are stored encrypted in Turso (not end-to-end encrypted), while practice scores and tool counts are stored as plain numbers under a pseudonymous ID. Short example requests are used to train the Cik Hermes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests, and the parts of files and tool results needed for a project task, are sent to the AI provider you choose. Facts you tell the app about yourself, and your reminders, are stored encrypted on your laptop only; matching facts are sent to the AI provider that answers, and you can view, delete or turn them off in Settings. Questions about changing facts, such as prices or news, are also searched on Bing and Google News; you can turn this off in Settings. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
       sections={sections}
     />
   );
