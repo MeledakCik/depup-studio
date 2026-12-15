@@ -122,6 +122,12 @@ const sections: PolicySection[] = [
           dan tidak dikirim ke model atau server. Screenshot hanya disimpan di folder Pictures\Screenshots. Pertanyaan biasa dari
           bar tanya cepat diperlakukan sama seperti chat di jendela utama.
         </p>
+        <p>
+          Suara yang kamu ucapkan ke CikHarmes dikenali di laptopmu dengan model Whisper dan tidak dikirim ke server. Teks
+          hasilnya diperlakukan sama seperti chat yang kamu ketik. Fitur “Hai Cik” memakai pengenal suara offline Windows yang
+          hanya mencari kata itu, tanpa menyimpan rekaman. Model suara diunduh sekali dari Hugging Face, yang menerima alamat IP
+          seperti unduhan biasa.
+        </p>
       </>
     ),
   },
