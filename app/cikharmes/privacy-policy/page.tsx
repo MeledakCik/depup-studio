@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 // Isi kebijakan ini sama dengan docs/kebijakan-privasi.md di repositori Cik Hermes. Ubah keduanya bersamaan.
-const UPDATED = "15 Desember 2026";
+const UPDATED = "17 Desember 2026";
 
 const sections: PolicySection[] = [
   {
@@ -114,20 +114,17 @@ const sections: PolicySection[] = [
     title: "Ingatan tentang kamu dan pengingat",
     body: (
       <>
-        <p>
-          Cik Hermes mengingat hal yang kamu ceritakan sendiri di chat, misalnya nama panggilan, kebiasaan, aplikasi favorit,
-          dan gaya jawaban yang kamu suka. Ingatan ini disimpan terenkripsi di laptop dan tidak disinkronkan ke akun.
-        </p>
+        <p>Cik Hermes mengingat hal yang kamu ceritakan sendiri di chat, misalnya nama panggilan, kebiasaan, aplikasi favorit, dan gaya jawaban yang kamu suka. Ingatan ini disimpan terenkripsi di laptop dan tidak disinkronkan ke akun.</p>
         <ul>
           <li>Ingatan yang cocok ikut dikirim ke penyedia model yang menjawab, bersama permintaanmu.</li>
           <li>Sandi, token, tautan, email, dan nomor panjang ditolak. Soal kesehatan, agama, keuangan, dan hubungan pribadi hanya disimpan kalau kamu memintanya dengan kata “ingat”.</li>
           <li>Kamu bisa melihat, menghapus, atau mematikannya di Pengaturan, bagian Ingatan.</li>
         </ul>
-        <p>
-          Pengingat, alarm, dan timer juga disimpan terenkripsi di laptop saja. Kalimat pengingat yang dikenali aplikasi tidak
-          dikirim ke model. Kalimat yang tidak dikenali diperlakukan seperti chat biasa. Setelah pengingat tersimpan, isinya
-          hanya ikut ke model kalau kamu menanyakannya lewat kalimat yang dijawab model.
-        </p>
+        <p><strong>Kontrol HP</strong> hanya berjalan saat kamu memintanya dan mengizinkannya untuk tugas itu. Cik Hermes membaca tulisan dan tombol di layar HP lewat adb, lalu mengirimnya ke model yang disebut di kartu izin. Dengan otak lokal, isi layar tetap di laptop. Aplikasi bank, dompet digital, dan sandi yang dikenali tidak dikendalikan. Alat adb diunduh dari Google setelah kamu setuju.</p>
+        <p><strong>Chat di aplikasi laptop</strong>, misalnya WhatsApp, hanya dibaca setelah kamu menyetujui kartu untuk tugas itu. Nama dan isi pesan yang terlihat di jendela dikirim ke model yang disebut di kartu. Dengan otak lokal, isinya tetap di laptop. Membuka satu chat dan mengirim pesan ditanyakan lagi.</p>
+        <p><strong>Tugas terjadwal</strong> dan riwayat hasilnya disimpan terenkripsi di laptop saja, dan setiap hasil disimpan sebagai chat di laptop. Saat dijalankan, perintahnya dan hasil terakhir tugas itu diproses oleh model yang kamu pilih, seperti chat biasa.</p>
+        <p>Kalau model online mau mencari di chat lamamu, Cik Hermes meminta izin dulu setiap kali, karena cuplikan yang cocok diproses oleh model itu.</p>
+        <p>Pengingat, alarm, dan timer juga disimpan terenkripsi di laptop saja. Kalimat pengingat yang dikenali aplikasi tidak dikirim ke model. Kalimat yang tidak dikenali diperlakukan seperti chat biasa. Setelah pengingat tersimpan, isinya hanya ikut ke model kalau kamu menanyakannya lewat kalimat yang dijawab model.</p>
       </>
     ),
   },
@@ -136,34 +133,49 @@ const sections: PolicySection[] = [
     title: "Model AI yang kamu pilih",
     body: (
       <>
-        <p>
-          Permintaan, potongan percakapan yang terkait, ingatan proyek, dan catatan yang cocok dikirim ke penyedia model yang
-          kamu pilih. Saat mengerjakan proyek, bagian file dan hasil tool yang dibutuhkan ikut dikirim ke penyedia itu.
-          Penyedianya misalnya ChatGPT, GitHub Copilot, Claude, Gemini, DeepSeek, Mistral, Grok, Groq, atau OpenRouter.
-          Penyedia itu punya kebijakannya sendiri. Model lokal lewat Ollama berjalan di laptopmu.
-        </p>
-        <p>
-          Model bawaan <strong>Cik Hermes</strong> bukan model terpisah. Untuk tiap permintaan, Cik Hermes memilih salah satu
-          penyedia yang sudah kamu sambungkan di laptop itu sesuai jenis tugas, dan jawabannya selalu menyebut penyedia yang
-          menjawab. Kalau penyedia itu kehabisan kuota atau belum login, aplikasi bertanya dulu sebelum mengirim permintaan yang
-          sama ke penyedia lain. Selama kuota itu masih habis, permintaan berikutnya langsung memakai penyedia lain yang sudah
-          kamu sambungkan. Permintaan tidak dikirim ke server Cik Hermes.
-        </p>
-        <p>
-          Login ChatGPT dan GitHub Copilot ditangani aplikasi resmi mereka (Codex CLI dan Copilot CLI) di laptopmu. API key yang
-          kamu tempel disimpan terenkripsi di laptop itu saja dan hanya diteruskan ke penyedianya sendiri.
-        </p>
-        <p>
-          Aksi cepat Windows (volume, kecerahan, Wi-Fi, musik, buka aplikasi, kunci, tidur dan screenshot) berjalan di laptopmu
-          dan tidak dikirim ke model atau server. Screenshot hanya disimpan di folder Pictures\Screenshots. Pertanyaan biasa dari
-          bar tanya cepat diperlakukan sama seperti chat di jendela utama.
-        </p>
-        <p>
-          Suara yang kamu ucapkan ke Cik Hermes dikenali di laptopmu dengan model Whisper dan tidak dikirim ke server. Teks
-          hasilnya diperlakukan sama seperti chat yang kamu ketik. Fitur “Hai Cik” memakai pengenal suara offline Windows yang
-          hanya mencari kata itu, tanpa menyimpan rekaman. Model suara diunduh sekali dari Hugging Face, yang menerima alamat IP
-          seperti unduhan biasa.
-        </p>
+        <p>Permintaan, potongan percakapan yang terkait, ingatan proyek, dan catatan yang cocok dikirim ke penyedia model yang kamu pilih. Saat mengerjakan proyek, bagian file dan hasil tool yang dibutuhkan ikut dikirim ke penyedia itu. Penyedianya misalnya ChatGPT, GitHub Copilot, Claude, Gemini, DeepSeek, Mistral, Grok, Groq, atau OpenRouter. Penyedia itu punya kebijakannya sendiri. Model lokal lewat Ollama berjalan di laptopmu.</p>
+        <p>Model bawaan <strong>Cik Hermes</strong> bukan model terpisah. Untuk tiap permintaan, Cik Hermes memilih salah satu penyedia yang sudah kamu sambungkan di laptop itu sesuai jenis tugas, dan jawabannya selalu menyebut penyedia yang menjawab. Kalau penyedia itu kehabisan kuota atau belum login, aplikasi bertanya sekali sebelum mengirim permintaan yang sama ke penyedia lain. Setelah kamu setuju, perpindahan berikutnya berjalan otomatis, hanya ke penyedia yang sudah kamu sambungkan. Kamu bisa mematikannya di Pengaturan, bagian Akun & model. Permintaan tidak dikirim ke server Cik Hermes.</p>
+        <p><strong>Bekerja di aplikasi.</strong> Kalau kamu menyuruh Cik Hermes menyelesaikan tugas di sebuah aplikasi atau halaman Chrome, ia membaca tulisan, tombol, dan isi kolom di jendela itu setelah kamu mengizinkannya. Isi itu dikirim ke penyedia model yang namanya tertulis di kartu izin, atau tetap di laptop kalau yang dipakai otak lokal. Kalau jatah satu penyedia habis di tengah tugas, pekerjaan dilanjutkan oleh otak lokal, atau oleh penyedia lain yang sudah kamu sambungkan setelah kamu mengizinkannya lagi. Tidak ada screenshot yang diambil. Jendela yang menampilkan sandi tidak dibaca, dan teks yang diketik tidak ikut ditulis di daftar langkah.</p>
+        <p>Kalau kamu memilih <strong>cik-base-v1</strong>, permintaan hanya dijawab otak lokal dan tidak dialihkan ke penyedia model lain. Pertanyaan soal hal terbaru tetap dicari di web seperti dijelaskan di bawah.</p>
+        <p><strong>Otak lokal</strong> adalah model kecil yang hanya diunduh kalau kamu memintanya. Mesinnya diunduh dari GitHub dan modelnya dari Hugging Face, dan keduanya menerima alamat IP seperti unduhan biasa. Setelah itu model berjalan di laptopmu dan permintaannya tidak dikirim ke mana pun. Pencarian web tetap berjalan seperti dijelaskan di bawah.</p>
+        <p>Pertanyaan sederhana seperti jam, hitungan, kondisi laptop, dan proyek yang sedang dibuka dijawab di laptop tanpa model. Untuk proyek yang dibuka, aplikasi membaca judul jendela editor kode saja, dan hanya saat kamu bertanya.</p>
+        <p>Login ChatGPT dan GitHub Copilot ditangani aplikasi resmi mereka (Codex CLI dan Copilot CLI) di laptopmu. API key yang kamu tempel disimpan terenkripsi di laptop itu saja dan hanya diteruskan ke penyedianya sendiri.</p>
+        <p>Aksi cepat Windows (volume, kecerahan, Wi-Fi, musik, buka aplikasi, kunci, tidur dan screenshot) berjalan di laptopmu dan tidak dikirim ke model atau server. Screenshot hanya disimpan di folder Pictures\Screenshots. Pertanyaan biasa dari bar tanya cepat diperlakukan sama seperti chat di jendela utama.</p>
+        <p>Suara yang kamu ucapkan ke Cik Hermes dikenali di laptopmu dengan model Whisper dan tidak dikirim ke server. Teks hasilnya diperlakukan sama seperti chat yang kamu ketik. Fitur “Hai Cik” memakai pengenal suara offline Windows yang hanya mencari kata itu, tanpa menyimpan rekaman. Model suara diunduh sekali dari Hugging Face, yang menerima alamat IP seperti unduhan biasa.</p>
+      </>
+    ),
+  },
+  {
+    id: "google",
+    title: "Google Calendar dan Gmail",
+    body: (
+      <>
+        <p>Bagian ini mati sampai kamu menyambungkan akun Google sendiri di Pengaturan. Ini terpisah dari login akun Cik Hermes.</p>
+        <ul>
+          <li>Aplikasi membaca jadwal, serta pengirim, subjek, waktu, dan cuplikan email yang belum dibaca, hanya saat kamu memintanya atau saat ringkasan pagi dibuat.</li>
+          <li>Data itu diambil langsung dari Google ke laptopmu. Isinya tidak dikirim ke server Cik Hermes atau ke model AI, dan tidak dipakai untuk iklan atau melatih model.</li>
+          <li>Jawabannya tersimpan di riwayat chat terenkripsi di laptop, dan tidak ikut dikirim sebagai konteks ke model.</li>
+          <li>Menambah jadwal dan mengirim email selalu menampilkan isi lengkapnya dan menunggu persetujuanmu.</li>
+          <li>Izin dari Google disimpan terenkripsi di laptop. Tombol Putuskan menghapusnya dan mencabut izin di Google.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "website-publik",
+    title: "Website publik lewat Depup",
+    body: (
+      <>
+        <p>Kalau kamu minta website ditayangkan dan menyetujui kartunya, file website yang disebut di kartu dikirim ke akun Depup milikmu di depup.cloud. Siapa pun yang punya link bisa membukanya sampai waktunya habis atau kamu matikan. Cik Hermes mencari kunci akses rahasia di file itu dan membatalkan pengiriman kalau menemukannya, tapi pemeriksaan ini tidak bisa menjamin semuanya terdeteksi. Izin masuk Depup disimpan terenkripsi di laptop dan hanya dikirim ke depup.cloud.</p>
+      </>
+    ),
+  },
+  {
+    id: "cuaca-rutinitas",
+    title: "Cuaca dan rutinitas",
+    body: (
+      <>
+        <p>Isi mode kerja, jadwal ringkasan pagi, dan kotamu disimpan terenkripsi di laptop. Untuk cuaca, nama kota dan koordinat kota itu dikirim ke Open-Meteo, yang juga menerima alamat IP kamu. Lokasi laptop tidak dibaca.</p>
       </>
     ),
   },
@@ -231,12 +243,14 @@ export default function CikHarmesPrivacyPolicyPage() {
         "Isi file, kode sumber, sandi, dan API key tidak disimpan di server kami.",
         "Ingatan dan catatan proyek disimpan ke akunmu dalam bentuk terenkripsi, dan bisa dimatikan.",
         "Ingatan tentang kamu dan pengingat tetap di laptop. Ingatan yang cocok ikut dikirim ke model yang menjawab.",
+        "Isi jendela aplikasi, chat, atau layar HP hanya dibaca setelah kamu mengizinkan tugasnya, lalu dikirim ke model yang disebut di kartu izin.",
+        "Google Calendar dan Gmail mati sampai kamu menyambungkannya. Isinya tidak dikirim ke server kami atau ke model AI.",
         "Pertanyaan soal hal terbaru dicari lewat Bing dan Google News, dan bisa dimatikan.",
         "Izin untuk melatih model Cik Hermes mati sejak awal.",
         "Laporan error singkat dikirim otomatis tanpa isi chat atau nama file, dan bisa dimatikan.",
         "Data proyek di cloud bisa dihapus kapan saja dari Pengaturan.",
       ]}
-      englishSummary="Cik Hermes runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes and tools are stored encrypted in Turso (not end-to-end encrypted), while practice scores and tool counts are stored as plain numbers under a pseudonymous ID. Short example requests are used to train the Cik Hermes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests, and the parts of files and tool results needed for a project task, are sent to the AI provider you choose. Facts you tell the app about yourself, and your reminders, are stored encrypted on your laptop only; matching facts are sent to the AI provider that answers, and you can view, delete or turn them off in Settings. Questions about changing facts, such as prices or news, are also searched on Bing and Google News; you can turn this off in Settings. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
+      englishSummary="Cik Hermes runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes and tools are stored encrypted in Turso (not end-to-end encrypted), while practice scores and tool counts are stored as plain numbers under a pseudonymous ID. Short example requests are used to train the Cik Hermes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests, and the parts of files and tool results needed for a project task, are sent to the AI provider you choose. Facts you tell the app about yourself, and your reminders, are stored encrypted on your laptop only; matching facts are sent to the AI provider that answers, and you can view, delete or turn them off in Settings. App windows, laptop chats such as WhatsApp and a connected Android phone are read only after you approve the task, and what is read goes to the model named on the approval card, or stays on the laptop with the local model. Google Calendar and Gmail are off until you connect them, and their contents are not sent to our servers or to an AI model. A website is put on a public link only after you approve it, through your own Depup account. For weather, your city and its coordinates are sent to Open-Meteo. Questions about changing facts, such as prices or news, are also searched on Bing and Google News; you can turn this off in Settings. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
       sections={sections}
     />
   );
