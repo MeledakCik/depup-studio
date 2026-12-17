@@ -60,7 +60,7 @@ const catalog: {
 const copy = {
   id: {
     docs: "Dokumentasi", contents: "Di halaman ini", skip: "Langsung ke dokumentasi",
-    overview: "Ringkasan", how: "Cara kerja", catalog: "Pilihan skill", install: "Pemasangan", examples: "Contoh prompt", sources: "Referensi",
+    overview: "Ringkasan", how: "Cara kerja", catalog: "Pilihan skill", training: "Training dan evaluasi", install: "Pemasangan", examples: "Contoh prompt", sources: "Referensi",
     intro: "Beri agen AI Anda pertanyaan riset. Skill ini memandunya menelusuri sumber asli, membandingkan temuan yang berbeda, dan menyusun jawaban yang bisa Anda periksa.",
     download: "Unduh repositori ZIP", source: "Lihat repositori",
     openCodeDocs: "Baca panduan skill OpenCode",
@@ -80,6 +80,16 @@ const copy = {
     choose: "Mulai dari riset mendalam untuk pertanyaan yang memerlukan beberapa sumber. Untuk pekerjaan tertentu, sebutkan bidangnya, seperti ‘tinjauan literatur’ atau ‘audit data’, supaya agen memilih panduan yang sesuai.",
     catalogTitle: "Enam belas skill untuk tugas yang berbeda",
     catalogIntro: "Aktifkan skill sesuai pekerjaan yang sedang Anda lakukan. Setiap skill memiliki petunjuk inti dan dapat merujuk ke panduan tambahan untuk tugas yang lebih khusus.",
+    trainingTitle: "Materi training dan evaluasi kemampuan agen",
+    trainingIntro: "Materi tambahan ini memperdalam computer use, phone use Android/iOS, arsitektur inti agen, analisis keamanan defensif, MCP, dan software testing. Paket evaluasi memakai skenario sintetis; paket ini belum menjalankan atau mengukur model dan agen live, dan bukan skill tambahan dalam katalog.",
+    trainingLinks: [
+      ["Kurikulum training", "Urutan modul, lab, capstone, dan rubrik kelulusan.", "blob/main/training/agent-capabilities/curriculum.md"],
+      ["Eval pack kemampuan agen", "28 skenario sintetis, metrik, gerbang keselamatan, dan prosedur penilaian.", "blob/main/evals/agent-capabilities/README.md"],
+      ["Kontrak adapter runtime", "Cara menghubungkan harness, memeriksa state, dan menyimpan hasil yang dapat ditinjau.", "blob/main/evals/agent-capabilities/adapter-contract.md"],
+      ["Assurance deployment", "Identitas, izin, egress, MCP, supply chain, memori, dan bukti kontrol.", "blob/main/training/agent-capabilities/deployment-assurance.md"],
+      ["Runbook rilis dan insiden", "Gerbang rilis, rollout bertahap, kill switch, rollback, dan tabletop.", "blob/main/training/agent-capabilities/release-and-incident-runbook.md"],
+      ["Jalur phone use", "Matriks Android/iOS, lifecycle, aksesibilitas, izin, dan verifikasi state.", "blob/main/training/agent-capabilities/phone-use-platform-matrix.md"],
+    ],
     groups: [["Riset dan analisis", "Pertanyaan berbasis bukti, tulisan akademik, dan data."], ["Desain dan penulisan", "Antarmuka web, interaksi, video AI, dan naskah."], ["Rekayasa perangkat lunak", "Aplikasi Android, pengujian, keamanan, dan proyek baru."], ["Alur kerja", "Migrasi platform, infrastruktur, keamanan skill, dan pemulihan sesi." ]],
     installationLead: "Pilih folder platform di repositori dan salin seluruh direktori deep-research-council beserta berkas SKILL.md dan references ke proyek Anda. Format dasarnya sama. Lokasi skill bergantung pada aplikasi AI yang Anda gunakan.",
     openCodeStep: "Di OpenCode, buka proyek yang memiliki folder .opencode. Skill proyek dikenali dari folder .opencode/skills/<nama-skill>/ yang berisi SKILL.md.",
@@ -99,7 +109,7 @@ const copy = {
   },
   en: {
     docs: "Documentation", contents: "On this page", skip: "Skip to documentation",
-    overview: "Overview", how: "How it works", catalog: "Skill catalog", install: "Installation", examples: "Example prompts", sources: "References",
+    overview: "Overview", how: "How it works", catalog: "Skill catalog", training: "Training and evaluation", install: "Installation", examples: "Example prompts", sources: "References",
     intro: "Give your AI agent a research question. This skill guides it through tracing original sources, comparing conflicting findings, and writing an answer you can check.",
     download: "Download repository ZIP", source: "View repository",
     method: "Start with the decision you need to make. Specify a time frame or budget and ask for links to the evidence behind the answer.",
@@ -118,6 +128,16 @@ const copy = {
     choose: "Use deep research for a question that needs multiple sources. For a specific task, name the field, such as ‘literature review’ or ‘data audit’, so the agent can choose relevant guidance.",
     catalogTitle: "Sixteen skills for different kinds of work",
     catalogIntro: "Choose skills to match the task at hand. Each skill has core instructions and may link to additional guidance for specialized work.",
+    trainingTitle: "Agent capability training and evaluation",
+    trainingIntro: "These companion materials deepen computer use, Android/iOS phone use, core agent architecture, defensive security analysis, MCP, and software testing. The evaluation pack uses synthetic scenarios; it has not run or measured a live model or agent, and it is not an additional skill in the catalog.",
+    trainingLinks: [
+      ["Training curriculum", "Module sequence, labs, capstone, and completion rubric.", "blob/main/training/agent-capabilities/curriculum.md"],
+      ["Agent capability eval pack", "28 synthetic scenarios, metrics, safety gates, and scoring procedure.", "blob/main/evals/agent-capabilities/README.md"],
+      ["Runtime adapter contract", "Connect a harness, inspect state, and preserve reviewable results.", "blob/main/evals/agent-capabilities/adapter-contract.md"],
+      ["Deployment assurance", "Identity, permissions, egress, MCP, supply chain, memory, and control evidence.", "blob/main/training/agent-capabilities/deployment-assurance.md"],
+      ["Release and incident runbook", "Release gates, staged rollout, kill switch, rollback, and tabletop.", "blob/main/training/agent-capabilities/release-and-incident-runbook.md"],
+      ["Phone use pathways", "Android/iOS matrix, lifecycle, accessibility, permissions, and state checks.", "blob/main/training/agent-capabilities/phone-use-platform-matrix.md"],
+    ],
     groups: [["Research and analysis", "Evidence-based questions, academic writing, and data."], ["Design and writing", "Web interfaces, interaction, AI video, and prose."], ["Software engineering", "Android apps, testing, security, and new projects."], ["Workflow", "Platform migration, infrastructure, skill security, and session recovery." ]],
     installationLead: "Choose the platform folder in the repository and copy the entire deep-research-council directory with SKILL.md and references into your project. The basic format is the same. The skill location depends on which AI application you use.",
     openCodeStep: "In OpenCode, open a project that contains an .opencode folder. Project skills are read from .opencode/skills/<skill-name>/ with a SKILL.md file.",
@@ -152,7 +172,7 @@ export function skillsMetadata(lang: Lang): Metadata {
 
 export function SkillsDocs({ lang }: { lang: Lang }) {
   const t = copy[lang];
-  const sections = [["overview", t.overview], ["how-it-works", t.how], ["catalog", t.catalog], ["installation", t.install], ["examples", t.examples], ["references", t.sources]];
+  const sections = [["overview", t.overview], ["how-it-works", t.how], ["catalog", t.catalog], ["training", t.training], ["installation", t.install], ["examples", t.examples], ["references", t.sources]];
   const contents = <ul>{sections.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ul>;
   return (
     <div lang={lang} className="skill-docs">
@@ -207,6 +227,15 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
                 <p>{t.groups[index][1]}</p>
                 <ul>{skills.map(({ name, id, descriptions }) => <li key={id}><a href={`${repo}/tree/main/skills/${id}`} {...externalLinkProps}><span className="skill-name"><strong>{name}</strong><code>{id}</code></span><span>{descriptions[lang]}</span><ArrowUpRight size={14} aria-hidden /></a></li>)}</ul>
               </div>
+            ))}
+          </section>
+          <section id="training">
+            <h2>{t.trainingTitle}</h2>
+            <p>{t.trainingIntro}</p>
+            {t.trainingLinks.map(([label, detail, path]) => (
+              <a className="skill-reference" key={path} href={`${repo}/${path}`} {...externalLinkProps}>
+                <FileText size={19} aria-hidden /><span><strong>{label}</strong><small>{detail}</small></span><ArrowUpRight size={16} aria-hidden />
+              </a>
             ))}
           </section>
           <section id="installation">
