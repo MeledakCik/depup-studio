@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/office/privacy-policy" },
 };
 
-const UPDATED = "25 November 2026";
+const UPDATED = "24 Desember 2026";
 
 const sections: PolicySection[] = [
   {
@@ -38,7 +38,7 @@ const sections: PolicySection[] = [
         <p>Semua yang Anda buat atau buka di aplikasi tetap berada di perangkat Anda:</p>
         <ul>
           <li>Dokumen, PDF, hasil scan, dan berkas hasil olahan disimpan di folder <code>Documents/DepUp Office</code> (Android) atau folder aplikasi (iOS).</li>
-          <li>Catatan dan widget catatan disimpan di memori lokal aplikasi.</li>
+          <li>Catatan dan widget catatan disimpan di memori lokal aplikasi. Mulai versi 4.6.0 di Android, salinan catatan juga disimpan otomatis sebagai berkas di <code>Documents/DepUp Office/Catatan</code> agar tidak hilang saat aplikasi dihapus. Berkas ini tidak dienkripsi, jadi bisa dibaca siapa pun yang membuka penyimpanan perangkat Anda. Fitur ini bisa dimatikan di layar Catatan.</li>
           <li>Berkas di <strong>Brankas</strong> dienkripsi AES-256-GCM dengan kunci di Android Keystore dan dikunci PIN.</li>
           <li>Riwayat berkas terbaru dan pengaturan disimpan lokal dan bisa dihapus dari aplikasi.</li>
         </ul>
@@ -133,7 +133,7 @@ const sections: PolicySection[] = [
     body: (
       <ul>
         <li>Karena data ada di perangkat Anda, Anda yang memegang kendali penuh: hapus berkas dari aplikasi atau pengelola berkas kapan saja.</li>
-        <li>Menghapus aplikasi akan menghapus catatan, pengaturan, kode yang diingat, dan isi Brankas. Berkas di <code>Documents/DepUp Office</code> tetap ada sampai Anda menghapusnya.</li>
+        <li>Menghapus aplikasi akan menghapus catatan di dalam aplikasi, pengaturan, kode yang diingat, dan isi Brankas. Berkas di <code>Documents/DepUp Office</code>, termasuk salinan catatan, tetap ada sampai Anda menghapusnya.</li>
         <li>Pencadangan otomatis data aplikasi dinonaktifkan, sehingga data aplikasi tidak disalin ke cloud.</li>
         <li>Salinan sementara berkas yang dibuka dibersihkan otomatis oleh aplikasi.</li>
       </ul>
