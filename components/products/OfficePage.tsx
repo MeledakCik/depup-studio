@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, FileText, Presentation, ScanLine, ShieldCheck
 import { OfficePreview } from "@/components/OfficePreview";
 import { PlatformDownloads } from "@/components/PlatformDownloads";
 import { ProductFooter, ProductHeader } from "@/components/ProductChrome";
+import { ProductFaq } from "@/components/products/ProductFaq";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ScrollScene } from "@/components/ScrollScene";
@@ -199,6 +200,7 @@ export function OfficePage({ lang }: { lang: Lang }) {
         </ScrollReveal>
       </section>
 
+      <ProductFaq id="office" lang={lang} />
       <ProductFooter lang={lang} />
     </main>
   );

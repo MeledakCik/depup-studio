@@ -13,6 +13,7 @@ const jsonLd = {
       alternateName: ["Depup", "depupstudio"],
       url: STUDIO.url,
       logo: `${STUDIO.url}/apple-icon.png`,
+      sameAs: [STUDIO.github],
       email: STUDIO.email,
       description: `Independent, founder-led software studio in ${STUDIO.city}. Makers of Depup Cloud, Depup Office and Sentinel ID.`,
       address: { "@type": "PostalAddress", addressLocality: STUDIO.city.split(",")[0], addressCountry: "ID" },

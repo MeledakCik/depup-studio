@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Check, Globe, Network, Radar, ShieldCheck, Timer } from "lucide-react";
 import { PlatformDownloads } from "@/components/PlatformDownloads";
 import { ProductFooter, ProductHeader } from "@/components/ProductChrome";
+import { ProductFaq } from "@/components/products/ProductFaq";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ScrollScene } from "@/components/ScrollScene";
@@ -203,6 +204,7 @@ export function SentinelPage({ lang }: { lang: Lang }) {
         </ScrollReveal>
       </section>
 
+      <ProductFaq id="sentinel" lang={lang} />
       <ProductFooter lang={lang} />
     </main>
   );

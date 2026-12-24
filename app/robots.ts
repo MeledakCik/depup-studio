@@ -1,9 +1,16 @@
 import type { MetadataRoute } from "next";
+import { STUDIO } from "@/lib/products";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/"] }],
-    sitemap: "https://depupstudio.com/sitemap.xml",
-    host: "https://depupstudio.com",
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: "/api/",
+      },
+    ],
+    sitemap: `${STUDIO.url}/sitemap.xml`,
+    host: STUDIO.url,
   };
 }

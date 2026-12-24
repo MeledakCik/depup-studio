@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Bot, KeyRound, Link2, Rocket, ShieldCheck } f
 import { CloudPreview } from "@/components/CloudPreview";
 import { PlatformDownloads } from "@/components/PlatformDownloads";
 import { ProductFooter, ProductHeader } from "@/components/ProductChrome";
+import { ProductFaq } from "@/components/products/ProductFaq";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ScrollScene } from "@/components/ScrollScene";
@@ -150,6 +151,7 @@ export function CloudPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <ProductFaq id="cloud" lang={lang} />
       <ProductFooter lang={lang} />
     </main>
   );

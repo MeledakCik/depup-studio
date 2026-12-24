@@ -5,15 +5,17 @@ import { PLATFORM_LABEL, PRODUCTS, STUDIO, type Product } from "@/lib/products";
 type ProductId = Product["id"];
 
 /**
- * Search copy per product and language: titles and descriptions stay under ~60/160 characters.
- * Indonesian targets national queries, English targets international ones.
+ * Search copy per product and language: titles stay near <= 60 chars and descriptions <= 160 chars.
  */
-export const PRODUCT_SEO: Record<ProductId, Record<Lang, { title: string; description: string; keywords: string[] }>> = {
+export const PRODUCT_SEO: Record<
+  ProductId,
+  Record<Lang, { title: string; description: string; keywords: string[] }>
+> = {
   office: {
     id: {
-      title: "Depup Office — Aplikasi Scan Dokumen, PDF & Office Offline untuk Android",
+      title: "Depup Office — Scan Dokumen, PDF & Office Offline Android",
       description:
-        "Aplikasi offline untuk Android: scan dokumen, edit PDF, buat dokumen, spreadsheet, dan presentasi tanpa internet. iOS, macOS & Windows segera hadir.",
+        "Scan dokumen, edit PDF, buat dokumen, spreadsheet, dan presentasi offline di Android. iOS, macOS & Windows segera hadir.",
       keywords: [
         "Depup Office",
         "aplikasi scan dokumen offline",
@@ -24,9 +26,9 @@ export const PRODUCT_SEO: Record<ProductId, Record<Lang, { title: string; descri
       ],
     },
     en: {
-      title: "Depup Office — Offline Document Scanner, PDF & Office App for Android",
+      title: "Depup Office — Offline Scanner, PDF & Office for Android",
       description:
-        "Offline Android app: scan documents, edit PDFs, and create documents, spreadsheets and presentations without internet. iOS, macOS & Windows coming soon.",
+        "Offline Android app: scan documents, edit PDFs, and create docs, sheets & slides without internet. iOS, macOS & Windows soon.",
       keywords: [
         "Depup Office",
         "offline document scanner app",
@@ -39,9 +41,9 @@ export const PRODUCT_SEO: Record<ProductId, Record<Lang, { title: string; descri
   },
   sentinel: {
     id: {
-      title: "Sentinel ID — Audit Keamanan Website Pasif untuk Domain Anda",
+      title: "Sentinel ID — Audit Keamanan Website Pasif",
       description:
-        "Cek keamanan website Anda secara pasif: header, TLS, DNS, file sensitif, SEO, dan performa. Hanya GET/HEAD, maks. 100 request, tanpa eksploit.",
+        "Cek header, TLS, DNS, file sensitif, SEO, dan performa domain Anda secara pasif. GET/HEAD, maks. 100 request, tanpa eksploit.",
       keywords: [
         "Sentinel ID",
         "Sentinel-ID",
@@ -52,9 +54,9 @@ export const PRODUCT_SEO: Record<ProductId, Record<Lang, { title: string; descri
       ],
     },
     en: {
-      title: "Sentinel ID — Passive Website Security Audit for Your Own Domain",
+      title: "Sentinel ID — Passive Website Security Audit",
       description:
-        "Check your website's security passively: headers, TLS, DNS, exposed files, SEO and performance. GET/HEAD only, max 100 requests, no exploits.",
+        "Audit headers, TLS, DNS, exposed files, SEO & speed passively on your domain. GET/HEAD only, max 100 requests, no exploits.",
       keywords: [
         "Sentinel ID",
         "Sentinel-ID",
@@ -67,9 +69,9 @@ export const PRODUCT_SEO: Record<ProductId, Record<Lang, { title: string; descri
   },
   cloud: {
     id: {
-      title: "Depup Cloud — Dashboard Deploy ke Vercel, Cloudflare Pages & Railway",
+      title: "Depup Cloud — Deploy ke Vercel, Cloudflare & Railway",
       description:
-        "Dashboard deploy buatan Indonesia: tempel link GitHub, cek repo, lalu deploy ke Vercel, Cloudflare Pages, atau Railway dari satu tempat.",
+        "Dashboard deploy buatan Indonesia: tempel link GitHub, cek repo, lalu deploy ke Vercel, Cloudflare Pages, atau Railway.",
       keywords: [
         "Depup Cloud",
         "depup.cloud",
@@ -81,9 +83,9 @@ export const PRODUCT_SEO: Record<ProductId, Record<Lang, { title: string; descri
       ],
     },
     en: {
-      title: "Depup Cloud — Deploy to Vercel, Cloudflare Pages & Railway in One Place",
+      title: "Depup Cloud — Deploy to Vercel, Cloudflare & Railway",
       description:
-        "Paste a GitHub link, check the repo, then deploy to Vercel, Cloudflare Pages or Railway from one dashboard — with a Claude (MCP) connector.",
+        "Paste a GitHub URL, inspect the repo, and deploy to Vercel, Cloudflare Pages, or Railway from one dashboard with MCP support.",
       keywords: [
         "Depup Cloud",
         "depup.cloud",
@@ -97,29 +99,47 @@ export const PRODUCT_SEO: Record<ProductId, Record<Lang, { title: string; descri
   },
 };
 
+const absUrl = (path: string) => `${STUDIO.url}${path.startsWith("/") ? path : `/${path}`}`;
+
 /** Full Next.js metadata for a product page in one language: canonical, hreflang, Open Graph and Twitter. */
 export function productMetadata(id: ProductId, lang: Lang): Metadata {
   const { title, description, keywords } = PRODUCT_SEO[id][lang];
   const basePath = PRODUCTS[id].path;
   const url = localePath(basePath, lang);
+  const canonicalUrl = absUrl(url);
+  const imageUrl = absUrl(`/updates/${id}.webp`);
   const otherLocales = Object.values(LANG_META)
     .map((m) => m.ogLocale)
     .filter((l) => l !== LANG_META[lang].ogLocale);
+
   return {
     title: { absolute: title },
     description,
     keywords,
-    alternates: { canonical: url, languages: languageAlternates(basePath) },
+    alternates: { canonical: canonicalUrl, languages: languageAlternates(basePath) },
     openGraph: {
       title,
       description,
-      url,
+      url: canonicalUrl,
       locale: LANG_META[lang].ogLocale,
       alternateLocale: otherLocales,
       type: "website",
       siteName: STUDIO.name,
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${PRODUCTS[id].name} — ${STUDIO.name}`,
+        },
+      ],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
   };
 }
 
@@ -129,43 +149,55 @@ const CATEGORY: Record<ProductId, string> = {
   cloud: "DeveloperApplication",
 };
 
-/** JSON-LD for a product page: the app itself plus its breadcrumb under the studio. */
+/** JSON-LD for a product page: the app itself, WebPage node, and breadcrumb under the studio. */
 export function productJsonLd(id: ProductId, lang: Lang) {
   const p = PRODUCTS[id];
-  const { description } = PRODUCT_SEO[id][lang];
-  const pageUrl = `${STUDIO.url}${localePath(p.path, lang)}`;
-  // One app entity shared by both language versions, so search engines don't see two different apps.
-  const appId = `${STUDIO.url}${p.path}#app`;
+  const { title, description } = PRODUCT_SEO[id][lang];
+  const pageUrl = absUrl(localePath(p.path, lang));
+  const homeUrl = absUrl(localePath("/", lang));
+  const appId = `${absUrl(p.path)}#app`;
   const available = p.platforms.filter((x) => x.status === "available");
+  const installUrl = available.find((x) => x.href)?.href;
+  const operatingSystem =
+    available.length > 0 ? available.map((x) => PLATFORM_LABEL[x.id]).join(", ") : "Web";
+
+  const softwareApp: Record<string, unknown> = {
+    "@type": "SoftwareApplication",
+    "@id": appId,
+    name: p.name,
+    description,
+    url: p.site ?? pageUrl,
+    mainEntityOfPage: pageUrl,
+    applicationCategory: CATEGORY[id],
+    operatingSystem,
+    image: absUrl(`/updates/${id}.webp`),
+    inLanguage: LANG_META[lang].hreflang,
+    publisher: { "@id": `${STUDIO.url}/#organization` },
+    creator: { "@id": `${STUDIO.url}/#organization` },
+  };
+
+  if (installUrl) {
+    softwareApp.installUrl = installUrl;
+  }
+
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "@id": appId,
-        name: p.name,
-        description,
-        url: p.site ?? pageUrl,
-        mainEntityOfPage: pageUrl,
-        applicationCategory: CATEGORY[id],
-        operatingSystem: available.map((x) => PLATFORM_LABEL[x.id]).join(", "),
-        inLanguage: ["id", "en"],
-        installUrl: available.find((x) => x.href)?.href,
-        publisher: { "@type": "Organization", "@id": `${STUDIO.url}/#organization`, name: STUDIO.name, url: STUDIO.url },
-      },
+      softwareApp,
       {
         "@type": "WebPage",
-        "@id": pageUrl,
+        "@id": `${pageUrl}#webpage`,
         url: pageUrl,
-        name: PRODUCT_SEO[id][lang].title,
+        name: title,
         inLanguage: LANG_META[lang].hreflang,
         about: { "@id": appId },
         isPartOf: { "@id": `${STUDIO.url}/#website` },
       },
       {
         "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: STUDIO.name, item: STUDIO.url },
+          { "@type": "ListItem", position: 1, name: STUDIO.name, item: homeUrl },
           { "@type": "ListItem", position: 2, name: p.name, item: pageUrl },
         ],
       },

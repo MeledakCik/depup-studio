@@ -23,20 +23,23 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE = "https://depupstudio.com";
+const SITE_NAME = "Depup Studio";
+const TITLE = "Depup Studio — Software Studio in Bandung, Indonesia";
 const DESCRIPTION =
-  "Depup Studio is an independent, founder-led software studio in Bandung, Indonesia. We build and run Depup Cloud, Depup Office and Sentinel ID.";
+  "Depup Studio is an independent software studio in Bandung, Indonesia. We build Depup Cloud, Depup Office, and Sentinel ID for teams and creators.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Depup Studio — Independent Software Studio in Bandung, Indonesia",
+    default: TITLE,
     template: "%s · Depup Studio",
   },
   description: DESCRIPTION,
-  applicationName: "Depup Studio",
-  authors: [{ name: "Depup Studio", url: SITE }],
-  creator: "Depup Studio",
-  publisher: "Depup Studio",
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
   keywords: [
     "Depup Studio",
     "Depup",
@@ -53,19 +56,32 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    siteName: "Depup Studio",
+    siteName: SITE_NAME,
     type: "website",
     url: SITE,
     locale: "en_US",
-    title: "Depup Studio — Independent Software Studio in Bandung, Indonesia",
+    title: TITLE,
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Depup Studio — Independent Software Studio in Bandung, Indonesia",
+    title: TITLE,
     description: DESCRIPTION,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  verification: {
+    google: "3_43eB9g0X6DxTxK6lBr9yRMQ47ILNxB8ZVYwPvPC6I",
+  },
   formatDetection: { telephone: false, address: false, email: false },
 };
 
@@ -74,6 +90,8 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#F6F8FC" },
     { media: "(prefers-color-scheme: dark)", color: "#061634" },
   ],
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
