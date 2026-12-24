@@ -1,0 +1,95 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import type { Lang } from "@/lib/i18n";
+
+type SkillEntry = {
+  id: string;
+  name: string;
+  descriptions: Record<Lang, string>;
+};
+
+type SkillGroup = {
+  title: string;
+  skills: SkillEntry[];
+};
+
+type Labels = {
+  search: string;
+  filter: string;
+  all: string;
+  count: string;
+  empty: string;
+};
+
+export function SkillCatalog({
+  catalog,
+  groups,
+  lang,
+  labels,
+}: {
+  catalog: SkillGroup[];
+  groups: string[][];
+  lang: Lang;
+  labels: Labels;
+}) {
+  const [query, setQuery] = useState("");
+  const [selectedGroup, setSelectedGroup] = useState("all");
+  const normalizedQuery = query.trim().toLocaleLowerCase(lang === "id" ? "id-ID" : "en-US");
+
+  const filteredGroups = useMemo(() => catalog.map((group, index) => {
+    const title = groups[index]?.[0] ?? group.title;
+    const description = groups[index]?.[1] ?? "";
+    const skills = group.skills.filter((skill) => {
+      const categoryMatches = selectedGroup === "all" || selectedGroup === String(index);
+      const searchable = `${skill.name} ${skill.id} ${skill.descriptions[lang]} ${title} ${description}`.toLocaleLowerCase(lang === "id" ? "id-ID" : "en-US");
+      return categoryMatches && (!normalizedQuery || searchable.includes(normalizedQuery));
+    });
+    return { title, description, skills };
+  }).filter((group) => group.skills.length > 0), [catalog, groups, lang, normalizedQuery, selectedGroup]);
+
+  const resultCount = filteredGroups.reduce((sum, group) => sum + group.skills.length, 0);
+
+  return (
+    <div className="skill-catalog">
+      <div className="skill-catalog-tools" role="search">
+        <label htmlFor="skill-catalog-search">
+          <span>{labels.search}</span>
+          <input
+            id="skill-catalog-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            autoComplete="off"
+          />
+        </label>
+        <label htmlFor="skill-catalog-filter">
+          <span>{labels.filter}</span>
+          <select id="skill-catalog-filter" value={selectedGroup} onChange={(event) => setSelectedGroup(event.target.value)}>
+            <option value="all">{labels.all}</option>
+            {groups.map(([title], index) => <option key={`${title}-${index}`} value={String(index)}>{title}</option>)}
+          </select>
+        </label>
+      </div>
+      <p className="skill-catalog-count" aria-live="polite">{labels.count.replace("{count}", String(resultCount))}</p>
+      {resultCount === 0 ? (
+        <p className="skill-catalog-empty" role="status">{labels.empty}</p>
+      ) : filteredGroups.map(({ title, description, skills }) => (
+        <div className="skill-group" key={title}>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <ul>{skills.map(({ name, id, descriptions }) => (
+            <li key={id}>
+              <a href={`https://github.com/MeledakCik/skill-ai-deepresearch/tree/main/skills/${id}`} target="_blank" rel="noopener noreferrer">
+                <span className="skill-name"><strong>{name}</strong><code>{id}</code></span>
+                <span>{descriptions[lang]}</span>
+                <ArrowUpRight size={14} aria-hidden />
+              </a>
+            </li>
+          ))}</ul>
+        </div>
+      ))}
+    </div>
+  );
+}

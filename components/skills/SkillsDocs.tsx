@@ -4,6 +4,7 @@ import { ArrowDownToLine, ArrowUpRight, BookOpen, ChevronDown, FileText, Folder,
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { LANG_META, languageAlternates, localePath, type Lang } from "@/lib/i18n";
 import { SkillExample } from "./SkillExamples";
+import { SkillCatalog } from "./SkillCatalog";
 import "./skills.css";
 
 const repo = "https://github.com/MeledakCik/skill-ai-deepresearch";
@@ -48,6 +49,7 @@ const catalog: {
         { id: "api-backend-architecture", name: "API and Backend Architecture", descriptions: { id: "Kontrak API, pagination, idempotensi, dan evolusi layanan.", en: "API contracts, pagination, idempotency, and service evolution." } },
         { id: "debugging-and-observability", name: "Debugging and Observability", descriptions: { id: "Diagnosis akar masalah dengan log, trace, metrik, dan profiling.", en: "Root-cause diagnosis with logs, traces, metrics, and profiling." } },
         { id: "ai-llm-engineering", name: "AI and LLM Engineering", descriptions: { id: "Evaluasi prompt, RAG, validasi output, dan routing model.", en: "Prompt evaluation, RAG, output validation, and model routing." } },
+        { id: "mcp-server-development", name: "MCP Server Development", descriptions: { id: "Desain, implementasi, autentikasi, dan pengujian MCP server.", en: "MCP server design, implementation, authorization, and testing." } },
         { id: "technical-docs-and-adr", name: "Technical Docs and ADR", descriptions: { id: "ADR, RFC, diagram arsitektur, runbook, dan onboarding.", en: "ADRs, RFCs, architecture diagrams, runbooks, and onboarding." } },
       ],
     },
@@ -68,6 +70,7 @@ const catalog: {
         { id: "mcp-workspace", name: "MCP Workspace", descriptions: { id: "Memilih dan mengoperasikan MCP, browser, komputer, ponsel, dan file.", en: "Select and operate MCP, browser, computer, phone, and file tools." } },
         { id: "codebase-memory", name: "Codebase Memory", descriptions: { id: "Pengetahuan proyek berbasis sumber untuk lintas sesi dan worktree.", en: "Source-anchored project knowledge across sessions and worktrees." } },
         { id: "hermes-agent", name: "Hermes Agent", descriptions: { id: "Konfigurasi dan diagnosis skill, profile, memori, dan MCP Hermes.", en: "Configure and troubleshoot Hermes skills, profiles, memory, and MCP." } },
+        { id: "skill-development-and-evaluation", name: "Skill Development and Evaluation", descriptions: { id: "Merancang pemicu skill dan menguji manfaatnya dengan kasus regresi.", en: "Design skill triggers and measure their value with regression cases." } },
       { id: "token-efficiency", name: "Token Efficiency", descriptions: { id: "Audit dan pengurangan konteks agen yang terbuang.", en: "Audits and reductions of wasted agent context." } },
       { id: "usage-limit-recovery", name: "Usage Limit Recovery", descriptions: { id: "Menyimpan kemajuan kerja dan melanjutkan sesi yang terputus.", en: "Save work and resume after an interrupted session." } },
     ],
@@ -84,7 +87,7 @@ const copy = {
     method: "Mulai dengan keputusan yang ingin Anda ambil. Sebutkan batas waktu atau anggaran, lalu minta tautan ke bukti yang menentukan jawaban.",
     origin: "Dokumentasi ini menjelaskan koleksi Deep Research Domain Council dari repositori publik yang ditautkan di bawah. Penulis aslinya adalah kasyaf-anugrah dan repositorinya berlisensi MIT. Ikuti tautan sumber untuk melihat versi serta isi terbaru.",
     whatTitle: "Apa itu skill AI?",
-    what: "Skill adalah petunjuk kerja yang dibaca agen AI saat Anda memberi tugas yang sesuai. Isinya menentukan kapan panduan dipakai, cara menyelesaikan pekerjaan, dan materi tambahan yang perlu dibaca. Katalog ini memiliki 28 skill untuk riset, desain, rekayasa perangkat lunak, keamanan, dan alat agen. Skill tidak membuat model AI atau layanan pencarian baru. Hasilnya mengikuti kemampuan model dan alat yang tersedia di aplikasi AI Anda.",
+    what: "Skill adalah petunjuk kerja yang dibaca agen AI saat Anda memberi tugas yang sesuai. Isinya menentukan kapan panduan dipakai, cara menyelesaikan pekerjaan, dan materi tambahan yang perlu dibaca. Katalog ini memiliki 30 skill untuk riset, desain, rekayasa perangkat lunak, keamanan, dan alat agen. Skill tidak membuat model AI atau layanan pencarian baru. Hasilnya mengikuti kemampuan model dan alat yang tersedia di aplikasi AI Anda.",
     processTitle: "Dari pertanyaan menjadi hasil yang bisa diperiksa",
     steps: [
       ["Tentukan tujuan", "Jelaskan pertanyaan atau keputusan yang ingin Anda jawab. Cantumkan rentang waktu, konteks, negara, anggaran, atau format hasil jika relevan."],
@@ -95,13 +98,16 @@ const copy = {
     tierTitle: "Pilih kedalaman riset",
     tiers: [["Q · Quick", "Satu fakta atau satu pertanyaan penjelasan."], ["S · Standard", "Perbandingan terbatas atau pasar tertentu."], ["D · Deep", "Keputusan penting, tinjauan literatur, atau klaim yang diperdebatkan."], ["X · Extended", "Tinjauan sistematis jika diminta secara eksplisit dan cakupan pencarian serta penyaringan dapat dipenuhi."]],
     choose: "Mulai dari riset mendalam untuk pertanyaan yang memerlukan beberapa sumber. Untuk pekerjaan tertentu, sebutkan bidangnya, seperti ‘tinjauan literatur’ atau ‘audit data’, supaya agen memilih panduan yang sesuai.",
-    catalogTitle: "28 skill untuk tugas yang berbeda",
+    catalogTitle: "{count} skill untuk tugas yang berbeda",
     catalogIntro: "Aktifkan skill sesuai pekerjaan yang sedang Anda lakukan. Setiap skill memiliki petunjuk inti dan dapat merujuk ke panduan tambahan untuk tugas yang lebih khusus.",
+    catalogControls: { search: "Cari berdasarkan nama, tugas, atau ID", filter: "Filter kategori", all: "Semua kategori", count: "{count} skill ditemukan", empty: "Tidak ada skill yang cocok." },
     trainingTitle: "Materi training dan evaluasi kemampuan agen",
-    trainingIntro: "Katalog mencakup sembilan skill tambahan untuk data/API, LLM, debugging, performa, rilis, insiden, dokumentasi teknis, dan discovery produk. Materi training juga memperdalam computer use, phone use Android/iOS, keamanan runtime, MCP, privasi multimodal, resiliensi, dan software testing. Eval pack memiliki 48 kasus sintetis serta fixture browser dan Android di CI; drivernya deterministik, bukan benchmark model live.",
+    trainingIntro: "Pembaruan ini menambah skill untuk evaluasi skill dan pembangunan MCP server, serta memperdalam arsitektur agen, performa Next.js, computer use, phone use, keamanan, dan testing. Materi memisahkan hasil fixture deterministik dari evaluasi model live; lihat versi, kasus, dan batasan pada laporan serta lab.",
     trainingLinks: [
-      ["Audit perluasan katalog", "Cakupan skill baru, referensi on-demand, hasil pemeriksaan, dan draf versi berikutnya.", "blob/main/docs/skill-expansion-audit-v17.35.0.md"],
-      ["Evaluasi routing skill", "24 prompt pemicu positif/negatif dan empat skenario perbandingan dengan atau tanpa skill.", "blob/main/evals/skill-routing/README.md"],
+      ["Audit perluasan katalog", "Cakupan skill baru, referensi on-demand, hasil pemeriksaan, dan batas evaluasi.", "blob/main/docs/skill-expansion-audit-v17.36.0.md"],
+      ["Evaluasi routing skill", "33 kasus pemicu positif/negatif dan empat skenario perbandingan dengan atau tanpa skill.", "blob/main/evals/skill-routing/README.md"],
+      ["Lab authoring dan evaluasi skill", "Pemicu positif/negatif, holdout, pembanding tanpa skill, grader, metrik, dan gerbang keselamatan.", "blob/main/training/agent-capabilities/skill-development-evaluation-lab.md"],
+      ["Lab pembangunan MCP server", "Server lokal read-only, schema, ownership, authorization, cancellation, dan uji keamanan.", "blob/main/training/agent-capabilities/mcp-server-development-lab.md"],
       ["Kurikulum training", "Urutan modul, lab, capstone, dan rubrik kelulusan.", "blob/main/training/agent-capabilities/curriculum.md"],
       ["Laporan riset", "Sumber primer, temuan, batas riset, dan rekomendasi kurikulum.", "blob/main/training/agent-capabilities/research-report.md"],
       ["Eval pack kemampuan agen", "48 kasus sintetis, subset/repeated runs, metrik, dan gerbang keselamatan.", "blob/main/evals/agent-capabilities/README.md"],
@@ -148,7 +154,7 @@ const copy = {
     method: "Start with the decision you need to make. Specify a time frame or budget and ask for links to the evidence behind the answer.",
     origin: "This guide documents the Deep Research Domain Council collection from the public repository linked below. The original author is kasyaf-anugrah and the repository uses the MIT license. Follow the source links for its current version and contents.",
     whatTitle: "What is an AI skill?",
-    what: "A skill is a set of instructions an AI agent reads when you give it a relevant task. It describes when to use the guidance, how to complete the work, and which additional materials to read. The catalog has 28 skills for research, design, software engineering, security, and agent tools. It does not provide a new AI model or search service. Results depend on the model and tools available in your AI application.",
+    what: "A skill is a set of instructions an AI agent reads when you give it a relevant task. It describes when to use the guidance, how to complete the work, and which additional materials to read. The catalog has 30 skills for research, design, software engineering, security, and agent tools. It does not provide a new AI model or search service. Results depend on the model and tools available in your AI application.",
     processTitle: "From research question to a checkable answer",
     steps: [
       ["Set the goal", "Describe the question or decision you need to answer. Add a time frame, context, country, budget, or output format when relevant."],
@@ -159,13 +165,16 @@ const copy = {
     tierTitle: "Choose a research depth",
     tiers: [["Q · Quick", "One fact or explanatory question."], ["S · Standard", "A bounded comparison or named market."], ["D · Deep", "A consequential decision, literature review, or disputed claim."], ["X · Extended", "A systematic review only when explicitly requested and the search and screening scope can be fulfilled."]],
     choose: "Use deep research for a question that needs multiple sources. For a specific task, name the field, such as ‘literature review’ or ‘data audit’, so the agent can choose relevant guidance.",
-    catalogTitle: "28 skills for different kinds of work",
+    catalogTitle: "{count} skills for different kinds of work",
     catalogIntro: "Choose skills to match the task at hand. Each skill has core instructions and may link to additional guidance for specialized work.",
+    catalogControls: { search: "Search by name, task, or ID", filter: "Filter category", all: "All categories", count: "{count} skills found", empty: "No matching skills." },
     trainingTitle: "Agent capability training and evaluation",
-    trainingIntro: "The catalog now includes nine additional skills for data and APIs, LLM apps, debugging, performance, releases, incidents, technical docs, and product discovery. Training also deepens computer use, Android/iOS phone use, runtime security, MCP, multimodal privacy, resilience, and software testing. The 48-case eval pack has browser and Android fixtures in CI; the drivers are deterministic, not a live model benchmark.",
+    trainingIntro: "This update adds focused skills for skill evaluation and MCP server development, while deepening agent architecture, Next.js performance, computer use, phone use, security, and testing. The materials separate deterministic fixture results from live model evaluation; see the report and labs for versions, cases, and limits.",
     trainingLinks: [
-      ["Catalog expansion audit", "New skill coverage, on-demand references, verification results, and proposed next version.", "blob/main/docs/skill-expansion-audit-v17.35.0.md"],
-      ["Skill routing evaluation", "24 positive/negative trigger prompts and four paired with-skill/without-skill scenarios.", "blob/main/evals/skill-routing/README.md"],
+      ["Catalog expansion audit", "New skill coverage, on-demand references, verification results, and evaluation limits.", "blob/main/docs/skill-expansion-audit-v17.36.0.md"],
+      ["Skill routing evaluation", "33 positive/negative trigger cases and four paired with-skill/without-skill scenarios.", "blob/main/evals/skill-routing/README.md"],
+      ["Skill authoring and evaluation lab", "Positive/negative triggers, holdout, no-skill baseline, graders, metrics, and safety gates.", "blob/main/training/agent-capabilities/skill-development-evaluation-lab.md"],
+      ["MCP server development lab", "Local read-only server, schemas, ownership, authorization, cancellation, and security checks.", "blob/main/training/agent-capabilities/mcp-server-development-lab.md"],
       ["Training curriculum", "Module sequence, labs, capstone, and completion rubric.", "blob/main/training/agent-capabilities/curriculum.md"],
       ["Research report", "Primary sources, findings, research limits, and curriculum recommendations.", "blob/main/training/agent-capabilities/research-report.md"],
       ["Agent capability eval pack", "48 synthetic cases, subset/repeated runs, metrics, and safety gates.", "blob/main/evals/agent-capabilities/README.md"],
@@ -268,15 +277,9 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             <p>{t.choose}</p>
           </section>
           <section id="catalog">
-            <h2>{t.catalogTitle}</h2>
+            <h2>{t.catalogTitle.replace("{count}", String(catalog.reduce((sum, group) => sum + group.skills.length, 0)))}</h2>
             <p>{t.catalogIntro}</p>
-            {catalog.map(({ title, skills }, index) => (
-              <div className="skill-group" key={title}>
-                <h3>{t.groups[index][0]}</h3>
-                <p>{t.groups[index][1]}</p>
-                <ul>{skills.map(({ name, id, descriptions }) => <li key={id}><a href={`${repo}/tree/main/skills/${id}`} {...externalLinkProps}><span className="skill-name"><strong>{name}</strong><code>{id}</code></span><span>{descriptions[lang]}</span><ArrowUpRight size={14} aria-hidden /></a></li>)}</ul>
-              </div>
-            ))}
+            <SkillCatalog catalog={catalog} groups={t.groups} lang={lang} labels={t.catalogControls} />
           </section>
           <section id="training">
             <h2>{t.trainingTitle}</h2>
