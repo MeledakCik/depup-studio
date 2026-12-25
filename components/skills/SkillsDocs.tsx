@@ -71,7 +71,7 @@ const catalog: {
         { id: "codebase-memory", name: "Codebase Memory", descriptions: { id: "Pengetahuan proyek berbasis sumber untuk lintas sesi dan worktree.", en: "Source-anchored project knowledge across sessions and worktrees." } },
         { id: "hermes-agent", name: "Hermes Agent", descriptions: { id: "Konfigurasi dan diagnosis skill, profile, memori, dan MCP Hermes.", en: "Configure and troubleshoot Hermes skills, profiles, memory, and MCP." } },
         { id: "skill-development-and-evaluation", name: "Skill Development and Evaluation", descriptions: { id: "Merancang pemicu skill dan menguji manfaatnya dengan kasus regresi.", en: "Design skill triggers and measure their value with regression cases." } },
-        { id: "agent-evaluation-observability", name: "Agent Evaluation and Observability", descriptions: { id: "Mengukur state akhir, trace tool, keselamatan, latensi, dan biaya lintas versi agen.", en: "Measure final state, tool traces, safety, latency, and cost across agent versions." } },
+        { id: "agent-evaluation-observability", name: "Agent Evaluation and Observability", descriptions: { id: "Benchmark konfigurasi agen lintas versi atau run berulang; ukur state akhir, trace, safety, latensi, dan biaya. Tes satu aplikasi tetap di Software Testing.", en: "Benchmark agent configurations across versions or repeated runs; measure final state, traces, safety, latency, and cost. Single-app tests belong to Software Testing." } },
       { id: "token-efficiency", name: "Token Efficiency", descriptions: { id: "Audit dan pengurangan konteks agen yang terbuang.", en: "Audits and reductions of wasted agent context." } },
       { id: "usage-limit-recovery", name: "Usage Limit Recovery", descriptions: { id: "Menyimpan kemajuan kerja dan melanjutkan sesi yang terputus.", en: "Save work and resume after an interrupted session." } },
     ],
@@ -103,7 +103,7 @@ const copy = {
     catalogIntro: "Aktifkan skill sesuai pekerjaan yang sedang Anda lakukan. Setiap skill memiliki petunjuk inti dan dapat merujuk ke panduan tambahan untuk tugas yang lebih khusus.",
     catalogControls: { search: "Cari berdasarkan nama, tugas, atau ID", filter: "Filter kategori", all: "Semua kategori", count: "{count} skill ditemukan", empty: "Tidak ada skill yang cocok." },
     trainingTitle: "Materi training dan evaluasi kemampuan agen",
-    trainingIntro: "Pembaruan ini menambah evaluasi dan observability agent, serta memperdalam keamanan agentic, checkpoint workflow panjang, otorisasi MCP, dan trace browser/ponsel. Materi membedakan fixture deterministik dari evaluasi model live; lihat laporan dan lab untuk versi, kasus, dan batasannya.",
+    trainingIntro: "Pembaruan ini menambah evaluasi dan observability agent, serta memperdalam keamanan agentic, checkpoint workflow panjang, otorisasi MCP, dan trace browser/ponsel. Smoke test pemilihan skill oleh model live cocok 36/36 pada satu set prompt sintetis setelah batas routing diperjelas; ini belum menguji operasi browser atau ponsel nyata. Lihat laporan dan lab untuk metode dan batasannya.",
     trainingLinks: [
       ["Audit perluasan katalog", "Cakupan skill baru, referensi on-demand, hasil pemeriksaan, dan batas evaluasi.", "blob/main/docs/skill-expansion-audit-v17.37.0.md"],
       ["Evaluasi routing skill", "36 kasus pemicu positif/negatif dan lima skenario perbandingan dengan atau tanpa skill.", "blob/main/evals/skill-routing/README.md"],
@@ -171,7 +171,7 @@ const copy = {
     catalogIntro: "Choose skills to match the task at hand. Each skill has core instructions and may link to additional guidance for specialized work.",
     catalogControls: { search: "Search by name, task, or ID", filter: "Filter category", all: "All categories", count: "{count} skills found", empty: "No matching skills." },
     trainingTitle: "Agent capability training and evaluation",
-    trainingIntro: "This update adds agent evaluation and observability while deepening agentic security, long-running workflow checkpoints, MCP authorization, and browser/phone traces. Materials distinguish deterministic fixtures from live model evaluation; see the report and labs for versions, cases, and limits.",
+    trainingIntro: "This update adds agent evaluation and observability while deepening agentic security, long-running workflow checkpoints, MCP authorization, and browser/phone traces. A live model skill-routing smoke check matched 36/36 synthetic prompts after a routing-boundary clarification; it did not test real browser or phone operation. See the report and labs for methods and limits.",
     trainingLinks: [
       ["Catalog expansion audit", "New skill coverage, on-demand references, verification results, and evaluation limits.", "blob/main/docs/skill-expansion-audit-v17.37.0.md"],
       ["Skill routing evaluation", "36 positive/negative trigger cases and five paired with-skill/without-skill scenarios.", "blob/main/evals/skill-routing/README.md"],
