@@ -50,7 +50,6 @@ export const STUDIO = {
 export const CIKHARMES = {
   name: "Cik Hermes",
   privacy: "/cikharmes/privacy-policy",
-  download: "https://github.com/MeledakCik/CihHermesAgent/releases/latest",
 } as const;
 
 export const OFFICE_PACKAGE = "cloud.depup.office";

@@ -1,5 +1,3 @@
-import { CIKHARMES } from "@/lib/products";
-
 export type Category = "cloud" | "productivity" | "security" | "creative" | "developer";
 
 export type Accent = "sky" | "pink" | "green" | "titanium";
@@ -44,9 +42,8 @@ export const BETA_SYSTEMS: SystemItem[] = [
     tagLabel: "Platform",
     tags: ["Windows", "Indonesian", "Android phone control"],
     accent: "sky",
-    href: CIKHARMES.download,
-    external: true,
-    cta: "Download the beta",
+    // No download right now: without an href the card shows this label and no link.
+    cta: "Segera hadir",
     specs: [],
     detail: "Still in beta, so expect changes between versions.",
   },

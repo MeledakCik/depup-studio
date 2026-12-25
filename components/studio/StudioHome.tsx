@@ -725,10 +725,16 @@ function Ecosystem() {
                   </span>
                 ))}
               </div>
-              <SmartLink href={safeHref(s.href)} className="mt-7 inline-flex min-h-11 items-center gap-1.5 border-t border-black/[0.07] pt-5 text-[14px] font-medium">
-                {s.cta}
-                <ArrowRight className="st-arrow h-4 w-4" />
-              </SmartLink>
+              {s.href ? (
+                <SmartLink href={safeHref(s.href)} className="mt-7 inline-flex min-h-11 items-center gap-1.5 border-t border-black/[0.07] pt-5 text-[14px] font-medium">
+                  {s.cta}
+                  <ArrowRight className="st-arrow h-4 w-4" />
+                </SmartLink>
+              ) : (
+                <p lang="id" className="mt-7 flex min-h-11 items-center border-t border-black/[0.07] pt-5 text-[14px] font-medium text-[#5E6A80]">
+                  {s.cta}
+                </p>
+              )}
             </article>
           ))}
         </div>
