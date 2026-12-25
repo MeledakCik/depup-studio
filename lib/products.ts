@@ -46,10 +46,11 @@ export const STUDIO = {
   city: "Bandung, Indonesia",
 } as const;
 
-/** Aplikasi Windows yang masih beta: belum punya halaman produk di sini, hanya kebijakan privasinya. */
+/** Aplikasi Windows yang masih beta: belum punya halaman produk di sini, hanya kartu di beranda dan kebijakan privasinya. */
 export const CIKHARMES = {
   name: "Cik Hermes",
   privacy: "/cikharmes/privacy-policy",
+  download: "https://github.com/MeledakCik/CihHermesAgent/releases/latest",
 } as const;
 
 export const OFFICE_PACKAGE = "cloud.depup.office";

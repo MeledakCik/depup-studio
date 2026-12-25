@@ -1,3 +1,5 @@
+import { CIKHARMES } from "@/lib/products";
+
 export type Category = "cloud" | "productivity" | "security" | "creative" | "developer";
 
 export type Accent = "sky" | "pink" | "green" | "titanium";
@@ -27,6 +29,27 @@ export const CATEGORIES: { id: "all" | Category; label: string }[] = [
   { id: "security", label: "Security" },
   { id: "creative", label: "Creative & Media" },
   { id: "developer", label: "Developer & OS" },
+];
+
+/** Public betas: shown as cards on the homepage, but not counted as live products. */
+export const BETA_SYSTEMS: SystemItem[] = [
+  {
+    id: "cikhermes",
+    num: "BETA",
+    name: "Cik Hermes Agent",
+    category: "productivity",
+    badge: "AI Agent for Windows",
+    description:
+      "An AI assistant for your Windows laptop, in Indonesian. It chats, works on project files, and handles tasks in your apps, browser and Android phone.",
+    tagLabel: "Platform",
+    tags: ["Windows", "Indonesian", "Android phone control"],
+    accent: "sky",
+    href: CIKHARMES.download,
+    external: true,
+    cta: "Download the beta",
+    specs: [],
+    detail: "Still in beta, so expect changes between versions.",
+  },
 ];
 
 export const SYSTEMS: SystemItem[] = [
