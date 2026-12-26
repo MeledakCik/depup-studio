@@ -78,6 +78,7 @@ ${updateLines}
 
 - Sitemap: ${STUDIO.url}/sitemap.xml
 - Robots: ${STUDIO.url}/robots.txt
+- Security contact: ${STUDIO.url}/.well-known/security.txt
 - Updates RSS (English): ${STUDIO.url}/en/updates/rss.xml
 - Updates RSS (Indonesian): ${STUDIO.url}/updates/rss.xml
 `;

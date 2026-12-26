@@ -277,7 +277,7 @@ function StudioNav({ animated }: { animated: boolean }) {
           <a
             href="https://depup.cloud"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="group hidden items-center gap-1.5 rounded-full bg-[#0057C3] px-4 py-2 text-[13px] font-medium text-[#F6F8FC] transition-transform duration-300 hover:scale-[1.03] sm:inline-flex"
           >
             Launch Cloud

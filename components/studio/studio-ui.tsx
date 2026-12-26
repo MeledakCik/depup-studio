@@ -26,7 +26,7 @@ export function SmartLink({
 }) {
   if (isExternal(href)) {
     return (
-      <a href={href} className={className} target="_blank" rel="noreferrer" {...rest}>
+      <a href={href} className={className} target="_blank" rel="noopener noreferrer" {...rest}>
         {children}
       </a>
     );
