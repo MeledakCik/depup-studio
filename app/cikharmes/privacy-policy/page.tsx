@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { PolicyPage, type PolicySection } from "@/components/PolicyPage";
 import { CIKHARMES, STUDIO } from "@/lib/products";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Kebijakan Privasi — Cik Hermes",
   description:
     "Data yang tetap di laptop, yang tersimpan ke akun, dan yang hanya dipakai dengan izin saat kamu memakai Cik Hermes untuk Windows.",
-  alternates: { canonical: CIKHARMES.privacy },
-};
+  path: CIKHARMES.privacy,
+});
 
 // Isi kebijakan ini sama dengan docs/kebijakan-privasi.md di repositori Cik Hermes. Ubah keduanya bersamaan.
 const UPDATED = "17 Desember 2026";

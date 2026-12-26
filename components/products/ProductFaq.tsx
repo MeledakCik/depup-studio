@@ -16,8 +16,8 @@ export function ProductFaq({ id, lang }: { id: ProductId; lang: Lang }) {
       <div className="mx-auto max-w-4xl">
         <h2 className="font-editorial-xl mb-7 text-3xl sm:text-4xl">{heading}</h2>
         <div className="divide-y divide-border-subtle border-y border-border-subtle">
-          {items.map((item) => (
-            <details key={item.question} className="group py-1">
+          {items.map((item, index) => (
+            <details key={item.question} open={index === 0} className="group py-1">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 text-left font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
                 <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-text-tertiary transition-transform group-open:rotate-180" />

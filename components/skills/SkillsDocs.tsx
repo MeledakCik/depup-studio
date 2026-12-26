@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, BookOpen, ChevronDown, FileText, Folder, Library, List, Terminal } from "lucide-react";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { LANG_META, languageAlternates, localePath, type Lang } from "@/lib/i18n";
+import { STUDIO } from "@/lib/products";
+import { absUrl, jsonLdString } from "@/lib/seo";
 import { SkillExample } from "./SkillExamples";
 import { SkillCatalog } from "./SkillCatalog";
 import "./skills.css";
@@ -225,22 +227,119 @@ const copy = {
 
 export function skillsMetadata(lang: Lang): Metadata {
   const t = copy[lang];
-  const title = `Deep Research Council · AI Skills ${t.docs}`;
-  const url = localePath("/skills", lang);
+  const title = lang === "id" ? "Deep Research Council · Dokumentasi AI Skills" : "Deep Research Council · AI Skills Documentation";
+  const url = absUrl(localePath("/skills", lang));
+  const image = absUrl("/opengraph-image");
+  const keywords =
+    lang === "id"
+      ? [
+          "Deep Research Council",
+          "AI Skills",
+          "skill AI",
+          "deep research",
+          "agen AI",
+          "riset mendalam",
+          "prompt riset",
+          "OpenCode",
+          "Codex",
+          "Claude Code",
+        ]
+      : [
+          "Deep Research Council",
+          "AI Skills",
+          "AI agent skills",
+          "deep research",
+          "AI research prompts",
+          "OpenCode skills",
+          "Codex skills",
+          "Claude Code skills",
+        ];
+
   return {
-    title, description: t.intro,
+    title,
+    description: t.intro,
+    keywords,
     alternates: { canonical: url, languages: languageAlternates("/skills") },
-    openGraph: { title, description: t.intro, url, locale: LANG_META[lang].ogLocale },
-    twitter: { card: "summary", title, description: t.intro },
+    openGraph: {
+      title,
+      description: t.intro,
+      url,
+      siteName: STUDIO.name,
+      locale: LANG_META[lang].ogLocale,
+      type: "article",
+      images: [{ url: image, width: 1200, height: 630, alt: `${title} — ${STUDIO.name}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: t.intro,
+      images: [image],
+    },
   };
 }
 
 export function SkillsDocs({ lang }: { lang: Lang }) {
   const t = copy[lang];
+  const totalSkills = catalog.reduce((sum, group) => sum + group.skills.length, 0);
+  const catalogTitle = t.catalogTitle.replace("{count}", String(totalSkills));
+  const pageUrl = absUrl(localePath("/skills", lang));
+  const articleTitle =
+    lang === "id" ? "Deep Research Council — Dokumentasi AI Skills" : "Deep Research Council — AI Skills Documentation";
+  const isolatedSkills = catalog.flatMap((group) => group.skills);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${pageUrl}#article`,
+        headline: articleTitle,
+        description: t.intro,
+        inLanguage: LANG_META[lang].hreflang,
+        url: pageUrl,
+        mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+        author: { "@id": `${STUDIO.url}/#organization` },
+        publisher: { "@id": `${STUDIO.url}/#organization` },
+        about: { "@id": `${pageUrl}#catalog` },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: articleTitle,
+        description: t.intro,
+        inLanguage: LANG_META[lang].hreflang,
+        isPartOf: { "@id": `${STUDIO.url}/#website` },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        mainEntity: { "@id": `${pageUrl}#article` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: STUDIO.name, item: STUDIO.url },
+          { "@type": "ListItem", position: 2, name: "AI Skills — Deep Research Council", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "DefinedTermSet",
+        "@id": `${pageUrl}#catalog`,
+        name: catalogTitle,
+        description: t.catalogIntro,
+        inLanguage: LANG_META[lang].hreflang,
+        hasDefinedTerm: isolatedSkills.map((skill) => ({
+          "@type": "DefinedTerm",
+          name: skill.name,
+          description: skill.descriptions[lang],
+          termCode: skill.id,
+        })),
+      },
+    ],
+  };
   const sections = [["overview", t.overview], ["how-it-works", t.how], ["catalog", t.catalog], ["training", t.training], ["installation", t.install], ["examples", t.examples], ["references", t.sources]];
   const contents = <ul>{sections.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ul>;
   return (
     <div lang={lang} className="skill-docs">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <a className="skill-skip" href="#overview">{t.skip}</a>
       <header className="skill-header">
         <div className="skill-width">
@@ -284,7 +383,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             <p>{t.choose}</p>
           </section>
           <section id="catalog">
-            <h2>{t.catalogTitle.replace("{count}", String(catalog.reduce((sum, group) => sum + group.skills.length, 0)))}</h2>
+            <h2>{catalogTitle}</h2>
             <p>{t.catalogIntro}</p>
             <SkillCatalog catalog={catalog} groups={t.groups} lang={lang} labels={t.catalogControls} />
           </section>

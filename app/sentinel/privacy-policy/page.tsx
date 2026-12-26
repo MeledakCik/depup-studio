@@ -1,13 +1,17 @@
-import type { Metadata } from "next";
 import { PolicyPage, type PolicySection } from "@/components/PolicyPage";
 import { STUDIO } from "@/lib/products";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Kebijakan Privasi — Sentinel ID",
   description:
     "Data yang diproses Sentinel ID (sentinel-id.net) saat Anda mengaudit domain: hasil scan sementara, catatan aktivitas untuk mencegah penyalahgunaan, dan layanan pihak ketiga yang dipakai.",
-  alternates: { canonical: "/sentinel/privacy-policy" },
-};
+  path: "/sentinel/privacy-policy",
+  image: {
+    path: "/updates/sentinel.webp",
+    alt: "Sentinel ID — audit keamanan website pasif",
+  },
+});
 
 const UPDATED = "25 November 2026";
 

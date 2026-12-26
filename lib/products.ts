@@ -40,7 +40,9 @@ export interface Product {
 export const STUDIO = {
   name: "Depup Studio",
   domain: "depupstudio.com",
-  url: "https://depupstudio.com",
+  // Production permanently redirects the apex domain to www, so every canonical,
+  // sitemap, Open Graph and JSON-LD URL must use this exact origin.
+  url: "https://www.depupstudio.com",
   email: "depupdev@gmail.com",
   github: "https://github.com/MeledakCik",
   city: "Bandung, Indonesia",

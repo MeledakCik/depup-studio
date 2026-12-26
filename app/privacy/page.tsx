@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { ProductFooter, ProductHeader } from "@/components/ProductChrome";
 import { CIKHARMES, PRODUCTS, STUDIO } from "@/lib/products";
+import { jsonLdString, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pusat Privasi — Depup Studio",
+export const metadata = pageMetadata({
+  title: "Pusat Privasi",
   description: "Kebijakan privasi semua produk Depup Studio: Depup Office, Sentinel ID, Depup Cloud, dan Cik Hermes.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const notes: Record<string, string> = {
   office: "Aplikasi offline: tanpa akun, tanpa iklan, tanpa analitik. Berkas tetap di perangkat Anda.",

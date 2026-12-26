@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { STUDIO } from "@/lib/products";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,11 +23,11 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE = "https://depupstudio.com";
-const SITE_NAME = "Depup Studio";
+const SITE = STUDIO.url;
+const SITE_NAME = STUDIO.name;
 const TITLE = "Depup Studio — Software Studio in Bandung, Indonesia";
 const DESCRIPTION =
-  "Depup Studio is an independent software studio in Bandung, Indonesia. We build Depup Cloud, Depup Office, and Sentinel ID for teams and creators.";
+  "Official site of Depup Studio, an independent software studio in Bandung, Indonesia. We build Depup Cloud, Depup Office, and Sentinel ID.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -53,8 +54,18 @@ export const metadata: Metadata = {
     "independent software studio",
     "studio software Bandung",
     "pengembang aplikasi Indonesia",
+    "aplikasi office offline Android",
+    "deploy dashboard Vercel Cloudflare Railway",
+    "audit keamanan website pasif",
+    "AI Skills",
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    languages: {
+      en: "/",
+      "x-default": "/",
+    },
+  },
   openGraph: {
     siteName: SITE_NAME,
     type: "website",

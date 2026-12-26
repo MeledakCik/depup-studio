@@ -1,13 +1,17 @@
-import type { Metadata } from "next";
 import { PolicyPage, type PolicySection } from "@/components/PolicyPage";
 import { PRODUCTS, STUDIO } from "@/lib/products";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Kebijakan Privasi — Depup Office",
   description:
     "Bagaimana Depup Office menangani data: berkas diproses di perangkat, tanpa akun, tanpa iklan, tanpa analitik. Internet hanya untuk unduhan link yang Anda setujui dan pemeriksaan pembaruan.",
-  alternates: { canonical: "/office/privacy-policy" },
-};
+  path: "/office/privacy-policy",
+  image: {
+    path: "/updates/office.webp",
+    alt: "Depup Office — aplikasi dokumen offline untuk Android",
+  },
+});
 
 const UPDATED = "24 Desember 2026";
 

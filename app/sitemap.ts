@@ -5,6 +5,17 @@ import { CIKHARMES, PRODUCTS, STUDIO } from "@/lib/products";
 type Entry = MetadataRoute.Sitemap[number];
 const abs = (path: string) => `${STUDIO.url}${path}`;
 
+/** Meaningful content review dates (YYYY-MM-DD) for sitemap lastmod values. */
+const UPDATED = {
+  home: "2026-12-26",
+  skills: "2026-12-26",
+  products: "2026-12-26",
+  privacyHub: "2026-12-26",
+  officePrivacy: "2026-12-24",
+  sentinelPrivacy: "2026-11-25",
+  cikHermesPrivacy: "2026-12-25",
+} as const;
+
 /** Every language version of a page, each listing all versions as hreflang alternates. */
 function localized(path: string, extra: Omit<Entry, "url">): Entry[] {
   const languages = Object.fromEntries(
@@ -22,10 +33,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     // The homepage exists at / in English; there is no /en homepage route.
-    { url: STUDIO.url },
-    ...localized("/skills", {}),
+    {
+      url: STUDIO.url,
+      lastModified: UPDATED.home,
+      changeFrequency: "weekly",
+      priority: 1,
+      alternates: { languages: { en: STUDIO.url, "x-default": STUDIO.url } },
+    },
+    ...localized("/skills", {
+      lastModified: UPDATED.skills,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }),
     ...products.flatMap((p) =>
       localized(p.path, {
+        lastModified: p.id === "office" ? UPDATED.home : UPDATED.products,
+        changeFrequency: "monthly",
+        priority: p.id === "office" ? 0.9 : 0.8,
         images: [
           abs(`/updates/${p.id}.webp`),
           ...(p.id === "office" ? [abs("/office-app-icon.png")] : []),
@@ -34,13 +58,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     // Policies (Indonesian only)
     ...[
-      "/privacy",
-      ...products.filter((p) => p.privacyHostedHere).map((p) => p.privacy),
+      { path: "/privacy", updated: UPDATED.privacyHub },
+      ...products
+        .filter((p) => p.privacyHostedHere)
+        .map((p) => ({
+          path: p.privacy,
+          updated: p.id === "office" ? UPDATED.officePrivacy : UPDATED.sentinelPrivacy,
+        })),
     ].map(
-      (path): Entry => ({
+      ({ path, updated }): Entry => ({
         url: abs(path),
+        lastModified: updated,
+        changeFrequency: "yearly",
+        priority: 0.2,
       })
     ),
-    { url: abs(CIKHARMES.privacy) },
+    {
+      url: abs(CIKHARMES.privacy),
+      lastModified: UPDATED.cikHermesPrivacy,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
   ];
 }

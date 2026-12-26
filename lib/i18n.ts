@@ -17,10 +17,14 @@ export const LANG_META: Record<Lang, { hreflang: string; ogLocale: string; label
 /** Language served to visitors whose language matches neither version. */
 export const DEFAULT_LANG: Lang = "en";
 
-/** "/office" → "/en/office" for English; Indonesian stays at the root. */
+/**
+ * "/office" → "/en/office" for English; Indonesian stays at the root.
+ * The homepage exists only at "/" for both languages, so "/" never becomes "/en".
+ */
 export function localePath(path: string, lang: Lang) {
+  if (path === "/" || path === "") return "/";
   if (lang === "id") return path;
-  return path === "/" || path === "" ? "/en" : `/en${path}`;
+  return `/en${path}`;
 }
 
 /** hreflang map for a page that exists in every language, including x-default. */

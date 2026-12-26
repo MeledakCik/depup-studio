@@ -22,7 +22,9 @@ export const PRODUCT_SEO: Record<
         "aplikasi office offline android",
         "scanner dokumen android",
         "edit PDF android",
+        "pdf editor offline android",
         "aplikasi dokumen spreadsheet presentasi",
+        "aplikasi produktivitas offline",
       ],
     },
     en: {
@@ -35,7 +37,9 @@ export const PRODUCT_SEO: Record<
         "offline office app android",
         "document scanner android",
         "PDF editor android offline",
+        "offline PDF editor",
         "documents spreadsheets presentations app",
+        "offline productivity app",
       ],
     },
   },
@@ -99,7 +103,58 @@ export const PRODUCT_SEO: Record<
   },
 };
 
-const absUrl = (path: string) => `${STUDIO.url}${path.startsWith("/") ? path : `/${path}`}`;
+export const absUrl = (path: string) => `${STUDIO.url}${path.startsWith("/") ? path : `/${path}`}`;
+
+type SocialImage = { path: string; alt: string };
+
+const DEFAULT_SOCIAL_IMAGE: SocialImage = {
+  path: "/opengraph-image",
+  alt: "Depup Studio — independent software studio in Bandung, Indonesia",
+};
+
+/**
+ * Metadata for a single-language page: canonical URL, Open Graph and Twitter.
+ * Without this, pages that do not define `openGraph` inherit the homepage's social card and URL.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image,
+  locale = LANG_META.id.ogLocale,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  image?: SocialImage;
+  locale?: string;
+}): Metadata {
+  const canonicalUrl = absUrl(path);
+  const socialTitle = title.includes(STUDIO.name) ? title : `${title} · ${STUDIO.name}`;
+  const card = image ?? { ...DEFAULT_SOCIAL_IMAGE, alt: `${STUDIO.name} — ${title}` };
+  const imageUrl = absUrl(card.path);
+
+  return {
+    title,
+    description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      title: socialTitle,
+      description,
+      url: canonicalUrl,
+      siteName: STUDIO.name,
+      locale,
+      type: "website",
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: card.alt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
 
 /** Full Next.js metadata for a product page in one language: canonical, hreflang, Open Graph and Twitter. */
 export function productMetadata(id: ProductId, lang: Lang): Metadata {
@@ -156,6 +211,7 @@ export function productJsonLd(id: ProductId, lang: Lang) {
   const pageUrl = absUrl(localePath(p.path, lang));
   const homeUrl = absUrl(localePath("/", lang));
   const appId = `${absUrl(p.path)}#app`;
+  const imageUrl = absUrl(`/updates/${id}.webp`);
   const available = p.platforms.filter((x) => x.status === "available");
   const installUrl = available.find((x) => x.href)?.href;
   const operatingSystem =
@@ -170,7 +226,7 @@ export function productJsonLd(id: ProductId, lang: Lang) {
     mainEntityOfPage: pageUrl,
     applicationCategory: CATEGORY[id],
     operatingSystem,
-    image: absUrl(`/updates/${id}.webp`),
+    image: imageUrl,
     inLanguage: LANG_META[lang].hreflang,
     publisher: { "@id": `${STUDIO.url}/#organization` },
     creator: { "@id": `${STUDIO.url}/#organization` },
@@ -189,9 +245,12 @@ export function productJsonLd(id: ProductId, lang: Lang) {
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: title,
+        description,
         inLanguage: LANG_META[lang].hreflang,
         about: { "@id": appId },
         isPartOf: { "@id": `${STUDIO.url}/#website` },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        primaryImageOfPage: { "@type": "ImageObject", url: imageUrl },
       },
       {
         "@type": "BreadcrumbList",
