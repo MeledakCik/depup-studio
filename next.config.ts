@@ -12,6 +12,9 @@ const contentSecurityPolicy = [
   "font-src 'self'",
   `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
   "object-src 'none'",
+  "frame-src 'none'",
+  "worker-src 'none'",
+  "script-src-attr 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
@@ -26,13 +29,21 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+  { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
+  { key: 'Origin-Agent-Cluster', value: '?1' },
 ];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Browser code cannot be encrypted end-to-end (the browser must execute it).
+  // Instead: never ship source maps, and let SRI pin JS chunks at build time so
+  // tampered assets are rejected before execution.
+  productionBrowserSourceMaps: false,
   experimental: {
     agentUpgrade: 'security',
+    sri: { algorithm: 'sha384' },
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
