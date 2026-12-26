@@ -1,7 +1,7 @@
 import { StudioHome } from "@/components/studio/StudioHome";
 import { FAQ } from "@/lib/faq";
 import { PRODUCTS, STUDIO } from "@/lib/products";
-import { jsonLdString } from "@/lib/seo";
+import { founderPersonJsonLd, jsonLdString } from "@/lib/seo";
 
 const HOME_TITLE = "Depup Studio — Software Studio in Bandung, Indonesia";
 const HOME_DESCRIPTION =
@@ -72,7 +72,9 @@ const jsonLd = {
         },
       ],
       owns: products.map((p) => ({ "@id": `${STUDIO.url}${p.path}#app` })),
+      founder: { "@id": `${STUDIO.url}/#founder` },
     },
+    founderPersonJsonLd(),
     {
       "@type": "WebSite",
       "@id": `${STUDIO.url}/#website`,

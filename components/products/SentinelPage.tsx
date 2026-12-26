@@ -2,10 +2,12 @@ import { ArrowRight, ArrowUpRight, Check, Globe, Network, Radar, ShieldCheck, Ti
 import { PlatformDownloads } from "@/components/PlatformDownloads";
 import { ProductFooter, ProductHeader } from "@/components/ProductChrome";
 import { ProductFaq } from "@/components/products/ProductFaq";
+import { RelatedGuides } from "@/components/products/RelatedGuides";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ScrollScene } from "@/components/ScrollScene";
 import { SentinelPreview } from "@/components/SentinelPreview";
+import { StudioBreadcrumbs } from "@/components/studio/StudioBreadcrumbs";
 import type { Lang } from "@/lib/i18n";
 import { PRODUCTS } from "@/lib/products";
 import { jsonLdString, productJsonLd } from "@/lib/seo";
@@ -15,6 +17,7 @@ const sentinelUrl = product.site!;
 
 const COPY = {
   id: {
+    home: "Beranda",
     download: "unduh",
     headerCta: "Buka Sentinel ID",
     eyebrow: "Passive-only security auditor",
@@ -47,6 +50,7 @@ const COPY = {
     ctaText: "Pastikan target adalah domain milik Anda sebelum memulai.",
   },
   en: {
+    home: "Home",
     download: "download",
     headerCta: "Open Sentinel ID",
     eyebrow: "Passive-only security auditor",
@@ -91,6 +95,9 @@ export function SentinelPage({ lang }: { lang: Lang }) {
       <ProductHeader cta={{ label: t.headerCta, href: sentinelUrl }} lang={lang} path={product.path} />
 
       <section className="overflow-hidden bg-surface-canvas">
+        <div className="mx-auto max-w-7xl px-5 pt-6 md:px-10 md:pt-8 lg:px-16">
+          <StudioBreadcrumbs items={[{ label: t.home, href: "/" }, { label: product.name }]} />
+        </div>
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:px-16 lg:py-28">
           <ScrollReveal variant="left" className="relative z-10">
             <span className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-subtle px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-text-secondary">
@@ -204,6 +211,7 @@ export function SentinelPage({ lang }: { lang: Lang }) {
         </ScrollReveal>
       </section>
 
+      <RelatedGuides id="sentinel" lang={lang} />
       <ProductFaq id="sentinel" lang={lang} />
       <ProductFooter lang={lang} />
     </main>

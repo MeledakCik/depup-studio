@@ -3,9 +3,11 @@ import { OfficePreview } from "@/components/OfficePreview";
 import { PlatformDownloads } from "@/components/PlatformDownloads";
 import { ProductFooter, ProductHeader } from "@/components/ProductChrome";
 import { ProductFaq } from "@/components/products/ProductFaq";
+import { RelatedGuides } from "@/components/products/RelatedGuides";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ScrollScene } from "@/components/ScrollScene";
+import { StudioBreadcrumbs } from "@/components/studio/StudioBreadcrumbs";
 import type { Lang } from "@/lib/i18n";
 import { OFFICE_PLAY_URL, PRODUCTS } from "@/lib/products";
 import { jsonLdString, productJsonLd } from "@/lib/seo";
@@ -14,6 +16,7 @@ const product = PRODUCTS.office;
 
 const COPY = {
   id: {
+    home: "Beranda",
     download: "unduh",
     headerCta: "Unduh aplikasi",
     eyebrow: "Produktivitas sehari-hari",
@@ -42,6 +45,7 @@ const COPY = {
     ctaText: "Unduh Depup Office untuk Android melalui Google Play. Versi iOS, macOS, dan Windows segera menyusul.",
   },
   en: {
+    home: "Home",
     download: "download",
     headerCta: "Get the app",
     eyebrow: "Everyday productivity",
@@ -83,6 +87,9 @@ export function OfficePage({ lang }: { lang: Lang }) {
       <ProductHeader cta={{ label: t.headerCta, href: `#${downloadId}` }} lang={lang} path={product.path} />
 
       <section className="overflow-hidden bg-surface-canvas">
+        <div className="mx-auto max-w-7xl px-5 pt-6 md:px-10 md:pt-8 lg:px-16">
+          <StudioBreadcrumbs items={[{ label: t.home, href: "/" }, { label: product.name }]} />
+        </div>
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:px-16 lg:py-28">
           <ScrollReveal variant="left" className="relative z-10">
             <span className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-subtle px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-text-secondary">
@@ -200,6 +207,7 @@ export function OfficePage({ lang }: { lang: Lang }) {
         </ScrollReveal>
       </section>
 
+      <RelatedGuides id="office" lang={lang} />
       <ProductFaq id="office" lang={lang} />
       <ProductFooter lang={lang} />
     </main>

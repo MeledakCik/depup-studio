@@ -4,6 +4,7 @@ import { ArrowDownToLine, ArrowUpRight, BookOpen, ChevronDown, FileText, Folder,
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { LANG_META, languageAlternates, localePath, type Lang } from "@/lib/i18n";
 import { STUDIO } from "@/lib/products";
+import { SKILL_DETAIL_IDS } from "@/lib/skills";
 import { absUrl, jsonLdString } from "@/lib/seo";
 import { SkillExample } from "./SkillExamples";
 import { SkillCatalog } from "./SkillCatalog";
@@ -331,6 +332,9 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
           name: skill.name,
           description: skill.descriptions[lang],
           termCode: skill.id,
+          ...(SKILL_DETAIL_IDS.includes(skill.id)
+            ? { url: absUrl(localePath(`/skills/${skill.id}`, lang)) }
+            : {}),
         })),
       },
     ],
@@ -385,7 +389,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
           <section id="catalog">
             <h2>{catalogTitle}</h2>
             <p>{t.catalogIntro}</p>
-            <SkillCatalog catalog={catalog} groups={t.groups} lang={lang} labels={t.catalogControls} />
+            <SkillCatalog catalog={catalog} groups={t.groups} lang={lang} labels={t.catalogControls} detailIds={SKILL_DETAIL_IDS} />
           </section>
           <section id="training">
             <h2>{t.trainingTitle}</h2>

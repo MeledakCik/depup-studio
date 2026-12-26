@@ -12,6 +12,7 @@ const CHROME = {
     products: "Produk",
     studio: "Studio",
     guides: "Panduan",
+    updates: "Pembaruan",
     about: "Tentang",
     contact: "Kontak",
     privacyCenter: "Pusat Privasi",
@@ -24,6 +25,7 @@ const CHROME = {
     products: "Products",
     studio: "Studio",
     guides: "Guides",
+    updates: "Updates",
     about: "About",
     contact: "Contact",
     privacyCenter: "Privacy Center",
@@ -114,6 +116,7 @@ export function ProductFooter({ lang = "id" }: { lang?: Lang }) {
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-text-tertiary">{t.studio}</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li><a href={localePath("/guides", lang)} className="text-text-secondary hover:text-text-primary">{t.guides}</a></li>
+            <li><a href={localePath("/updates", lang)} className="text-text-secondary hover:text-text-primary">{t.updates}</a></li>
             <li><a href={localePath("/about", lang)} className="text-text-secondary hover:text-text-primary">{t.about}</a></li>
             <li><a href={localePath("/contact", lang)} className="text-text-secondary hover:text-text-primary">{t.contact}</a></li>
             <li><a href={localePath("/cikharmes", lang)} className="text-text-secondary hover:text-text-primary">Cik Hermes</a></li>

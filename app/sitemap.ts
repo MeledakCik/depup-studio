@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { GUIDES } from "@/lib/guides";
 import { LANGS, languageAlternates, localePath } from "@/lib/i18n";
 import { CIKHARMES, PRODUCTS, STUDIO } from "@/lib/products";
+import { SKILL_DETAILS } from "@/lib/skills";
+import { UPDATES_LAST_MODIFIED } from "@/lib/updates";
 
 type Entry = MetadataRoute.Sitemap[number];
 const abs = (path: string) => `${STUDIO.url}${path}`;
@@ -50,6 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     }),
+    ...SKILL_DETAILS.flatMap((skill) =>
+      localized(`/skills/${skill.id}`, {
+        lastModified: UPDATED.skills,
+        changeFrequency: "monthly",
+        priority: 0.7,
+      })
+    ),
     ...localized("/guides", {
       lastModified: UPDATED.guides,
       changeFrequency: "monthly",
@@ -66,6 +75,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized("/about", {
       lastModified: UPDATED.about,
       changeFrequency: "monthly",
+      priority: 0.6,
+    }),
+    ...localized("/updates", {
+      lastModified: UPDATES_LAST_MODIFIED,
+      changeFrequency: "weekly",
       priority: 0.6,
     }),
     ...localized("/contact", {

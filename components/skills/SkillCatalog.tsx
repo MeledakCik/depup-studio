@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import type { Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { localePath, type Lang } from "@/lib/i18n";
 
 type SkillEntry = {
   id: string;
@@ -28,11 +29,13 @@ export function SkillCatalog({
   groups,
   lang,
   labels,
+  detailIds = [],
 }: {
   catalog: SkillGroup[];
   groups: string[][];
   lang: Lang;
   labels: Labels;
+  detailIds?: string[];
 }) {
   const [query, setQuery] = useState("");
   const [selectedGroup, setSelectedGroup] = useState("all");
@@ -79,15 +82,30 @@ export function SkillCatalog({
         <div className="skill-group" key={title}>
           <h3>{title}</h3>
           <p>{description}</p>
-          <ul>{skills.map(({ name, id, descriptions }) => (
-            <li key={id}>
-              <a href={`https://github.com/MeledakCik/skill-ai-deepresearch/tree/main/skills/${id}`} target="_blank" rel="noopener noreferrer">
+          <ul>{skills.map(({ name, id, descriptions }) => {
+            const content = (
+              <>
                 <span className="skill-name"><strong>{name}</strong><code>{id}</code></span>
                 <span>{descriptions[lang]}</span>
-                <ArrowUpRight size={14} aria-hidden />
-              </a>
-            </li>
-          ))}</ul>
+              </>
+            );
+            const detailed = detailIds.includes(id);
+            return (
+              <li key={id}>
+                {detailed ? (
+                  <Link href={localePath(`/skills/${id}`, lang)}>
+                    {content}
+                    <ArrowRight size={14} aria-hidden />
+                  </Link>
+                ) : (
+                  <a href={`https://github.com/MeledakCik/skill-ai-deepresearch/tree/main/skills/${id}`} target="_blank" rel="noopener noreferrer">
+                    {content}
+                    <ArrowUpRight size={14} aria-hidden />
+                  </a>
+                )}
+              </li>
+            );
+          })}</ul>
         </div>
       ))}
     </div>

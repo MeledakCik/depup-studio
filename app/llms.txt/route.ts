@@ -1,6 +1,18 @@
 import { CIKHARMES, OFFICE_PLAY_URL, STUDIO } from "@/lib/products";
+import { SKILL_DETAILS } from "@/lib/skills";
+import { UPDATES } from "@/lib/updates";
 
 export const dynamic = "force-static";
+
+const skillDetailLines = SKILL_DETAILS.map(
+  (skill) =>
+    `- [${skill.name}](${STUDIO.url}/en/skills/${skill.id}): ${skill.summary.en} Indonesian: ${STUDIO.url}/skills/${skill.id}`
+).join("\n");
+
+const updateLines = UPDATES.map(
+  (update) =>
+    `- [${update.title.en}](${STUDIO.url}/en/updates#${update.slug}) (${update.date}): ${update.summary.en}`
+).join("\n");
 
 const body = `# Depup Studio
 
@@ -19,6 +31,7 @@ GitHub: ${STUDIO.github}
 ## AI Skills
 
 - [Deep Research Council — AI Skills documentation](${STUDIO.url}/en/skills): Public documentation for Deep Research Council, part of a collection of 31 AI skills for research, design, software engineering, security and agent workflows. The guide explains research depth tiers (Q, S, D, X), installation in OpenCode, Codex, Claude Code and ChatGPT, example prompts, and training evaluations. Indonesian page: ${STUDIO.url}/skills. Source repository: https://github.com/MeledakCik/skill-ai-deepresearch
+${skillDetailLines}
 
 ## Other projects
 
@@ -31,6 +44,12 @@ GitHub: ${STUDIO.github}
 - [How to Deploy GitHub to Vercel, Cloudflare Pages, and Railway](${STUDIO.url}/en/guides/cara-deploy-github-ke-vercel-cloudflare-railway): Deploy flow from a GitHub URL with Depup Cloud, including Instant Links and the Claude MCP connector. Indonesian: ${STUDIO.url}/guides/cara-deploy-github-ke-vercel-cloudflare-railway
 - [How to Check Website Security Headers Free for Your Own Domain](${STUDIO.url}/en/guides/cara-cek-security-header-website-gratis): Passive audit steps and key security headers explained with Sentinel ID. Indonesian: ${STUDIO.url}/guides/cara-cek-security-header-website-gratis
 
+## Updates
+
+- [Depup Studio Updates](${STUDIO.url}/en/updates): Release notes for products, privacy policies, and site updates. Indonesian: ${STUDIO.url}/updates
+- [Updates RSS feed (English)](${STUDIO.url}/en/updates/rss.xml) · [Indonesian RSS feed](${STUDIO.url}/updates/rss.xml)
+${updateLines}
+
 ## Studio
 
 - [About Depup Studio](${STUDIO.url}/en/about): Who the studio is, what it builds, and how it works. Indonesian: ${STUDIO.url}/about
@@ -40,6 +59,7 @@ GitHub: ${STUDIO.github}
 ## Key facts
 
 - Studio: ${STUDIO.name}, independent and founder-led, based in ${STUDIO.city}.
+- Founder (public GitHub identity): MeledakCik (${STUDIO.github}).
 - Official domain: ${STUDIO.domain} (canonical host ${STUDIO.url}).
 - Depup Cloud targets Vercel, Cloudflare Pages and Railway; sign-in uses Google; MCP connector access uses OAuth 2.0 + PKCE.
 - Depup Office processes documents and scans on-device and works offline on Android.
@@ -58,6 +78,8 @@ GitHub: ${STUDIO.github}
 
 - Sitemap: ${STUDIO.url}/sitemap.xml
 - Robots: ${STUDIO.url}/robots.txt
+- Updates RSS (English): ${STUDIO.url}/en/updates/rss.xml
+- Updates RSS (Indonesian): ${STUDIO.url}/updates/rss.xml
 `;
 
 export function GET() {

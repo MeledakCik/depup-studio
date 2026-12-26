@@ -4,7 +4,7 @@ import { ProductFooter, ProductHeader } from "@/components/ProductChrome";
 import { StudioBreadcrumbs } from "@/components/studio/StudioBreadcrumbs";
 import { CIKHARMES, STUDIO } from "@/lib/products";
 import { LANG_META, localePath, type Lang } from "@/lib/i18n";
-import { absUrl, jsonLdString } from "@/lib/seo";
+import { absUrl, founderPersonJsonLd, jsonLdString } from "@/lib/seo";
 
 const NAV = {
   id: { home: "Beranda", about: "Tentang", contact: "Kontak", cikharmes: "Cik Hermes" },
@@ -23,6 +23,7 @@ const ABOUT = {
       ["Nama", "Depup Studio"],
       ["Lokasi", "Bandung, Indonesia"],
       ["Model", "Studio independen, dipimpin pendirinya"],
+      ["Pendiri", "MeledakCik (identitas publik di GitHub)"],
       ["Produk", "Depup Cloud, Depup Office, Sentinel ID"],
       ["AI Skills", "31 skill untuk riset, desain, rekayasa, keamanan, dan alat agen"],
       ["Bahasa", "Bahasa Indonesia dan Inggris"],
@@ -58,6 +59,7 @@ const ABOUT = {
       ["Name", "Depup Studio"],
       ["Location", "Bandung, Indonesia"],
       ["Model", "Independent, founder-led studio"],
+      ["Founder", "MeledakCik (public GitHub identity)"],
       ["Products", "Depup Cloud, Depup Office, Sentinel ID"],
       ["AI Skills", "31 skills for research, design, engineering, security, and agent tools"],
       ["Languages", "Bahasa Indonesia and English"],
@@ -127,7 +129,9 @@ export function AboutPage({ lang }: { lang: Lang }) {
           "AI skills for research agents",
           "Software engineering",
         ],
+        founder: { "@id": `${STUDIO.url}/#founder` },
       },
+      founderPersonJsonLd(),
       {
         "@type": "BreadcrumbList",
         "@id": `${pageUrl}#breadcrumb`,

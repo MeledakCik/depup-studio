@@ -1142,6 +1142,7 @@ const FOOTER: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "About", href: "/en/about" },
       { label: "Guides", href: "/en/guides" },
+      { label: "Release notes", href: "/en/updates" },
       { label: "Ecosystem", href: "#ecosystem" },
       { label: "AI Skills", href: "/en/skills" },
       { label: "Contact", href: "/en/contact" },

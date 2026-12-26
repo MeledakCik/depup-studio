@@ -147,6 +147,26 @@ export const PRODUCT_SEO: Record<
 
 export const absUrl = (path: string) => `${STUDIO.url}${path.startsWith("/") ? path : `/${path}`}`;
 
+/** Public founder identity. Only the GitHub handle is published on this site. */
+export const FOUNDER = {
+  name: "MeledakCik",
+  id: `${STUDIO.url}/#founder`,
+  description: `Founder of ${STUDIO.name}; public GitHub identity MeledakCik.`,
+} as const;
+
+export function founderPersonJsonLd() {
+  return {
+    "@type": "Person",
+    "@id": FOUNDER.id,
+    name: FOUNDER.name,
+    url: STUDIO.github,
+    sameAs: [STUDIO.github],
+    jobTitle: "Founder",
+    worksFor: { "@id": `${STUDIO.url}/#organization` },
+    description: FOUNDER.description,
+  };
+}
+
 type SocialImage = { path: string; alt: string };
 
 const DEFAULT_SOCIAL_IMAGE: SocialImage = {
