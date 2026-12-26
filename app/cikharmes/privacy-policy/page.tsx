@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
 });
 
 // Isi kebijakan ini sama dengan docs/kebijakan-privasi.md di repositori Cik Hermes. Ubah keduanya bersamaan.
-const UPDATED = "17 Desember 2026";
+const UPDATED = "25 Desember 2026";
 
 const sections: PolicySection[] = [
   {
@@ -20,7 +20,10 @@ const sections: PolicySection[] = [
       <p>
         Kebijakan ini berlaku untuk <strong>{CIKHARMES.name}</strong>, aplikasi Windows yang dikembangkan oleh {STUDIO.name}.
         Cik Hermes berjalan di laptop kamu. Halaman ini menjelaskan data apa yang tetap di laptop, apa yang disimpan ke
-        akun, dan apa yang hanya dipakai kalau kamu mengizinkan.
+        akun, dan apa yang hanya dipakai kalau kamu mengizinkan. Versi publik saat ini adalah 0.49.0. Bagian{" "}
+        <a href="#belajar-sendiri">Belajar sendiri</a>, <a href="#belajar-bersama">Belajar bersama</a>, dan{" "}
+        <a href="#sambungan">Telegram dan Discord</a> menjelaskan fitur yang belum ada di versi itu dan baru berlaku mulai
+        versi berikutnya.
       </p>
     ),
   },
@@ -32,7 +35,8 @@ const sections: PolicySection[] = [
         <li>API key, sandi, token, kode verifikasi, dan cookie</li>
         <li>
           Isi chat dan jawaban model, kecuali contoh permintaan singkat kalau kamu mengizinkannya (lihat{" "}
-          <a href="#izin">bagian izin</a> di bawah)
+          <a href="#izin">bagian izin</a> di bawah) dan, mulai versi berikutnya, kalimat pendek yang menjadi pelajaran di{" "}
+          <a href="#belajar-sendiri">Belajar sendiri</a>
         </li>
         <li>Isi file, kode sumber, nama file, dan lokasi folder</li>
         <li>Tangkapan layar dan isi halaman dari Browser kerja atau Chrome</li>
@@ -88,6 +92,40 @@ const sections: PolicySection[] = [
     ),
   },
   {
+    id: "belajar-sendiri",
+    title: "Belajar sendiri",
+    body: (
+      <>
+        <p><strong>Berlaku mulai versi setelah 0.49.0.</strong> Fitur ini menyala sejak awal dan bisa dimatikan di halaman Otak Cik Hermes. Saat laptop tidak dipakai beberapa menit, Cik Hermes membaca ulang chat yang tersimpan di laptopmu untuk mencari kalimat yang tadinya salah dipahami dan cara menjawab yang kamu suka. Pembacaan ini berjalan di laptop. Kalau otak lokal sudah diunduh, otak lokal bisa ikut menebak arti kalimat yang gagal.</p>
+        <ul>
+          <li><strong>Yang disimpan di laptop.</strong> Kalimatmu, artinya, cara menjawab yang kamu suka, dan paling banyak 40 kalimat yang belum dipahami. Semuanya terenkripsi. Kalimat yang terlihat memuat sandi, tautan, email, atau nomor panjang tidak dijadikan pelajaran. Penyaring ini bisa keliru.</li>
+          <li><strong>Yang disimpan ke akun.</strong> Kalau kamu sudah masuk dan Simpan ke akun menyala, kalimat yang sudah dipelajari, artinya, dan cara menjawab yang kamu suka disimpan ke akunmu di Turso dalam bentuk terenkripsi, supaya ikut ke laptop lain dengan akun yang sama. Pengguna lain tidak bisa melihatnya. Server memegang kunci enkripsinya, jadi ini bukan enkripsi ujung ke ujung. Seluruh isi chat dan kalimat yang belum dipahami tidak ikut disimpan ke akun.</li>
+          <li><strong>Saat dipakai.</strong> Arti kalimatnya diproses seperti pesan yang kamu ketik sendiri. Cara menjawab yang kamu suka ikut dikirim ke model yang menjawab, dalam kalimat baku seperti “Jawab singkat”.</li>
+          <li><strong>Membatalkan pelajaran.</strong> Pelajaran bisa dilihat dan dibatalkan di halaman Otak Cik Hermes. Kalimatnya dihapus dari akunmu saat laptop tersambung. Yang tersisa di server hanya kode acak dan waktunya, supaya laptop lain ikut membatalkan. Catatan pembatalannya tetap ada di laptop.</li>
+          <li><strong>Menghapus chat.</strong> Arti kalimat yang dipelajari otomatis dari chat itu ikut dihapus, di laptop dan di akunmu. Arti yang kamu ajarkan langsung dan cara menjawab yang sudah dipelajari tidak ikut terhapus.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "belajar-bersama",
+    title: "Belajar bersama",
+    body: (
+      <>
+        <p><strong>Berlaku mulai versi setelah 0.49.0.</strong> Cik Hermes belajar tool mana yang cocok untuk jenis permintaan apa dari pemakaian banyak orang. Pilihan Belajar bersama menyala sejak awal untuk pengguna yang sudah masuk dan menyalakan Simpan ke akun. Sebelum ada yang dikirim, aplikasi menampilkan pemberitahuan. Pengiriman baru dimulai setelah kamu menekan Oke, atau sehari setelah pemberitahuan itu tampil.</p>
+        <ul>
+          <li><strong>Yang dikirim.</strong> Dua sampai lima kata umum dari daftar tetap di aplikasi (misalnya “cari”, “file”, “error”), satu sampai tiga nama alat baca bawaan (misalnya “baca file”), dan berapa kali cara itu berhasil atau gagal.</li>
+          <li><strong>Yang tidak dikirim.</strong> Kalimatmu, isi file, kode, nama file, lokasi folder, nama proyek, nama orang, kunci, dan sandi. Kata yang tidak ada di daftar tetap dibuang di laptop, dan server menolak kiriman yang memuat hal lain. Permintaan yang terlihat memuat sandi, tautan, email, atau nomor panjang tidak dihitung.</li>
+          <li><strong>Penyimpanan.</strong> Hitungan ini disimpan di Turso tanpa enkripsi tambahan, dengan identitas akun yang disamarkan dan tanggal pertama dikirim. Pilihanmu, menyala atau mati, dan waktunya juga disimpan supaya berlaku di semua laptopmu.</li>
+          <li><strong>Kapan dipakai orang lain.</strong> Setelah paling sedikit lima akun menunjukkan hal yang sama, paling sedikit 80 persen dari akun yang mencobanya berhasil, dan sudah lewat tiga hari. Pengguna lain hanya menerima kata umum dan nama alatnya, tanpa jumlah dan tanpa tahu dari siapa.</li>
+          <li><strong>Batasnya.</strong> Pola ini hanya menjadi saran alat baca mana yang dicoba dulu. Pola tidak bisa menjalankan perintah, menghapus atau mengirim sesuatu, atau mengubah kartu izin.</li>
+          <li><strong>Berhenti ikut.</strong> Matikan Belajar bersama di Pengaturan, bagian Akun &amp; model, di kartu Data proyek. Hitungan milikmu dihapus dari server saat laptop tersambung. Mematikan Simpan ke akun hanya menghentikan pengiriman. Saran dari pengguna lain yang sudah diunduh tetap dipakai di laptopmu.</li>
+        </ul>
+        <p>Pola yang tidak lagi didukung lima akun berhenti dibagikan. Saran yang sudah diunduh laptop lain diperbarui paling cepat sehari sekali. Pilihan ini terpisah dari <a href="#izin">Bantu latih model Cik Hermes</a>, yang tetap mati sejak awal.</p>
+      </>
+    ),
+  },
+  {
     id: "laporan",
     title: "Laporan masalah aplikasi",
     body: (
@@ -101,11 +139,28 @@ const sections: PolicySection[] = [
           <li>Pesan error, isi chat, nama file, lokasi folder, dan nama proyek tidak ikut.</li>
           <li>Server memeriksa akunmu supaya laporan tidak bisa dikirim sembarang orang, tetapi akunmu tidak disimpan bersama laporan. Karena itu laporan tidak bisa dicari atau dihapus per akun.</li>
         </ul>
-        <p>Untuk mencegah penyalahgunaan, server juga menghitung jumlah permintaan tiap akun dalam bentuk kode acak.</p>
         <p>
           Untuk pembaruan, aplikasi memeriksa versi baru di GitHub. GitHub menerima alamat IP kamu seperti saat membuka situs
           lain.
         </p>
+      </>
+    ),
+  },
+  {
+    id: "perlindungan-serangan",
+    title: "Perlindungan dari serangan",
+    body: (
+      <>
+        <p>Supaya server tidak dibanjiri atau dicoba-coba orang lain, Cik Hermes menjalankan beberapa pemeriksaan. Pemeriksaan di server berlaku untuk semua versi aplikasi, termasuk 0.49.0, dan selalu aktif. Blokir sementara dan catatan tanda serangan mulai berjalan setelah server diperbarui, segera sesudah halaman ini terbit.</p>
+        <ul>
+          <li><strong>Batas permintaan.</strong> Server menghitung jumlah permintaan tiap akun dan tiap alamat internet dalam waktu singkat. Akun dicatat sebagai kode acak. Alamat internet hanya ada di memori server selama dihitung dan tidak disimpan.</li>
+          <li><strong>Blokir sementara.</strong> Alamat yang berkali-kali mengirim izin masuk palsu ditolak selama 15 menit. Pengguna lain di jaringan yang sama bisa ikut tertolak selama waktu itu.</li>
+          <li><strong>Catatan tanda serangan.</strong> Yang dicatat hanya tanggal, jenis tandanya, jumlah kejadian, waktu terakhir, dan sebuah kode yang diganti setiap hari. Jenis tandanya adalah izin masuk palsu, permintaan terlalu cepat, akun melewati batas, kiriman terlalu besar, dan permintaan dari situs lain. Kode itu dibuat dari alamat internet atau akun dengan kunci rahasia, jadi alamat, email, dan namanya tidak tertulis di catatan.</li>
+          <li><strong>Yang tidak ikut dicatat.</strong> Isi chat, isi kiriman, izin masuk, dan API key.</li>
+          <li><strong>Lama simpan.</strong> Catatan yang lebih tua dari 30 hari dihapus saat catatan berikutnya masuk. Catatan ini hanya dipakai untuk mengenali serangan, tidak untuk iklan atau melatih model.</li>
+        </ul>
+        <p>Vercel, tempat server berjalan, dan Supabase, tempat proses masuk, menerima alamat IP kamu seperti saat membuka situs lain, dan punya catatan serta kebijakannya sendiri.</p>
+        <p>Di laptop, Cik Hermes juga mencari kalimat yang terlihat seperti perintah tersembunyi di file, halaman web, dan pesan yang dibacanya. Pemeriksaan ini berjalan di laptop. Catatan keamanannya hanya berisi jenis kejadian, tanpa isi file atau pesan, dan tidak dikirim ke server.</p>
       </>
     ),
   },
@@ -121,6 +176,8 @@ const sections: PolicySection[] = [
           <li>Kamu bisa melihat, menghapus, atau mematikannya di Pengaturan, bagian Ingatan.</li>
         </ul>
         <p><strong>Kontrol HP</strong> hanya berjalan saat kamu memintanya dan mengizinkannya untuk tugas itu. Cik Hermes membaca tulisan dan tombol di layar HP lewat adb, lalu mengirimnya ke model yang disebut di kartu izin. Dengan otak lokal, isi layar tetap di laptop. Aplikasi bank, dompet digital, dan sandi yang dikenali tidak dikendalikan. Alat adb diunduh dari Google setelah kamu setuju.</p>
+        <p><strong>Gambar layar HP.</strong> Selama tugas di HP berjalan, gambar layarnya ditampilkan di Cik Hermes sekitar sekali per detik supaya kamu bisa mengikuti langkahnya. Gambar itu tidak dikirim ke model atau server, tidak disimpan di laptop, dan tidak masuk riwayat chat. Layar terkunci serta aplikasi bank, dompet digital, dan sandi yang dikenali tidak ditampilkan. Untuk membaca layar, HP juga membuat gambar sementara di penyimpanannya sendiri, lalu Cik Hermes menghapusnya setelah dipakai. Kalau bagian bawah layar tidak terbaca lewat adb, potongan gambar bagian itu dibaca dengan OCR Windows di laptop, dan hanya tulisan hasilnya yang diperlakukan seperti isi layar.</p>
+        <p><strong>Daftar chat WhatsApp di HP</strong>, misalnya saat kamu bertanya siapa saja yang mengirim pesan, dibaca setelah kamu menyetujui kartunya dan tanpa model. Hasilnya tetap di laptop.</p>
         <p><strong>Chat di aplikasi laptop</strong>, misalnya WhatsApp, hanya dibaca setelah kamu menyetujui kartu untuk tugas itu. Nama dan isi pesan yang terlihat di jendela dikirim ke model yang disebut di kartu. Dengan otak lokal, isinya tetap di laptop. Membuka satu chat dan mengirim pesan ditanyakan lagi.</p>
         <p><strong>Tugas terjadwal</strong> dan riwayat hasilnya disimpan terenkripsi di laptop saja, dan setiap hasil disimpan sebagai chat di laptop. Saat dijalankan, perintahnya dan hasil terakhir tugas itu diproses oleh model yang kamu pilih, seperti chat biasa.</p>
         <p>Kalau model online mau mencari di chat lamamu, Cik Hermes meminta izin dulu setiap kali, karena cuplikan yang cocok diproses oleh model itu.</p>
@@ -134,14 +191,21 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>Permintaan, potongan percakapan yang terkait, ingatan proyek, dan catatan yang cocok dikirim ke penyedia model yang kamu pilih. Saat mengerjakan proyek, bagian file dan hasil tool yang dibutuhkan ikut dikirim ke penyedia itu. Penyedianya misalnya ChatGPT, GitHub Copilot, Claude, Gemini, DeepSeek, Mistral, Grok, Groq, atau OpenRouter. Penyedia itu punya kebijakannya sendiri. Model lokal lewat Ollama berjalan di laptopmu.</p>
+        <p><strong>Riwayat chat</strong>, sampai 1.000 chat terakhir, disimpan terenkripsi di laptop. Saat menjawab, beberapa obrolan terakhir dan obrolan lebih lama yang berkaitan dari chat yang sama ikut dikirim ke penyedia model yang menjawab.</p>
+        <p><strong>Cadangan file proyek.</strong> Sebelum Codex, GitHub Copilot, atau Hermes bekerja di mode Agent atau Akses penuh, Cik Hermes menyalin file proyek ke folder aplikasi di laptopmu, supaya perubahannya bisa dikembalikan dengan perintah &ldquo;balikin perubahan terakhir&rdquo;. Salinan ini tidak dienkripsi dan tidak dikirim ke mana pun. File yang namanya menandakan kunci atau sandi (misalnya .env), file di atas 50 MB, file di luar proyek, dan folder yang bisa dibuat ulang seperti node_modules tidak ikut disalin. Setiap kali cadangan baru dibuat, cadangan yang lebih tua dari 7 hari dihapus dan paling banyak 5 cadangan terbaru per proyek yang disimpan.</p>
+        <p><strong>Menghapus file.</strong> File yang dihapus lewat alat hapus bawaan Cik Hermes dipindahkan ke Recycle Bin setelah kamu menyetujui kartunya. File yang dihapus lewat perintah terminal atau oleh Codex, Copilot, dan Hermes tidak masuk Recycle Bin.</p>
         <p>Model bawaan <strong>Cik Hermes</strong> bukan model terpisah. Untuk tiap permintaan, Cik Hermes memilih salah satu penyedia yang sudah kamu sambungkan di laptop itu sesuai jenis tugas, dan jawabannya selalu menyebut penyedia yang menjawab. Kalau penyedia itu kehabisan kuota atau belum login, aplikasi bertanya sekali sebelum mengirim permintaan yang sama ke penyedia lain. Setelah kamu setuju, perpindahan berikutnya berjalan otomatis, hanya ke penyedia yang sudah kamu sambungkan. Kamu bisa mematikannya di Pengaturan, bagian Akun & model. Permintaan tidak dikirim ke server Cik Hermes.</p>
-        <p><strong>Bekerja di aplikasi.</strong> Kalau kamu menyuruh Cik Hermes menyelesaikan tugas di sebuah aplikasi atau halaman Chrome, ia membaca tulisan, tombol, dan isi kolom di jendela itu setelah kamu mengizinkannya. Isi itu dikirim ke penyedia model yang namanya tertulis di kartu izin, atau tetap di laptop kalau yang dipakai otak lokal. Kalau jatah satu penyedia habis di tengah tugas, pekerjaan dilanjutkan oleh otak lokal, atau oleh penyedia lain yang sudah kamu sambungkan setelah kamu mengizinkannya lagi. Kalau tulisan di jendela tidak bisa dibaca langsung oleh Windows, Cik Hermes mengambil gambar jendela itu saja dan membacanya dengan OCR Windows di laptop. Gambar itu hanya ada di memori selama dibaca, tidak disimpan dan tidak dikirim ke mana pun. Hanya tulisan hasil bacaannya yang diperlakukan seperti isi jendela di atas. Jendela yang menampilkan sandi tidak dibaca, dan teks yang diketik tidak ikut ditulis di daftar langkah.</p>
+        <p><strong>Bekerja di aplikasi.</strong> Kalau kamu menyuruh Cik Hermes menyelesaikan tugas di sebuah aplikasi atau halaman Chrome, ia membaca tulisan, tombol, dan isi kolom di jendela itu setelah kamu mengizinkannya. Isi itu dikirim ke penyedia model yang namanya tertulis di kartu izin, atau tetap di laptop kalau yang dipakai otak lokal. Kalau jatah satu penyedia habis di tengah tugas, pekerjaan dilanjutkan oleh otak lokal, atau oleh penyedia lain yang sudah kamu sambungkan setelah kamu mengizinkannya lagi. Kalau tulisan di jendela tidak bisa dibaca langsung oleh Windows, Cik Hermes mengambil gambar jendela itu saja dan membacanya dengan OCR Windows di laptop. Gambar itu hanya ada di memori selama dibaca, tidak disimpan dan tidak dikirim ke mana pun. Hanya tulisan hasil bacaannya yang diperlakukan seperti isi jendela di atas. Jendela yang menampilkan sandi tidak dibaca, dan teks yang diketik tidak ikut ditulis di daftar langkah. Selama tugas berjalan, kamu bisa melihat pratinjau gambar jendela itu di Cik Hermes. Pratinjau ini tidak disimpan dan tidak dikirim ke mana pun.</p>
+        <p><strong>Mode Akses penuh.</strong> Kalau kamu memilih mode ini, tugas rutin di aplikasi atau HP yang dikerjakan otak lokal bisa berjalan tanpa kartu izin, dan isinya tetap di laptop. Chat pribadi, halaman Chrome, dan tugas yang isinya dikirim ke penyedia model tetap ditanyakan dulu.</p>
+        <p><strong>Bekerja di situs lewat Browser kerja.</strong> Kalau kamu minta Cik Hermes mengerjakan sesuatu di sebuah situs, misalnya mencari dan memutar video di YouTube, ia membaca tulisan, tombol, dan isi kolom di halaman itu. Isinya dikirim ke penyedia model yang mengerjakan tugas, atau tetap di laptop kalau yang dipakai otak lokal. Permintaanmu sendiri yang memulai tugas ini, jadi tidak ada kartu izin sebelum halaman dibaca. Isi kolom sandi tidak dibaca atau diisi. Halaman bank dan dompet digital yang dikenali tidak dikerjakan. Tombol yang dikenali untuk masuk, membayar, mengirim, atau menghapus ditanyakan dulu. Di YouTube, tombol Lewati iklan ditekan otomatis.</p>
+        <p><strong>Editor kode.</strong> File dibuka dan disimpan di laptopmu, dan teks yang belum disimpan dijaga terenkripsi di laptop. Saat kamu memakai Ubah dengan AI, bagian yang kamu pilih, nama filenya, dan sedikit kode di sekitarnya dikirim ke penyedia model yang menjawab. Kalau bagian itu terlihat memuat kunci atau sandi, permintaannya hanya dikerjakan otak lokal.</p>
+        <p><strong>Membuat gambar.</strong> Permintaan gambar dikirim ke ChatGPT lewat Codex CLI di laptopmu. Hasilnya disimpan di laptop, di folder gambar-cik-hermes, dan tidak dikirim ke server Cik Hermes.</p>
         <p>Kalau kamu memilih <strong>cik-base-v1</strong>, permintaan hanya dijawab otak lokal dan tidak dialihkan ke penyedia model lain. Pertanyaan soal hal terbaru tetap dicari di web seperti dijelaskan di bawah.</p>
         <p><strong>Otak lokal</strong> adalah model kecil yang hanya diunduh kalau kamu memintanya. Mesinnya diunduh dari GitHub dan modelnya dari Hugging Face, dan keduanya menerima alamat IP seperti unduhan biasa. Setelah itu model berjalan di laptopmu dan permintaannya tidak dikirim ke mana pun. Pencarian web tetap berjalan seperti dijelaskan di bawah.</p>
         <p>Pertanyaan sederhana seperti jam, hitungan, kondisi laptop, dan proyek yang sedang dibuka dijawab di laptop tanpa model. Untuk proyek yang dibuka, aplikasi membaca judul jendela editor kode saja, dan hanya saat kamu bertanya.</p>
         <p>Login ChatGPT dan GitHub Copilot ditangani aplikasi resmi mereka (Codex CLI dan Copilot CLI) di laptopmu. API key yang kamu tempel disimpan terenkripsi di laptop itu saja dan hanya diteruskan ke penyedianya sendiri.</p>
         <p>Aksi cepat Windows (volume, kecerahan, Wi-Fi, musik, buka aplikasi, kunci, tidur dan screenshot) berjalan di laptopmu dan tidak dikirim ke model atau server. Screenshot hanya disimpan di folder Pictures\Screenshots. Pertanyaan biasa dari bar tanya cepat diperlakukan sama seperti chat di jendela utama.</p>
-        <p>Suara yang kamu ucapkan ke Cik Hermes dikenali di laptopmu dengan model Whisper dan tidak dikirim ke server. Teks hasilnya diperlakukan sama seperti chat yang kamu ketik. Fitur “Hai Cik” memakai pengenal suara offline Windows yang hanya mencari kata itu, tanpa menyimpan rekaman. Model suara diunduh sekali dari Hugging Face, yang menerima alamat IP seperti unduhan biasa.</p>
+        <p>Suara yang kamu ucapkan ke Cik Hermes dikenali di laptopmu dengan model Whisper dan tidak dikirim ke server. Teks hasilnya diperlakukan sama seperti chat yang kamu ketik. Fitur “Hai Cik” memakai pengenal suara offline Windows yang hanya mencari kata itu, tanpa menyimpan rekaman. Model suara diunduh sekali dari Hugging Face, yang menerima alamat IP seperti unduhan biasa. Model kedua yang lebih akurat hanya diunduh kalau kamu memintanya di Pengaturan, juga dari Hugging Face.</p>
       </>
     ),
   },
@@ -153,11 +217,28 @@ const sections: PolicySection[] = [
         <p>Bagian ini mati sampai kamu menyambungkan akun Google sendiri di Pengaturan. Ini terpisah dari login akun Cik Hermes.</p>
         <ul>
           <li>Aplikasi membaca jadwal, serta pengirim, subjek, waktu, dan cuplikan email yang belum dibaca, hanya saat kamu memintanya atau saat ringkasan pagi dibuat.</li>
-          <li>Data itu diambil langsung dari Google ke laptopmu. Isinya tidak dikirim ke server Cik Hermes atau ke model AI, dan tidak dipakai untuk iklan atau melatih model.</li>
+          <li>Data itu diambil langsung dari Google ke laptopmu. Isinya tidak dikirim ke server Cik Hermes atau ke model AI, dan tidak dipakai untuk iklan atau melatih model. Mulai versi setelah 0.49.0, kalau kamu menyambungkan Telegram atau Discord, isi itu bisa ikut terkirim lewat sana (lihat <a href="#sambungan">Telegram dan Discord</a>).</li>
           <li>Jawabannya tersimpan di riwayat chat terenkripsi di laptop, dan tidak ikut dikirim sebagai konteks ke model.</li>
           <li>Menambah jadwal dan mengirim email selalu menampilkan isi lengkapnya dan menunggu persetujuanmu.</li>
           <li>Izin dari Google disimpan terenkripsi di laptop. Tombol Putuskan menghapusnya dan mencabut izin di Google.</li>
         </ul>
+      </>
+    ),
+  },
+  {
+    id: "sambungan",
+    title: "Telegram dan Discord",
+    body: (
+      <>
+        <p><strong>Berlaku mulai versi setelah 0.49.0.</strong> Kamu bisa menyambungkan bot Telegram atau Discord milikmu sendiri. Bagian ini mati sampai kamu menyambungkannya.</p>
+        <ul>
+          <li><strong>Token bot</strong> disimpan terenkripsi di laptopmu dan hanya dikirim ke Telegram atau Discord.</li>
+          <li><strong>Yang lewat Telegram atau Discord.</strong> Pemberitahuan tugas, hasil tugas terjadwal, pengingat, dan ringkasan pagi, serta status tugas, permintaan izin, dan jawaban yang kamu minta dari HP. Kebijakan privasi mereka juga berlaku. Kunci dan kata sandi yang dikenali disamarkan dulu, tetapi penyamaran ini bisa keliru. Tiap jenis pemberitahuan menyala sejak HP dipasangkan dan bisa dimatikan.</li>
+          <li><strong>Isi Google.</strong> Kalau Google Calendar atau Gmail juga tersambung, ringkasan pagi dan jawaban yang kamu minta dari HP bisa memuat jadwal serta pengirim, subjek, dan cuplikan emailmu. Matikan pemberitahuan pengingat kalau kamu tidak mau ringkasan pagi dikirim ke sana.</li>
+          <li><strong>Perintah dari HP</strong> mati sampai kamu menyalakannya. Hanya satu akun yang kamu pasangkan dengan kode yang bisa memberi perintah. Tugas dari HP diproses seperti chat biasa dan disimpan sebagai chat terenkripsi di laptop.</li>
+        </ul>
+        <p><strong>Balasan pelanggan otomatis.</strong> Fitur ini mati sampai kamu menyalakannya. Saat menyala, pesan orang lain ke bot, beberapa pesan sebelumnya, dan informasi usaha yang kamu tulis dikirim ke penyedia model yang kamu pakai, atau tetap di laptop kalau yang menjawab otak lokal. Pesan yang butuh orang diteruskan ke HP-mu. Nama, nomor akun, dan beberapa pesan terakhir pelanggan disimpan terenkripsi di laptop, dibuang setelah 30 hari tanpa pesan saat ada pelanggan baru, dan tidak dikirim ke server Cik Hermes. Kamu yang bertanggung jawab memberi tahu pelangganmu dan mengikuti aturan yang berlaku untuk usahamu.</p>
+        <p>Tombol Hapus token menghapus token, informasi usaha, dan data pelanggan itu dari laptop. Chat dari HP tetap ada di riwayat chat sampai kamu menghapusnya, dan pesan yang sudah terkirim tetap ada di Telegram atau Discord.</p>
       </>
     ),
   },
@@ -203,8 +284,9 @@ const sections: PolicySection[] = [
     title: "Menghapus data",
     body: (
       <ul>
-        <li><strong>Hapus data cloud</strong> di Pengaturan menghapus ingatan proyek, catatan, tool, skor, dan contoh latihan milik akunmu di semua proyek. Penyimpanan ke akun lalu berhenti sampai kamu menyalakannya lagi.</li>
-        <li>Data di laptop tetap ada. Hapus lewat Lupakan memori di bagian Training, lewat bagian Ingatan untuk ingatan tentang kamu dan pengingat, atau dengan mencopot aplikasi.</li>
+        <li><strong>Hapus data cloud</strong> di Pengaturan menghapus ingatan proyek, catatan, tool, skor, dan contoh latihan milik akunmu di semua proyek. Penyimpanan ke akun lalu berhenti sampai kamu menyalakannya lagi. Di versi 0.49.0 tombolnya ada di kartu Data proyek.</li>
+        <li>Mulai versi berikutnya, tombol itu ada di Pengaturan, bagian Akun &amp; model, di kartu Akun Cik Hermes paling atas, dan juga menghapus pelajaran dari Belajar sendiri serta hitungan Belajar bersama. Belajar bersama ikut dimatikan. Yang tersisa hanya pilihan mati itu dan waktunya, dengan identitas akun yang disamarkan. Kalau Simpan ke akun kamu nyalakan lagi, pelajaran yang masih ada di laptop disimpan lagi ke akun.</li>
+        <li>Data di laptop tetap ada. Memori proyek dihapus lewat Lupakan memori di bagian Training, yang tampil di Mode lanjutan. Ingatan tentang kamu dan pengingat dihapus di bagian Ingatan. Mencopot aplikasi tidak menghapus data di laptop. Untuk menghapus semuanya, copot aplikasinya lalu hapus folder <code>%APPDATA%\cikharmes-agent</code>.</li>
         <li>
           Akun dan statistik penggunaan belum bisa dihapus dari aplikasi. Minta penghapusannya lewat email ke{" "}
           <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a> dari alamat email akunmu.
@@ -243,14 +325,21 @@ export default function CikHarmesPrivacyPolicyPage() {
         "Isi file, kode sumber, sandi, dan API key tidak disimpan di server kami.",
         "Ingatan dan catatan proyek disimpan ke akunmu dalam bentuk terenkripsi, dan bisa dimatikan.",
         "Ingatan tentang kamu dan pengingat tetap di laptop. Ingatan yang cocok ikut dikirim ke model yang menjawab.",
-        "Isi jendela aplikasi, chat, atau layar HP hanya dibaca setelah kamu mengizinkan tugasnya, lalu dikirim ke model yang disebut di kartu izin.",
+        "Isi jendela aplikasi, chat, atau layar HP hanya dikirim ke model yang disebut di kartu izin, setelah kamu menyetujuinya.",
+        "Gambar layar HP yang tampil selama tugas berjalan tidak disimpan di laptop dan tidak dikirim ke model atau server.",
+        "Halaman yang kamu minta dikerjakan di Browser kerja dibaca dan dikirim ke model yang mengerjakannya.",
+        "Sebelum Codex, Copilot, atau Hermes bekerja, file proyek dicadangkan di laptop saja, tanpa file kunci dan sandi.",
         "Google Calendar dan Gmail mati sampai kamu menyambungkannya. Isinya tidak dikirim ke server kami atau ke model AI.",
         "Pertanyaan soal hal terbaru dicari lewat Bing dan Google News, dan bisa dimatikan.",
         "Izin untuk melatih model Cik Hermes mati sejak awal.",
+        "Mulai versi berikutnya: Belajar sendiri membaca ulang chat di laptop saja. Kalimat yang dipelajari disimpan terenkripsi ke akunmu kalau Simpan ke akun menyala.",
+        "Mulai versi berikutnya: Belajar bersama hanya mengirim kata umum dan nama tool, setelah kamu diberi tahu, dan bisa dimatikan.",
+        "Mulai versi berikutnya: Telegram, Discord, dan balasan pelanggan otomatis mati sampai kamu menyalakannya.",
+        "Server mencatat tanda serangan tanpa alamat internet, nama, atau isi kiriman.",
         "Laporan error singkat dikirim otomatis tanpa isi chat atau nama file, dan bisa dimatikan.",
         "Data proyek di cloud bisa dihapus kapan saja dari Pengaturan.",
       ]}
-      englishSummary="Cik Hermes runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes and tools are stored encrypted in Turso (not end-to-end encrypted), while practice scores and tool counts are stored as plain numbers under a pseudonymous ID. Short example requests are used to train the Cik Hermes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. The server counts requests per account to prevent abuse, and the app checks GitHub for updates. Requests, and the parts of files and tool results needed for a project task, are sent to the AI provider you choose. Facts you tell the app about yourself, and your reminders, are stored encrypted on your laptop only; matching facts are sent to the AI provider that answers, and you can view, delete or turn them off in Settings. App windows, laptop chats such as WhatsApp and a connected Android phone are read only after you approve the task, and what is read goes to the model named on the approval card, or stays on the laptop with the local model. Google Calendar and Gmail are off until you connect them, and their contents are not sent to our servers or to an AI model. A website is put on a public link only after you approve it, through your own Depup account. For weather, your city and its coordinates are sent to Open-Meteo. Questions about changing facts, such as prices or news, are also searched on Bing and Google News; you can turn this off in Settings. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
+      englishSummary="Cik Hermes runs on your Windows laptop. File contents, source code, passwords and API keys are not stored on our servers. Your account and usage statistics are kept in Supabase; project memory, approved notes and tools are stored encrypted in Turso (not end-to-end encrypted), while practice scores and tool counts are stored as plain numbers under a pseudonymous ID. Short example requests are used to train the Cik Hermes model only if you opt in. Short crash reports, without chat text, file names or your account, are sent automatically while you are signed in, and you can turn them off in Settings. To stop attacks, the server counts requests per account and per internet address, may refuse an address for 15 minutes after repeated forged sign-ins, and keeps a small log of attack signs (date, kind, count, last time and a keyed code that changes daily) that is cleared after 30 days when the next entry comes in; addresses, names and request contents are not written to it. The app checks GitHub for updates. Requests, and the parts of files and tool results needed for a project task, are sent to the AI provider you choose. Facts you tell the app about yourself, and your reminders, are stored encrypted on your laptop only; matching facts are sent to the AI provider that answers, and you can view, delete or turn them off in Settings. What is read from app windows, laptop chats such as WhatsApp and a connected Android phone goes to an AI provider only after you approve the task, and only to the one named on the approval card; with the local model it stays on the laptop, and in Full access mode routine tasks with the local model can run without a card. Phone screen pictures shown during a phone task are not kept on the laptop or sent anywhere. Pages you ask the app to work on in its own browser are read and sent to the model doing the task, without a separate card. Before Codex, Copilot or Hermes works on a project, its files are copied on your laptop only, unencrypted, leaving out files named like keys or passwords, files over 50 MB and folders that can be rebuilt. Files deleted with the built-in delete tool go to the Recycle Bin; files deleted by terminal commands or by those agents do not. Uninstalling the app does not remove its data from the laptop. Google Calendar and Gmail are off until you connect them, and their contents are not sent to our servers or to an AI model. A website is put on a public link only after you approve it, through your own Depup account. For weather, your city and its coordinates are sent to Open-Meteo. Questions about changing facts, such as prices or news, are also searched on Bing and Google News; you can turn this off in Settings. Starting with the version after 0.49.0: the app rereads your chats on your laptop to learn what your sentences mean and how you like answers, and saves what it learned, encrypted but not end-to-end, to your account if account saving is on; shared learning, on by default for signed-in users with account saving but only after a notice, sends a few general words and tool names from fixed lists with success counts, never your sentences or files, and can be turned off; and you can connect your own Telegram or Discord bot, in which case notifications, answers and, if Google is connected, calendar and email details in the morning summary pass through those services. Automatic customer replies are off until you turn them on, and send customers' messages to your AI provider unless the local model answers. You can delete cloud project data in Settings; email us to delete your account and usage statistics."
       sections={sections}
     />
   );

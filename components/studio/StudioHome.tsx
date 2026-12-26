@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import {
   ACCENT_HEX,
+  BETA_SYSTEMS,
   CATEGORIES as ALL_CATEGORIES,
   NOTES,
   PRINCIPLES as ALL_PRINCIPLES,
@@ -23,7 +24,7 @@ import {
   type Category,
   type Principle,
 } from "@/lib/studio-data";
-import { STUDIO } from "@/lib/products";
+import { CIKHARMES, STUDIO } from "@/lib/products";
 import { FAQ } from "@/lib/faq";
 import "./studio.css";
 
@@ -645,7 +646,8 @@ function Ecosystem() {
     return () => window.removeEventListener("resize", measure);
   }, [measure]);
 
-  const list = filter === "all" ? SYSTEMS : SYSTEMS.filter((s) => s.category === filter);
+  const cards = [...SYSTEMS, ...BETA_SYSTEMS];
+  const list = filter === "all" ? cards : cards.filter((s) => s.category === filter);
   const collapsible = list.length > ECO_PREVIEW;
   const shown = collapsible && !expanded ? list.slice(0, ECO_PREVIEW) : list;
 
@@ -693,7 +695,7 @@ function Ecosystem() {
           </span>
         </div>
 
-        <div key={filter} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div key={filter} className={`mt-10 grid gap-5 sm:grid-cols-2 ${shown.length === 4 ? "" : "lg:grid-cols-3"}`}>
           {shown.map((s, i) => (
             <article
               key={s.id}
@@ -701,7 +703,7 @@ function Ecosystem() {
               style={EASE_DELAY((i >= ECO_PREVIEW && expanded ? i - ECO_PREVIEW : i) * 55)}
             >
               <div className="flex items-center justify-between">
-                <span className="font-obs-mono text-[12px] text-[#5E6A80]">DEPUP / {s.num}</span>
+                <span className="font-obs-mono text-[12px] text-[#5E6A80]">DEPUP / {s.num === "BETA" ? String(SYSTEMS.length + 1).padStart(2, "0") : s.num}</span>
                 <AppIcon
                   id={s.id}
                   category={s.category}
@@ -710,7 +712,10 @@ function Ecosystem() {
                   glyphClass="h-5 w-5"
                 />
               </div>
-              <p className="mt-8 text-[13px] text-[#4F5B70]">{s.badge}</p>
+              <p className="mt-8 flex items-center gap-2 text-[13px] text-[#4F5B70]">
+                {s.badge}
+                {s.num === "BETA" && <span className="rounded-full bg-[#fff4e0] px-2.5 py-0.5 text-[12px] font-semibold text-[#8a5300]">Beta</span>}
+              </p>
               <h3 className="mt-1.5 font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em]">{s.name}</h3>
               <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-[#2E3A50]">{s.description}</p>
               <div className="mt-6 flex flex-wrap gap-1.5">
@@ -720,10 +725,16 @@ function Ecosystem() {
                   </span>
                 ))}
               </div>
-              <SmartLink href={safeHref(s.href)} className="mt-7 inline-flex min-h-11 items-center gap-1.5 border-t border-black/[0.07] pt-5 text-[14px] font-medium">
-                {s.cta}
-                <ArrowRight className="st-arrow h-4 w-4" />
-              </SmartLink>
+              {s.href ? (
+                <SmartLink href={safeHref(s.href)} className="mt-7 inline-flex min-h-11 items-center gap-1.5 border-t border-black/[0.07] pt-5 text-[14px] font-medium">
+                  {s.cta}
+                  <ArrowRight className="st-arrow h-4 w-4" />
+                </SmartLink>
+              ) : (
+                <p lang="id" className="mt-7 flex min-h-11 items-center border-t border-black/[0.07] pt-5 text-[14px] font-medium text-[#5E6A80]">
+                  {s.cta}
+                </p>
+              )}
             </article>
           ))}
         </div>
@@ -1121,6 +1132,7 @@ const FOOTER: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "Sentinel safety approach", href: "/en/sentinel#safety" },
       { label: "Office privacy", href: "/office/privacy-policy" },
+      { label: "Cik Hermes privacy", href: CIKHARMES.privacy },
       { label: "API Status", href: "/api/status" },
     ],
   },

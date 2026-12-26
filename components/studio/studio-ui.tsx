@@ -72,6 +72,7 @@ const iconFor = (id: string, category: Category) => SYSTEM_ICON[id] ?? CATEGORY_
  */
 export const APP_LOGOS: Record<string, { src?: string; bg?: string; glyph?: LucideIcon }> = {
   office: { src: "/office-logo.svg" },
+  cikhermes: { src: "/cikhermes-logo.svg" },
   cloud: { bg: "#7C4DFF", glyph: ArrowBigUp },
   sentinel: { bg: "#8B6CF6", glyph: Shield },
 };
