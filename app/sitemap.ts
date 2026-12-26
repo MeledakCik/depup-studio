@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GUIDES } from "@/lib/guides";
 import { LANGS, languageAlternates, localePath } from "@/lib/i18n";
 import { CIKHARMES, PRODUCTS, STUDIO } from "@/lib/products";
 
@@ -10,6 +11,10 @@ const UPDATED = {
   home: "2026-12-26",
   skills: "2026-12-26",
   products: "2026-12-26",
+  guides: "2026-12-26",
+  about: "2026-12-26",
+  contact: "2026-12-26",
+  cikHermes: "2026-12-26",
   privacyHub: "2026-12-26",
   officePrivacy: "2026-12-24",
   sentinelPrivacy: "2026-11-25",
@@ -44,6 +49,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: UPDATED.skills,
       changeFrequency: "monthly",
       priority: 0.8,
+    }),
+    ...localized("/guides", {
+      lastModified: UPDATED.guides,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }),
+    ...GUIDES.flatMap((guide) =>
+      localized(`/guides/${guide.slug}`, {
+        lastModified: guide.updated,
+        changeFrequency: "monthly",
+        priority: 0.7,
+        images: [abs(guide.image)],
+      })
+    ),
+    ...localized("/about", {
+      lastModified: UPDATED.about,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }),
+    ...localized("/contact", {
+      lastModified: UPDATED.contact,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    }),
+    ...localized("/cikharmes", {
+      lastModified: UPDATED.cikHermes,
+      changeFrequency: "monthly",
+      priority: 0.7,
     }),
     ...products.flatMap((p) =>
       localized(p.path, {

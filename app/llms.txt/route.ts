@@ -22,7 +22,20 @@ GitHub: ${STUDIO.github}
 
 ## Other projects
 
-- Cik Hermes Agent is a Windows AI assistant in beta that works in Indonesian and can use project files, apps, a browser and an Android phone. It is not publicly downloadable yet. Privacy policy: ${STUDIO.url}${CIKHARMES.privacy}
+- [Cik Hermes Agent](${STUDIO.url}/en/cikharmes): A Windows AI assistant in beta that works in Indonesian and can use project files, apps, a browser and an Android phone. Current public version is 0.49.0; it is not publicly downloadable yet. Indonesian page: ${STUDIO.url}/cikharmes. Privacy policy: ${STUDIO.url}${CIKHARMES.privacy}
+
+## Guides
+
+- [Guides hub](${STUDIO.url}/en/guides): Step-by-step practical guides for Depup Studio products. Indonesian hub: ${STUDIO.url}/guides
+- [How to Scan Documents to PDF Offline in Android](${STUDIO.url}/en/guides/scan-dokumen-jadi-pdf-offline-android): Workflow, tips and privacy notes for scanning paper documents to PDF without internet using Depup Office. Indonesian: ${STUDIO.url}/guides/scan-dokumen-jadi-pdf-offline-android
+- [How to Deploy GitHub to Vercel, Cloudflare Pages, and Railway](${STUDIO.url}/en/guides/cara-deploy-github-ke-vercel-cloudflare-railway): Deploy flow from a GitHub URL with Depup Cloud, including Instant Links and the Claude MCP connector. Indonesian: ${STUDIO.url}/guides/cara-deploy-github-ke-vercel-cloudflare-railway
+- [How to Check Website Security Headers Free for Your Own Domain](${STUDIO.url}/en/guides/cara-cek-security-header-website-gratis): Passive audit steps and key security headers explained with Sentinel ID. Indonesian: ${STUDIO.url}/guides/cara-cek-security-header-website-gratis
+
+## Studio
+
+- [About Depup Studio](${STUDIO.url}/en/about): Who the studio is, what it builds, and how it works. Indonesian: ${STUDIO.url}/about
+- [Contact](${STUDIO.url}/en/contact): Email ${STUDIO.email} for product support, privacy questions, bug reports or partnerships. Indonesian: ${STUDIO.url}/contact
+- [Privacy Center](${STUDIO.url}/privacy)
 
 ## Key facts
 

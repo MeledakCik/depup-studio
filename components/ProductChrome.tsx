@@ -10,6 +10,10 @@ const CHROME = {
     nav: "Navigasi",
     madeBy: (names: string) => `Studio pembuat ${names}. Dibuat di ${STUDIO.city}.`,
     products: "Produk",
+    studio: "Studio",
+    guides: "Panduan",
+    about: "Tentang",
+    contact: "Kontak",
     privacyCenter: "Pusat Privasi",
     privacyOf: (name: string) => `Privasi ${name}`,
   },
@@ -18,6 +22,10 @@ const CHROME = {
     nav: "Navigation",
     madeBy: (names: string) => `The studio behind ${names}. Made in ${STUDIO.city}.`,
     products: "Products",
+    studio: "Studio",
+    guides: "Guides",
+    about: "About",
+    contact: "Contact",
     privacyCenter: "Privacy Center",
     privacyOf: (name: string) => `${name} privacy`,
   },
@@ -80,7 +88,7 @@ export function ProductFooter({ lang = "id" }: { lang?: Lang }) {
   const t = CHROME[lang];
   return (
     <footer className="border-t border-border-subtle bg-surface-canvas">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:px-10 lg:px-16">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10 lg:px-16">
         <div>
           <a href="/" className="flex items-center gap-2.5">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-text-primary font-editorial-sm text-sm text-white">D</span>
@@ -100,6 +108,15 @@ export function ProductFooter({ lang = "id" }: { lang?: Lang }) {
               </li>
             ))}
             <li><a href={localePath("/skills", lang)} className="text-text-secondary hover:text-text-primary">AI Skills</a></li>
+          </ul>
+        </nav>
+        <nav aria-label={t.studio}>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-text-tertiary">{t.studio}</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li><a href={localePath("/guides", lang)} className="text-text-secondary hover:text-text-primary">{t.guides}</a></li>
+            <li><a href={localePath("/about", lang)} className="text-text-secondary hover:text-text-primary">{t.about}</a></li>
+            <li><a href={localePath("/contact", lang)} className="text-text-secondary hover:text-text-primary">{t.contact}</a></li>
+            <li><a href={localePath("/cikharmes", lang)} className="text-text-secondary hover:text-text-primary">Cik Hermes</a></li>
           </ul>
         </nav>
         <nav aria-label="Legal">

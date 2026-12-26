@@ -44,6 +44,7 @@ const jsonLd = {
       },
       sameAs: [STUDIO.github],
       email: STUDIO.email,
+      slogan: "Independent by nature. Connected by design.",
       description:
         "Independent, founder-led software studio in Bandung, Indonesia. Makers of Depup Cloud, Depup Office and Sentinel ID.",
       address: {
@@ -58,6 +59,8 @@ const jsonLd = {
         "Offline Android productivity apps",
         "Passive website security auditing",
         "AI skills for research agents",
+        "Model Context Protocol (MCP) connectors",
+        "Privacy-first offline software",
         "Software engineering",
       ],
       contactPoint: [

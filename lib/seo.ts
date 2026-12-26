@@ -9,7 +9,7 @@ type ProductId = Product["id"];
  */
 export const PRODUCT_SEO: Record<
   ProductId,
-  Record<Lang, { title: string; description: string; keywords: string[] }>
+  Record<Lang, { title: string; description: string; keywords: string[]; featureList: string[] }>
 > = {
   office: {
     id: {
@@ -26,6 +26,13 @@ export const PRODUCT_SEO: Record<
         "aplikasi dokumen spreadsheet presentasi",
         "aplikasi produktivitas offline",
       ],
+      featureList: [
+        "Bekerja offline di Android",
+        "Scan dokumen menjadi PDF",
+        "Buka dan edit PDF",
+        "Buat dokumen, spreadsheet, dan presentasi",
+        "Dokumen diproses di perangkat",
+      ],
     },
     en: {
       title: "Depup Office — Offline Scanner, PDF & Office for Android",
@@ -40,6 +47,13 @@ export const PRODUCT_SEO: Record<
         "offline PDF editor",
         "documents spreadsheets presentations app",
         "offline productivity app",
+      ],
+      featureList: [
+        "Works offline on Android",
+        "Scan documents to PDF",
+        "Open and edit PDFs",
+        "Create documents, spreadsheets, and presentations",
+        "Processes files on the device",
       ],
     },
   },
@@ -56,6 +70,13 @@ export const PRODUCT_SEO: Record<
         "scan keamanan website pasif",
         "security header checker",
       ],
+      featureList: [
+        "Audit keamanan website pasif",
+        "Memeriksa security header, TLS, DNS, file sensitif, SEO, dan performa",
+        "Hanya memakai permintaan GET/HEAD",
+        "Maksimal 100 request dan 50 halaman per scan",
+        "Tanpa eksploit atau upaya bypass WAF",
+      ],
     },
     en: {
       title: "Sentinel ID — Passive Website Security Audit",
@@ -68,6 +89,13 @@ export const PRODUCT_SEO: Record<
         "website security checker",
         "security header checker",
         "free website security scan",
+      ],
+      featureList: [
+        "Passive website security audit",
+        "Checks security headers, TLS, DNS, exposed files, SEO, and performance",
+        "Uses GET/HEAD requests only",
+        "Capped at 100 requests and 50 pages per scan",
+        "No exploits or WAF bypass attempts",
       ],
     },
   },
@@ -85,6 +113,13 @@ export const PRODUCT_SEO: Record<
         "cara deploy website gratis",
         "MCP connector deploy",
       ],
+      featureList: [
+        "Deploy dari tautan repositori GitHub",
+        "Target Vercel, Cloudflare Pages, dan Railway",
+        "Link Instan di domain depup.web.id",
+        "Konektor Claude (MCP) dengan OAuth 2.0 + PKCE",
+        "Token platform terenkripsi AES-256-GCM",
+      ],
     },
     en: {
       title: "Depup Cloud — Deploy to Vercel, Cloudflare & Railway",
@@ -98,6 +133,13 @@ export const PRODUCT_SEO: Record<
         "deploy to Vercel Cloudflare Pages Railway",
         "multi-platform deploy dashboard",
         "MCP deploy connector",
+      ],
+      featureList: [
+        "Deploy from a GitHub repository URL",
+        "Targets Vercel, Cloudflare Pages, and Railway",
+        "Instant Links on depup.web.id",
+        "Claude connector (MCP) with OAuth 2.0 + PKCE",
+        "Platform tokens encrypted with AES-256-GCM",
       ],
     },
   },
@@ -198,6 +240,104 @@ export function productMetadata(id: ProductId, lang: Lang): Metadata {
   };
 }
 
+/**
+ * Metadata for a page that exists in both languages: localized canonical, hreflang alternates,
+ * Open Graph and Twitter card. `path` is the Indonesian path shared by both versions.
+ */
+export function localizedPageMetadata({
+  title,
+  description,
+  path,
+  lang,
+  image,
+  keywords,
+  type = "website",
+}: {
+  title: string;
+  description: string;
+  path: string;
+  lang: Lang;
+  image?: SocialImage;
+  keywords?: string[];
+  type?: "website" | "article";
+}): Metadata {
+  const canonicalUrl = absUrl(localePath(path, lang));
+  const socialTitle = title.includes(STUDIO.name) ? title : `${title} — ${STUDIO.name}`;
+  const card = image ?? { ...DEFAULT_SOCIAL_IMAGE, alt: `${STUDIO.name} — ${title}` };
+  const imageUrl = absUrl(card.path);
+  const otherLocales = Object.values(LANG_META)
+    .map((m) => m.ogLocale)
+    .filter((l) => l !== LANG_META[lang].ogLocale);
+
+  return {
+    title: { absolute: socialTitle },
+    description,
+    keywords,
+    alternates: { canonical: canonicalUrl, languages: languageAlternates(path) },
+    openGraph: {
+      title: socialTitle,
+      description,
+      url: canonicalUrl,
+      siteName: STUDIO.name,
+      locale: LANG_META[lang].ogLocale,
+      alternateLocale: otherLocales,
+      type,
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: card.alt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
+
+/** Metadata for an article: localized canonical/hreflang plus article Open Graph timestamps. */
+export function articleMetadata({
+  title,
+  description,
+  path,
+  lang,
+  published,
+  modified,
+  section,
+  image,
+  keywords,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  lang: Lang;
+  published: string;
+  modified: string;
+  section: string;
+  image?: SocialImage;
+  keywords?: string[];
+}): Metadata {
+  const base = localizedPageMetadata({ title, description, path, lang, image, keywords, type: "article" });
+  const canonicalUrl = absUrl(localePath(path, lang));
+  const socialTitle = title.includes(STUDIO.name) ? title : `${title} — ${STUDIO.name}`;
+  const card = image ?? { ...DEFAULT_SOCIAL_IMAGE, alt: `${STUDIO.name} — ${title}` };
+
+  return {
+    ...base,
+    openGraph: {
+      title: socialTitle,
+      description,
+      url: canonicalUrl,
+      siteName: STUDIO.name,
+      locale: LANG_META[lang].ogLocale,
+      type: "article",
+      publishedTime: published,
+      modifiedTime: modified,
+      section,
+      authors: [absUrl(localePath("/about", lang))],
+      images: [{ url: absUrl(card.path), width: 1200, height: 630, alt: card.alt }],
+    },
+  };
+}
+
 const CATEGORY: Record<ProductId, string> = {
   office: "BusinessApplication",
   sentinel: "SecurityApplication",
@@ -207,7 +347,7 @@ const CATEGORY: Record<ProductId, string> = {
 /** JSON-LD for a product page: the app itself, WebPage node, and breadcrumb under the studio. */
 export function productJsonLd(id: ProductId, lang: Lang) {
   const p = PRODUCTS[id];
-  const { title, description } = PRODUCT_SEO[id][lang];
+  const { title, description, featureList } = PRODUCT_SEO[id][lang];
   const pageUrl = absUrl(localePath(p.path, lang));
   const homeUrl = absUrl(localePath("/", lang));
   const appId = `${absUrl(p.path)}#app`;
@@ -227,10 +367,22 @@ export function productJsonLd(id: ProductId, lang: Lang) {
     applicationCategory: CATEGORY[id],
     operatingSystem,
     image: imageUrl,
+    screenshot: [
+      {
+        "@type": "ImageObject",
+        url: imageUrl,
+        caption: `${p.name} — ${STUDIO.name}`,
+      },
+    ],
+    featureList,
     inLanguage: LANG_META[lang].hreflang,
     publisher: { "@id": `${STUDIO.url}/#organization` },
     creator: { "@id": `${STUDIO.url}/#organization` },
   };
+
+  if (id === "office") {
+    softwareApp.softwareVersion = "4.4.2";
+  }
 
   if (installUrl) {
     softwareApp.installUrl = installUrl;

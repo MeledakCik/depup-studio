@@ -1117,6 +1117,7 @@ const FOOTER: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Depup Cloud", href: "/en/cloud" },
       { label: "Depup Office", href: "/en/office" },
       { label: "Sentinel ID", href: "/en/sentinel" },
+      { label: "Cik Hermes Agent", href: "/en/cikharmes" },
     ],
   },
   {
@@ -1139,10 +1140,11 @@ const FOOTER: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Studio",
     links: [
+      { label: "About", href: "/en/about" },
+      { label: "Guides", href: "/en/guides" },
       { label: "Ecosystem", href: "#ecosystem" },
       { label: "AI Skills", href: "/en/skills" },
-      { label: "Field notes", href: "#notes" },
-      { label: "Contact", href: `mailto:${STUDIO.email}` },
+      { label: "Contact", href: "/en/contact" },
     ],
   },
 ];
@@ -1183,9 +1185,9 @@ function StudioFooter() {
           <Link href="/privacy" className="hover:text-[#0A1428]">
             Privacy
           </Link>
-          <a href={CONTACT} className="hover:text-[#0A1428]">
+          <Link href="/en/contact" className="hover:text-[#0A1428]">
             Contact
-          </a>
+          </Link>
         </div>
       </div>
     </footer>
