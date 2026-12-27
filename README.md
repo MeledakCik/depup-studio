@@ -13,7 +13,7 @@ Situs resmi **Depup Studio**, studio perangkat lunak independen di Bandung, Indo
 
 ## AI Skills
 
-Halaman [AI Skills Bahasa Indonesia](https://depupstudio.com/skills) dan [AI Skills in English](https://depupstudio.com/en/skills) menjelaskan koleksi **Deep Research Domain Council v17.38.0** dari [repositori sumber](https://github.com/MeledakCik/skill-ai-deepresearch).
+Halaman [AI Skills Bahasa Indonesia](https://depupstudio.com/skills) dan [AI Skills in English](https://depupstudio.com/en/skills) menjelaskan koleksi **Deep Research Domain Council v17.39.0** dari [repositori sumber](https://github.com/MeledakCik/skill-ai-deepresearch).
 
 Koleksi ini berisi **31 skill fokus** untuk membantu agen memilih metode kerja sesuai tugas:
 
@@ -57,7 +57,7 @@ Skill menjelaskan kapan panduan dipakai, langkah kerja, dan referensi yang relev
 
 ### Training dan evaluasi
 
-Repositori sumber menyediakan kurikulum dan lab, termasuk eval pack kemampuan agen dengan 52 kasus sintetis dalam 17 suite. Materi mencakup routing skill, browser dan Android, autentikasi MCP, evaluasi berulang, dan batas bukti. Ini adalah paket latihan dan regresi terkurasi; bukan sertifikasi keamanan atau jaminan performa umum.
+Repositori sumber menyediakan kurikulum dan lab, termasuk eval pack kemampuan agen dengan 52 kasus sintetis dalam 17 suite. Materi mencakup routing skill, browser dan Android, autentikasi MCP, evaluasi berulang, smoke test keenam paket distribusi, dan alur OAuth MCP end-to-end dengan authorization server lokal sintetis. Tes paket memeriksa kelengkapan berkas; tes OAuth memeriksa integrasi SDK pada fixture lokal. Keduanya tidak memvalidasi pemuatan host nyata atau identity provider produksi. Ini adalah paket latihan dan regresi terkurasi; bukan sertifikasi keamanan atau jaminan performa umum.
 
 ### Lisensi dan atribusi
 
