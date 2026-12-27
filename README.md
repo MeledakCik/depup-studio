@@ -1,50 +1,92 @@
 # Depup Studio
 
-Situs resmi studio software independen Depup Studio di Bandung, Indonesia. Situs ini memperkenalkan produk Depup, menyediakan dokumentasi publik untuk koleksi AI Skills, serta memuat informasi layanan dan privasi.
+Situs resmi **Depup Studio**, studio perangkat lunak independen di Bandung, Indonesia. Situs ini memperkenalkan produk studio, menyediakan dokumentasi AI Skills, dan menerbitkan panduan produk, kebijakan privasi, serta informasi layanan.
 
 ## Produk
 
-- **[Depup Cloud](https://depup.cloud)** — dashboard untuk memeriksa repositori GitHub dan deploy ke Vercel, Cloudflare Pages, atau Railway, dengan konektor MCP.
-- **[Depup Office](https://depupstudio.com/office)** — aplikasi Android untuk dokumen, spreadsheet, presentasi, PDF, dan pemindaian dokumen yang bekerja offline.
-- **[Sentinel ID](https://sentinel-id.net)** — audit keamanan pasif untuk domain milik sendiri. Pemindaian hanya memakai GET/HEAD dan dibatasi maksimal 100 permintaan.
+| Produk | Kegunaan |
+| --- | --- |
+| [Depup Cloud](https://depup.cloud) | Dashboard untuk menghubungkan repositori GitHub dengan layanan deployment yang didukung dan konektor MCP. |
+| [Depup Office](https://depupstudio.com/office) | Aplikasi Android untuk dokumen, spreadsheet, presentasi, PDF, dan pemindaian dokumen. |
+| [Sentinel ID](https://sentinel-id.net) | Pemeriksaan keamanan pasif untuk domain yang Anda miliki, dengan permintaan GET/HEAD yang dibatasi. |
+| [AI Skills](https://depupstudio.com/skills) | Dokumentasi dan katalog skill untuk agen AI, dalam Bahasa Indonesia dan Inggris. |
 
 ## AI Skills
 
-Situs menyediakan [dokumentasi AI Skills berbahasa Indonesia](https://depupstudio.com/skills) dan [bahasa Inggris](https://depupstudio.com/en/skills). Halaman ini menjelaskan **Deep Research Council**, koleksi terbuka dari repositori [skill-ai-deepresearch](https://github.com/MeledakCik/skill-ai-deepresearch).
+Halaman [AI Skills Bahasa Indonesia](https://depupstudio.com/skills) dan [AI Skills in English](https://depupstudio.com/en/skills) menjelaskan koleksi **Deep Research Domain Council v17.38.0** dari [repositori sumber](https://github.com/MeledakCik/skill-ai-deepresearch).
 
-Skill adalah petunjuk khusus yang membantu agen AI mengerjakan tugas tertentu. Koleksi ini berisi 16 panduan untuk riset dan analisis, penulisan akademik, desain UI, pengembangan Android, pengujian perangkat lunak, keamanan aplikasi, infrastruktur, dan tugas lainnya.
+Koleksi ini berisi **31 skill fokus** untuk membantu agen memilih metode kerja sesuai tugas:
 
-Deep Research Council memandu agen untuk merumuskan pertanyaan, mencari sumber yang relevan, membandingkan klaim dan bukti yang berlawanan, lalu mengaitkan jawaban dengan sumber yang telah diperiksa. Untuk mencoba, buka dokumentasi AI Skills dan salin salah satu contoh prompt. Awali prompt dengan `Deep research:` atau `Riset mendalam:`.
+- Riset, pemeriksaan bukti, analisis data, tulisan akademik, dan spesifikasi produk.
+- Desain UI, komponen interaktif, penulisan, serta perencanaan video AI.
+- Pengembangan software, database, API, Android, debugging, testing, performa, dan rilis.
+- Keamanan aplikasi, audit skill, respons insiden, infrastruktur, dan evaluasi agen.
+- MCP, penggunaan tool komputer/ponsel, memori codebase, efisiensi token, dan pemulihan sesi.
 
-Panduan utamanya membagi kebutuhan berdasarkan kedalaman. **Q / Quick** cocok untuk satu fakta, **S / Standard** untuk perbandingan terbatas, **D / Deep** untuk keputusan atau pemeriksaan klaim yang diperdebatkan, dan **X / Extended** untuk tinjauan sistematis yang diminta secara eksplisit dan dapat dipenuhi dengan cakupan pencarian yang jelas.
+### Cara memakai
 
-### Memasang di proyek
+1. Buka dokumentasi AI Skills dan pilih skill berdasarkan pekerjaan yang ingin diselesaikan.
+2. Salin folder skill lengkap dari direktori `skills/` repositori, termasuk `SKILL.md` dan referensi yang dipakai.
+3. Letakkan folder itu pada direktori proyek sesuai host AI Anda.
+4. Buka sesi baru, sebut tujuan, konteks, batasan, serta format hasil. Panggil ID skill secara langsung jika host mendukung pemanggilan skill eksplisit.
+5. Periksa hasil dan bukti sebelum menggunakannya untuk keputusan atau tindakan.
 
-Buka repositori sumber dan salin seluruh folder `deep-research-council`, termasuk `SKILL.md` dan folder `references`, ke lokasi yang sesuai dengan aplikasi AI Anda.
+Contoh prompt riset:
 
-| Aplikasi AI | Lokasi skill di proyek |
+> Deep research: bandingkan dua layanan hosting untuk situs dokumentasi statis. Anggaran Rp150.000 per bulan. Buat tabel harga dan batas pemakaian dengan tautan ke dokumentasi resmi.
+
+Contoh prompt testing:
+
+> Buat matriks pengujian untuk alur login ini. Cakup kasus berhasil, validasi, akses tanpa izin, dan pemulihan setelah timeout. Jangan menguji sistem produksi.
+
+### Lokasi pemasangan proyek
+
+| Host | Folder |
 | --- | --- |
-| OpenCode | `.opencode/skills/deep-research-council/` |
-| Codex | `.agents/skills/deep-research-council/` |
-| Claude Code | `.claude/skills/deep-research-council/` |
+| OpenCode | `.opencode/skills/<skill-id>/` |
+| Codex | `.agents/skills/<skill-id>/` |
+| Claude Code | `.claude/skills/<skill-id>/` |
+| Gemini CLI | `.gemini/skills/<skill-id>/` atau `.agents/skills/<skill-id>/` |
+| GitHub Copilot | `.github/skills/<skill-id>/` |
 
-Untuk ChatGPT, gunakan berkas instruksi adaptasi dari repositori pada bagian project instructions. Panduan pemasangan dan contoh penggunaan tersedia di [dokumentasi AI Skills](https://depupstudio.com/skills).
+Untuk ChatGPT dan aplikasi lain, gunakan adaptor instruksi yang tersedia di repositori. Baca [panduan platform](https://github.com/MeledakCik/skill-ai-deepresearch/blob/main/adapters/PLATFORMS.md) karena metode dan kemampuan host dapat berbeda.
 
-Repositori menggunakan lisensi MIT. Materi di halaman Depup Studio merangkum dan menjelaskan kegunaan skill. Gunakan repositori sumber untuk memperoleh berkas, membaca panduan lengkap, dan melihat versi terbaru.
+### Fungsi dan batasan
+
+Skill menjelaskan kapan panduan dipakai, langkah kerja, dan referensi yang relevan. Skill dapat membantu agen merencanakan pekerjaan, menelusuri bukti, menguji hasil, dan melaporkan batasan. Skill **tidak** menyediakan model, mesin pencari, API, akses data, atau izin tambahan. Mutu hasil bergantung pada model dan tools yang disediakan oleh aplikasi AI. Tinjau hasil sebelum menjalankan perubahan atau mengambil keputusan penting.
+
+### Training dan evaluasi
+
+Repositori sumber menyediakan kurikulum dan lab, termasuk eval pack kemampuan agen dengan 52 kasus sintetis dalam 17 suite. Materi mencakup routing skill, browser dan Android, autentikasi MCP, evaluasi berulang, dan batas bukti. Ini adalah paket latihan dan regresi terkurasi; bukan sertifikasi keamanan atau jaminan performa umum.
+
+### Lisensi dan atribusi
+
+Koleksi AI Skills di repositori sumber memakai [MIT License](https://github.com/MeledakCik/skill-ai-deepresearch/blob/main/LICENSE).
+
+**Hak cipta © 2026 Cikawan (Kasyaf) dan Ival Ramzi.**
+
+Halaman situs ini menyediakan ringkasan dan panduan penggunaan. Untuk berkas skill, referensi lengkap, changelog, dan lisensi, gunakan repositori sumber.
 
 ## Menjalankan situs secara lokal
 
 Persyaratan: Node.js 20.9 atau lebih baru.
 
-```bash
-npm install
+~~~bash
+npm ci
 npm run dev
-```
+~~~
 
 Buka [http://localhost:3000](http://localhost:3000).
 
-Gunakan `npm run build` untuk membuat build produksi dan `npm run typecheck` untuk memeriksa tipe TypeScript.
+Perintah pemeriksaan:
 
-## Performa mobile
+~~~bash
+npm run typecheck
+npm run build
+~~~
 
-Pada layar kecil, perangkat sentuh, perangkat berdaya rendah, koneksi hemat data, atau saat preferensi reduced motion aktif, beranda menampilkan animasi statis. Efek canvas, gerakan scroll, kilau teks, blur, dan gerakan latar berulang dinonaktifkan. Pengunjung tetap dapat memilih cerita produk, menyaring daftar produk, membuka navigasi, serta membaca dokumentasi.
+Situs menggunakan Next.js, React, dan Tailwind CSS. Dokumentasi AI Skills dirender dari `components/skills/SkillsDocs.tsx`; detail skill individual dikelola di `lib/skills.ts`.
+
+## Pengalaman mobile
+
+Untuk mengurangi beban pada perangkat kecil, perangkat sentuh, perangkat berdaya rendah, koneksi hemat data, dan pengunjung yang memilih reduced motion, beranda memakai presentasi statis. Navigasi dan dokumentasi tetap dapat digunakan tanpa efek canvas atau gerakan latar berulang.

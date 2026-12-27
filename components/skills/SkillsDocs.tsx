@@ -85,23 +85,38 @@ const copy = {
   id: {
     docs: "Dokumentasi", contents: "Di halaman ini", skip: "Langsung ke dokumentasi",
     overview: "Ringkasan", how: "Cara kerja", catalog: "Pilihan skill", training: "Training dan evaluasi", install: "Pemasangan", examples: "Contoh prompt", sources: "Referensi",
-    intro: "Beri agen AI Anda pertanyaan riset. Skill ini memandunya menelusuri sumber asli, membandingkan temuan yang berbeda, dan menyusun jawaban yang bisa Anda periksa.",
+    intro: "Koleksi 31 skill ini membantu agen AI memilih metode kerja untuk riset, analisis, desain, rekayasa, keamanan, dan tugas agen. Setiap panduan menjelaskan cara kerja, bahan yang dibutuhkan, dan cara memeriksa hasilnya.",
     download: "Unduh repositori ZIP", source: "Lihat repositori",
     openCodeDocs: "Baca panduan skill OpenCode",
-    method: "Mulai dengan keputusan yang ingin Anda ambil. Sebutkan batas waktu atau anggaran, lalu minta tautan ke bukti yang menentukan jawaban.",
-    origin: "Dokumentasi ini menjelaskan koleksi Deep Research Domain Council dari repositori publik yang ditautkan di bawah. Penulis aslinya adalah kasyaf-anugrah dan repositorinya berlisensi MIT. Ikuti tautan sumber untuk melihat versi serta isi terbaru.",
+    method: "Pilih skill berdasarkan hasil yang Anda perlukan. Jelaskan tujuan, konteks, batasan, dan bentuk keluaran; untuk riset, sertakan periode, kriteria, dan bukti yang ingin diperiksa.",
+    origin: "Dokumentasi ini menjelaskan koleksi Deep Research Domain Council dari repositori publik yang ditautkan di bawah.",
+    licenseCredit: "Hak cipta © 2026 Cikawan (Kasyaf) dan Ival Ramzi. Lisensi MIT.",
+    licenseLink: "Baca LICENSE",
     whatTitle: "Apa itu skill AI?",
-    what: "Skill adalah petunjuk kerja yang dibaca agen AI saat Anda memberi tugas yang sesuai. Isinya menentukan kapan panduan dipakai, cara menyelesaikan pekerjaan, dan materi tambahan yang perlu dibaca. Katalog ini memiliki 31 skill untuk riset, desain, rekayasa perangkat lunak, keamanan, dan alat agen. Skill tidak membuat model AI atau layanan pencarian baru. Hasilnya mengikuti kemampuan model dan alat yang tersedia di aplikasi AI Anda.",
-    processTitle: "Dari pertanyaan menjadi hasil yang bisa diperiksa",
+    what: "Skill adalah panduan tugas yang dibaca agen saat permintaan Anda cocok. Panduan menentukan kapan dipakai, urutan kerja, batas cakupan, dan referensi tambahan yang dibutuhkan. Koleksi ini memiliki 31 skill fokus. Skill tidak menyediakan model AI, pencarian, API, data, atau izin baru; hasil bergantung pada model dan alat yang tersedia di aplikasi Anda.",
+    featureTitle: "Fungsi dan fitur",
+    features: [
+      ["Panduan yang fokus", "Pilih metode sesuai pekerjaan, mulai dari analisis data sampai keamanan dan operasi."],
+      ["Referensi bertahap", "Instruksi inti tetap ringkas dan mengarahkan agen ke materi khusus bila diperlukan."],
+      ["Pemeriksaan hasil", "Panduan mendorong bukti, verifikasi, keterbatasan, dan langkah berikutnya yang jelas."],
+      ["Training dan evaluasi", "Materi latihan serta 52 kasus sintetis membantu menguji perilaku agen pada cakupan tertentu."],
+    ],
+    processTitle: "Dari tugas menjadi hasil yang bisa diperiksa",
     steps: [
-      ["Tentukan tujuan", "Jelaskan pertanyaan atau keputusan yang ingin Anda jawab. Cantumkan rentang waktu, konteks, negara, anggaran, atau format hasil jika relevan."],
-      ["Cari sumber", "Agen mencari bukti yang berkaitan dengan klaim utama dan mengutamakan sumber primer. Laporan yang panjang dapat menyertakan catatan pencarian."],
-      ["Periksa silang", "Agen membandingkan sumber, mencari bukti yang menyanggah, dan memeriksa apakah beberapa artikel memakai data yang sama."],
-      ["Susun jawaban", "Agen mengaitkan kesimpulan dengan sumber yang telah dibuka, menjelaskan keterbatasan bukti, dan menandai pertanyaan yang belum terjawab."],
+      ["Pilih panduan", "Cari skill berdasarkan hasil kerja yang diperlukan, bukan berdasarkan tools yang kebetulan tersedia."],
+      ["Berikan konteks", "Sebutkan tujuan, bahan, batasan, kriteria selesai, dan format yang Anda harapkan."],
+      ["Kerjakan dengan pemeriksaan", "Agen memakai instruksi inti, referensi yang relevan, serta tools yang tersedia di host."],
+      ["Tinjau hasil", "Periksa bukti, state akhir, batasan, dan approval sebelum memakai hasil atau menjalankan tindakan."],
     ],
     tierTitle: "Pilih kedalaman riset",
     tiers: [["Q · Quick", "Satu fakta atau satu pertanyaan penjelasan."], ["S · Standard", "Perbandingan terbatas atau pasar tertentu."], ["D · Deep", "Keputusan penting, tinjauan literatur, atau klaim yang diperdebatkan."], ["X · Extended", "Tinjauan sistematis jika diminta secara eksplisit dan cakupan pencarian serta penyaringan dapat dipenuhi."]],
-    choose: "Mulai dari riset mendalam untuk pertanyaan yang memerlukan beberapa sumber. Untuk pekerjaan tertentu, sebutkan bidangnya, seperti ‘tinjauan literatur’ atau ‘audit data’, supaya agen memilih panduan yang sesuai.",
+    choose: "Gunakan Q/S/D/X hanya untuk menentukan kedalaman tugas riset. Untuk pekerjaan lain, pilih skill yang sesuai dari katalog; sebut nama atau ID-nya jika host mendukung pemanggilan langsung.",
+    limitsTitle: "Batasan yang perlu diketahui",
+    limits: [
+      "Skill tidak menjamin jawaban benar, aman, atau lengkap; evaluasi sesuai tingkat dampaknya.",
+      "Akses web, file, kode, aplikasi, komputer, ponsel, dan MCP mengikuti kemampuan serta izin host.",
+      "Eval sintetis mengukur kasus yang diuji dan bukan sertifikasi keamanan atau jaminan performa umum.",
+    ],
     catalogTitle: "{count} skill untuk tugas yang berbeda",
     catalogIntro: "Aktifkan skill sesuai pekerjaan yang sedang Anda lakukan. Setiap skill memiliki petunjuk inti dan dapat merujuk ke panduan tambahan untuk tugas yang lebih khusus.",
     catalogControls: { search: "Cari berdasarkan nama, tugas, atau ID", filter: "Filter kategori", all: "Semua kategori", count: "{count} skill ditemukan", empty: "Tidak ada skill yang cocok." },
@@ -139,14 +154,14 @@ const copy = {
       ["Kalibrasi grader dan holdout", "Adjudikasi, disagreement, kontaminasi data, denominator, dan ketidakpastian.", "blob/main/training/agent-capabilities/grader-calibration-and-holdout.md"],
     ],
     groups: [["Riset dan produk", "Riset berbasis bukti, analisis data, tulisan akademik, dan spesifikasi produk."], ["Desain dan komunikasi", "Antarmuka web, interaksi, video AI, dan penulisan."], ["Rekayasa perangkat lunak", "Android, testing, scaffolding, migrasi, database, API, LLM, dan dokumentasi teknis."], ["Keamanan dan operasi", "Keamanan aplikasi, infrastruktur, rilis, performa, dan respons insiden."], ["Alat agen dan alur kerja", "Evaluasi agen, MCP, memori codebase, Hermes, efisiensi token, dan pemulihan sesi."]],
-    installationLead: "Pilih folder platform di repositori lalu salin folder skill yang diperlukan dari skills/. Setiap skill memiliki SKILL.md dan references sendiri. Untuk memakai seluruh katalog, salin semua folder skill.",
+    installationLead: "Pasang satu skill dengan menyalin seluruh foldernya dari skills/, termasuk SKILL.md dan referensi yang dipakai. Salin seluruh folder hanya jika Anda memang ingin memakai katalog lengkap.",
     openCodeStep: "Di OpenCode, buka proyek yang memiliki folder .opencode. Salin skill ke .opencode/skills/<nama-skill>/; setiap folder harus berisi SKILL.md dan references yang dipakainya.",
     codexStep: "Di Codex, buka folder proyek yang memiliki direktori .agents/skills. Salin setiap folder skill yang diperlukan ke .agents/skills/<nama-skill>/.",
     claudeStep: "Di Claude Code, buka proyek yang memiliki direktori .claude/skills. Salin setiap folder skill yang diperlukan ke .claude/skills/<nama-skill>/.",
     chatStep: "Di ChatGPT, buat Project dan tempel instruksi adaptasi ChatGPT dari repositori ke bagian project instructions. Adaptasi instruksi menjalankan metode riset melalui percakapan. Penggunaan folder skill lokal memerlukan host yang membaca folder tersebut.",
-    activateTitle: "Mulai riset",
-    activate: "Setelah memasang skill, buka sesi baru pada proyek di aplikasi AI yang Anda pilih. Tulis “Deep research:” atau “Riset mendalam:” lalu pertanyaan Anda. Untuk bahasa Indonesia, terangkan jika Anda menginginkan hasil akhir berbahasa Indonesia.",
-    platformNote: "OpenCode memakai .opencode/skills, Codex memakai .agents/skills, dan Claude Code memakai .claude/skills. Salin folder skill sesuai kebutuhan atau seluruh katalog. ChatGPT memakai berkas instruksi adaptasi.",
+    activateTitle: "Mulai tugas",
+    activate: "Setelah memasang skill, buka sesi baru pada proyek di aplikasi AI yang Anda pilih. Jelaskan tujuan dan hasil yang dibutuhkan. Untuk riset, awali dengan “Deep research:” atau “Riset mendalam:”; untuk pekerjaan lain, sebutkan skill atau ID-nya jika host mendukung pemanggilan langsung.",
+    platformNote: "Kemampuan dan cara memuat skill berbeda antar host. Gunakan panduan platform di repositori untuk Gemini CLI, GitHub Copilot, Cursor, Windsurf, Cline, Roo, dan adaptor chat.",
     first: "Memilih platform", prompt: "Deep research: bandingkan dua layanan hosting untuk situs dokumentasi statis tim kami. Batas anggaran Rp150.000 per bulan. Buat tabel harga dan batas pemakaian dengan tautan ke dokumentasi resmi.",
     folder: "Folder di proyek", chat: "Menggunakan ChatGPT", adapter: "Buka instruksi ChatGPT",
     fact: "Memeriksa klaim", factPrompt: "Riset mendalam: apakah AVIF selalu lebih kecil daripada WebP untuk foto produk? Cari pengujian yang membandingkan kualitas visual setara. Jelaskan kapan hasilnya berubah dan sertakan sumber.",
@@ -158,22 +173,37 @@ const copy = {
   en: {
     docs: "Documentation", contents: "On this page", skip: "Skip to documentation",
     overview: "Overview", how: "How it works", catalog: "Skill catalog", training: "Training and evaluation", install: "Installation", examples: "Example prompts", sources: "References",
-    intro: "Give your AI agent a research question. This skill guides it through tracing original sources, comparing conflicting findings, and writing an answer you can check.",
+    intro: "This collection of 31 skills helps AI agents choose a workflow for research, analysis, design, engineering, security, and agent tasks. Each guide explains the method, required inputs, and ways to check the result.",
     download: "Download repository ZIP", source: "View repository",
-    method: "Start with the decision you need to make. Specify a time frame or budget and ask for links to the evidence behind the answer.",
-    origin: "This guide documents the Deep Research Domain Council collection from the public repository linked below. The original author is kasyaf-anugrah and the repository uses the MIT license. Follow the source links for its current version and contents.",
+    method: "Choose a skill by the outcome you need. State the goal, context, constraints, and expected format; for research, include the period, criteria, and evidence you want checked.",
+    origin: "This guide documents the Deep Research Domain Council collection from the public repository linked below.",
+    licenseCredit: "Copyright © 2026 Cikawan (Kasyaf) and Ival Ramzi. MIT License.",
+    licenseLink: "Read LICENSE",
     whatTitle: "What is an AI skill?",
-    what: "A skill is a set of instructions an AI agent reads when you give it a relevant task. It describes when to use the guidance, how to complete the work, and which additional materials to read. The catalog has 31 skills for research, design, software engineering, security, and agent tools. It does not provide a new AI model or search service. Results depend on the model and tools available in your AI application.",
-    processTitle: "From research question to a checkable answer",
+    what: "A skill is task guidance an agent reads when a request matches. It describes when to apply the method, the workflow, scope limits, and any references to load. This collection has 31 focused skills. It does not provide an AI model, search service, API, data, or new permissions; results depend on the model and tools available in your application.",
+    featureTitle: "Functions and features",
+    features: [
+      ["Focused guidance", "Choose a workflow for the task, from data analysis to security and operations."],
+      ["Layered references", "Core instructions stay concise and point to specialist material when needed."],
+      ["Reviewable outcomes", "Guidance emphasizes evidence, verification, limitations, and clear next steps."],
+      ["Training and evaluation", "Training material and 52 synthetic cases test agent behavior within defined scopes."],
+    ],
+    processTitle: "From task to a reviewable result",
     steps: [
-      ["Set the goal", "Describe the question or decision you need to answer. Add a time frame, context, country, budget, or output format when relevant."],
-      ["Find sources", "The agent looks for evidence that bears on the main claims and prioritizes primary sources. Longer reports may include a search log."],
-      ["Cross-check", "The agent compares sources, looks for counterevidence, and checks whether several articles rely on the same underlying data."],
-      ["Write the answer", "The agent connects its conclusions to opened sources, explains evidence limits, and identifies questions that remain unresolved."],
+      ["Choose guidance", "Select a skill by the required outcome, not by whichever tools happen to be available."],
+      ["Provide context", "State the goal, inputs, constraints, completion criteria, and expected format."],
+      ["Work with checks", "The agent uses the core instructions, relevant references, and tools available in its host."],
+      ["Review the result", "Check the evidence, final state, limitations, and approval requirements before acting."],
     ],
     tierTitle: "Choose a research depth",
     tiers: [["Q · Quick", "One fact or explanatory question."], ["S · Standard", "A bounded comparison or named market."], ["D · Deep", "A consequential decision, literature review, or disputed claim."], ["X · Extended", "A systematic review only when explicitly requested and the search and screening scope can be fulfilled."]],
-    choose: "Use deep research for a question that needs multiple sources. For a specific task, name the field, such as ‘literature review’ or ‘data audit’, so the agent can choose relevant guidance.",
+    choose: "Use Q/S/D/X only to set the depth of a research task. For other work, select the matching skill from the catalog; name its ID if your host supports direct skill invocation.",
+    limitsTitle: "Know the limits",
+    limits: [
+      "A skill does not guarantee a correct, safe, or complete answer; review according to the impact of the task.",
+      "Access to the web, files, code, apps, computers, phones, and MCP follows the host's capabilities and permissions.",
+      "Synthetic evaluations cover the tested cases; they are not a security certification or a general performance guarantee.",
+    ],
     catalogTitle: "{count} skills for different kinds of work",
     catalogIntro: "Choose skills to match the task at hand. Each skill has core instructions and may link to additional guidance for specialized work.",
     catalogControls: { search: "Search by name, task, or ID", filter: "Filter category", all: "All categories", count: "{count} skills found", empty: "No matching skills." },
@@ -211,14 +241,14 @@ const copy = {
       ["Grader calibration and holdouts", "Adjudication, disagreement, data contamination, denominators, and uncertainty.", "blob/main/training/agent-capabilities/grader-calibration-and-holdout.md"],
     ],
     groups: [["Research and product", "Evidence-based research, data analysis, academic writing, and product specifications."], ["Design and communication", "Web interfaces, interactions, AI video, and writing."], ["Software engineering", "Android, testing, scaffolding, migration, databases, APIs, LLMs, and technical docs."], ["Security and operations", "Application security, infrastructure, releases, performance, and incident response."], ["Agent tools and workflow", "Agent evaluation, MCP, codebase memory, Hermes, token efficiency, and session recovery."]],
-    installationLead: "Choose a platform folder in the repository and copy the skill folders you need from skills/. Each skill has its own SKILL.md and references. Copy every skill folder to use the full catalog.",
+    installationLead: "Install one skill by copying its complete folder from skills/, including SKILL.md and its referenced materials. Copy all folders only if you want the full catalog.",
     openCodeStep: "In OpenCode, open a project with an .opencode folder. Copy each skill into .opencode/skills/<skill-name>/; the folder should include SKILL.md and its referenced materials.",
     codexStep: "In Codex, open the project folder containing .agents/skills. Copy each required skill folder into .agents/skills/<skill-name>/.",
     claudeStep: "In Claude Code, open the project folder containing .claude/skills. Copy each required skill folder into .claude/skills/<skill-name>/.",
     chatStep: "In ChatGPT, create a Project and paste the ChatGPT adapter instructions from the repository into project instructions. The adapter applies the research method in conversations. Local skill folders require a host that reads those folders.",
-    activateTitle: "Start a research task",
-    activate: "After installation, start a new session in your chosen AI application from the project. Write ‘Deep research:’ followed by your question. If you need the final report in Indonesian, specify that in your prompt.",
-    platformNote: "OpenCode uses .opencode/skills, Codex uses .agents/skills, and Claude Code uses .claude/skills. Copy selected skill folders or the full catalog. ChatGPT uses its instruction adapter.",
+    activateTitle: "Start a task",
+    activate: "After installation, start a new session in your chosen AI application from the project and state the outcome you need. For research, begin with ‘Deep research:’; for other work, name the skill or ID if your host supports direct invocation.",
+    platformNote: "Skill loading differs across hosts. Use the repository platform guide for Gemini CLI, GitHub Copilot, Cursor, Windsurf, Cline, Roo, and chat adapters.",
     first: "Choosing a platform", prompt: "Deep research: compare two hosting services for our team’s static documentation site. Our budget is $10 per month. Tabulate prices and usage limits, with links to the official documentation.",
     openCodeDocs: "Read the OpenCode skill guide",
     folder: "Project folder", chat: "Using ChatGPT", adapter: "Open ChatGPT instructions",
@@ -378,10 +408,17 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
           </div>
           <p>{t.method}</p>
           <SkillExample lang={lang} title={t.first} prompt={t.prompt} />
-          <p className="skill-origin">{t.origin}</p>
+          <p className="skill-origin">
+            {t.origin} <strong>{t.licenseCredit}</strong>{" "}
+            <a href={`${repo}/blob/main/LICENSE`} {...externalLinkProps}>{t.licenseLink} <ArrowUpRight size={13} aria-hidden /></a>
+          </p>
           <section id="how-it-works">
             <h2>{t.whatTitle}</h2>
             <p>{t.what}</p>
+            <h3 className="skill-subheading">{t.featureTitle}</h3>
+            <ul className="skill-feature-list">
+              {t.features.map(([title, description]) => <li key={title}><strong>{title}</strong> — {description}</li>)}
+            </ul>
             <h3 className="skill-subheading">{t.processTitle}</h3>
             <ol className="skill-process">
               {t.steps.map(([title, description], index) => <li key={title}><span className="skill-step-number">{String(index + 1).padStart(2, "0")}</span><span><strong>{title}</strong><small>{description}</small></span></li>)}
@@ -389,6 +426,10 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             <h3 className="skill-subheading">{t.tierTitle}</h3>
             <div className="skill-tiers">{t.tiers.map(([name, description]) => <article key={name}><strong>{name}</strong><span>{description}</span></article>)}</div>
             <p>{t.choose}</p>
+            <h3 className="skill-subheading">{t.limitsTitle}</h3>
+            <ul className="skill-feature-list">
+              {t.limits.map((limit) => <li key={limit}>{limit}</li>)}
+            </ul>
           </section>
           <section id="catalog">
             <h2>{catalogTitle}</h2>

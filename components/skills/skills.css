@@ -41,7 +41,12 @@
 .skill-primary:hover { background: #064899; }
 .skill-content section { margin-top: 2.75rem; border-top: 1px solid var(--line); padding-top: 2.25rem; }
 .skill-content .skill-origin { padding: .9rem 1rem; margin-top: 1.35rem; border-left: 3px solid #7bb1f4; border-radius: 0 .5rem .5rem 0; background: #f3f7fd; font-size: .87rem; }
+.skill-origin a { display: inline-flex; align-items: center; gap: .2rem; color: var(--blue); font-weight: 600; }
+.skill-origin a:hover { text-decoration: underline; }
 .skill-subheading { margin: 1.75rem 0 .85rem; font: 650 1.12rem/1.35 var(--font-display); letter-spacing: -.025em; }
+.skill-feature-list { display: grid; gap: .55rem; list-style: none; padding: 0; margin: .5rem 0 1.5rem; }
+.skill-feature-list li { padding: .7rem .15rem; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.6; }
+.skill-feature-list strong { color: var(--ink); }
 .skill-process { display: grid; list-style: none; padding: 0; margin: .5rem 0 1.5rem; }
 .skill-process li { display: grid; grid-template-columns: 2.8rem 1fr; gap: .75rem; padding: .9rem .15rem; border-bottom: 1px solid var(--line); }
 .skill-step-number { color: var(--blue); font: .8rem var(--font-obs-mono); padding-top: .14rem; }
