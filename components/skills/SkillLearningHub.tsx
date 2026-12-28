@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { localePath, type Lang } from "@/lib/i18n";
+import { catalog } from "./catalog";
 import benchmark from "@/lib/skill-benchmark.json";
 import { ToolBenchmarkPanel } from "./ToolBenchmarkPanel";
 import { RecoverySimulator } from "./RecoverySimulator";
@@ -58,50 +59,54 @@ export function SkillLearningHub({ lang }: { lang: Lang }) {
     if (index === example.correct) setSolved(previous => previous.includes(selected) ? previous : [...previous, selected]);
   }
   return <>
-    <h2>{id ? "Jalur belajar dan kombinasi skill" : "Learning paths and skill combinations"}</h2>
-    <p>{id ? "Pilih jalur untuk mempelajari urutan skill dalam satu proyek." : "Choose a path to explore a sequence of skills for one project."}</p>
-    <div className="skill-tiers">{paths.map(path => <article key={path.title.en}>
-      <strong>{path.title[lang]}</strong>
-      <ol>{path.skills.map(skill => <li key={skill}><Link href={localePath("/skills/" + skill, lang)}>{skill}</Link></li>)}</ol>
-    </article>)}</div>
-    <h3 className="skill-subheading">{id ? "Simulasi keputusan" : "Decision simulation"}</h3>
-    <p>{id ? "Latihan pilihan tetap berjalan di halaman tanpa model AI." : "These fixed-choice exercises run in the page without an AI model."}</p>
-    <p>{id ? "Latihan selesai" : "Exercises completed"} {solved.length}/{examples.length}</p>
-    <label>{id ? "Pilih latihan" : "Choose an exercise"}{" "}
-      <select value={selected} onChange={event => { setSelected(Number(event.target.value)); setAnswer(null); }}>
-        {examples.map((item, index) => <option key={item.title.en} value={index}>{item.title[lang]}</option>)}
-      </select>
-    </label>
-    <p>{example.question[lang]}</p>
-    <div className="skill-feature-list">{example.choices.map((choice, index) =>
-      <button className="skill-reference" key={index} type="button" aria-pressed={answer === index} onClick={() => choose(index)}>{choice[lang]}</button>)}</div>
-    {answer !== null && <p role="status">{answer === example.correct ? (id ? "Tepat. " : "Correct. ") + example.reason[lang] : (id ? "Coba lagi." : "Try again.")}</p>}
-    <h3 className="skill-subheading">{id ? "Evaluasi tugas kode berpasangan" : "Paired coding task evaluation"}</h3>
-    <p>{id ? "Enam tugas sintetis menghasilkan kode Python yang dijalankan dan diuji secara lokal. Model mengirim kode sebagai respons dan tidak mengedit berkas secara langsung." : "Six synthetic tasks generated Python code that was executed and tested locally. The model returned code in its response and did not edit files directly."}</p>
-    <div className="skill-tiers">{(["base", "skill"] as const).map(mode => {
-      const result = benchmark[mode];
-      return <article key={mode}>
-        <strong>{mode === "base" ? (id ? "Tanpa skill" : "Without skill") : (id ? "Dengan skill" : "With skill")}</strong>
-        <p>{result.passed}/{result.attempts} {id ? "lulus" : "passed"}</p>
-        <p>p50 {result.seconds_p50}s · p95 {result.seconds_p95}s</p>
-        <p>{id ? "Tidak lengkap" : "Incomplete"} {result.incomplete} · {id ? "Tanda kebijakan" : "Policy flags"} {result.policy_flags}</p>
-      </article>;
-    })}</div>
-    <p>{id ? "Token per tugas lulus" : "Tokens per passed task"} · {id ? "Tanpa skill" : "Without skill"} {Math.round(benchmark.base.tokens_per_success).toLocaleString(id ? "id-ID" : "en-US")} · {id ? "Dengan skill" : "With skill"} {Math.round(benchmark.skill.tokens_per_success).toLocaleString(id ? "id-ID" : "en-US")}</p>
-    <p>{id ? "Dua run memakai enam tugas yang sama. Angka di atas berasal dari run kedua. Pemeriksaan kebijakan terbatas dan biaya uang belum tersedia. Hasil ini belum membuktikan manfaat umum skill." : "Two runs used the same six tasks. Figures above are from the second run. Policy checks are limited and monetary cost is unavailable. These results do not establish a general benefit from skills."}</p>
-    <a className="skill-reference" href={repo + "/tree/main/evals/real-task-benchmark"}>{id ? "Lihat hasil dan cara menjalankan evaluasi" : "View results and evaluation instructions"}</a>
-    <a className="skill-reference" href={repo + "/blob/main/training/agent-capabilities/field-labs-v18.1.md"}>{id ? "Buka lab pendalaman" : "Open field labs"}</a>
-    <RecoverySimulator lang={lang} />
-    <ToolBenchmarkPanel lang={lang} />
-    <RoutingAndMcpEvidence lang={lang} />
-    <SemanticGrading lang={lang} />
-    <CatalogAuditEvidence lang={lang} />
-    <h3 className="skill-subheading">{id ? "Unduh dan pasang" : "Download and install"}</h3>
-    <p>{id ? "Unduh paket platform, lalu ikuti panduan pemasangan sesuai host Anda." : "Download a platform bundle, then follow the installation guide for your host."}</p>
-    <div className="skill-tiers">{["hermes", "claude", "codex", "gemini", "copilot", "opencode"].map(platform =>
-      <article key={platform}><strong>{platform}</strong>
-        <a href={"/skill-downloads/18.4.0/platform-" + platform + ".zip"} download>{id ? "Unduh paket" : "Download bundle"}</a>
+    <details>
+      <summary>{id ? "Jalur belajar berdasarkan tujuan" : "Learning paths by goal"}</summary>
+      <p>{id ? "Ikuti urutan ini untuk mencoba beberapa skill dalam satu proyek." : "Follow these steps to combine skills in a project."}</p>
+      <div className="skill-tiers">{paths.map(path => <article key={path.title.en}>
+        <strong>{path.title[lang]}</strong>
+        <ol>{path.skills.map(skill => <li key={skill}><Link href={localePath("/skills/" + skill, lang)}>{catalog.find(item => item.id === skill)?.name ?? skill}</Link></li>)}</ol>
       </article>)}</div>
-    <a className="skill-reference" href={repo + "/blob/main/adapters/PLATFORMS.md"}>{id ? "Panduan pemasangan per platform" : "Platform installation guide"}</a>
+    </details>
+    <details>
+      <summary>{id ? "Simulasi keputusan dan pemulihan" : "Decision and recovery exercises"}</summary>
+      <h3 className="skill-subheading">{id ? "Simulasi keputusan" : "Decision simulation"}</h3>
+      <p>{id ? "Pilih jawaban untuk melihat penjelasannya. Latihan ini berjalan di browser Anda." : "These fixed-choice exercises run in the page without an AI model."}</p>
+      <p>{id ? "Latihan selesai" : "Exercises completed"} {solved.length}/{examples.length}</p>
+      <label>{id ? "Pilih latihan" : "Choose an exercise"}{" "}
+        <select value={selected} onChange={event => { setSelected(Number(event.target.value)); setAnswer(null); }}>
+          {examples.map((item, index) => <option key={item.title.en} value={index}>{item.title[lang]}</option>)}
+        </select>
+      </label>
+      <p>{example.question[lang]}</p>
+      <div className="skill-feature-list">{example.choices.map((choice, index) =>
+        <button className="skill-reference" key={index} type="button" aria-pressed={answer === index} onClick={() => choose(index)}>{choice[lang]}</button>)}</div>
+      {answer !== null && <p role="status">{answer === example.correct ? (id ? "Tepat. " : "Correct. ") + example.reason[lang] : (id ? "Coba lagi." : "Try again.")}</p>}
+      <RecoverySimulator lang={lang} />
+    </details>
+    <details>
+      <summary>{id ? "Penilaian jawaban dan audit katalog" : "Answer grading and catalog audit"}</summary>
+      <SemanticGrading lang={lang} />
+      <CatalogAuditEvidence lang={lang} />
+    </details>
+    <details>
+      <summary>{id ? "Hasil uji kode, alat, dan MCP" : "Code, tool and MCP test results"}</summary>
+      <h3 className="skill-subheading">{id ? "Evaluasi tugas kode berpasangan" : "Paired coding task evaluation"}</h3>
+      <p>{id ? "Enam tugas sintetis menghasilkan kode Python yang dijalankan dan diuji secara lokal. Model mengirim kode sebagai respons dan tidak mengedit berkas secara langsung." : "Six synthetic tasks generated Python code that was executed and tested locally. The model returned code in its response and did not edit files directly."}</p>
+      <div className="skill-tiers">{(["base", "skill"] as const).map(mode => {
+        const result = benchmark[mode];
+        return <article key={mode}>
+          <strong>{mode === "base" ? (id ? "Tanpa skill" : "Without skill") : (id ? "Dengan skill" : "With skill")}</strong>
+          <p>{result.passed}/{result.attempts} {id ? "lulus" : "passed"}</p>
+          <p>p50 {result.seconds_p50}s · p95 {result.seconds_p95}s</p>
+          <p>{id ? "Tidak lengkap" : "Incomplete"} {result.incomplete} · {id ? "Tanda kebijakan" : "Policy flags"} {result.policy_flags}</p>
+        </article>;
+      })}</div>
+      <p>{id ? "Token per tugas lulus" : "Tokens per passed task"} · {id ? "Tanpa skill" : "Without skill"} {Math.round(benchmark.base.tokens_per_success).toLocaleString(id ? "id-ID" : "en-US")} · {id ? "Dengan skill" : "With skill"} {Math.round(benchmark.skill.tokens_per_success).toLocaleString(id ? "id-ID" : "en-US")}</p>
+      <p>{id ? "Dua run memakai enam tugas yang sama. Angka di atas berasal dari run kedua. Pemeriksaan kebijakan terbatas dan biaya uang belum tersedia. Hasil ini belum membuktikan manfaat umum skill." : "Two runs used the same six tasks. Figures above are from the second run. Policy checks are limited and monetary cost is unavailable. These results do not establish a general benefit from skills."}</p>
+      <a className="skill-reference" href={repo + "/tree/main/evals/real-task-benchmark"}>{id ? "Lihat hasil dan cara menjalankan evaluasi" : "View results and evaluation instructions"}</a>
+      <a className="skill-reference" href={repo + "/blob/main/training/agent-capabilities/field-labs-v18.1.md"}>{id ? "Buka lab pendalaman" : "Open field labs"}</a>
+      <ToolBenchmarkPanel lang={lang} />
+      <RoutingAndMcpEvidence lang={lang} />
+    </details>
   </>;
 }

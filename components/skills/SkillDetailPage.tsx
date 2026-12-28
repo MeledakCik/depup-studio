@@ -5,21 +5,24 @@ import {
   ArrowUpRight,
   BookOpen,
   CalendarDays,
+  Download,
   Check,
   FileText,
   Folder,
-  Lightbulb,
   ListChecks,
   MessageSquare,
   Wrench,
 } from "lucide-react";
-import { ProductFooter, ProductHeader } from "@/components/ProductChrome";
+import { ProductFooter } from "@/components/ProductChrome";
 import { StudioBreadcrumbs } from "@/components/studio/StudioBreadcrumbs";
-import { SKILL_DETAILS, type SkillDetail } from "@/lib/skills";
+import { type SkillDetail } from "@/lib/skills";
 import { LANG_META, localePath, type Lang } from "@/lib/i18n";
 import { STUDIO } from "@/lib/products";
 import { absUrl, jsonLdString } from "@/lib/seo";
 import { SkillExample } from "./SkillExamples";
+import { SkillHeader } from "./SkillHeader";
+import { SkillIcon } from "./SkillIcon";
+import { catalog, groups } from "./catalog";
 import "./skills.css";
 
 const REPO = "https://github.com/MeledakCik/skill-ai-deepresearch";
@@ -29,39 +32,37 @@ const COPY = {
   id: {
     home: "Beranda",
     docs: "AI Skills",
-    reviewed: "Katalog ditinjau",
+    reviewed: "Ditinjau",
     quick: "Ringkasnya",
     useCases: "Cocok untuk",
     covers: "Yang dicakup",
     steps: "Cara memakai",
     prompt: "Contoh prompt",
     installTitle: "Pemasangan singkat",
-    installBody:
-      "Salin folder skill dari skills/ ke folder platform yang Anda pakai: .opencode/skills/<id>/ untuk OpenCode, .agents/skills/<id>/ untuk Codex, atau .claude/skills/<id>/ untuk Claude Code. Setiap folder berisi SKILL.md beserta referensinya. ChatGPT memakai adaptor instruksi dari repositori.",
-    docsCta: "Baca dokumentasi lengkap AI Skills",
+    installBody: "Ekstrak ZIP dan salin folder skill beserta semua berkasnya ke lokasi yang sesuai di proyek Anda. Buka sesi baru dan coba contoh prompt di atas.",
+    docsCta: "Panduan semua platform",
     fileCta: "Lihat SKILL.md di GitHub",
     folderCta: "Lihat folder skill di GitHub",
     repoCta: "Repositori sumber",
     detailCta: "Lihat detail skill",
     faq: "Pertanyaan umum",
     related: "Skill terkait lainnya",
-    allDocs: "Kembali ke dokumentasi AI Skills",
+    allDocs: "Kembali ke katalog",
     toc: "Di halaman ini",
     note: "Skill memandu agen memakai model dan alat yang tersedia di aplikasi AI Anda. Hasil akhir tetap perlu diperiksa.",
   },
   en: {
     home: "Home",
     docs: "AI Skills",
-    reviewed: "Catalog reviewed",
+    reviewed: "Reviewed",
     quick: "In short",
     useCases: "Good for",
     covers: "What it covers",
     steps: "How to use it",
     prompt: "Example prompt",
     installTitle: "Quick installation",
-    installBody:
-      "Copy the skill folder from skills/ into the platform folder you use: .opencode/skills/<id>/ for OpenCode, .agents/skills/<id>/ for Codex, or .claude/skills/<id>/ for Claude Code. Each folder contains SKILL.md and its references. ChatGPT uses the instruction adapter from the repository.",
-    docsCta: "Read the full AI Skills documentation",
+    installBody: "Extract the ZIP and copy the skill folder with all its files to the matching location in your project. Open a new session and try the sample prompt above.",
+    docsCta: "All platform guides",
     fileCta: "View SKILL.md on GitHub",
     folderCta: "View the skill folder on GitHub",
     repoCta: "Source repository",
@@ -150,103 +151,72 @@ export function skillDetailJsonLd(skill: SkillDetail, lang: Lang) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-const dateFormatter = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-function formatDate(iso: string) {
-  return dateFormatter.format(new Date(`${iso}T00:00:00Z`));
+function formatDate(iso: string, lang: Lang) {
+  return new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  }).format(new Date(`${iso}T00:00:00Z`));
 }
 
 export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lang }) {
   const t = COPY[lang];
   const docsHref = localePath("/skills", lang);
   const pagePath = `/skills/${skill.id}`;
-  const index = SKILL_DETAILS.findIndex((item) => item.id === skill.id);
-  const related = Array.from({ length: Math.min(3, SKILL_DETAILS.length - 1) }, (_, offset) => {
-    return SKILL_DETAILS[(index + offset + 1) % SKILL_DETAILS.length];
-  });
+  const current = catalog.find(item => item.id === skill.id);
+  const related = catalog.filter(item => item.group === current?.group && item.id !== skill.id).slice(0, 3);
 
   const sections = [
+    { id: "prompt", label: t.prompt },
     { id: "use-cases", label: t.useCases },
     { id: "covers", label: t.covers },
     { id: "steps", label: t.steps },
     { id: "install", label: t.installTitle },
-    { id: "faq", label: t.faq },
+    ...(skill.faq[lang].length ? [{ id: "faq", label: t.faq }] : []),
   ];
 
   return (
-    <main lang={lang} className="min-h-screen bg-surface text-text-primary">
+    <main lang={lang} className="skill-detail min-h-screen bg-surface text-text-primary">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(skillDetailJsonLd(skill, lang)) }} />
-      <ProductHeader
-        backHref={docsHref}
-        backLabel={t.docs}
-        lang={lang}
-        path={pagePath}
-        cta={{ label: "GitHub", href: skillFolderUrl(skill.id) }}
-      />
+      <SkillHeader lang={lang} path={pagePath} />
 
-      <article className="mx-auto max-w-6xl px-5 py-10 md:px-10 md:py-16">
+      <article className="mx-auto max-w-6xl px-5 py-7 md:px-10 md:py-10">
         <StudioBreadcrumbs
-          className="mb-8"
+          className="mb-6"
           items={[
             { label: t.home, href: "/" },
-            { label: t.docs, href: docsHref },
+            { label: t.docs, href: docsHref + "#catalog" },
             { label: skill.name },
           ]}
         />
 
-        <header className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{skill.group[lang]}</p>
-          <h1 className="font-editorial-display mt-3 text-4xl leading-tight tracking-tight sm:text-5xl">{skill.name}</h1>
-          <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg">{skill.intro[lang]}</p>
-          <a className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
-             href={`/skill-downloads/18.4.0/${skill.id}.zip`} download>
-            {lang === "id" ? "Unduh skill dan referensi" : "Download skill and references"}
-          </a>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-text-tertiary">
+        <header className="skill-detail-head">
+          <div className="skill-kicker">
+            <SkillIcon id={skill.id} />
+            {current ? groups[current.group][lang] : skill.group[lang]}
+          </div>
+          <h1>{skill.name}</h1>
+          <p>{skill.intro[lang]}</p>
+          <div className="skill-actions">
+            <a className="skill-btn primary" href={`/skill-downloads/18.4.0/${skill.id}.zip`} download>
+              <Download size={17} aria-hidden="true" /> {lang === "id" ? "Unduh skill" : "Download skill"}
+            </a>
+            <a className="skill-btn" href="#install">
+              <BookOpen size={17} aria-hidden="true" /> {lang === "id" ? "Cara pasang" : "How to install"}
+            </a>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-text-secondary">
             <span className="inline-flex items-center gap-1.5 font-obs-mono">
-              <Folder className="h-3.5 w-3.5" aria-hidden="true" />
-              {skill.id}
+              <Folder className="h-3.5 w-3.5" aria-hidden="true" /> {skill.id}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-              {t.reviewed}: <time dateTime={REVIEWED}>{formatDate(REVIEWED)}</time>
+              {t.reviewed} <time dateTime={REVIEWED}>{formatDate(REVIEWED, lang)}</time>
             </span>
           </div>
         </header>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href={skillFileUrl(skill.id)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-text-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary-container"
-          >
-            <FileText className="h-4 w-4" aria-hidden="true" /> {t.fileCta} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <Link
-            href={docsHref}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-subtle bg-surface-canvas px-5 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-subtle"
-          >
-            <BookOpen className="h-4 w-4" aria-hidden="true" /> {t.docsCta}
-          </Link>
-        </div>
-
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0">
-            <section className="rounded-3xl border border-[#c7d7ff] bg-[#f1f5ff] p-6 text-[#1f2a44] sm:p-7">
-              <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                <Lightbulb className="h-4 w-4" aria-hidden="true" /> {t.quick}
-              </h2>
-              <p className="mt-3 text-base leading-7">{skill.summary[lang]}</p>
-              <p className="mt-3 text-sm leading-6 text-[#3c4b66]">{t.note}</p>
-            </section>
-
-            <section className="mt-8">
+            <section id="prompt">
               <h2 className="flex items-center gap-2 font-editorial-xl text-2xl tracking-tight sm:text-3xl">
                 <MessageSquare className="h-5 w-5 text-primary" aria-hidden="true" /> {t.prompt}
               </h2>
@@ -303,9 +273,20 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
                 <Wrench className="h-5 w-5 text-primary" aria-hidden="true" /> {t.installTitle}
               </h2>
               <p className="mt-3 text-sm leading-7 text-text-secondary sm:text-base">{t.installBody}</p>
+              <dl className="skill-paths mt-3">
+                {[["Codex", ".agents"], ["Claude Code", ".claude"], ["OpenCode", ".opencode"]].map(([name, root]) =>
+                  <div key={name}><dt>{name}</dt><dd><code>{root}/skills/{skill.id}/</code></dd></div>
+                )}
+              </dl>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                <a href={skillFileUrl(skill.id)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-primary hover:underline">
+                  <FileText className="h-4 w-4" aria-hidden="true" /> {t.fileCta} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a href={docsHref + "#installation"} className="inline-flex items-center gap-1.5 text-primary hover:underline">
+                  {t.docsCta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
                 <a
-                  href={`${REPO}/tree/main/skills/${skill.id}`}
+                  href={skillFolderUrl(skill.id)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-primary hover:underline"
@@ -339,16 +320,16 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
 
             <section className="mt-12">
               <h2 className="font-editorial-xl text-2xl tracking-tight sm:text-3xl">{t.related}</h2>
-              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {related.map((item) => (
                   <Link
                     key={item.id}
                     href={localePath(`/skills/${item.id}`, lang)}
                     className="group rounded-2xl border border-border-subtle bg-surface-canvas p-5 transition-colors hover:border-primary/40"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-text-tertiary">{item.group[lang]}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-text-tertiary">{groups[item.group][lang]}</p>
                     <h3 className="mt-2 font-editorial-sm text-lg group-hover:text-primary">{item.name}</h3>
-                    <p className="mt-2 text-sm leading-6 text-text-secondary">{item.summary[lang]}</p>
+                    <p className="mt-2 text-sm leading-6 text-text-secondary">{item.descriptions[lang]}</p>
                     <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
                       {t.detailCta} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
@@ -359,7 +340,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-2xl border border-border-subtle bg-surface-canvas p-5">
+            <div className="hidden rounded-2xl border border-border-subtle bg-surface-canvas p-5 lg:block">
               <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-text-tertiary">
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> {t.toc}
               </h2>
@@ -376,11 +357,11 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
             </div>
 
             <div className="mt-4 rounded-2xl border border-border-subtle bg-surface-canvas p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-text-tertiary">{t.docs}</p>
-              <p className="mt-2 font-editorial-sm text-lg">{skill.name}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-text-tertiary">{t.quick}</p>
+              <p className="mt-2 text-sm leading-6">{skill.summary[lang]}</p>
               <p className="mt-2 text-sm leading-6 text-text-secondary">{t.note}</p>
               <Link
-                href={docsHref}
+                href={docsHref + "#catalog"}
                 className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
               >
                 {t.allDocs} <ArrowRight className="h-4 w-4" aria-hidden="true" />

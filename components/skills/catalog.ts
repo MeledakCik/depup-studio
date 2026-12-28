@@ -1,0 +1,51 @@
+export const groups = {
+  research: { id: "Riset & data", en: "Research & data" },
+  design: { id: "Desain & konten", en: "Design & content" },
+  build: { id: "Pengembangan", en: "Development" },
+  security: { id: "Keamanan & operasi", en: "Security & operations" },
+  agents: { id: "AI & otomasi", en: "AI & automation" },
+};
+
+export type Group = keyof typeof groups;
+
+export const catalog = [
+  { id: "deep-research-council", name: "Deep Research Council", group: "research", descriptions: { id: "Bandingkan sumber dan susun laporan dengan bukti yang bisa ditelusuri.", en: "Compare sources and write reports with traceable evidence." } },
+  { id: "web-ui-design", name: "Web UI Design", group: "design", descriptions: { id: "Rancang halaman web yang nyaman digunakan di ponsel maupun desktop.", en: "Design web pages that work well on phones and desktops." } },
+  { id: "software-testing", name: "Software Testing", group: "build", descriptions: { id: "Susun skenario uji dan temukan penyebab fitur gagal sebelum dirilis.", en: "Plan test cases and find why a feature fails before it ships." } },
+  { id: "application-security", name: "Application Security", group: "security", descriptions: { id: "Petakan risiko aplikasi dan tentukan perbaikan keamanan yang perlu didahulukan.", en: "Map risks in your app and prioritize security fixes." } },
+  { id: "mcp-workspace", name: "MCP Workspace", group: "agents", descriptions: { id: "Arahkan AI untuk memakai browser, komputer, atau ponsel sesuai izin Anda.", en: "Guide AI through browser, computer or phone tasks within your permissions." } },
+  { id: "research-data-analysis", name: "Research Data Analysis", group: "research", descriptions: { id: "Periksa kualitas data dan uji seberapa kuat kesimpulan statistik Anda.", en: "Check data quality and test how well your statistical conclusions hold up." } },
+  { id: "academic-writing", name: "Academic Writing", group: "research", descriptions: { id: "Susun skripsi, tesis, disertasi, atau artikel ilmiah dengan rujukan yang relevan.", en: "Structure a thesis, dissertation or paper around relevant sources." } },
+  { id: "natural-writing", name: "Natural Writing", group: "design", descriptions: { id: "Sunting tulisan agar jelas, alami, dan sesuai dengan pembacanya.", en: "Edit text for clarity, natural phrasing and the intended audience." } },
+  { id: "ai-llm-engineering", name: "AI and LLM Engineering", group: "agents", descriptions: { id: "Rancang alur agen AI, kelola memori, dan periksa respons model.", en: "Plan an AI agent workflow, manage memory and validate model responses." } },
+  { id: "product-discovery-and-specs", name: "Product Discovery and Specs", group: "research", descriptions: { id: "Ubah ide produk menjadi prioritas fitur dan kriteria keberhasilan yang terukur.", en: "Turn a product idea into feature priorities and measurable outcomes." } },
+  { id: "ui-component-motion", name: "UI Component Motion", group: "design", descriptions: { id: "Buat komponen interaktif dengan animasi yang membantu pengguna memahami perubahan.", en: "Build interactive components with motion that explains changes." } },
+  { id: "ai-video-production", name: "AI Video Production", group: "design", descriptions: { id: "Ubah ide video menjadi storyboard, daftar adegan, dan prompt visual.", en: "Turn a video idea into a storyboard, shot list and visual prompts." } },
+  { id: "android-compose", name: "Android Compose", group: "build", descriptions: { id: "Bangun dan tinjau aplikasi Android dengan Kotlin dan Jetpack Compose.", en: "Build and review Android apps with Kotlin and Jetpack Compose." } },
+  { id: "project-scaffolding", name: "Project Scaffolding", group: "build", descriptions: { id: "Siapkan struktur proyek dan jalankan satu fitur pertama dari awal sampai akhir.", en: "Set up a project and get the first feature working end to end." } },
+  { id: "platform-migration", name: "Platform Migration", group: "build", descriptions: { id: "Bandingkan opsi migrasi aplikasi dan susun rencana pindah platform.", en: "Compare migration options and plan a move to another platform." } },
+  { id: "database-and-storage", name: "Database and Storage", group: "build", descriptions: { id: "Rancang penyimpanan data, optimalkan kueri, dan uji pemulihan cadangan.", en: "Design data storage, optimize queries and test backup recovery." } },
+  { id: "api-backend-architecture", name: "API and Backend Architecture", group: "build", descriptions: { id: "Tentukan kontrak API serta cara layanan menangani batas dan percobaan ulang.", en: "Define API contracts and plan how services handle limits and retries." } },
+  { id: "debugging-and-observability", name: "Debugging and Observability", group: "build", descriptions: { id: "Telusuri akar masalah lewat log, metrik, dan jejak permintaan.", en: "Trace a bug to its root cause with logs, metrics and request traces." } },
+  { id: "mcp-server-development", name: "MCP Server Development", group: "agents", descriptions: { id: "Bangun server MCP dan uji cara agen memakai alat serta mengakses data.", en: "Build an MCP server and test how agents use tools and access data." } },
+  { id: "technical-docs-and-adr", name: "Technical Docs and ADR", group: "design", descriptions: { id: "Dokumentasikan keputusan teknis, diagram sistem, dan prosedur tim.", en: "Document engineering decisions, system diagrams and team procedures." } },
+  { id: "infrastructure-iac", name: "Infrastructure and IaC", group: "security", descriptions: { id: "Rencanakan infrastruktur cloud, proses rilis, dan pemulihan layanan.", en: "Plan cloud infrastructure, deployment pipelines and service recovery." } },
+  { id: "release-engineering", name: "Release Engineering", group: "security", descriptions: { id: "Periksa paket rilis, tahap peluncuran, dan kesiapan kembali ke versi sebelumnya.", en: "Check release packages, rollout stages and rollback readiness." } },
+  { id: "performance-and-cost-engineering", name: "Performance and Cost Engineering", group: "security", descriptions: { id: "Cari penyebab aplikasi lambat dan ukur biaya per transaksi.", en: "Find what slows your app down and measure cost per transaction." } },
+  { id: "incident-response-and-forensics", name: "Incident Response and Forensics", group: "security", descriptions: { id: "Susun langkah penanganan insiden untuk menjaga bukti dan memulihkan layanan.", en: "Plan how to preserve evidence and restore services during an incident." } },
+  { id: "skill-security-audit", name: "Skill Security Audit", group: "security", descriptions: { id: "Tinjau akses data dan tindakan berisiko pada skill atau plugin sebelum dipasang.", en: "Review data access and risky actions in a skill or plugin before installation." } },
+  { id: "codebase-memory", name: "Codebase Memory", group: "agents", descriptions: { id: "Simpan keputusan proyek beserta sumbernya agar pekerjaan mudah dilanjutkan.", en: "Save project decisions and their sources so work can resume in another session." } },
+  { id: "hermes-agent", name: "Hermes Agent", group: "agents", descriptions: { id: "Atur profil, memori, dan koneksi alat pada Hermes Agent.", en: "Configure profiles, memory and tool connections in Hermes Agent." } },
+  { id: "skill-development-and-evaluation", name: "Skill Development and Evaluation", group: "agents", descriptions: { id: "Buat skill baru dan uji kapan agen perlu menggunakannya.", en: "Create a skill and test when an agent should use it." } },
+  { id: "agent-evaluation-observability", name: "Agent Evaluation and Observability", group: "agents", descriptions: { id: "Bandingkan ketepatan, waktu respons, dan biaya beberapa konfigurasi agen.", en: "Compare accuracy, response time and cost across agent configurations." } },
+  { id: "token-efficiency", name: "Token Efficiency", group: "agents", descriptions: { id: "Kurangi konteks yang berulang sambil mempertahankan bukti penting.", en: "Trim repeated context while retaining important evidence." } },
+  { id: "ios-development", name: "iOS Development", group: "build", descriptions: { id: "Bangun aplikasi SwiftUI yang bisa memulihkan sesi pengguna di iOS.", en: "Build SwiftUI apps that restore the user’s session on iOS." } },
+  { id: "desktop-development", name: "Desktop Development", group: "build", descriptions: { id: "Atur jendela, proses, dan akses berkas pada aplikasi desktop.", en: "Manage windows, processes and file access in desktop apps." } },
+  { id: "accessibility-engineering", name: "Accessibility Engineering", group: "design", descriptions: { id: "Uji apakah alur utama bisa diselesaikan dengan keyboard dan pembaca layar.", en: "Test key workflows with a keyboard and screen reader." } },
+  { id: "document-intelligence", name: "Document Intelligence", group: "research", descriptions: { id: "Ekstrak teks dan tabel dari dokumen lalu cocokkan dengan halaman sumber.", en: "Extract text and tables from documents and verify them against source pages." } },
+  { id: "business-intelligence", name: "Business Intelligence", group: "research", descriptions: { id: "Definisikan indikator bisnis dan cocokkan angka di dasbor dengan sumber data.", en: "Define business metrics and reconcile dashboard figures with source data." } },
+  { id: "localization-engineering", name: "Localization Engineering", group: "design", descriptions: { id: "Sesuaikan terjemahan, format angka, dan arah teks untuk tiap bahasa.", en: "Adapt translations, number formats and text direction for each language." } },
+  { id: "usage-limit-recovery", name: "Usage Limit Recovery", group: "agents", descriptions: { id: "Catat kemajuan dan lanjutkan tugas setelah sesi atau kuota terputus.", en: "Save progress and resume work after a session or quota interruption." } },
+] as const;
+
+export type SkillId = typeof catalog[number]["id"];
