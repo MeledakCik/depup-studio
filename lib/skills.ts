@@ -1,3 +1,4 @@
+import { additionalSkillDetails } from "./additional-skill-details";
 import type { Lang } from "@/lib/i18n";
 
 export interface SkillDetail {
@@ -14,7 +15,7 @@ export interface SkillDetail {
 }
 
 /**
- * Detailed pages for a focused set of skills in the 31-skill catalog.
+ * Detailed pages for a all skills in the 37-skill catalog.
  * The full catalog lives in the AI Skills documentation page; skills listed here
  * also get their own indexable URL and structured data.
  */
@@ -619,6 +620,7 @@ export const SKILL_DETAILS: SkillDetail[] = [
       ],
     },
   },
+  ...additionalSkillDetails,
 ];
 
 export const SKILL_DETAIL_IDS = SKILL_DETAILS.map((skill) => skill.id);

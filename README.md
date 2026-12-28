@@ -13,9 +13,9 @@ Situs resmi **Depup Studio**, studio perangkat lunak independen di Bandung, Indo
 
 ## AI Skills
 
-Halaman [AI Skills Bahasa Indonesia](https://depupstudio.com/skills) dan [AI Skills in English](https://depupstudio.com/en/skills) menjelaskan koleksi **Deep Research Domain Council v17.39.0** dari [repositori sumber](https://github.com/MeledakCik/skill-ai-deepresearch).
+Halaman [AI Skills Bahasa Indonesia](https://depupstudio.com/skills) dan [AI Skills in English](https://depupstudio.com/en/skills) menjelaskan koleksi **Deep Research Domain Council v18.0.0** dari [repositori sumber](https://github.com/MeledakCik/skill-ai-deepresearch).
 
-Koleksi ini berisi **31 skill fokus** untuk membantu agen memilih metode kerja sesuai tugas:
+Koleksi ini berisi **37 skill fokus** untuk membantu agen memilih metode kerja sesuai tugas:
 
 - Riset, pemeriksaan bukti, analisis data, tulisan akademik, dan spesifikasi produk.
 - Desain UI, komponen interaktif, penulisan, serta perencanaan video AI.
@@ -57,7 +57,7 @@ Skill menjelaskan kapan panduan dipakai, langkah kerja, dan referensi yang relev
 
 ### Training dan evaluasi
 
-Repositori sumber menyediakan kurikulum dan lab, termasuk eval pack kemampuan agen dengan 52 kasus sintetis dalam 17 suite. Materi mencakup routing skill, browser dan Android, autentikasi MCP, evaluasi berulang, smoke test keenam paket distribusi, dan alur OAuth MCP end-to-end dengan authorization server lokal sintetis. Tes paket memeriksa kelengkapan berkas; tes OAuth memeriksa integrasi SDK pada fixture lokal. Keduanya tidak memvalidasi pemuatan host nyata atau identity provider produksi. Ini adalah paket latihan dan regresi terkurasi; bukan sertifikasi keamanan atau jaminan performa umum.
+Repositori sumber menyediakan kurikulum dan lab, termasuk eval pack kemampuan agen dengan 172 kasus sintetis dalam 18 suite. Materi mencakup routing skill, browser dan Android, autentikasi MCP, evaluasi berulang, smoke test keenam paket distribusi, dan alur OAuth MCP end-to-end dengan authorization server lokal sintetis. Tes paket memeriksa kelengkapan berkas; tes OAuth memeriksa integrasi SDK pada fixture lokal. Keduanya tidak memvalidasi pemuatan host nyata atau identity provider produksi. Ini adalah paket latihan dan regresi terkurasi; bukan sertifikasi keamanan atau jaminan performa umum.
 
 ### Lisensi dan atribusi
 
@@ -90,3 +90,5 @@ Situs menggunakan Next.js, React, dan Tailwind CSS. Dokumentasi AI Skills dirend
 ## Pengalaman mobile
 
 Untuk mengurangi beban pada perangkat kecil, perangkat sentuh, perangkat berdaya rendah, koneksi hemat data, dan pengunjung yang memilih reduced motion, beranda memakai presentasi statis. Navigasi dan dokumentasi tetap dapat digunakan tanpa efek canvas atau gerakan latar berulang.
+
+Katalog menyediakan halaman detail dua bahasa untuk seluruh 37 skill, jalur belajar, simulasi keputusan, dan ringkasan benchmark dengan batas bukti.

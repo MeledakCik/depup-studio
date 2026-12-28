@@ -23,6 +23,18 @@ export interface UpdateEntry {
  */
 export const UPDATES: UpdateEntry[] = [
   {
+    slug: "ai-skills-catalog-v18",
+    date: "2026-12-28",
+    title: { id: "Katalog AI Skills v18 dengan 37 halaman detail", en: "AI Skills v18 catalog with 37 detail pages" },
+    summary: { id: "Seluruh skill memiliki panduan dua bahasa dan unduhan, disertai jalur belajar dan hasil evaluasi.", en: "Every skill has bilingual guidance and downloads, alongside learning paths and evaluation results." },
+    body: {
+      id: ["Katalog menambahkan panduan iOS, desktop, aksesibilitas, ekstraksi dokumen, intelijen bisnis, dan lokalisasi.", "Benchmark keputusan mencatat 24/24 pada kedua kondisi. Routing mencatat 113/117 pada dua run terpisah dengan prompt yang sama. Hasil ini mencakup latihan sintetis."],
+      en: ["The catalog adds guides for iOS, desktop, accessibility, document extraction, business intelligence and localization.", "The decision benchmark scored 24/24 in both conditions. Two separate routing runs scored 113/117 on the same prompts. These results cover synthetic exercises."],
+    },
+    tags: { id: ["AI Skills", "Training"], en: ["AI Skills", "Training"] },
+    links: [{ label: { id: "Dokumentasi AI Skills", en: "AI Skills documentation" }, href: "/skills" }],
+  },
+  {
     slug: "ai-skills-selected-pages",
     date: "2026-12-26",
     title: {

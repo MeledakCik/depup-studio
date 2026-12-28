@@ -1,3 +1,4 @@
+import { SkillLearningHub } from "./SkillLearningHub";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, BookOpen, ChevronDown, FileText, Folder, Library, List, Terminal } from "lucide-react";
@@ -76,6 +77,12 @@ const catalog: {
         { id: "skill-development-and-evaluation", name: "Skill Development and Evaluation", descriptions: { id: "Merancang pemicu skill dan menguji manfaatnya dengan kasus regresi.", en: "Design skill triggers and measure their value with regression cases." } },
         { id: "agent-evaluation-observability", name: "Agent Evaluation and Observability", descriptions: { id: "Benchmark konfigurasi agen lintas versi atau run berulang; ukur state akhir, trace, safety, latensi, dan biaya. Tes satu aplikasi tetap di Software Testing.", en: "Benchmark agent configurations across versions or repeated runs; measure final state, traces, safety, latency, and cost. Single-app tests belong to Software Testing." } },
       { id: "token-efficiency", name: "Token Efficiency", descriptions: { id: "Audit dan pengurangan konteks agen yang terbuang.", en: "Audits and reductions of wasted agent context." } },
+      { id: "ios-development", name: "iOS Development", descriptions: { id: "Pengembangan SwiftUI dan pemulihan state iOS.", en: "SwiftUI development and iOS state recovery." } },
+      { id: "desktop-development", name: "Desktop Development", descriptions: { id: "Siklus jendela, proses dan akses berkas desktop.", en: "Desktop windows, processes and file access." } },
+      { id: "accessibility-engineering", name: "Accessibility Engineering", descriptions: { id: "Audit alur keyboard dan teknologi bantu.", en: "Keyboard and assistive technology journey audits." } },
+      { id: "document-intelligence", name: "Document Intelligence", descriptions: { id: "Ekstraksi OCR dan verifikasi tabel dengan bukti halaman.", en: "OCR extraction and table verification with page evidence." } },
+      { id: "business-intelligence", name: "Business Intelligence", descriptions: { id: "Definisi KPI dan rekonsiliasi dashboard.", en: "KPI definitions and dashboard reconciliation." } },
+      { id: "localization-engineering", name: "Localization Engineering", descriptions: { id: "Katalog pesan, format lokal dan arah teks.", en: "Message catalogs, locale formatting and text direction." } },
       { id: "usage-limit-recovery", name: "Usage Limit Recovery", descriptions: { id: "Menyimpan kemajuan kerja dan melanjutkan sesi yang terputus.", en: "Save work and resume after an interrupted session." } },
     ],
   },
@@ -85,7 +92,7 @@ const copy = {
   id: {
     docs: "Dokumentasi", contents: "Di halaman ini", skip: "Langsung ke dokumentasi",
     overview: "Ringkasan", how: "Cara kerja", catalog: "Pilihan skill", training: "Training dan evaluasi", install: "Pemasangan", examples: "Contoh prompt", sources: "Referensi",
-    intro: "Koleksi 31 skill ini membantu agen AI memilih metode kerja untuk riset, analisis, desain, rekayasa, keamanan, dan tugas agen. Setiap panduan menjelaskan cara kerja, bahan yang dibutuhkan, dan cara memeriksa hasilnya.",
+    intro: "Koleksi 37 skill ini membantu agen AI memilih metode kerja untuk riset, analisis, desain, rekayasa, keamanan, dan tugas agen. Setiap panduan menjelaskan cara kerja, bahan yang dibutuhkan, dan cara memeriksa hasilnya.",
     download: "Unduh repositori ZIP", source: "Lihat repositori",
     openCodeDocs: "Baca panduan skill OpenCode",
     method: "Pilih skill berdasarkan hasil yang Anda perlukan. Jelaskan tujuan, konteks, batasan, dan bentuk keluaran; untuk riset, sertakan periode, kriteria, dan bukti yang ingin diperiksa.",
@@ -93,13 +100,13 @@ const copy = {
     licenseCredit: "Hak cipta © 2026 Cikawan (Kasyaf) dan Ival Ramzi. Lisensi MIT.",
     licenseLink: "Baca LICENSE",
     whatTitle: "Apa itu skill AI?",
-    what: "Skill adalah panduan tugas yang dibaca agen saat permintaan Anda cocok. Panduan menentukan kapan dipakai, urutan kerja, batas cakupan, dan referensi tambahan yang dibutuhkan. Koleksi ini memiliki 31 skill fokus. Skill tidak menyediakan model AI, pencarian, API, data, atau izin baru; hasil bergantung pada model dan alat yang tersedia di aplikasi Anda.",
+    what: "Skill adalah panduan tugas yang dibaca agen saat permintaan Anda cocok. Panduan menentukan kapan dipakai, urutan kerja, batas cakupan, dan referensi tambahan yang dibutuhkan. Koleksi ini memiliki 37 skill fokus. Skill tidak menyediakan model AI, pencarian, API, data, atau izin baru; hasil bergantung pada model dan alat yang tersedia di aplikasi Anda.",
     featureTitle: "Fungsi dan fitur",
     features: [
       ["Panduan yang fokus", "Pilih metode sesuai pekerjaan, mulai dari analisis data sampai keamanan dan operasi."],
       ["Referensi bertahap", "Instruksi inti tetap ringkas dan mengarahkan agen ke materi khusus bila diperlukan."],
       ["Pemeriksaan hasil", "Panduan mendorong bukti, verifikasi, keterbatasan, dan langkah berikutnya yang jelas."],
-      ["Training dan evaluasi", "Materi latihan serta 52 kasus sintetis membantu menguji perilaku agen pada cakupan tertentu."],
+      ["Training dan evaluasi", "Materi latihan serta 172 kasus sintetis membantu menguji perilaku agen pada cakupan tertentu."],
     ],
     processTitle: "Dari tugas menjadi hasil yang bisa diperiksa",
     steps: [
@@ -121,11 +128,12 @@ const copy = {
     catalogIntro: "Aktifkan skill sesuai pekerjaan yang sedang Anda lakukan. Setiap skill memiliki petunjuk inti dan dapat merujuk ke panduan tambahan untuk tugas yang lebih khusus.",
     catalogControls: { search: "Cari berdasarkan nama, tugas, atau ID", filter: "Filter kategori", all: "Semua kategori", count: "{count} skill ditemukan", empty: "Tidak ada skill yang cocok." },
     trainingTitle: "Materi training dan evaluasi kemampuan agen",
-    trainingIntro: "Paket training mencakup 52 kasus sintetis, uji HTTP auth MCP, alur OAuth MCP end-to-end dengan authorization server lokal sintetis, dan smoke test keenam paket distribusi. Tes paket memeriksa kelengkapan berkas dan versi manifest; tes OAuth memeriksa discovery, PKCE, state/issuer, resource binding, panggilan tool, dan refresh. Browser closed-loop dan MCP read-only masing-masing tercatat 3/3 pada satu kasus sintetis. Evaluasi model Android live tetap opt-in dan memerlukan secret API; tes emulator reguler hanya mengukur fixture dan instrumentasi.",
+    trainingIntro: "Paket training mencakup 172 kasus sintetis, uji HTTP auth MCP, alur OAuth MCP end-to-end dengan authorization server lokal sintetis, dan smoke test keenam paket distribusi. Tes paket memeriksa kelengkapan berkas dan versi manifest; tes OAuth memeriksa discovery, PKCE, state/issuer, resource binding, panggilan tool, dan refresh. Browser closed-loop dan MCP read-only masing-masing tercatat 3/3 pada satu kasus sintetis. Evaluasi model Android live tetap opt-in dan memerlukan secret API; tes emulator reguler hanya mengukur fixture dan instrumentasi.",
     trainingLinks: [
-      ["Audit perluasan katalog", "Cakupan skill, kontrol eval lintas kanal, hasil pemeriksaan, dan batas evaluasi.", "blob/main/docs/skill-expansion-audit-v17.39.0.md"],
+      ["Lab evaluasi v18", "Routing, benchmark berpasangan dan batas bukti.", "blob/main/training/agent-capabilities/evaluation-v18.md"],
+      ["Audit perluasan katalog", "Cakupan skill, kontrol eval lintas kanal, hasil pemeriksaan, dan batas evaluasi.", "blob/main/docs/skill-expansion-audit-v18.0.0.md"],
       ["Evaluasi routing skill", "36 kasus development dan lima skenario perbandingan dengan atau tanpa skill.", "blob/main/evals/skill-routing/README.md"],
-      ["Holdout routing model live", "31 prompt, label terpisah, runner, tiga pengulangan, dan hasil tersimpan.", "blob/main/evals/skill-routing/README.md#live-model-routing-against-a-separate-holdout"],
+      ["Holdout routing model live", "117 prompt dengan label terpisah dan hasil pengulangan tersimpan.", "blob/main/evals/skill-routing/README.md#live-model-routing-against-a-separate-holdout"],
       ["Lab browser Playwright dan Android", "Loop browser dan ponsel per aksi, screenshot/accessibility terbaru, serta state mock terverifikasi.", "blob/main/training/agent-capabilities/browser-android-adapter-lab.md"],
       ["Lab evaluasi dan observability agent", "Trace browser/MCP, state otoritatif, safety gates, pengulangan, waktu, biaya, dan grader.", "blob/main/training/agent-capabilities/live-evaluation-harness.md"],
       ["Lab authoring dan evaluasi skill", "Pemicu positif/negatif, holdout, pembanding tanpa skill, grader, metrik, dan gerbang keselamatan.", "blob/main/training/agent-capabilities/skill-development-evaluation-lab.md"],
@@ -136,7 +144,7 @@ const copy = {
       ["Smoke test paket lintas platform", "Integritas enam arsip, semua skill dan referensi, berkas wajib, serta versi manifest.", "blob/main/training/agent-capabilities/platform-package-smoke-lab.md"],
       ["Kurikulum training", "Urutan modul, lab, capstone, dan rubrik kelulusan.", "blob/main/training/agent-capabilities/curriculum.md"],
       ["Laporan riset", "Sumber primer, temuan, batas riset, dan rekomendasi kurikulum.", "blob/main/training/agent-capabilities/research-report.md"],
-      ["Eval pack kemampuan agen", "52 kasus sintetis, subset/repeated runs, interval per kasus, dan gerbang keselamatan.", "blob/main/evals/agent-capabilities/README.md"],
+      ["Eval pack kemampuan agen", "172 kasus sintetis, subset/repeated runs, interval per kasus, dan gerbang keselamatan.", "blob/main/evals/agent-capabilities/README.md"],
       ["Kontrak adapter runtime", "Hubungkan harness, periksa state, dan simpan hasil yang dapat ditinjau.", "blob/main/evals/agent-capabilities/adapter-contract.md"],
       ["Assurance deployment", "Identitas, izin, egress, MCP, supply chain, memori, dan bukti kontrol.", "blob/main/training/agent-capabilities/deployment-assurance.md"],
       ["Runbook rilis dan insiden", "Gerbang rilis, rollout bertahap, kill switch, rollback, dan tabletop.", "blob/main/training/agent-capabilities/release-and-incident-runbook.md"],
@@ -175,20 +183,20 @@ const copy = {
   en: {
     docs: "Documentation", contents: "On this page", skip: "Skip to documentation",
     overview: "Overview", how: "How it works", catalog: "Skill catalog", training: "Training and evaluation", install: "Installation", examples: "Example prompts", sources: "References",
-    intro: "This collection of 31 skills helps AI agents choose a workflow for research, analysis, design, engineering, security, and agent tasks. Each guide explains the method, required inputs, and ways to check the result.",
+    intro: "This collection of 37 skills helps AI agents choose a workflow for research, analysis, design, engineering, security, and agent tasks. Each guide explains the method, required inputs, and ways to check the result.",
     download: "Download repository ZIP", source: "View repository",
     method: "Choose a skill by the outcome you need. State the goal, context, constraints, and expected format; for research, include the period, criteria, and evidence you want checked.",
     origin: "This guide documents the Deep Research Domain Council collection from the public repository linked below.",
     licenseCredit: "Copyright © 2026 Cikawan (Kasyaf) and Ival Ramzi. MIT License.",
     licenseLink: "Read LICENSE",
     whatTitle: "What is an AI skill?",
-    what: "A skill is task guidance an agent reads when a request matches. It describes when to apply the method, the workflow, scope limits, and any references to load. This collection has 31 focused skills. It does not provide an AI model, search service, API, data, or new permissions; results depend on the model and tools available in your application.",
+    what: "A skill is task guidance an agent reads when a request matches. It describes when to apply the method, the workflow, scope limits, and any references to load. This collection has 37 focused skills. It does not provide an AI model, search service, API, data, or new permissions; results depend on the model and tools available in your application.",
     featureTitle: "Functions and features",
     features: [
       ["Focused guidance", "Choose a workflow for the task, from data analysis to security and operations."],
       ["Layered references", "Core instructions stay concise and point to specialist material when needed."],
       ["Reviewable outcomes", "Guidance emphasizes evidence, verification, limitations, and clear next steps."],
-      ["Training and evaluation", "Training material and 52 synthetic cases test agent behavior within defined scopes."],
+      ["Training and evaluation", "Training material and 172 synthetic cases test agent behavior within defined scopes."],
     ],
     processTitle: "From task to a reviewable result",
     steps: [
@@ -210,11 +218,12 @@ const copy = {
     catalogIntro: "Choose skills to match the task at hand. Each skill has core instructions and may link to additional guidance for specialized work.",
     catalogControls: { search: "Search by name, task, or ID", filter: "Filter category", all: "All categories", count: "{count} skills found", empty: "No matching skills." },
     trainingTitle: "Agent capability training and evaluation",
-    trainingIntro: "The training pack includes 52 synthetic cases, MCP HTTP auth tests, an end-to-end OAuth flow against a local synthetic authorization server, and smoke tests for all six distribution bundles. Package tests check file completeness and manifest versions; OAuth tests cover discovery, PKCE, state/issuer, resource binding, tool calls, and refresh. Closed-loop browser and read-only MCP each have 3/3 recorded repetitions for one synthetic case. Live Android model evaluation remains opt-in and needs an API secret; regular emulator tests cover only the fixture and instrumentation.",
+    trainingIntro: "The training pack includes 172 synthetic cases, MCP HTTP auth tests, an end-to-end OAuth flow against a local synthetic authorization server, and smoke tests for all six distribution bundles. Package tests check file completeness and manifest versions; OAuth tests cover discovery, PKCE, state/issuer, resource binding, tool calls, and refresh. Closed-loop browser and read-only MCP each have 3/3 recorded repetitions for one synthetic case. Live Android model evaluation remains opt-in and needs an API secret; regular emulator tests cover only the fixture and instrumentation.",
     trainingLinks: [
-      ["Catalog expansion audit", "Skill coverage, cross-channel eval controls, verification results, and evaluation limits.", "blob/main/docs/skill-expansion-audit-v17.39.0.md"],
+      ["Evaluation lab v18", "Routing, paired benchmarks and evidence limits.", "blob/main/training/agent-capabilities/evaluation-v18.md"],
+      ["Catalog expansion audit", "Skill coverage, cross-channel eval controls, verification results, and evaluation limits.", "blob/main/docs/skill-expansion-audit-v18.0.0.md"],
       ["Skill routing evaluation", "36 development cases and five paired with-skill/without-skill scenarios.", "blob/main/evals/skill-routing/README.md"],
-      ["Live model routing holdout", "31 prompts, separate labels, runner, three repetitions, and saved results.", "blob/main/evals/skill-routing/README.md#live-model-routing-against-a-separate-holdout"],
+      ["Live model routing holdout", "117 prompts with separate labels and recorded repetitions.", "blob/main/evals/skill-routing/README.md#live-model-routing-against-a-separate-holdout"],
       ["Playwright browser and Android lab", "Per-action browser and phone model loops with fresh screenshots/accessibility state.", "blob/main/training/agent-capabilities/browser-android-adapter-lab.md"],
       ["Agent evaluation and observability lab", "Browser/MCP traces, authoritative state, safety gates, repetitions, time, cost, and graders.", "blob/main/training/agent-capabilities/live-evaluation-harness.md"],
       ["Skill authoring and evaluation lab", "Positive/negative triggers, holdout, no-skill baseline, graders, metrics, and safety gates.", "blob/main/training/agent-capabilities/skill-development-evaluation-lab.md"],
@@ -225,7 +234,7 @@ const copy = {
       ["Cross-platform package smoke test", "Integrity of six archives, all skills and references, required host files, and manifest versions.", "blob/main/training/agent-capabilities/platform-package-smoke-lab.md"],
       ["Training curriculum", "Module sequence, labs, capstone, and completion rubric.", "blob/main/training/agent-capabilities/curriculum.md"],
       ["Research report", "Primary sources, findings, research limits, and curriculum recommendations.", "blob/main/training/agent-capabilities/research-report.md"],
-      ["Agent capability eval pack", "52 synthetic cases, subset/repeated runs, per-case intervals, and safety gates.", "blob/main/evals/agent-capabilities/README.md"],
+      ["Agent capability eval pack", "172 synthetic cases, subset/repeated runs, per-case intervals, and safety gates.", "blob/main/evals/agent-capabilities/README.md"],
       ["Runtime adapter contract", "Connect a harness, inspect state, and preserve reviewable results.", "blob/main/evals/agent-capabilities/adapter-contract.md"],
       ["Deployment assurance", "Identity, permissions, egress, MCP, supply chain, memory, and control evidence.", "blob/main/training/agent-capabilities/deployment-assurance.md"],
       ["Release and incident runbook", "Release gates, staged rollout, kill switch, rollback, and tabletop.", "blob/main/training/agent-capabilities/release-and-incident-runbook.md"],
@@ -377,7 +386,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
       },
     ],
   };
-  const sections = [["overview", t.overview], ["how-it-works", t.how], ["catalog", t.catalog], ["training", t.training], ["installation", t.install], ["examples", t.examples], ["references", t.sources]];
+  const sections = [["overview", t.overview], ["how-it-works", t.how], ["catalog", t.catalog], ["learning-paths", lang === "id" ? "Jalur belajar" : "Learning paths"], ["training", t.training], ["installation", t.install], ["examples", t.examples], ["references", t.sources]];
   const contents = <ul>{sections.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ul>;
   return (
     <div lang={lang} className="skill-docs">
@@ -440,6 +449,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             <p>{t.catalogIntro}</p>
             <SkillCatalog catalog={catalog} groups={t.groups} lang={lang} labels={t.catalogControls} detailIds={SKILL_DETAIL_IDS} />
           </section>
+          <section id="learning-paths"><SkillLearningHub lang={lang} /></section>
           <section id="training">
             <h2>{t.trainingTitle}</h2>
             <p>{t.trainingIntro}</p>

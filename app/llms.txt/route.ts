@@ -30,7 +30,7 @@ GitHub: ${STUDIO.github}
 
 ## AI Skills
 
-- [Deep Research Council — AI Skills documentation](${STUDIO.url}/en/skills): Public documentation for Deep Research Council, part of a collection of 31 AI skills for research, design, software engineering, security and agent workflows. The guide explains research depth tiers (Q, S, D, X), installation in OpenCode, Codex, Claude Code and ChatGPT, example prompts, and training evaluations. Indonesian page: ${STUDIO.url}/skills. Source repository: https://github.com/MeledakCik/skill-ai-deepresearch
+- [Deep Research Council — AI Skills documentation](${STUDIO.url}/en/skills): Public documentation for Deep Research Council, part of a collection of 37 AI skills for research, design, software engineering, security and agent workflows. The guide explains research depth tiers (Q, S, D, X), installation in OpenCode, Codex, Claude Code and ChatGPT, example prompts, and training evaluations. Indonesian page: ${STUDIO.url}/skills. Source repository: https://github.com/MeledakCik/skill-ai-deepresearch
 ${skillDetailLines}
 
 ## Other projects
@@ -64,7 +64,7 @@ ${updateLines}
 - Depup Cloud targets Vercel, Cloudflare Pages and Railway; sign-in uses Google; MCP connector access uses OAuth 2.0 + PKCE.
 - Depup Office processes documents and scans on-device and works offline on Android.
 - Sentinel ID performs passive, non-invasive audits only for domains you own; it never writes, brute-forces or exploits.
-- The AI Skills catalog has 31 skills; Deep Research Council guides an agent through defining a question, finding sources, cross-checking evidence and writing an answer tied to opened sources.
+- The AI Skills catalog has 37 skills; Deep Research Council guides an agent through defining a question, finding sources, cross-checking evidence and writing an answer tied to opened sources.
 
 ## Policies
 

@@ -11,7 +11,7 @@ const abs = (path: string) => `${STUDIO.url}${path}`;
 /** Meaningful content review dates (YYYY-MM-DD) for sitemap lastmod values. */
 const UPDATED = {
   home: "2026-12-26",
-  skills: "2026-12-26",
+  skills: "2026-12-28",
   products: "2026-12-26",
   guides: "2026-12-26",
   about: "2026-12-26",
