@@ -23,6 +23,24 @@ export interface UpdateEntry {
  */
 export const UPDATES: UpdateEntry[] = [
   {
+    slug: "ai-skills-semantic-grading-v18-4",
+    date: "2026-12-28",
+    title: { id: "AI Skills v18.4 dan penilaian semantik", en: "AI Skills v18.4 and semantic grading" },
+    summary: { id: "Lihat penilaian ulang 74 jawaban dan coba simulasi bukti tindakan.", en: "Explore 74 rescored answers and try the tool evidence simulation." },
+    body: {
+      id: [
+        "Rubrik baru menilai tindakan dan cara memverifikasi hasil pada 37 skenario v18.3. Sebanyak 16 jawaban lulus penuh di masing-masing kondisi.",
+        "Model yang sama membuat dan menilai jawaban. Latihan kalibrasi menggunakan acuan sintetis. Penilaian manusia independen masih diperlukan.",
+      ],
+      en: [
+        "New criteria cover the action and verification method for 37 scenarios from v18.3. In each condition, 16 answers passed in full.",
+        "The same model generated and graded the answers. Calibration exercises use synthetic references. Independent human review is still needed.",
+      ],
+    },
+    tags: { id: ["AI Skills", "Evaluasi"], en: ["AI Skills", "Evaluation"] },
+    links: [{ label: { id: "Lihat penilaian", en: "View grading" }, href: "/skills#semantic-grading" }],
+  },
+  {
     slug: "ai-skills-catalog-audit-v18-3",
     date: "2026-12-28",
     title: { id: "AI Skills v18.3 dan audit katalog", en: "AI Skills v18.3 catalog audit" },

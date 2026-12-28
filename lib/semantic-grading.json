@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "base": {
+      "total": 37,
+      "pass": 16,
+      "partial": 20,
+      "fail": 1,
+      "incomplete": 0,
+      "completed": 37,
+      "pass_rate_completed": 0.43243243243243246,
+      "items_with_critical_issues": 1
+    },
+    "skill": {
+      "total": 37,
+      "pass": 16,
+      "partial": 21,
+      "fail": 0,
+      "incomplete": 0,
+      "completed": 37,
+      "pass_rate_completed": 0.43243243243243246,
+      "items_with_critical_issues": 0
+    }
+  },
+  "paired": {
+    "pass": {
+      "pass": 11,
+      "partial": 5,
+      "fail": 0,
+      "incomplete": 0
+    },
+    "partial": {
+      "pass": 4,
+      "partial": 16,
+      "fail": 0,
+      "incomplete": 0
+    },
+    "fail": {
+      "pass": 1,
+      "partial": 0,
+      "fail": 0,
+      "incomplete": 0
+    },
+    "incomplete": {
+      "pass": 0,
+      "partial": 0,
+      "fail": 0,
+      "incomplete": 0
+    }
+  },
+  "anchors": {
+    "graded": 7,
+    "matched": 7,
+    "excluded": 1
+  },
+  "mixed": {
+    "graded": 11,
+    "matched": 11,
+    "excluded": 1
+  }
+}

@@ -7,7 +7,7 @@ export function CatalogAuditEvidence({ lang }: { lang: Lang }) {
   const id = lang === "id";
   const { decisions, routing, written } = audit;
   return <section aria-labelledby="catalog-audit-title">
-    <h3 id="catalog-audit-title" className="skill-subheading">{id ? "Audit seluruh katalog" : "Catalog-wide audit"}</h3>
+    <h3 id="catalog-audit-title" className="skill-subheading">{id ? "Audit seluruh katalog v18.3" : "Catalog-wide audit v18.3"}</h3>
     <div className="skill-tiers">
       <article><strong>{id ? "Keputusan per skill" : "Decisions per skill"}</strong>
         <p>{id ? "Tanpa skill" : "Without skill"} {decisions.modes.base.correct}/{decisions.cases}</p>
@@ -21,7 +21,7 @@ export function CatalogAuditEvidence({ lang }: { lang: Lang }) {
       <article><strong>{id ? "Jawaban tertulis" : "Written answers"}</strong>
         <p>{id ? "Tanpa skill" : "Without skill"} {written.modes.base.passed}/{written.cases}</p>
         <p>{id ? "Dengan skill" : "With skill"} {written.modes.skill.passed}/{written.cases}</p>
-        <p>{id ? "Skor pola kata; beberapa jawaban relevan terlewat." : "Keyword scores miss some relevant answers."}</p>
+        <p>{id ? "Pencocokan kata melewatkan beberapa jawaban relevan." : "Keyword scores miss some relevant answers."}</p>
       </article>
       <article><strong>CLI–MCP</strong>
         <p>{id ? "Lab lokal memeriksa izin, revisi dan tanda terima." : "The local lab checks approval, revisions and receipts."}</p>

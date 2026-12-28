@@ -44,6 +44,15 @@
 .skill-origin a { display: inline-flex; align-items: center; gap: .2rem; color: var(--blue); font-weight: 600; }
 .skill-origin a:hover { text-decoration: underline; }
 .skill-subheading { margin: 1.75rem 0 .85rem; font: 650 1.12rem/1.35 var(--font-display); letter-spacing: -.025em; }
+.skill-grading table { width: 100%; margin: 1rem 0; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.skill-grading :is(th, td) { padding: .65rem .4rem; text-align: right; border-bottom: 1px solid var(--line); }
+.skill-grading th:first-child { text-align: left; }
+.skill-grading tbody th { font-weight: 500; }
+.skill-grading tfoot { background: #f3f7fd; font-weight: 600; }
+.skill-grading summary { color: var(--blue); font-weight: 550; }
+.skill-grading label { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: .8rem 0; font-size: .88rem; }
+.skill-grading select { max-width: 100%; padding: .55rem; color: var(--ink); background: white; border: 1px solid #8294aa; border-radius: .4rem; }
+.skill-grading [role="status"] { color: var(--ink); font-weight: 550; }
 .skill-feature-list { display: grid; gap: .55rem; list-style: none; padding: 0; margin: .5rem 0 1.5rem; }
 .skill-feature-list li { padding: .7rem .15rem; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.6; }
 .skill-feature-list strong { color: var(--ink); }
