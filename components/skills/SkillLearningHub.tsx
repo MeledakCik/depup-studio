@@ -6,6 +6,7 @@ import { localePath, type Lang } from "@/lib/i18n";
 import benchmark from "@/lib/skill-benchmark.json";
 import { ToolBenchmarkPanel } from "./ToolBenchmarkPanel";
 import { RecoverySimulator } from "./RecoverySimulator";
+import { CatalogAuditEvidence } from "./CatalogAuditEvidence";
 import { RoutingAndMcpEvidence } from "./RoutingAndMcpEvidence";
 
 const repo = "https://github.com/MeledakCik/skill-ai-deepresearch";
@@ -92,11 +93,12 @@ export function SkillLearningHub({ lang }: { lang: Lang }) {
     <RecoverySimulator lang={lang} />
     <ToolBenchmarkPanel lang={lang} />
     <RoutingAndMcpEvidence lang={lang} />
+    <CatalogAuditEvidence lang={lang} />
     <h3 className="skill-subheading">{id ? "Unduh dan pasang" : "Download and install"}</h3>
     <p>{id ? "Unduh paket platform, lalu ikuti panduan pemasangan sesuai host Anda." : "Download a platform bundle, then follow the installation guide for your host."}</p>
     <div className="skill-tiers">{["hermes", "claude", "codex", "gemini", "copilot", "opencode"].map(platform =>
       <article key={platform}><strong>{platform}</strong>
-        <a href={"/skill-downloads/18.2.0/platform-" + platform + ".zip"} download>{id ? "Unduh paket" : "Download bundle"}</a>
+        <a href={"/skill-downloads/18.3.0/platform-" + platform + ".zip"} download>{id ? "Unduh paket" : "Download bundle"}</a>
       </article>)}</div>
     <a className="skill-reference" href={repo + "/blob/main/adapters/PLATFORMS.md"}>{id ? "Panduan pemasangan per platform" : "Platform installation guide"}</a>
   </>;

@@ -204,7 +204,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
           <h1 className="font-editorial-display mt-3 text-4xl leading-tight tracking-tight sm:text-5xl">{skill.name}</h1>
           <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg">{skill.intro[lang]}</p>
           <a className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
-             href={`/skill-downloads/18.2.0/${skill.id}.zip`} download>
+             href={`/skill-downloads/18.3.0/${skill.id}.zip`} download>
             {lang === "id" ? "Unduh skill dan referensi" : "Download skill and references"}
           </a>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-text-tertiary">

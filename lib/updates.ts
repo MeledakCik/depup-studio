@@ -23,6 +23,18 @@ export interface UpdateEntry {
  */
 export const UPDATES: UpdateEntry[] = [
   {
+    slug: "ai-skills-catalog-audit-v18-3",
+    date: "2026-12-28",
+    title: { id: "AI Skills v18.3 dan audit katalog", en: "AI Skills v18.3 catalog audit" },
+    summary: { id: "Uji keputusan seluruh skill, regresi routing dan lab CLI–MCP.", en: "All-skill decisions, routing regression and a CLI–MCP lab." },
+    body: {
+      id: ["37 keputusan dan 121 kasus routing diperiksa. Kasus sintetis memiliki batas generalisasi.", "Referensi CLI-Anything digunakan untuk panduan integrasi CLI dan MCP. Lab lokal memeriksa izin dan tanda terima."],
+      en: ["The audit checked 37 decisions and 121 routing cases. Synthetic cases have limited generalizability.", "CLI-Anything informs CLI and MCP integration guidance. A local lab checks approval and receipts."],
+    },
+    tags: { id: ["AI Skills", "Training"], en: ["AI Skills", "Training"] },
+    links: [{ label: { id: "Dokumentasi AI Skills", en: "AI Skills documentation" }, href: "/skills" }],
+  },
+  {
     slug: "ai-skills-tool-evaluation-v18-2",
     date: "2026-12-28",
     title: { id: "AI Skills v18.2 dan evaluasi tindakan alat", en: "AI Skills v18.2 and tool action evaluation" },

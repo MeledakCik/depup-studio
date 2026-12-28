@@ -1,0 +1,42 @@
+{
+  "decisions": {
+    "model": "gpt-6-luna",
+    "cases": 37,
+    "scope": "One curated multiple-choice decision per skill; no tool execution",
+    "modes": {
+      "base": {
+        "correct": 37,
+        "incorrect": 0,
+        "incomplete": 0
+      },
+      "skill": {
+        "correct": 37,
+        "incorrect": 0,
+        "incomplete": 0
+      }
+    }
+  },
+  "routing": {
+    "cases": 121,
+    "correct": 121,
+    "incorrect": 0,
+    "incomplete": 0,
+    "mismatches": []
+  },
+  "written": {
+    "model": "gpt-6-luna",
+    "cases": 37,
+    "modes": {
+      "base": {
+        "passed": 27,
+        "failed": 10,
+        "incomplete": 0
+      },
+      "skill": {
+        "passed": 33,
+        "failed": 4,
+        "incomplete": 0
+      }
+    }
+  }
+}
