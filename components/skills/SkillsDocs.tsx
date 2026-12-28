@@ -1,6 +1,6 @@
 import { SkillLearningHub } from "./SkillLearningHub";
 import type { Metadata } from "next";
-import { ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Download, FileText, Folder, Layers3, Terminal } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, FileText, Folder, Terminal } from "lucide-react";
 import { SkillHeader } from "./SkillHeader";
 import { LANG_META, languageAlternates, localePath, type Lang } from "@/lib/i18n";
 import { STUDIO } from "@/lib/products";
@@ -11,32 +11,22 @@ import { SkillCatalog } from "./SkillCatalog";
 import { SkillArtwork } from "./SkillArtwork";
 import { SkillWalkthrough } from "./SkillGuides";
 import { catalog } from "./catalog";
+import { SkillWorkspace } from "./SkillWorkspace";
+import { SkillQuestions } from "./SkillQuestions";
+import "../studio/studio.css";
 import "./skills.css";
 
 const repo = "https://github.com/MeledakCik/skill-ai-deepresearch";
 const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 const skill = "deep-research-council";
-const platformFolders = [
-  ["OpenCode", ".opencode"],
-  ["Codex", ".agents"],
-  ["Claude Code", ".claude"],
-] as const;
-
-const platforms = [
-  ["Codex", "codex"], ["Claude Code", "claude"], ["Gemini CLI", "gemini"],
-  ["GitHub Copilot", "copilot"], ["OpenCode", "opencode"], ["Hermes Agent", "hermes"],
-] as const;
-
 const copy = {
   id: {
-    intro: "Dari riset hingga pengujian aplikasi, 37 panduan ini membantu AI mengikuti langkah kerja yang jelas dan menunjukkan cara memeriksa hasilnya.",
+    intro: "Pilih dari 37 panduan kerja untuk membantu AI menelusuri sumber, mendesain web, atau menguji aplikasi. Setiap panduan menunjukkan cara memeriksa hasilnya.",
     steps: [["Pilih dan pasang satu skill", "Buka kartu yang sesuai dengan tugas Anda. Unduh foldernya dan ikuti petunjuk pemasangan."], ["Jelaskan tugasnya", "Mulai sesi baru. Sebutkan nama skill, tujuan, dan batasan Anda. Gunakan contoh prompt sebagai titik awal."], ["Periksa hasilnya", "Cocokkan jawaban dengan sumber atau hasil pengujian. Pastikan setiap tindakan sesuai izin Anda."]],
     catalogTitle: "Katalog {count} skill AI",
     catalogIntro: "Pilih panduan berdasarkan hasil yang ingin Anda capai.",
     trainingTitle: "Materi latihan dan laporan teknis",
     trainingIntro: "Jelajahi 172 kasus sintetis, pengujian browser dan Android, serta pemeriksaan MCP. Hasil latihan berlaku untuk skenario yang diuji.",
-    installationLead: "Ekstrak ZIP, lalu salin folder skill beserta SKILL.md dan semua referensinya ke direktori aplikasi. Contoh berikut memakai Deep Research Council.",
-    activate: "Buka sesi baru di proyek tersebut dan sebutkan nama skill beserta tugasnya. Aplikasi menentukan alat dan izin yang tersedia.",
     sources: "Batas penggunaan dan referensi",
     choose: "Pilih kedalaman sesuai keputusan yang ingin Anda ambil. Tingkatan ini hanya berlaku untuk Deep Research Council.",
     tierTitle: "Pilih kedalaman riset",
@@ -89,26 +79,19 @@ const copy = {
       ["Bukti aksesibilitas mobile", "TalkBack/VoiceOver, fokus, permission, reflow, dan verifikasi state.", "blob/main/training/agent-capabilities/mobile-accessibility-evidence.md"],
       ["Kalibrasi grader dan holdout", "Adjudikasi, disagreement, kontaminasi data, denominator, dan ketidakpastian.", "blob/main/training/agent-capabilities/grader-calibration-and-holdout.md"],
     ],
-    chatStep: "Buat proyek di ChatGPT. Salin panduan dari tautan di bawah ke bagian instruksi proyek, lalu mulai percakapan di dalamnya. Cara ini menerapkan metode riset melalui instruksi teks.",
-    openCodeDocs: "Baca panduan skill OpenCode",
     fact: "Memeriksa klaim", factPrompt: "Riset mendalam: apakah AVIF selalu lebih kecil daripada WebP untuk foto produk? Cari pengujian yang membandingkan kualitas visual setara. Jelaskan kapan hasilnya berubah dan sertakan sumber.",
     read: "Meninjau literatur", readPrompt: "Riset mendalam: rangkum studi sejak 2020 tentang dampak umpan balik tertulis pada pembelajaran daring. Bedakan hasil eksperimen dan observasi, lalu buat tabel studi beserta keterbatasannya.",
     core: "Instruksi skill", coreDetail: "Metode riset dan kriteria penyelesaian",
     guides: "Panduan metode", guidesDetail: "Evaluasi bukti, konflik sumber, dan format laporan",
     all: "Katalog skill", allDetail: "Seluruh skill dalam Deep Research Domain Council",
-    download: "Unduh repositori ZIP",
-    chat: "Menggunakan ChatGPT",
-    adapter: "Buka instruksi ChatGPT",
   },
   en: {
-    intro: "From researching a topic to testing an app, these 37 guides give AI a clear process to follow and show you how to check the results.",
+    intro: "Choose from 37 guides that help AI research a topic, design a website or test an app. Each guide shows you how to check the result.",
     steps: [["Pick and install one skill", "Open the card that matches your task. Download the folder and follow the installation steps."], ["Describe your task", "Start a new session. Name the skill, your goal and any constraints. Use the sample prompt as a starting point."], ["Verify the result", "Check the sources or test results. Make sure every action stays within your permissions."]],
     catalogTitle: "Catalog of {count} AI skills",
     catalogIntro: "Choose a guide based on what you want to accomplish.",
     trainingTitle: "Exercises and technical reports",
     trainingIntro: "Explore 172 synthetic cases, browser and Android tests, and MCP checks. Results apply to the scenarios tested.",
-    installationLead: "Extract the ZIP and copy the skill folder, including SKILL.md and all references, to the directory for your app. These examples use Deep Research Council.",
-    activate: "Start a new session in the project and name the skill and task. Available tools and permissions depend on your app.",
     sources: "Limitations and references",
     choose: "Choose the depth that fits your decision. These levels apply only to Deep Research Council.",
     tierTitle: "Choose a research depth",
@@ -161,16 +144,11 @@ const copy = {
       ["Mobile accessibility evidence", "TalkBack/VoiceOver, focus, permissions, reflow, and state checks.", "blob/main/training/agent-capabilities/mobile-accessibility-evidence.md"],
       ["Grader calibration and holdouts", "Adjudication, disagreement, data contamination, denominators, and uncertainty.", "blob/main/training/agent-capabilities/grader-calibration-and-holdout.md"],
     ],
-    chatStep: "In ChatGPT, create a Project and paste the ChatGPT adapter instructions from the repository into project instructions. The adapter applies the research method in conversations. Local skill folders require a host that reads those folders.",
-    openCodeDocs: "Read the OpenCode skill guide",
     fact: "Checking a claim", factPrompt: "Deep research: is AVIF always smaller than WebP for product photos? Find tests that compare equivalent visual quality. Explain when the result changes and cite the evidence.",
     read: "Reviewing the literature", readPrompt: "Deep research: summarize studies published since 2020 on written feedback in online learning. Separate experimental and observational findings and tabulate each study’s limitations.",
     core: "Skill instructions", coreDetail: "Research method and completion criteria",
     guides: "Method guides", guidesDetail: "Evidence evaluation, conflicting sources, and report formats",
     all: "Skill catalog", allDetail: "All skills in Deep Research Domain Council",
-    download: "Download repository ZIP",
-    chat: "Using ChatGPT",
-    adapter: "Open ChatGPT instructions",
   },
 };
 
@@ -293,73 +271,42 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
     { icon: Terminal, label: t.all, detail: t.allDetail, path: "tree/main/skills" },
   ];
   return (
-    <div lang={lang} className="skill-docs" id="overview">
+    <div lang={lang} className="skill-docs st-root" id="overview">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <a className="skill-skip" href="#catalog">{id ? "Langsung ke katalog" : "Skip to catalog"}</a>
       <SkillHeader lang={lang} />
       <main>
         <div className="skill-hero">
-          <div className="skill-width">
-            <div className="skill-hero-text">
-              <div className="skill-kicker"><Layers3 size={17} aria-hidden="true" /> Deep Research Council <small>v18.4.0</small></div>
-              <h1>{id ? "Skill AI untuk" : "AI skills for"} <span>{id ? "setiap tugas." : "every task."}</span></h1>
-              <p>{t.intro}</p>
-              <div className="skill-actions">
-                <a className="skill-btn primary" href="#catalog">{id ? "Jelajahi skill" : "Explore skills"} <ArrowDown size={17} aria-hidden="true" /></a>
-                <a className="skill-btn" href="#how-it-works"><BookOpen size={17} aria-hidden="true" />{id ? "Cara pakai" : "How to use"}</a>
-              </div>
+          <SkillArtwork />
+          <div className="skill-width skill-hero-text">
+            <div className="skill-kicker">Depup Studio · Deep Research Council · v18.4.0</div>
+            <h1>{id ? "Skill AI untuk" : "AI skills for"}{" "}
+              <span>{(id ? ["setiap", "tugas."] : ["every", "task."]).map((word, index) =>
+                <i key={word} className="st-shimmer">{index ? " " : ""}{word}</i>)}</span>
+            </h1>
+            <p>{t.intro}</p>
+            <div className="skill-actions">
+              <a className="skill-btn primary" href="#start">{id ? "Temukan skill" : "Find your skill"} <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="skill-btn" href="#catalog">{id ? "Lihat 37 skill" : "Browse 37 skills"}</a>
             </div>
-            <SkillArtwork />
           </div>
         </div>
-        <SkillCatalog lang={lang} />
-        <section className="skill-band" id="how-it-works">
-          <div className="skill-width skill-split">
-            <div>
-              <h2>{id ? "Cara memakai skill" : "How to use a skill"}</h2>
-              <p>{id ? "Skill adalah panduan yang dibaca AI saat mengerjakan tugas tertentu. Cukup pasang sekali di proyek Anda." : "A skill is a guide your AI reads when handling a specific task. Install it once in your project."}</p>
-              <ol className="skill-steps">
-                {t.steps.map(([title, detail]) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}
-              </ol>
-              <a className="skill-inline" href="#installation">{id ? "Lihat cara memasang" : "See installation steps"} <ArrowDown size={16} aria-hidden="true" /></a>
+        <SkillWorkspace lang={lang}>
+          <SkillCatalog lang={lang} />
+          <section className="skill-band" id="how-it-works">
+            <div className="skill-width skill-split">
+              <div>
+                <h2>{id ? "Cara memakai skill" : "How to use a skill"}</h2>
+                <p>{id ? "Skill adalah panduan yang dibaca AI saat mengerjakan tugas tertentu. Cukup pasang sekali di proyek Anda." : "A skill is a guide your AI reads when handling a specific task. Install it once in your project."}</p>
+                <ol className="skill-steps">
+                  {t.steps.map(([title, detail]) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}
+                </ol>
+                <a className="skill-inline" href="#builder">{id ? "Susun prompt sendiri" : "Build your own prompt"} <ArrowDown size={16} aria-hidden="true" /></a>
+              </div>
+              <SkillWalkthrough lang={lang} />
             </div>
-            <SkillWalkthrough lang={lang} />
-          </div>
-        </section>
-        <section id="installation" className="skill-width skill-section">
-          <h2>{id ? "Unduh sesuai aplikasi Anda" : "Download for your app"}</h2>
-          <p>{id ? "Untuk satu skill, buka kartu di katalog lalu pilih Unduh skill. Untuk koleksi lengkap, pilih aplikasi di bawah." : "For one skill, open its catalog card and select Download skill. For the full collection, choose an app below."}</p>
-          <div className="skill-packages">
-            {platforms.map(([name, slug]) =>
-              <a key={slug} href={`/skill-downloads/18.4.0/platform-${slug}.zip`} download>
-                <span>{name}<small>ZIP · v18.4.0</small></span><Download size={19} aria-hidden="true" />
-              </a>
-            )}
-          </div>
-          <div className="skill-folds">
-            <details>
-              <summary>{id ? "Pasang di folder proyek" : "Install in your project"}</summary>
-              <p>{t.installationLead}</p>
-              <dl className="skill-paths">
-                {platformFolders.map(([name, root]) => {
-                  const path = `${root}/skills/${skill}`;
-                  return <div key={name}><dt>{name}</dt><dd><a href={`${repo}/tree/main/${path}`} {...externalLinkProps}><code>{path}</code><ArrowUpRight size={14} aria-hidden="true" /></a></dd></div>;
-                })}
-              </dl>
-              <p>{t.activate}</p>
-              <a className="skill-inline" href="https://opencode.ai/docs/skills/" {...externalLinkProps}>{t.openCodeDocs} <ArrowUpRight size={14} aria-hidden="true" /></a>
-            </details>
-            <details>
-              <summary>{t.chat}</summary>
-              <p>{t.chatStep}</p>
-              <a className="skill-inline" href={`${repo}/blob/main/adapters/chatgpt/INSTRUCTIONS.md`} {...externalLinkProps}>{t.adapter} <ArrowUpRight size={14} aria-hidden="true" /></a>
-            </details>
-          </div>
-          <div className="skill-actions">
-            <a className="skill-inline" href={repo + "/blob/main/adapters/PLATFORMS.md"} {...externalLinkProps}>{id ? "Panduan semua platform" : "All platform guides"} <ArrowUpRight size={16} aria-hidden="true" /></a>
-            <a className="skill-inline" href={repo + "/archive/refs/heads/main.zip"} {...externalLinkProps}><Download size={16} aria-hidden="true" /> {t.download}</a>
-          </div>
-        </section>
+          </section>
+        </SkillWorkspace>
         <section className="skill-band" id="learning-paths">
           <div className="skill-width skill-resources">
             <h2>{id ? "Latihan dan evaluasi" : "Practice and evaluation"}</h2>
@@ -397,6 +344,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             </div>
           </div>
         </section>
+        <SkillQuestions lang={lang} />
       </main>
       <footer className="skill-width skill-credit">
         <span>© 2026 Cikawan (Kasyaf) &amp; Ival Ramzi</span>

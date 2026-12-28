@@ -1,14 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Menu, X } from "lucide-react";
 import { localePath, type Lang } from "@/lib/i18n";
+import { scenarios } from "@/lib/skill-scenarios";
 import { SkillExample } from "./SkillExamples";
 
 export function SkillNavigation({ lang, hub }: { lang: Lang; hub: string }) {
   const id = lang === "id";
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("overview");
+
+  useEffect(() => {
+    if (hub) return;
+    const sections = ["overview", "catalog", "how-it-works", "builder", "installation", "learning-paths", "faq"]
+      .map(anchor => document.getElementById(anchor)).filter((el): el is HTMLElement => !!el);
+    function track() {
+      const current = sections.filter(el => el.getBoundingClientRect().top <= 102).at(-1);
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
+      setActive(atEnd ? "faq" : current?.id ?? "overview");
+    }
+    track();
+    window.addEventListener("scroll", track, { passive: true });
+    window.addEventListener("resize", track);
+    return () => {
+      window.removeEventListener("scroll", track);
+      window.removeEventListener("resize", track);
+    };
+  }, [hub]);
+
   return (
     <nav aria-label={id ? "Panduan skill" : "Skill guide"} className="skill-nav"
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
@@ -23,11 +44,14 @@ export function SkillNavigation({ lang, hub }: { lang: Lang; hub: string }) {
       </button>
       <div id="guide-links" data-open={open}>
         {[
+          ["overview", "AI Skills"],
           ["catalog", id ? "Katalog" : "Catalog"],
           ["how-it-works", id ? "Cara pakai" : "How to use"],
-          ["installation", id ? "Unduh" : "Downloads"],
-          ["learning-paths", id ? "Latihan & evaluasi" : "Practice & evaluation"],
-        ].map(([anchor, label]) => <a key={anchor} href={hub + "#" + anchor} onClick={() => setOpen(false)}>{label}</a>)}
+          ["builder", id ? "Buat prompt" : "Prompt builder"],
+          ["installation", id ? "Pemasangan" : "Install"],
+          ["learning-paths", id ? "Latihan" : "Practice"],
+          ["faq", "FAQ"],
+        ].map(([anchor, label]) => <a key={anchor} aria-current={active === anchor ? "location" : undefined} href={hub + "#" + anchor} onClick={() => setOpen(false)}>{label}</a>)}
       </div>
     </nav>
   );
@@ -70,11 +94,16 @@ const tasks = [
       en: "Test steps and expected outcomes. Match the order number to transaction records after retrying.",
     },
   },
-];
+] as const;
 
 export function SkillWalkthrough({ lang }: { lang: Lang }) {
   const [selected, setSelected] = useState(0);
   const task = tasks[selected];
+  const before = [
+    { id: "Pilih paket hosting yang murah.", en: "Choose an inexpensive hosting plan." },
+    { id: "Buat total belanja lebih mudah dilihat.", en: "Make the order total easier to see." },
+    { id: "Pastikan tombol Kirim bekerja.", en: "Check that Submit works." },
+  ];
   const id = lang === "id";
   return (
     <div className="skill-walkthrough" id="examples">
@@ -84,6 +113,11 @@ export function SkillWalkthrough({ lang }: { lang: Lang }) {
       </div>
       <SkillExample key={task.skill} lang={lang} title={id ? "Contoh prompt" : "Example prompt"} prompt={(id ? "Gunakan " : "Use ") + task.name + ". " + task.prompt[lang]} />
       <div className="skill-result" aria-live="polite">
+        <small>{id ? "Ilustrasi jawaban untuk tugas serupa. Hasil aktual bergantung pada model dan data." : "Illustrative answers for similar tasks. Actual results depend on the model and data."}</small>
+        <div className="example-pair">
+          <div><strong>{id ? "Tanpa panduan" : "Without guidance"}</strong><p>{before[selected][lang]}</p></div>
+          <div><strong>{id ? "Dengan panduan" : "With guidance"}</strong><p>{scenarios[task.skill][lang].output}</p></div>
+        </div>
         <strong><CheckCircle2 size={17} aria-hidden="true" /> {id ? "Hasil yang diharapkan" : "What to expect"}</strong>
         <p>{task.result[lang]}</p>
         <Link href={localePath("/skills/" + task.skill, lang)}>{task.name} <ArrowUpRight size={16} aria-hidden="true" /></Link>

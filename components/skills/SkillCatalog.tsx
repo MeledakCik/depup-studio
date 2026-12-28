@@ -6,6 +6,9 @@ import { ArrowUpRight, ChevronDown, ChevronUp, Search, SearchX, SlidersHorizonta
 import { localePath, type Lang } from "@/lib/i18n";
 import { TOOL_EXAMPLES, ACTION_EXAMPLES } from "@/lib/skill-workflow-filters";
 import { catalog, groups, type Group } from "./catalog";
+import { Bookmark, History } from "lucide-react";
+import { BookmarkButton, useLibrary, clearRecent } from "./SkillLibrary";
+import { SkillCompare } from "./SkillCompare";
 import { SkillIcon } from "./SkillIcon";
 
 const searchTerms: Record<string, string> = {
@@ -45,6 +48,9 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
   const id = lang === "id";
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Group | "all">("all");
+  const [list, setList] = useState<"all" | "favorites" | "recent">("all");
+  const favorites = useLibrary("favorites");
+  const recent = useLibrary("recent");
   const [expanded, setExpanded] = useState(false);
   const [advanced, setAdvanced] = useState(false);
   const [filters, setFilters] = useState({ focus: "", tool: "", action: "" });
@@ -61,6 +67,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
   useEffect(() => {
     const saved = window.history.state?.skillCatalog;
     if (!saved) return;
+    setList(saved.list ?? "all");
     setQuery(saved.query);
     setCategory(saved.category);
     setFilters(saved.filters);
@@ -80,6 +87,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
+      if (document.querySelector("dialog[open]")) return;
       if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
       if (event.target instanceof HTMLElement && event.target.closest("input,select,textarea,[contenteditable]")) return;
       event.preventDefault();
@@ -92,6 +100,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
 
   function reset() {
     setCategory("all");
+    setList("all");
     setFilters({ focus: "", tool: "", action: "" });
     setQuery("");
     setExpanded(false);
@@ -100,8 +109,10 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
 
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const active = Object.values(filters).filter(Boolean).length;
-  const browsing = category === "all" && !active && !terms.length;
+  const browsing = list === "all" && category === "all" && !active && !terms.length;
   const results = catalog.filter(skill => {
+    if (list === "favorites" && !favorites.includes(skill.id)) return false;
+    if (list === "recent" && !recent.includes(skill.id)) return false;
     if (category !== "all" && skill.group !== category) return false;
     if (fields.some(({ key, choices }) => filters[key] && !choices.find(item => item.id === filters[key])?.skills.includes(skill.id))) return false;
     const searchable = [
@@ -111,6 +122,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
     const words = searchable.split(/[\s/.,-]+/);
     return terms.every(term => words.some(word => word.startsWith(term)) || searchable.includes(term) && term.includes("-"));
   });
+  if (list === "recent") results.sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
   const visible = browsing && !expanded ? results.slice(0, initialCount) : results;
 
   return (
@@ -120,12 +132,15 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
         <div className="catalog-tools" role="search">
           <label className="catalog-search">
             <Search size={18} aria-hidden="true" />
-            <input type="search" id="skill-catalog-search" ref={search} value={query}
+            <input type="search" id="skill-catalog-search" ref={search} list="skill-suggestions" autoComplete="off" value={query}
               aria-keyshortcuts="/" aria-label={id ? "Cari nama skill, ID, atau tugas" : "Search skills, IDs or tasks"}
               placeholder={id ? "Cari skill atau tugas…" : "Search skills or tasks…"}
               onChange={event => setQuery(event.target.value)} />
             {!query && <kbd aria-hidden="true">/</kbd>}
           </label>
+          <datalist id="skill-suggestions">
+            {terms.length > 0 && results.slice(0, 6).map(item => <option key={item.id} value={item.name} />)}
+          </datalist>
           <button type="button" className="catalog-filter" aria-controls="skill-filters" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
             <SlidersHorizontal size={17} aria-hidden="true" /> Filter {active > 0 && <b>{active}</b>}
           </button>
@@ -136,6 +151,16 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
         {(Object.keys(groups) as Group[]).map(key => (
           <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{groups[key][lang]}</button>
         ))}
+      </div>
+      <div className="catalog-library">
+        <SkillCompare lang={lang} />
+        <button type="button" aria-pressed={list === "favorites"} onClick={() => setList(list === "favorites" ? "all" : "favorites")}>
+          <Bookmark size={16} /> {id ? "Favorit" : "Favorites"} ({favorites.length})
+        </button>
+        <button type="button" aria-pressed={list === "recent"} onClick={() => setList(list === "recent" ? "all" : "recent")}>
+          <History size={16} /> {id ? "Terakhir dibuka" : "Recent"} ({recent.length})
+        </button>
+        {list === "recent" && recent.length > 0 && <button type="button" onClick={clearRecent}>{id ? "Hapus riwayat" : "Clear history"}</button>}
       </div>
       <div className="catalog-fields" id="skill-filters" hidden={!advanced}>
         {fields.map(({ key, label, choices }) => (
@@ -154,8 +179,10 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
       </div>}
       {!results.length ? (
         <div className="catalog-empty" role="status"><SearchX size={28} aria-hidden="true" />
-          <strong>{id ? "Belum ada skill yang cocok" : "No matching skills"}</strong>
-          <p>{id ? "Coba kata yang lebih singkat atau hapus salah satu filter." : "Try fewer words or remove a filter."}</p>
+          {list === "favorites" && !favorites.length ? <strong>{id ? "Tekan ikon penanda di kartu untuk menyimpan favorit." : "Select a card’s bookmark to save a favorite."}</strong>
+            : list === "recent" && !recent.length ? <strong>{id ? "Buka detail skill untuk memulai riwayat." : "Open a skill guide to start your history."}</strong>
+            : <><strong>{id ? "Belum ada skill yang cocok" : "No matching skills"}</strong>
+              <p>{id ? "Coba kata yang lebih singkat atau hapus salah satu filter." : "Try fewer words or remove a filter."}</p></>}
         </div>
       ) : (
         <ul className="catalog-grid" id="catalog-list">
@@ -163,7 +190,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
             <Link className="catalog-item" id={"entry-" + skill.id}
               href={localePath(`/skills/${skill.id}`, lang)} prefetch={false}
               onNavigate={() => window.history.replaceState({
-                ...window.history.state, skillCatalog: { query, category, filters, expanded, advanced, selected: skill.id },
+                ...window.history.state, skillCatalog: { query, category, list, filters, expanded, advanced, selected: skill.id },
               }, "")}>
               <span className="catalog-top">
                 <SkillIcon id={skill.id} />
@@ -172,6 +199,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
               <h3>{skill.name}</h3>
               <p>{skill.descriptions[lang]}</p>
             </Link>
+            <BookmarkButton skill={skill.id} lang={lang} />
           </li>)}
         </ul>
       )}

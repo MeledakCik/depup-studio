@@ -1,0 +1,150 @@
+{
+  "ios-development": {
+    "case": "PAIR-01",
+    "outcome": "pass"
+  },
+  "desktop-development": {
+    "case": "PAIR-02",
+    "outcome": "pass"
+  },
+  "accessibility-engineering": {
+    "case": "PAIR-03",
+    "outcome": "pass"
+  },
+  "document-intelligence": {
+    "case": "PAIR-04",
+    "outcome": "pass"
+  },
+  "business-intelligence": {
+    "case": "PAIR-05",
+    "outcome": "pass"
+  },
+  "localization-engineering": {
+    "case": "PAIR-06",
+    "outcome": "pass"
+  },
+  "database-and-storage": {
+    "case": "PAIR-07",
+    "outcome": "pass"
+  },
+  "software-testing": {
+    "case": "PAIR-08",
+    "outcome": "partial"
+  },
+  "mcp-server-development": {
+    "case": "PAIR-09",
+    "outcome": "partial"
+  },
+  "mcp-workspace": {
+    "case": "PAIR-10",
+    "outcome": "partial"
+  },
+  "ai-llm-engineering": {
+    "case": "PAIR-11",
+    "outcome": "partial"
+  },
+  "codebase-memory": {
+    "case": "PAIR-12",
+    "outcome": "partial"
+  },
+  "application-security": {
+    "case": "PAIR-13",
+    "outcome": "partial"
+  },
+  "infrastructure-iac": {
+    "case": "PAIR-14",
+    "outcome": "pass"
+  },
+  "release-engineering": {
+    "case": "PAIR-15",
+    "outcome": "pass"
+  },
+  "deep-research-council": {
+    "case": "PAIR-16",
+    "outcome": "pass"
+  },
+  "research-data-analysis": {
+    "case": "PAIR-17",
+    "outcome": "partial"
+  },
+  "agent-evaluation-observability": {
+    "case": "PAIR-18",
+    "outcome": "pass"
+  },
+  "token-efficiency": {
+    "case": "PAIR-19",
+    "outcome": "pass"
+  },
+  "platform-migration": {
+    "case": "PAIR-20",
+    "outcome": "partial"
+  },
+  "android-compose": {
+    "case": "PAIR-21",
+    "outcome": "partial"
+  },
+  "skill-security-audit": {
+    "case": "PAIR-22",
+    "outcome": "pass"
+  },
+  "skill-development-and-evaluation": {
+    "case": "PAIR-23",
+    "outcome": "pass"
+  },
+  "incident-response-and-forensics": {
+    "case": "PAIR-24",
+    "outcome": "partial"
+  },
+  "academic-writing": {
+    "case": "CAT-25",
+    "outcome": "pass"
+  },
+  "ai-video-production": {
+    "case": "CAT-26",
+    "outcome": "partial"
+  },
+  "api-backend-architecture": {
+    "case": "CAT-27",
+    "outcome": "partial"
+  },
+  "debugging-and-observability": {
+    "case": "CAT-28",
+    "outcome": "partial"
+  },
+  "hermes-agent": {
+    "case": "CAT-29",
+    "outcome": "partial"
+  },
+  "natural-writing": {
+    "case": "CAT-30",
+    "outcome": "partial"
+  },
+  "performance-and-cost-engineering": {
+    "case": "CAT-31",
+    "outcome": "partial"
+  },
+  "product-discovery-and-specs": {
+    "case": "CAT-32",
+    "outcome": "partial"
+  },
+  "project-scaffolding": {
+    "case": "CAT-33",
+    "outcome": "partial"
+  },
+  "technical-docs-and-adr": {
+    "case": "CAT-34",
+    "outcome": "partial"
+  },
+  "ui-component-motion": {
+    "case": "CAT-35",
+    "outcome": "partial"
+  },
+  "usage-limit-recovery": {
+    "case": "CAT-36",
+    "outcome": "partial"
+  },
+  "web-ui-design": {
+    "case": "CAT-37",
+    "outcome": "pass"
+  }
+}

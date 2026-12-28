@@ -23,6 +23,8 @@ import { SkillExample } from "./SkillExamples";
 import { SkillHeader } from "./SkillHeader";
 import { SkillIcon } from "./SkillIcon";
 import { catalog, groups } from "./catalog";
+import { SkillFacts } from "./SkillFacts";
+import { DetailActions } from "./SkillLibrary";
 import "./skills.css";
 
 const REPO = "https://github.com/MeledakCik/skill-ai-deepresearch";
@@ -166,6 +168,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
 
   const sections = [
     { id: "prompt", label: t.prompt },
+    { id: "example-result", label: lang === "id" ? "Contoh hasil dan nilai uji" : "Sample result and test" },
     { id: "use-cases", label: t.useCases },
     { id: "covers", label: t.covers },
     { id: "steps", label: t.steps },
@@ -202,8 +205,11 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
             <a className="skill-btn" href="#install">
               <BookOpen size={17} aria-hidden="true" /> {lang === "id" ? "Cara pasang" : "How to install"}
             </a>
+            {current && <DetailActions lang={lang} skill={current.id} />}
           </div>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-text-secondary">
+            <a className="hover:underline" href={REPO + "/blob/main/CHANGELOG.md"}>v18.4.0</a>
+            <a className="hover:underline" href={REPO + "/blob/main/LICENSE"}>MIT · Cikawan (Kasyaf) &amp; Ival Ramzi</a>
             <span className="inline-flex items-center gap-1.5 font-obs-mono">
               <Folder className="h-3.5 w-3.5" aria-hidden="true" /> {skill.id}
             </span>
@@ -222,6 +228,8 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
               </h2>
               <SkillExample lang={lang} title={skill.name} prompt={skill.prompt[lang]} />
             </section>
+
+            {current && <SkillFacts skill={current.id} lang={lang} />}
 
             <section id="use-cases" className="mt-10 scroll-mt-24">
               <h2 className="font-editorial-xl text-2xl tracking-tight sm:text-3xl">{t.useCases}</h2>
@@ -282,7 +290,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
                 <a href={skillFileUrl(skill.id)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-primary hover:underline">
                   <FileText className="h-4 w-4" aria-hidden="true" /> {t.fileCta} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <a href={docsHref + "#installation"} className="inline-flex items-center gap-1.5 text-primary hover:underline">
+                <a href={docsHref + "?skill=" + skill.id + "#installation"} className="inline-flex items-center gap-1.5 text-primary hover:underline">
                   {t.docsCta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
@@ -358,7 +366,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
 
             <div className="mt-4 rounded-2xl border border-border-subtle bg-surface-canvas p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-text-tertiary">{t.quick}</p>
-              <p className="mt-2 text-sm leading-6">{skill.summary[lang]}</p>
+              <p className="mt-2 text-sm leading-6">{current?.descriptions[lang] ?? skill.summary[lang]}</p>
               <p className="mt-2 text-sm leading-6 text-text-secondary">{t.note}</p>
               <Link
                 href={docsHref + "#catalog"}

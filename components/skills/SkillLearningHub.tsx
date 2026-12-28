@@ -14,6 +14,7 @@ import { RoutingAndMcpEvidence } from "./RoutingAndMcpEvidence";
 const repo = "https://github.com/MeledakCik/skill-ai-deepresearch";
 const pair = (id: string, en: string) => ({ id, en });
 const paths = [
+  { title: pair("Membangun aplikasi web", "Build a web app"), skills: ["product-discovery-and-specs", "project-scaffolding", "web-ui-design", "api-backend-architecture", "application-security", "software-testing", "release-engineering"] },
   { title: pair("Riset berbasis bukti", "Evidence-based research"), skills: ["deep-research-council", "research-data-analysis", "academic-writing"] },
   { title: pair("Agen dan MCP", "Agents and MCP"), skills: ["ai-llm-engineering", "mcp-server-development", "agent-evaluation-observability"] },
   { title: pair("Komputer dan ponsel", "Computer and phone use"), skills: ["mcp-workspace", "codebase-memory", "software-testing"] },
@@ -21,6 +22,30 @@ const paths = [
   { title: pair("Aplikasi dan aksesibilitas", "Apps and accessibility"), skills: ["ios-development", "android-compose", "accessibility-engineering", "software-testing"] },
   { title: pair("Data dan laporan", "Data and reporting"), skills: ["database-and-storage", "document-intelligence", "business-intelligence"] },
 ];
+const milestones: Record<string, ReturnType<typeof pair>> = {
+  "product-discovery-and-specs": pair("Tim menyepakati satu masalah dan kriteria penerimaan.", "The team agrees on one problem and acceptance criteria."),
+  "project-scaffolding": pair("Proyek dapat dijalankan dari instalasi bersih.", "The project runs from a clean install."),
+  "web-ui-design": pair("Alur utama bisa diselesaikan di ponsel dan desktop.", "The primary flow works on phone and desktop."),
+  "api-backend-architecture": pair("Contoh permintaan sukses dan gagal sesuai kontrak.", "Success and failure examples match the contract."),
+  "application-security": pair("Risiko utama punya mitigasi dan penanggung jawab.", "Key risks have mitigations and owners."),
+  "software-testing": pair("Skenario penting lulus dan kegagalan tersisa dicatat.", "Critical cases pass and outstanding failures are documented."),
+  "release-engineering": pair("Paket rilis dan jalur pemulihan sudah diperiksa.", "The release package and rollback procedure are verified."),
+  "deep-research-council": pair("Setiap klaim penting memiliki sumber yang dapat dibuka.", "Each key claim has a source you can open."),
+  "research-data-analysis": pair("Angka utama bisa dihitung ulang dari data sumber.", "Key figures can be recomputed from source data."),
+  "academic-writing": pair("Klaim, sitasi, dan keterbatasan sudah diperiksa.", "Claims, references and limitations are checked."),
+  "ai-llm-engineering": pair("Tujuan dan batas alat telah diuji dengan satu contoh.", "The goal and tool boundaries have been tested on a sample."),
+  "mcp-server-development": pair("Alat dapat menolak masukan yang tidak sesuai kontrak.", "Tools reject invalid inputs."),
+  "agent-evaluation-observability": pair("Perbandingan memakai kasus dan izin yang sama.", "Comparisons use identical cases and permissions."),
+  "mcp-workspace": pair("Tujuan tindakan dan tanda terima cocok.", "The action target and receipt match."),
+  "codebase-memory": pair("Sesi baru dapat menemukan kembali keputusan dan sumbernya.", "A new session can retrieve decisions and sources."),
+  "skill-security-audit": pair("Izin plugin sesuai kebutuhan yang didokumentasikan.", "Plugin permissions match documented needs."),
+  "ios-development": pair("Draf dapat dipulihkan saat aplikasi dibuka lagi.", "The draft can be recovered on reopening."),
+  "android-compose": pair("Rotasi layar tidak menghilangkan masukan.", "Screen rotation preserves input."),
+  "accessibility-engineering": pair("Alur utama dapat diselesaikan dengan teknologi bantu.", "The main flow works with assistive technology."),
+  "database-and-storage": pair("Skema memuat data contoh tanpa kehilangan kolom.", "The schema accepts a sample without field loss."),
+  "document-intelligence": pair("Nilai yang diekstrak sesuai halaman sumber.", "Extracted values match source pages."),
+  "business-intelligence": pair("KPI cocok dengan perhitungan dari sumbernya.", "KPIs reconcile with the original data."),
+};
 const examples = [
   { title: pair("Draf setelah interupsi", "Draft after interruption"),
     question: pair("Hasil permintaan lama tiba setelah tujuan agen berubah. Apa langkah berikutnya?", "An old request finishes after the agent goal changes. What happens next?"),
@@ -50,6 +75,7 @@ const examples = [
 
 export function SkillLearningHub({ lang }: { lang: Lang }) {
   const id = lang === "id";
+  const [project, setProject] = useState(0);
   const [selected, setSelected] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [solved, setSolved] = useState<number[]>([]);
@@ -61,11 +87,21 @@ export function SkillLearningHub({ lang }: { lang: Lang }) {
   return <>
     <details>
       <summary>{id ? "Jalur belajar berdasarkan tujuan" : "Learning paths by goal"}</summary>
-      <p>{id ? "Ikuti urutan ini untuk mencoba beberapa skill dalam satu proyek." : "Follow these steps to combine skills in a project."}</p>
-      <div className="skill-tiers">{paths.map(path => <article key={path.title.en}>
-        <strong>{path.title[lang]}</strong>
-        <ol>{path.skills.map(skill => <li key={skill}><Link href={localePath("/skills/" + skill, lang)}>{catalog.find(item => item.id === skill)?.name ?? skill}</Link></li>)}</ol>
-      </article>)}</div>
+      <label>{id ? "Pilih proyek" : "Choose a project"}
+        <select value={project} onChange={event => setProject(+event.target.value)}>
+          {paths.map((path, i) => <option key={i} value={i}>{path.title[lang]}</option>)}
+        </select>
+      </label>
+      <ol className="skill-steps project-stages">
+        {paths[project].skills.map(key => {
+          const entry = catalog.find(item => item.id === key)!;
+          return <li key={key}>
+            <Link href={localePath("/skills/" + key, lang)}>{entry.name} ↗</Link>
+            <p>{entry.descriptions[lang]}</p>
+            <small>{id ? "Siap saat" : "Ready when"} · {milestones[key][lang]}</small>
+          </li>;
+        })}
+      </ol>
     </details>
     <details>
       <summary>{id ? "Simulasi keputusan dan pemulihan" : "Decision and recovery exercises"}</summary>
