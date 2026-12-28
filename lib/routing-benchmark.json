@@ -1,0 +1,13 @@
+{
+  "model": "gpt-6-luna",
+  "unique_cases": 24,
+  "repetitions": 2,
+  "graded": 48,
+  "incomplete": 0,
+  "exact": 44,
+  "micro_precision": 1.0,
+  "micro_recall": 0.9512195121951219,
+  "extra_selections": 0,
+  "missing_selections": 4,
+  "usage_records": 4
+}

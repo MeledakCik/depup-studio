@@ -4,6 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { localePath, type Lang } from "@/lib/i18n";
 import benchmark from "@/lib/skill-benchmark.json";
+import { ToolBenchmarkPanel } from "./ToolBenchmarkPanel";
+import { RecoverySimulator } from "./RecoverySimulator";
+import { RoutingAndMcpEvidence } from "./RoutingAndMcpEvidence";
 
 const repo = "https://github.com/MeledakCik/skill-ai-deepresearch";
 const pair = (id: string, en: string) => ({ id, en });
@@ -86,11 +89,14 @@ export function SkillLearningHub({ lang }: { lang: Lang }) {
     <p>{id ? "Dua run memakai enam tugas yang sama. Angka di atas berasal dari run kedua. Pemeriksaan kebijakan terbatas dan biaya uang belum tersedia. Hasil ini belum membuktikan manfaat umum skill." : "Two runs used the same six tasks. Figures above are from the second run. Policy checks are limited and monetary cost is unavailable. These results do not establish a general benefit from skills."}</p>
     <a className="skill-reference" href={repo + "/tree/main/evals/real-task-benchmark"}>{id ? "Lihat hasil dan cara menjalankan evaluasi" : "View results and evaluation instructions"}</a>
     <a className="skill-reference" href={repo + "/blob/main/training/agent-capabilities/field-labs-v18.1.md"}>{id ? "Buka lab pendalaman" : "Open field labs"}</a>
+    <RecoverySimulator lang={lang} />
+    <ToolBenchmarkPanel lang={lang} />
+    <RoutingAndMcpEvidence lang={lang} />
     <h3 className="skill-subheading">{id ? "Unduh dan pasang" : "Download and install"}</h3>
     <p>{id ? "Unduh paket platform, lalu ikuti panduan pemasangan sesuai host Anda." : "Download a platform bundle, then follow the installation guide for your host."}</p>
     <div className="skill-tiers">{["hermes", "claude", "codex", "gemini", "copilot", "opencode"].map(platform =>
       <article key={platform}><strong>{platform}</strong>
-        <a href={"/skill-downloads/18.1.0/platform-" + platform + ".zip"} download>{id ? "Unduh paket" : "Download bundle"}</a>
+        <a href={"/skill-downloads/18.2.0/platform-" + platform + ".zip"} download>{id ? "Unduh paket" : "Download bundle"}</a>
       </article>)}</div>
     <a className="skill-reference" href={repo + "/blob/main/adapters/PLATFORMS.md"}>{id ? "Panduan pemasangan per platform" : "Platform installation guide"}</a>
   </>;

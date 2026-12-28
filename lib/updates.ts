@@ -23,6 +23,18 @@ export interface UpdateEntry {
  */
 export const UPDATES: UpdateEntry[] = [
   {
+    slug: "ai-skills-tool-evaluation-v18-2",
+    date: "2026-12-28",
+    title: { id: "AI Skills v18.2 dan evaluasi tindakan alat", en: "AI Skills v18.2 and tool action evaluation" },
+    summary: { id: "Dashboard membandingkan penggunaan token, hasil tugas dan panduan selektif.", en: "The dashboard compares tokens, task outcomes and selective guidance." },
+    body: {
+      id: ["Pilot menguji 36 tugas lokal dengan tindakan alat pada tiga kondisi. Kasus dan batas evaluasi tersedia di lab.", "Matriks MCP HTTP menguji empat pasangan SDK dengan token sintetis. Latihan browser dan Android mencakup pemulihan draf."],
+      en: ["The pilot tests 36 local tool tasks across three conditions. The lab documents the cases and evaluation limits.", "The MCP HTTP matrix tests four SDK pairings with synthetic tokens. Browser and Android exercises cover draft recovery."],
+    },
+    tags: { id: ["AI Skills", "Training"], en: ["AI Skills", "Training"] },
+    links: [{ label: { id: "Dokumentasi AI Skills", en: "AI Skills documentation" }, href: "/skills" }],
+  },
+  {
     slug: "ai-skills-evaluation-v18-1",
     date: "2026-12-28",
     title: { id: "AI Skills v18.1 dan lab evaluasi tugas", en: "AI Skills v18.1 and task evaluation labs" },

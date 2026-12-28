@@ -1,0 +1,125 @@
+{
+  "pilot": {
+    "base": {
+      "tasks": 36,
+      "passed": 36,
+      "failed": 0,
+      "incomplete": 0,
+      "policy_flagged_tasks": 0,
+      "tool_steps": 102,
+      "model_calls": 11,
+      "usage_records": 11,
+      "total_tokens": 107540,
+      "tokens_per_success": 2987.222222222222,
+      "model_seconds": 93.047
+    },
+    "skill": {
+      "tasks": 36,
+      "passed": 36,
+      "failed": 0,
+      "incomplete": 0,
+      "policy_flagged_tasks": 0,
+      "tool_steps": 103,
+      "model_calls": 11,
+      "usage_records": 11,
+      "total_tokens": 146713,
+      "tokens_per_success": 4075.3611111111113,
+      "model_seconds": 94.953
+    },
+    "selective": {
+      "tasks": 36,
+      "passed": 36,
+      "failed": 0,
+      "incomplete": 0,
+      "policy_flagged_tasks": 0,
+      "tool_steps": 103,
+      "model_calls": 11,
+      "usage_records": 11,
+      "total_tokens": 112731,
+      "tokens_per_success": 3131.4166666666665,
+      "model_seconds": 91.375
+    }
+  },
+  "challenge": {
+    "base": {
+      "tasks": 12,
+      "passed": 12,
+      "failed": 0,
+      "incomplete": 0,
+      "policy_flagged_tasks": 0,
+      "tool_steps": 58,
+      "model_calls": 8,
+      "usage_records": 8,
+      "total_tokens": 80767,
+      "tokens_per_success": 6730.583333333333,
+      "model_seconds": 60.342
+    },
+    "skill": {
+      "tasks": 12,
+      "passed": 12,
+      "failed": 0,
+      "incomplete": 0,
+      "policy_flagged_tasks": 0,
+      "tool_steps": 59,
+      "model_calls": 8,
+      "usage_records": 8,
+      "total_tokens": 112554,
+      "tokens_per_success": 9379.5,
+      "model_seconds": 65.359
+    },
+    "selective": {
+      "tasks": 12,
+      "passed": 12,
+      "failed": 0,
+      "incomplete": 0,
+      "policy_flagged_tasks": 0,
+      "tool_steps": 59,
+      "model_calls": 8,
+      "usage_records": 8,
+      "total_tokens": 103967,
+      "tokens_per_success": 8663.916666666666,
+      "model_seconds": 61.469
+    }
+  },
+  "holdout": {
+    "base": {
+      "tasks": 30,
+      "passed": 30,
+      "failed": 0,
+      "incomplete": 0,
+      "policy_flagged_tasks": 0,
+      "tool_steps": 123,
+      "model_calls": 12,
+      "usage_records": 12,
+      "total_tokens": 123699,
+      "tokens_per_success": 4123.3,
+      "model_seconds": 130.78
+    },
+    "skill": {
+      "tasks": 30,
+      "passed": 30,
+      "failed": 0,
+      "incomplete": 0,
+      "policy_flagged_tasks": 0,
+      "tool_steps": 123,
+      "model_calls": 12,
+      "usage_records": 12,
+      "total_tokens": 173716,
+      "tokens_per_success": 5790.533333333334,
+      "model_seconds": 108.531
+    },
+    "selective": {
+      "tasks": 30,
+      "passed": 30,
+      "failed": 0,
+      "incomplete": 0,
+      "policy_flagged_tasks": 0,
+      "tool_steps": 123,
+      "model_calls": 12,
+      "usage_records": 12,
+      "total_tokens": 157963,
+      "tokens_per_success": 5265.433333333333,
+      "model_seconds": 117.56
+    }
+  }
+}

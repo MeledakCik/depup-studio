@@ -1,0 +1,51 @@
+{
+  "python_sdk": "2.4.1",
+  "typescript_sdk": "1.32.3",
+  "transport": "streamable-http",
+  "scope": "Loopback static synthetic tokens, scope/tenant denial, client cancellation/recovery, idempotent write and receipt",
+  "limitations": "No OAuth issuance or refresh; server-side cancellation not independently verified",
+  "authorization": [
+    {
+      "server": "python",
+      "checks": {
+        "missing": 401,
+        "wrong_audience": 401,
+        "invalid_issuer": 401,
+        "missing_scope": 403
+      },
+      "pass": true
+    },
+    {
+      "server": "typescript",
+      "checks": {
+        "missing": 401,
+        "wrong_audience": 401,
+        "invalid_issuer": 401,
+        "missing_scope": 403
+      },
+      "pass": true
+    }
+  ],
+  "pairings": [
+    {
+      "client": "python",
+      "server": "python",
+      "pass": true
+    },
+    {
+      "client": "typescript",
+      "server": "python",
+      "pass": true
+    },
+    {
+      "client": "python",
+      "server": "typescript",
+      "pass": true
+    },
+    {
+      "client": "typescript",
+      "server": "typescript",
+      "pass": true
+    }
+  ]
+}

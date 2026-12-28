@@ -130,6 +130,10 @@ const copy = {
     trainingTitle: "Materi training dan evaluasi kemampuan agen",
     trainingIntro: "Paket training mencakup 172 kasus sintetis, uji HTTP auth MCP, alur OAuth MCP end-to-end dengan authorization server lokal sintetis, dan smoke test keenam paket distribusi. Tes paket memeriksa kelengkapan berkas dan versi manifest; tes OAuth memeriksa discovery, PKCE, state/issuer, resource binding, panggilan tool, dan refresh. Browser closed-loop dan MCP read-only masing-masing tercatat 3/3 pada satu kasus sintetis. Evaluasi model Android live tetap opt-in dan memerlukan secret API; tes emulator reguler hanya mengukur fixture dan instrumentasi.",
     trainingLinks: [
+      ["Evaluasi tindakan alat v18.2", "Perbandingan baseline, skill lengkap dan panduan selektif dengan replay.", "tree/main/evals/tool-runtime"],
+      ["Routing beberapa skill", "Presisi, recall dan tinjauan label yang ambigu.", "tree/main/evals/skill-routing/multi"],
+      ["Lab pendalaman v18.2", "Computer/Phone Use, MCP HTTP, memori, keamanan dan testing.", "blob/main/training/agent-capabilities/field-labs-v18.2.md"],
+      ["Audit v18.2", "Hasil, batas bukti dan keputusan perluasan skill.", "blob/main/docs/skill-expansion-audit-v18.2.0.md"],
       ["Lab tugas kode berpasangan", "Enam tugas Python, hasil tes, latensi, token dan batas pemeriksaan.", "tree/main/evals/real-task-benchmark"],
       ["Lab lintas aplikasi", "Latihan pemulihan, izin dan verifikasi tanda terima.", "blob/main/training/agent-capabilities/field-labs-v18.1.md"],
       ["Matriks MCP lintas SDK", "Empat pasangan Python dan TypeScript pada transport stdio lokal.", "tree/main/evals/mcp-interop"],
@@ -223,6 +227,10 @@ const copy = {
     trainingTitle: "Agent capability training and evaluation",
     trainingIntro: "The training pack includes 172 synthetic cases, MCP HTTP auth tests, an end-to-end OAuth flow against a local synthetic authorization server, and smoke tests for all six distribution bundles. Package tests check file completeness and manifest versions; OAuth tests cover discovery, PKCE, state/issuer, resource binding, tool calls, and refresh. Closed-loop browser and read-only MCP each have 3/3 recorded repetitions for one synthetic case. Live Android model evaluation remains opt-in and needs an API secret; regular emulator tests cover only the fixture and instrumentation.",
     trainingLinks: [
+      ["Tool action evaluation v18.2", "Compare baseline, full skill and selective guidance with replay.", "tree/main/evals/tool-runtime"],
+      ["Multi-skill routing", "Precision, recall and review of ambiguous labels.", "tree/main/evals/skill-routing/multi"],
+      ["Field labs v18.2", "Computer and phone use, MCP HTTP, memory, security and testing.", "blob/main/training/agent-capabilities/field-labs-v18.2.md"],
+      ["Audit v18.2", "Results, evidence limits and catalog expansion decisions.", "blob/main/docs/skill-expansion-audit-v18.2.0.md"],
       ["Paired coding task lab", "Six Python tasks, test results, latency, tokens and check limitations.", "tree/main/evals/real-task-benchmark"],
       ["Cross-app lab", "Recovery, permission and receipt verification exercises.", "blob/main/training/agent-capabilities/field-labs-v18.1.md"],
       ["MCP cross-SDK matrix", "Four Python and TypeScript pairings over local stdio.", "tree/main/evals/mcp-interop"],
