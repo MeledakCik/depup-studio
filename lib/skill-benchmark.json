@@ -1,0 +1,26 @@
+{
+  "base": {
+    "attempts": 6,
+    "graded": 6,
+    "passed": 6,
+    "incomplete": 0,
+    "policy_flags": 0,
+    "seconds_p50": 7.016,
+    "seconds_p95": 11.484,
+    "usage_records": 6,
+    "total_tokens": 52315,
+    "tokens_per_success": 8719.166666666666
+  },
+  "skill": {
+    "attempts": 6,
+    "graded": 6,
+    "passed": 6,
+    "incomplete": 0,
+    "policy_flags": 0,
+    "seconds_p50": 6.718,
+    "seconds_p95": 10.391,
+    "usage_records": 6,
+    "total_tokens": 58284,
+    "tokens_per_success": 9714.0
+  }
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FIELD_LABS } from "@/lib/skill-field-labs";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -203,7 +204,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
           <h1 className="font-editorial-display mt-3 text-4xl leading-tight tracking-tight sm:text-5xl">{skill.name}</h1>
           <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg">{skill.intro[lang]}</p>
           <a className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
-             href={`/skill-downloads/18.0.0/${skill.id}.zip`} download>
+             href={`/skill-downloads/18.1.0/${skill.id}.zip`} download>
             {lang === "id" ? "Unduh skill dan referensi" : "Download skill and references"}
           </a>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-text-tertiary">
@@ -286,6 +287,16 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
                 ))}
               </ol>
             </section>
+
+            {FIELD_LABS[skill.id] && <section className="mt-10 rounded-3xl border border-border-subtle bg-surface-canvas p-6 sm:p-7">
+              <h2 className="font-editorial-xl text-2xl tracking-tight sm:text-3xl">{FIELD_LABS[skill.id].title[lang]}</h2>
+              <p className="mt-3 text-sm leading-7 text-text-secondary">{FIELD_LABS[skill.id].task[lang]}</p>
+              <p className="mt-3 text-sm leading-7 text-text-secondary">{FIELD_LABS[skill.id].evidence[lang]}</p>
+              <a className="mt-3 inline-flex font-semibold text-primary hover:underline"
+                 href="https://github.com/MeledakCik/skill-ai-deepresearch/blob/main/training/agent-capabilities/field-labs-v18.1.md">
+                {lang === "id" ? "Buka materi latihan" : "Open training material"}
+              </a>
+            </section>}
 
             <section id="install" className="mt-10 scroll-mt-24 rounded-3xl border border-border-subtle bg-surface-canvas p-6 sm:p-7">
               <h2 className="flex items-center gap-2 font-editorial-xl text-2xl tracking-tight sm:text-3xl">

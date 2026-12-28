@@ -24,6 +24,20 @@ type Labels = {
   empty: string;
 };
 
+const searchTerms: Record<string, string> = {
+  "mcp-workspace": "computer use phone use desktop control mobile control otomasi workflow automation",
+  "ai-llm-engineering": "brain ai agent planning reasoning knowledge graph perencanaan agen",
+  "codebase-memory": "knowledge graph memory memori proyek",
+  "mcp-server-development": "mcp model context protocol sdk oauth authorization",
+  "application-security": "security keamanan threat modeling",
+  "skill-security-audit": "security keamanan skill audit",
+  "software-testing": "software testing pengujian unit integration browser mobile",
+  "database-and-storage": "data warehouse warehouse gudang data etl backfill",
+  "business-intelligence": "data warehouse kpi analytics dashboard",
+  "research-data-analysis": "simulation simulasi optimization optimasi statistics",
+  "agent-evaluation-observability": "benchmark paired evaluation latency cost evaluasi agen",
+};
+
 export function SkillCatalog({
   catalog,
   groups,
@@ -46,8 +60,8 @@ export function SkillCatalog({
     const description = groups[index]?.[1] ?? "";
     const skills = group.skills.filter((skill) => {
       const categoryMatches = selectedGroup === "all" || selectedGroup === String(index);
-      const searchable = `${skill.name} ${skill.id} ${skill.descriptions[lang]} ${title} ${description}`.toLocaleLowerCase(lang === "id" ? "id-ID" : "en-US");
-      return categoryMatches && (!normalizedQuery || searchable.includes(normalizedQuery));
+      const searchable = `${skill.name} ${skill.id} ${skill.descriptions[lang]} ${title} ${description} ${searchTerms[skill.id] ?? ""}`.toLocaleLowerCase(lang === "id" ? "id-ID" : "en-US");
+      return categoryMatches && (!normalizedQuery || normalizedQuery.split(/\s+/).every(term => searchable.includes(term)));
     });
     return { title, description, skills };
   }).filter((group) => group.skills.length > 0), [catalog, groups, lang, normalizedQuery, selectedGroup]);

@@ -23,6 +23,18 @@ export interface UpdateEntry {
  */
 export const UPDATES: UpdateEntry[] = [
   {
+    slug: "ai-skills-evaluation-v18-1",
+    date: "2026-12-28",
+    title: { id: "AI Skills v18.1 dan lab evaluasi tugas", en: "AI Skills v18.1 and task evaluation labs" },
+    summary: { id: "Panduan dan latihan untuk agen, komputer, ponsel, MCP, riset dan pengujian diperbarui.", en: "Updated guidance and labs cover agents, computer and phone use, MCP, research and testing." },
+    body: {
+      id: ["Enam tugas kode sintetis lulus pada kedua kondisi. Model mengembalikan kode yang dijalankan oleh lab.", "Empat pasangan SDK MCP lulus pemeriksaan stdio lokal. Hasil belum mencakup semua transport dan konfigurasi produksi."],
+      en: ["Six synthetic coding tasks passed in both conditions. The lab executed code returned by the model.", "Four MCP SDK pairings passed local stdio checks. Results do not cover all transports or production configurations."],
+    },
+    tags: { id: ["AI Skills", "Training"], en: ["AI Skills", "Training"] },
+    links: [{ label: { id: "Dokumentasi AI Skills", en: "AI Skills documentation" }, href: "/skills" }],
+  },
+  {
     slug: "ai-skills-catalog-v18",
     date: "2026-12-28",
     title: { id: "Katalog AI Skills v18 dengan 37 halaman detail", en: "AI Skills v18 catalog with 37 detail pages" },
