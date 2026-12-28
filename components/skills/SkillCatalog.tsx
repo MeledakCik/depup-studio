@@ -10,29 +10,8 @@ import { Bookmark, History } from "lucide-react";
 import { BookmarkButton, useLibrary, clearRecent } from "./SkillLibrary";
 import { SkillCompare } from "./SkillCompare";
 import { SkillIcon } from "./SkillIcon";
-
-const searchTerms: Record<string, string> = {
-  "academic-writing": "buat menulis tulisan karya ilmiah jurnal proposal makalah skripsi tesis paper",
-  "deep-research-council": "sumber riset mendalam cek fakta studi literatur laporan fact checking references",
-  "web-ui-design": "desain website situs tampilan halaman landing page antarmuka ui ux layout responsif",
-  "natural-writing": "menulis buat artikel revisi bahasa edit tulisan",
-  "document-intelligence": "ocr pdf tabel dokumen scan faktur",
-  "ai-video-production": "buat video animasi adegan visual storyboard",
-  "android-compose": "aplikasi mobile ponsel hp android jetpack",
-  "ios-development": "aplikasi mobile ponsel iphone swift",
-  "debugging-and-observability": "debug error kode bug masalah aplikasi",
-  "mcp-workspace": "computer use phone use desktop control mobile control otomasi workflow automation hp file berkas",
-  "ai-llm-engineering": "brain ai agent planning reasoning knowledge graph perencanaan agen",
-  "codebase-memory": "knowledge graph memory memori proyek",
-  "mcp-server-development": "mcp model context protocol sdk oauth authorization",
-  "application-security": "security keamanan threat modeling",
-  "skill-security-audit": "security keamanan skill audit",
-  "software-testing": "software testing pengujian tes aplikasi unit integration browser mobile quality assurance",
-  "database-and-storage": "data warehouse warehouse gudang data etl backfill",
-  "business-intelligence": "data warehouse kpi analytics dashboard",
-  "research-data-analysis": "simulation simulasi optimization optimasi statistics",
-  "agent-evaluation-observability": "benchmark paired evaluation latency cost evaluasi agen",
-};
+import { SkillSelect, useChoicePanel } from "./SkillSelect";
+import { matchesSkill } from "./skill-options";
 
 const focusGroups = [
   { id: "review", label: { id: "Audit dan review", en: "Audit and review" }, skills: ["application-security", "skill-security-audit", "accessibility-engineering", "agent-evaluation-observability", "software-testing", "technical-docs-and-adr"] },
@@ -89,7 +68,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
     function shortcut(event: KeyboardEvent) {
       if (document.querySelector("dialog[open]")) return;
       if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
-      if (event.target instanceof HTMLElement && event.target.closest("input,select,textarea,[contenteditable]")) return;
+      if (event.target instanceof HTMLElement && event.target.closest("input,textarea,.skill-choice,[contenteditable]")) return;
       event.preventDefault();
       search.current?.focus({ preventScroll: true });
       panel.current?.scrollIntoView({ block: "start" });
@@ -99,6 +78,8 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
   }, []);
 
   function reset() {
+    setSuggest(false);
+    setHighlight(-1);
     setCategory("all");
     setList("all");
     setFilters({ focus: "", tool: "", action: "" });
@@ -110,37 +91,74 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const active = Object.values(filters).filter(Boolean).length;
   const browsing = list === "all" && category === "all" && !active && !terms.length;
-  const results = catalog.filter(skill => {
+  const candidates = catalog.filter(skill => {
     if (list === "favorites" && !favorites.includes(skill.id)) return false;
     if (list === "recent" && !recent.includes(skill.id)) return false;
     if (category !== "all" && skill.group !== category) return false;
-    if (fields.some(({ key, choices }) => filters[key] && !choices.find(item => item.id === filters[key])?.skills.includes(skill.id))) return false;
-    const searchable = [
-      skill.name, skill.id, ...Object.values(skill.descriptions), ...Object.values(groups[skill.group]), searchTerms[skill.id],
-    ].join(" ").toLowerCase();
-    if (terms.length < 2) return searchable.includes(terms[0] ?? "");
-    const words = searchable.split(/[\s/.,-]+/);
-    return terms.every(term => words.some(word => word.startsWith(term)) || searchable.includes(term) && term.includes("-"));
+    return matchesSkill(skill.id, terms);
   });
+  function passesFilters(skill: typeof catalog[number], ignore?: keyof typeof filters) {
+    return fields.every(({ key, choices }) => key === ignore || !filters[key]
+      || choices.find(item => item.id === filters[key])?.skills.includes(skill.id));
+  }
+  const results = candidates.filter(skill => passesFilters(skill));
   if (list === "recent") results.sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
   const visible = browsing && !expanded ? results.slice(0, initialCount) : results;
+
+  const [suggest, setSuggest] = useState(false);
+  const [highlight, setHighlight] = useState(-1);
+  const anchor = useRef<HTMLDivElement>(null);
+  const suggestions = results.slice(0, 5);
+  const show = suggest && terms.length > 0 && suggestions.length > 0;
+  const highlighted = suggestions[highlight];
+  const current = show && highlighted ? "suggest-" + highlighted.id : undefined;
+  const popup = useChoicePanel(show, anchor, setSuggest, current);
+
+  function pick(name: string) {
+    setQuery(name);
+    setSuggest(false);
+    setHighlight(-1);
+    search.current?.focus({ preventScroll: true });
+  }
 
   return (
     <section id="catalog" className="skill-catalog skill-width" ref={panel} aria-labelledby="catalog-title">
       <div className="catalog-head">
         <h2 id="catalog-title">{id ? "Katalog skill" : "Skill catalog"} <span aria-live="polite" aria-atomic="true">{results.length}<span className="sr-only">{id ? " skill ditemukan" : " skills found"}</span></span></h2>
         <div className="catalog-tools" role="search">
-          <label className="catalog-search">
+          <div className="catalog-search" ref={anchor} onClick={event => { if (event.target === event.currentTarget) search.current?.focus(); }}>
             <Search size={18} aria-hidden="true" />
-            <input type="search" id="skill-catalog-search" ref={search} list="skill-suggestions" autoComplete="off" value={query}
+            <input type="search" role="combobox" id="skill-catalog-search" ref={search} autoComplete="off" value={query}
+              aria-expanded={show} aria-controls={show ? "skill-suggestions" : undefined}
+              aria-autocomplete="list" aria-activedescendant={current}
               aria-keyshortcuts="/" aria-label={id ? "Cari nama skill, ID, atau tugas" : "Search skills, IDs or tasks"}
               placeholder={id ? "Cari skill atau tugas…" : "Search skills or tasks…"}
-              onChange={event => setQuery(event.target.value)} />
+              onClick={() => setSuggest(true)}
+              onChange={event => { setQuery(event.target.value); setSuggest(true); setHighlight(-1); }}
+              onKeyDown={event => {
+                if (event.nativeEvent.isComposing) return;
+                if ((event.key === "ArrowDown" || event.key === "ArrowUp") && terms.length && suggestions.length) {
+                  setSuggest(true);
+                  const last = suggestions.length - 1;
+                  setHighlight(event.key === "ArrowDown" ? (highlight + 1) % suggestions.length : highlight <= 0 ? last : highlight - 1);
+                } else if (show && event.key === "Escape") {
+                  setSuggest(false);
+                  setHighlight(-1);
+                } else if (show && event.key === "Enter" && highlighted) pick(highlighted.name);
+                else return;
+                event.preventDefault();
+              }} />
             {!query && <kbd aria-hidden="true">/</kbd>}
-          </label>
-          <datalist id="skill-suggestions">
-            {terms.length > 0 && results.slice(0, 6).map(item => <option key={item.id} value={item.name} />)}
-          </datalist>
+            {show && <div className="choice-panel catalog-suggestions" ref={popup} popover="manual">
+              <div role="listbox" id="skill-suggestions" className="choice-options" aria-label={id ? "Saran skill" : "Suggested skills"}>
+                {suggestions.map(skill => <div role="option" id={"suggest-" + skill.id} key={skill.id}
+                  aria-selected={highlighted === skill} data-active={highlighted === skill}
+                  onMouseDown={event => event.preventDefault()} onClick={() => pick(skill.name)}>
+                  <SkillIcon id={skill.id} /><span>{skill.name}</span>
+                </div>)}
+              </div>
+            </div>}
+          </div>
           <button type="button" className="catalog-filter" aria-controls="skill-filters" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
             <SlidersHorizontal size={17} aria-hidden="true" /> Filter {active > 0 && <b>{active}</b>}
           </button>
@@ -163,18 +181,30 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
         {list === "recent" && recent.length > 0 && <button type="button" onClick={clearRecent}>{id ? "Hapus riwayat" : "Clear history"}</button>}
       </div>
       <div className="catalog-fields" id="skill-filters" hidden={!advanced}>
-        {fields.map(({ key, label, choices }) => (
-          <label key={key}>{label}
-            <select id={"skill-catalog-" + key} value={filters[key]}
-              onChange={event => setFilters({ ...filters, [key]: event.target.value })}>
-              <option value="">{id ? "Semua" : "All"}</option>
-              {choices.map(item => <option key={item.id} value={item.id}>{item.label[lang]}</option>)}
-            </select>
-          </label>
-        ))}
+        {fields.map(({ key, label, choices }) => {
+          const available = candidates.filter(skill => passesFilters(skill, key));
+          return <SkillSelect lang={lang} key={key} id={"skill-catalog-" + key} label={label} value={filters[key]}
+            onChange={value => setFilters({ ...filters, [key]: value })}
+            options={[
+              { value: "", label: id ? "Semua" : "All", count: available.length },
+              ...choices.map(item => {
+                const count = available.filter(skill => item.skills.includes(skill.id)).length;
+                return { value: item.id, label: item.label[lang], count, disabled: count === 0 && filters[key] !== item.id };
+              }),
+            ]} />;
+        })}
       </div>
       {!browsing && <div className="catalog-reset">
         <span>{id ? `Menampilkan ${results.length} dari ${catalog.length} skill` : `Showing ${results.length} of ${catalog.length} skills`}</span>
+        {!advanced && fields.map(({ key, choices }) => {
+          const filter = choices.find(item => item.id === filters[key]);
+          if (!filter) return null;
+          return <button key={key} className="filter-tag" type="button"
+            aria-label={(id ? "Hapus filter " : "Remove filter ") + filter.label[lang]}
+            onClick={() => setFilters({ ...filters, [key]: "" })}>
+            {filter.label[lang]} <X size={14} aria-hidden="true" />
+          </button>;
+        })}
         <button type="button" onClick={reset}><X size={15} aria-hidden="true" />{id ? "Atur ulang" : "Reset filters"}</button>
       </div>}
       {!results.length ? (

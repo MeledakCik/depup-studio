@@ -1,5 +1,6 @@
 "use client";
 
+import { SkillSelect } from "./SkillSelect";
 import { useState } from "react";
 import { type Lang } from "@/lib/i18n";
 import data from "@/lib/tool-benchmark.json";
@@ -19,13 +20,12 @@ export function ToolBenchmarkPanel({ lang }: { lang: Lang }) {
   return <section aria-labelledby="tool-benchmark-title">
     <h3 id="tool-benchmark-title" className="skill-subheading">{id ? "Evaluasi tindakan alat" : "Tool action evaluation"}</h3>
     <p>{id ? "Model memilih tindakan, lalu harness menjalankan alat pada berkas sintetis lokal. Bandingkan keberhasilan dan token per tugas lulus." : "The model selects actions and a harness executes tools on local synthetic files. Compare success and tokens per passed task."}</p>
-    <label>{id ? "Pilih rangkaian" : "Choose a suite"}{" "}
-      <select value={suite} onChange={event => setSuite(event.target.value as "pilot" | "challenge" | "holdout")}>
-        <option value="pilot">{id ? "Pilot 36 tugas" : "Pilot, 36 tasks"}</option>
-        <option value="holdout">{id ? "Uji terpisah 30 tugas" : "Holdout, 30 tasks"}</option>
-        <option value="challenge">{id ? "Tantangan 12 tugas" : "Challenge, 12 tasks"}</option>
-      </select>
-    </label>
+    <SkillSelect<typeof suite> lang={lang} label={id ? "Pilih rangkaian" : "Choose a suite"}
+      value={suite} onChange={setSuite} options={[
+        { value: "pilot", label: id ? "Pilot 36 tugas" : "Pilot, 36 tasks" },
+        { value: "holdout", label: id ? "Uji terpisah 30 tugas" : "Holdout, 30 tasks" },
+        { value: "challenge", label: id ? "Tantangan 12 tugas" : "Challenge, 12 tasks" },
+      ]} />
     <div className="skill-tiers">{modes.map(mode => {
       const r = results[mode];
       return <article key={mode}>

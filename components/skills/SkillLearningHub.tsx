@@ -1,5 +1,6 @@
 "use client";
 
+import { SkillSelect } from "./SkillSelect";
 import { useState } from "react";
 import Link from "next/link";
 import { localePath, type Lang } from "@/lib/i18n";
@@ -87,11 +88,8 @@ export function SkillLearningHub({ lang }: { lang: Lang }) {
   return <>
     <details>
       <summary>{id ? "Jalur belajar berdasarkan tujuan" : "Learning paths by goal"}</summary>
-      <label>{id ? "Pilih proyek" : "Choose a project"}
-        <select value={project} onChange={event => setProject(+event.target.value)}>
-          {paths.map((path, i) => <option key={i} value={i}>{path.title[lang]}</option>)}
-        </select>
-      </label>
+      <SkillSelect lang={lang} id="project-choice" label={id ? "Pilih proyek" : "Choose a project"} value={project}
+        options={paths.map((path, value) => ({ value, label: path.title[lang] }))} onChange={setProject} />
       <ol className="skill-steps project-stages">
         {paths[project].skills.map(key => {
           const entry = catalog.find(item => item.id === key)!;
@@ -108,11 +106,9 @@ export function SkillLearningHub({ lang }: { lang: Lang }) {
       <h3 className="skill-subheading">{id ? "Simulasi keputusan" : "Decision simulation"}</h3>
       <p>{id ? "Pilih jawaban untuk melihat penjelasannya. Latihan ini berjalan di browser Anda." : "These fixed-choice exercises run in the page without an AI model."}</p>
       <p>{id ? "Latihan selesai" : "Exercises completed"} {solved.length}/{examples.length}</p>
-      <label>{id ? "Pilih latihan" : "Choose an exercise"}{" "}
-        <select value={selected} onChange={event => { setSelected(Number(event.target.value)); setAnswer(null); }}>
-          {examples.map((item, index) => <option key={item.title.en} value={index}>{item.title[lang]}</option>)}
-        </select>
-      </label>
+      <SkillSelect lang={lang} label={id ? "Pilih latihan" : "Choose an exercise"} value={selected}
+        options={examples.map((item, value) => ({ value, label: item.title[lang] }))}
+        onChange={index => { setSelected(index); setAnswer(null); }} />
       <p>{example.question[lang]}</p>
       <div className="skill-feature-list">{example.choices.map((choice, index) =>
         <button className="skill-reference" key={index} type="button" aria-pressed={answer === index} onClick={() => choose(index)}>{choice[lang]}</button>)}</div>

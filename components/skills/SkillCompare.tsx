@@ -1,5 +1,7 @@
 "use client";
 
+import { SkillSelect } from "./SkillSelect";
+import { skillOptions } from "./skill-options";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Columns2, X } from "lucide-react";
@@ -28,15 +30,14 @@ export function SkillCompare({ lang }: { lang: Lang }) {
       </div>
       <p>{id ? "Pilih dua atau tiga skill. Contoh hasil bersifat ilustratif." : "Pick two or three skills. Outputs are illustrative examples."}</p>
       <div className="compare-fields">
-        {slots.map((value, index) => <label key={index}>Skill {index + 1}
-          <select value={value} onChange={event => {
-            const next = event.target.value as SkillId | "";
-            setSlots(slots.map((item, i) => i === index ? next : item));
-          }}>
-            {index === 2 && <option value="">{id ? "Opsional" : "Optional"}</option>}
-            {catalog.map(item => <option key={item.id} disabled={value !== item.id && slots.includes(item.id)} value={item.id}>{item.name}</option>)}
-          </select>
-        </label>)}
+        {slots.map((value, index) => <SkillSelect<SkillId | ""> key={index}
+          lang={lang} id={"compare-" + index} label={"Skill " + (index + 1)} value={value}
+          search={id ? "Cari tugas atau skill…" : "Search tasks or skills…"}
+          onChange={next => setSlots(slots.map((item, i) => i === index ? next : item))}
+          options={[
+            ...(index === 2 ? [{ value: "" as const, label: id ? "Opsional" : "Optional" }] : []),
+            ...skillOptions(lang).map(item => ({ ...item, disabled: value !== item.value && slots.includes(item.value) })),
+          ]} />)}
       </div>
       <div className="compare-grid">
         {slots.map(key => {

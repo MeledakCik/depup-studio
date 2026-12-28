@@ -1,5 +1,6 @@
 "use client";
 
+import { SkillSelect } from "./SkillSelect";
 import { useState } from "react";
 import { type Lang } from "@/lib/i18n";
 
@@ -47,11 +48,8 @@ export function RecoverySimulator({ lang }: { lang: Lang }) {
   return <section aria-labelledby="recovery-title">
     <h3 className="skill-subheading" id="recovery-title">{id ? "Simulasi pemulihan bertahap" : "Step-by-step recovery simulation"}</h3>
     <p>{id ? "Latihan lokal ini tidak mengakses aplikasi atau model AI." : "This local exercise does not access apps or AI models."}</p>
-    <label>{id ? "Skenario" : "Scenario"}{" "}
-      <select value={selected} onChange={event => reset(Number(event.target.value))}>
-        {scenarios.map((item, index) => <option key={item.title.en} value={index}>{item.title[lang]}</option>)}
-      </select>
-    </label>
+    <SkillSelect lang={lang} label={id ? "Skenario" : "Scenario"} value={selected}
+      options={scenarios.map((item, value) => ({ value, label: item.title[lang] }))} onChange={reset} />
     <ol aria-label={id ? "Kemajuan" : "Progress"}>
       {scenario.steps.map((_, index) => <li key={index} aria-current={index === step ? "step" : undefined}>
         {id ? "Langkah" : "Step"} {index + 1} {index < step ? "✓" : ""}

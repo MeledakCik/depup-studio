@@ -1,5 +1,6 @@
 "use client";
 
+import { SkillSelect } from "./SkillSelect";
 import { useState } from "react";
 import { type Lang } from "@/lib/i18n";
 import grading from "@/lib/semantic-grading.json";
@@ -53,11 +54,8 @@ export function SemanticGrading({ lang }: { lang: Lang }) {
     <div className="skill-activate">
       <strong>{id ? "Simulasi bukti tindakan" : "Tool evidence simulation"}</strong>
       <p>{id ? "Anggap jawaban tertulis sudah benar. Ubah hasil pemeriksaan alat untuk melihat dampaknya." : "Assume the written answer is correct. Change the tool record to see how it affects the result."}</p>
-      <label>{id ? "Catatan alat" : "Tool record"}
-        <select value={example} onChange={event => setExample(Number(event.target.value))}>
-          {examples.map((item, i) => <option key={i} value={i}>{item[lang][0]}</option>)}
-        </select>
-      </label>
+      <SkillSelect lang={lang} label={id ? "Catatan alat" : "Tool record"} value={example}
+        options={examples.map((item, value) => ({ value, label: item[lang][0] }))} onChange={setExample} />
       <p role="status">{examples[example][lang][1]}</p>
     </div>
     <div className="skill-actions">

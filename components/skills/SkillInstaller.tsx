@@ -1,5 +1,7 @@
 "use client";
 
+import { SkillSelect } from "./SkillSelect";
+import { skillOptions } from "./skill-options";
 import { useState } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { catalog, type SkillId } from "./catalog";
@@ -35,16 +37,10 @@ export function SkillInstaller({ lang, skill, onSelect }: { lang: Lang; skill: S
       <p>{id ? "Pilih aplikasi dan skill untuk melihat langkah pemasangan, cara mencoba, dan bantuan." : "Choose an app and skill for setup instructions, a first test and troubleshooting."}</p>
       <div className="setup-guide">
         <div className="setup-fields">
-          <label>{id ? "Aplikasi" : "App"}
-            <select id="setup-host" value={index} onChange={e => setIndex(+e.target.value)}>
-              {platforms.map(([title], i) => <option key={title} value={i}>{title}</option>)}
-            </select>
-          </label>
-          <label>Skill
-            <select id="setup-skill" value={skill} onChange={e => onSelect(e.target.value as SkillId)}>
-              {catalog.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-            </select>
-          </label>
+          <SkillSelect lang={lang} label={id ? "Aplikasi" : "App"} id="setup-host" value={index}
+            options={platforms.map(([title], value) => ({ value, label: title }))} onChange={setIndex} />
+          <SkillSelect lang={lang} label="Skill" id="setup-skill" value={skill}
+            options={skillOptions(lang)} onChange={onSelect} search={id ? "Cari tugas atau skill…" : "Search tasks or skills…"} />
           {chat ? <a className="skill-btn primary" href={repo + "/blob/main/skills/" + skill + "/SKILL.md"}>{id ? "Buka instruksi" : "Open instructions"} <ArrowUpRight size={16} /></a> :
             <a className="skill-btn primary" href={"/skill-downloads/18.4.0/" + (hermesGuide ? "platform-hermes" : skill) + ".zip"} download><Download size={17} />{hermesGuide ? (id ? "Unduh paket Hermes" : "Download Hermes bundle") : (id ? "Unduh skill" : "Download skill")}</a>}
           <a className="skill-inline" href={docs}>{id ? "Panduan resmi" : "Official guide"} {name} <ArrowUpRight size={15} /></a>

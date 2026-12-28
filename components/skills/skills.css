@@ -17,9 +17,9 @@
 .skill-docs :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
 .skill-docs h2 { font-size: clamp(1.65rem, 2.45vw, 2.1rem); letter-spacing: -.038em; line-height: 1.25; }
 .skill-docs h2 + p { margin-top: .8rem; max-width: 68ch; }
-.skill-docs :is(a, button, summary, input, select):focus-visible,
+.skill-docs :is(a, button, summary, input):focus-visible,
 .skill-example button:focus-visible { outline: 3px solid #4187ed; outline-offset: 4px; }
-.skill-docs :is(button, summary, select) { cursor: pointer; }
+.skill-docs :is(button, summary) { cursor: pointer; }
 .skill-docs :is(button, a) { transition: color .18s, background-color .18s, box-shadow .2s, border-color .2s, transform .2s; }
 .skill-docs svg { flex: none; }
 .skill-skip { position: fixed; z-index: 30; top: 1rem; left: 1rem; background: var(--paper); padding: .75rem; transform: translateY(-170%); }
@@ -72,7 +72,7 @@
 .catalog-head h2 { display: flex; align-items: center; gap: .75rem; }
 .catalog-head h2 > span { font: 650 .85rem/1.25 var(--font-sans); background: var(--soft); color: var(--blue); padding: .25rem .55rem; border-radius: .55rem; letter-spacing: -.02em; }
 .catalog-tools { gap: .7rem; }
-.catalog-search, .catalog-filter, .skill-docs select {
+.catalog-search, .catalog-filter {
   background: var(--paper); border: 1px solid var(--line); border-radius: .7rem; min-height: 2.8rem; padding: 0 .9rem;
   gap: .6rem; font-size: .9rem; color: var(--ink); box-shadow: 0 2px 4px #152b5006;
 }
@@ -90,9 +90,7 @@
 .catalog-groups button { border-radius: 2rem; background: var(--wash); border: 1px solid var(--line); }
 .catalog-groups button:hover, .skill-tabs button:hover { color: var(--blue); background: var(--soft); }
 .catalog-groups button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.catalog-fields:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.3rem; background: var(--wash); padding: 1.1rem; border-radius: .9rem; }
-.catalog-fields label { display: grid; gap: .45rem; font-size: .86rem; font-weight: 600; min-width: 0; }
-.skill-docs select { padding-right: 2rem; font-weight: 450; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.catalog-fields:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.3rem; background: var(--paper); padding: 1.15rem; border-radius: 1rem; border: 1px solid var(--line); }
 .catalog-reset { gap: .45rem; flex-wrap: wrap; color: var(--muted); margin: -.5rem 0 1rem; font-size: .875rem; }
 .catalog-reset button { gap: .3rem; font-weight: 550; color: var(--blue); min-height: 2.5rem; }
 .catalog-empty { display: grid; justify-items: center; gap: .5rem; padding: 3.2rem 1rem; background: var(--wash); border-radius: 1rem; text-align: center; }
@@ -247,7 +245,7 @@
   .catalog-head { align-items: stretch; flex-direction: column; gap: 1.1rem; }
   .catalog-search { flex: 1; min-width: 0; padding-inline: .7rem; }
   .catalog-search kbd { display: none; }
-  .catalog-search input, .skill-docs select { font-size: 1rem; }
+  .catalog-search input { font-size: 1rem; }
   .catalog-tools { gap: .55rem; }
   .catalog-filter { padding-inline: .7rem; }
   .catalog-groups { margin-block: 1rem; gap: .38rem; }
@@ -294,14 +292,17 @@
 .skill-start .guide-eyebrow { color: #bad8ff; }
 .skill-start h2 { margin: .8rem 0 1.4rem; }
 .skill-start > div { min-width: 0; }
-.skill-start label { display: block; }
-.skill-start #task-choice { width: 100%; min-height: 3.2rem; border-radius: .8rem; }
 .guide-match { padding-left: 10%; border-left: 1px solid #ffffff30; }
 .guide-match h3 { margin: .7rem 0; font-size: clamp(1.3rem, 2vw, 1.7rem); letter-spacing: -.035em; }
 .guide-match p { color: #dce9fd; }
 .guide-match .skill-actions { margin-top: 1rem; gap: .4rem 1.5rem; }
 .guide-match a { display: inline-flex; gap: .35rem; align-items: center; font-size: .92rem; font-weight: 550; min-height: 2.55rem; }
-.guide-match a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.guide-match a:first-child { border-radius: 2rem; padding: .62rem 1.05rem; color: #0a2463; background: #fff; font-weight: 600; }
+.guide-match a:first-child:hover { background: #def0ff; }
+.guide-match a + a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.guide-match a + a { color: #edf4ff; }
+.skill-start h2, .guide-match h3 { line-height: 1.22; }
+.skill-start .skill-actions { gap: .5rem 1.25rem; }
 .skill-catalog { padding-top: 3.5rem; }
 .catalog-groups { margin-bottom: .85rem; }
 .catalog-groups button { background: var(--paper); }
@@ -345,7 +346,7 @@ html:has(.skill-compare[open]) { overflow: hidden; }
 .builder-grid form { display: grid; gap: 1.1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .builder-grid .wide { grid-column: 1 / -1; }
 .builder-grid label, .compare-fields label, .setup-fields label { display: grid; min-width: 0; gap: .42rem; font-size: .87rem; font-weight: 600; }
-.builder-grid :is(input, textarea, select), .compare-fields select, .setup-fields select {
+.builder-grid :is(input, textarea) {
   width: 100%; padding: .75rem .85rem; background: var(--paper); color: var(--ink);
   border: 1px solid #cfd8e6; border-radius: .7rem; font-weight: 400; font-size: .95rem; min-width: 0;
 }
@@ -389,13 +390,15 @@ html:has(.skill-compare[open]) { overflow: hidden; }
   .skill-start h2 { font-size: 1.4rem; }
   .guide-match { padding: 1.3rem 0 0; border-left: none; border-top: 1px solid #ffffff30; }
   .guide-match p { font-size: .94rem; }
-  .guide-match .skill-actions { font-size: .88rem; }
+  .guide-match .skill-actions { gap: .35rem .95rem; }
+  .guide-match a { font-size: .855rem; }
+  .guide-match a:first-child { padding-inline: .9rem; }
   .skill-catalog { padding-top: 1.75rem; }
   .catalog-library { gap: 0 .65rem; }
   .catalog-library > button { font-size: .815rem; }
   .guide-facts > div { display: block; }
   .guide-facts dd { margin-top: .3rem; }
-  .builder-grid :is(input, select, textarea), .setup-fields select, .compare-fields select { font-size: 1rem; }
+  .builder-grid :is(input, textarea) { font-size: 1rem; }
   .skill-compare .compare-fields { grid-template-columns: 1fr; gap: .7rem; }
   .compare-grid { grid-template-columns: 1fr; }
   .setup-fields { gap: 1rem; }
@@ -410,6 +413,7 @@ html:has(.skill-compare[open]) { overflow: hidden; }
 }
 @media (max-width: 374px) {
   .skill-start { padding: 1rem; }
+  .guide-match .skill-actions { align-items: flex-start; flex-direction: column; }
   .skill-hero .skill-btn { font-size: .82rem; padding-inline: .83rem; }
 }
 @media (forced-colors: active) {
@@ -420,4 +424,91 @@ html:has(.skill-compare[open]) { overflow: hidden; }
   .skill-hero .st-shimmer { animation: none; }
   .catalog-item:is(:hover,:focus-visible), .skill-packages a:hover { transform: none; }
   html:has(.skill-docs) { scroll-behavior: auto; }
+}
+
+/* Choices stay legible in the dark goal panel and in the comparison dialog. */
+.skill-choice { display: grid; align-content: start; gap: .45rem; min-width: 0; }
+.skill-docs .skill-choice label { margin: 0; font-size: .875rem; font-weight: 600; line-height: 1.4; }
+.skill-folds .skill-choice { max-width: 30rem; margin: 1rem 0; }
+.skill-docs .skill-choice .choice-trigger {
+  display: flex; align-items: center; width: 100%; min-width: 0; min-height: 3rem;
+  gap: .75rem; padding: .6rem .95rem; text-align: left; font-size: .94rem; font-weight: 500; line-height: 1.4;
+  color: var(--ink); background: var(--paper); border: 1px solid #cfd8e6; border-radius: .8rem;
+  box-shadow: 0 2px 4px #0a245307;
+}
+.skill-choice .choice-trigger > svg { margin-left: auto; color: var(--muted); transition: transform .18s; }
+.skill-choice .choice-trigger[aria-expanded=true] > svg { transform: rotate(180deg); color: var(--blue); }
+.skill-docs .skill-choice .choice-trigger:hover { border-color: #7caaf1; }
+.skill-docs .skill-choice .choice-trigger:is(:focus-visible, [aria-expanded=true]) {
+  outline: none; border-color: #296ada; box-shadow: 0 0 0 3px #4187ed32;
+}
+.skill-docs .skill-choice .choice-trigger:has(.skill-symbol) { padding-left: .63rem; }
+.skill-choice .skill-symbol { width: 2.1rem; height: 2.1rem; border-radius: .65rem; }
+.skill-choice .skill-symbol svg { width: 1.16rem; height: 1.16rem; }
+.skill-docs .skill-choice #task-choice {
+  border: 1px solid transparent; min-height: 3.65rem; border-radius: 1rem;
+  box-shadow: 0 5px 12px #00143321; font-size: 1rem; font-weight: 550;
+}
+.skill-docs .skill-choice #task-choice:is(:focus-visible, [aria-expanded=true]) { box-shadow: 0 0 0 3px #68b1ff80; }
+#task-choice .skill-symbol { width: 2.35rem; height: 2.35rem; border-radius: .75rem; }
+#task-choice > svg { color: var(--blue); margin-right: .18rem; }
+.choice-panel {
+  position: fixed; inset: auto; z-index: 40; margin: 0; overflow: hidden; padding: 0;
+  background: var(--paper); color: var(--ink); border: 1px solid #d6e1f2;
+  border-radius: 1rem; box-shadow: 0 16px 44px #071f4a27, 0 3px 10px #071f4a0d;
+  font-size: .935rem; font-weight: 500; line-height: 1.4;
+}
+.choice-panel:popover-open { display: flex; flex-direction: column; }
+@supports not selector(:popover-open) {
+  .choice-panel { display: flex; flex-direction: column; }
+}
+.catalog-suggestions .skill-symbol { width: 2rem; height: 2rem; border-radius: .65rem; }
+.catalog-suggestions .skill-symbol svg { width: 1.05rem; height: 1.05rem; }
+.catalog-suggestions [role=option] { font-size: .9rem; }
+.choice-count { margin-left: auto; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.choice-options [role=option] .choice-count + svg { margin-left: 0; }
+.catalog-reset .filter-tag { min-height: 2rem; padding: .35rem .7rem; border-radius: 2rem; background: var(--soft); font-size: .8rem; }
+.catalog-reset .filter-tag:hover { box-shadow: inset 0 0 0 1px var(--blue); }
+.skill-docs .compare-fields .skill-choice .choice-trigger { min-height: 3.45rem; }
+.skill-docs .builder-grid label :is(textarea, input):focus-visible { outline: none; border-color: #296ada; box-shadow: 0 0 0 3px #4187ed32; }
+.choice-search {
+  display: flex; flex: none; align-items: center; gap: .65rem; min-height: 3.25rem;
+  padding-inline: 1rem; color: var(--muted); border-bottom: 1px solid var(--line);
+}
+.choice-search > svg { color: var(--blue); }
+.skill-docs .choice-search input {
+  flex: 1; padding: 0; width: 100%; min-width: 0; height: 2.75rem; outline: none; border: 0;
+  font-size: .925rem; font-weight: 450; background: transparent; color: var(--ink);
+}
+.choice-search input::placeholder { color: var(--muted); opacity: 1; }
+.choice-search > span { font: 500 .72rem/1.5 var(--font-obs-mono); white-space: nowrap; }
+.choice-options {
+  flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: .38rem;
+  max-height: 20.65rem; scrollbar-width: thin; scrollbar-color: #c3d1e8 transparent; outline: none;
+}
+.choice-options:empty { padding: 0; }
+.choice-options [role=option] {
+  display: flex; align-items: center; gap: .75rem; min-height: 2.8rem; padding: .66rem .75rem;
+  border-radius: .7rem; cursor: pointer; scroll-margin-block: .4rem;
+}
+.choice-options [role=option] + [role=option] { margin-top: .13rem; }
+.choice-options small { display: block; font-size: .8rem; color: var(--muted); font-weight: 450; margin-top: .12rem; }
+.choice-options [aria-selected=true] { background: var(--soft); color: var(--blue); font-weight: 600; }
+.choice-options [role=option] > svg { color: var(--blue); margin-left: auto; }
+.choice-options [role=option][aria-disabled=true] { opacity: .5; cursor: not-allowed; }
+.choice-options [role=option]:is([data-active=true], :hover):not([aria-disabled=true], [aria-selected=true]) { background: var(--wash); }
+.choice-options [data-active=true]:not([aria-selected=true]) { outline: 1px solid #a3c3f0; outline-offset: -1px; }
+.choice-empty { display: flex; align-items: center; gap: .7rem; padding: 1.25rem 1rem; color: var(--muted); font-size: .9rem; }
+@media (max-width: 740px) {
+  .skill-docs .choice-search input { font-size: 1rem; }
+  .skill-docs .skill-choice #task-choice { padding-right: .75rem; font-size: .94rem; gap: .6rem; }
+  .choice-options [role=option] { font-size: .92rem; padding: .65rem; gap: .65rem; }
+  .choice-search { padding-inline: .8rem; }
+  #task-choice .skill-symbol { width: 2rem; height: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-choice .choice-trigger > svg { transition: none; }
+}
+@media (forced-colors: active) {
+  .choice-options [role=option][data-active=true], .skill-docs .choice-trigger:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }
