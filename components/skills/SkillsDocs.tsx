@@ -21,7 +21,7 @@ const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as co
 const skill = "deep-research-council";
 const copy = {
   id: {
-    intro: "Pilih dari 37 panduan kerja untuk membantu AI menelusuri sumber, mendesain web, atau menguji aplikasi. Setiap panduan menunjukkan cara memeriksa hasilnya.",
+    intro: "Pilih satu dari 37 skill untuk riset, desain, atau pengujian aplikasi. Tonton simulasi 18 detik, coba prompt, lalu periksa hasilnya.",
     steps: [["Pilih dan pasang satu skill", "Lihat contoh hasil, lalu ikuti langkah pemasangan untuk aplikasi Anda."], ["Jelaskan tugasnya", "Mulai sesi baru. Sebutkan nama skill, tujuan, dan batasan Anda. Gunakan contoh prompt sebagai titik awal."], ["Periksa hasilnya", "Cocokkan jawaban dengan sumber atau hasil pengujian. Pastikan setiap tindakan sesuai izin Anda."]],
     catalogTitle: "Katalog {count} skill AI",
     catalogIntro: "Pilih panduan berdasarkan hasil yang ingin Anda capai.",
@@ -86,7 +86,7 @@ const copy = {
     all: "Katalog skill", allDetail: "Seluruh skill dalam Deep Research Domain Council",
   },
   en: {
-    intro: "Choose from 37 guides that help AI research a topic, design a website or test an app. Each guide shows you how to check the result.",
+    intro: "Choose from 37 AI skills for research, design and software testing. Watch an 18-second demo, try the prompt and check the result.",
     steps: [["Pick and install one skill", "Review a sample result and follow the setup steps for your app."], ["Describe your task", "Start a new session. Name the skill, your goal and any constraints. Use the sample prompt as a starting point."], ["Verify the result", "Check the sources or test results. Make sure every action stays within your permissions."]],
     catalogTitle: "Catalog of {count} AI skills",
     catalogIntro: "Choose a guide based on what you want to accomplish.",

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, BookOpenCheck, CheckCheck, Layers, MessageSquareText } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpenCheck, CheckCheck, Layers, MessageSquareText, CirclePlay } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import evidence from "@/lib/skill-evidence.json";
 import examples from "./recorded-examples.json";
 import { catalog, type SkillId } from "./catalog";
 import { SkillIcon } from "./SkillIcon";
 import { SkillExample } from "./SkillExamples";
+import { SkillVideo } from "./SkillVideo";
 import { SkillSelect } from "./SkillSelect";
 import { projects } from "./skill-projects";
 
@@ -92,19 +93,22 @@ function ProjectPlan({ lang, skill, onSelect }: Selection) {
   </div>;
 }
 
+type View = "video" | "preview" | "projects";
+
 export function SkillExplorer(props: Selection) {
   const id = props.lang === "id";
-  const [plan, setPlan] = useState(false);
-  function switchView(showPlan: boolean) {
-    setPlan(showPlan);
-    if (["#projects", "#preview"].includes(location.hash)) {
-      window.history.replaceState(window.history.state, "", showPlan ? "#projects" : "#preview");
+  const [view, setView] = useState<View>("video");
+  function switchView(next: View) {
+    setView(next);
+    if (["#start", "#video", "#projects", "#preview"].includes(location.hash)) {
+      window.history.replaceState(window.history.state, "", "#" + next);
     }
   }
   useEffect(() => {
     function followLink() {
-      if (location.hash === "#projects") setPlan(true);
-      if (location.hash === "#preview" || location.hash === "#start") setPlan(false);
+      const hash = location.hash.slice(1);
+      if (hash === "projects" || hash === "preview" || hash === "video") setView(hash);
+      if (hash === "start") setView("video");
     }
     followLink();
     window.addEventListener("hashchange", followLink);
@@ -113,17 +117,20 @@ export function SkillExplorer(props: Selection) {
 
   return <section className="skill-explorer skill-width" id="preview" aria-label={id ? "Coba skill" : "Explore the skill"}>
     <div className="explorer-bar" id="projects">
-      <div role="group" aria-label={id ? "Pilih tampilan" : "Choose a view"}>
-        <button type="button" aria-controls="explore-content" aria-pressed={!plan} onClick={() => switchView(false)}>
-          <BookOpenCheck size={18} />{id ? "Contoh hasil" : "Sample result"}</button>
-        <button type="button" aria-controls="explore-content" aria-pressed={plan} onClick={() => switchView(true)}>
-          <Layers size={18} />{id ? "Kombinasi skill" : "Skill combinations"}</button>
+      <div role="group" id="video" aria-label={id ? "Pilih tampilan" : "Choose a view"}>
+        <button type="button" aria-controls="explore-content" aria-pressed={view === "video"} onClick={() => switchView("video")}>
+          <CirclePlay size={18} aria-hidden />Video</button>
+        <button type="button" aria-controls="explore-content" aria-pressed={view === "preview"} onClick={() => switchView("preview")}>
+          <BookOpenCheck size={18} aria-hidden />{id ? "Contoh hasil" : "Sample result"}</button>
+        <button type="button" aria-controls="explore-content" aria-pressed={view === "projects"} onClick={() => switchView("projects")}>
+          <Layers size={18} aria-hidden />{id ? "Kombinasi skill" : "Skill combinations"}</button>
       </div>
       <a className="skill-inline" href="#installation">{id ? "Pasang dan coba" : "Set up and try"} <ArrowDown size={15} /></a>
     </div>
     <div id="explore-content">
-      <div hidden={plan}><RecordedAnswer lang={props.lang} skill={props.skill} /></div>
-      <div hidden={!plan}><ProjectPlan {...props} /></div>
+      {view === "video" && <SkillVideo lang={props.lang} skill={props.skill} />}
+      <div hidden={view !== "preview"}><RecordedAnswer lang={props.lang} skill={props.skill} /></div>
+      <div hidden={view !== "projects"}><ProjectPlan {...props} /></div>
     </div>
   </section>;
 }

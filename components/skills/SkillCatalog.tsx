@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { localePath, type Lang } from "@/lib/i18n";
 import { TOOL_EXAMPLES, ACTION_EXAMPLES } from "@/lib/skill-workflow-filters";
-import { catalog, groups, type Group } from "./catalog";
-import { Bookmark, History } from "lucide-react";
+import { catalog, groups, type Group, type SkillId } from "./catalog";
+import { Bookmark, History, CirclePlay } from "lucide-react";
 import { BookmarkButton, useLibrary, clearRecent } from "./SkillLibrary";
+import { VideoDialog } from "./SkillVideo";
 import { SkillCompare } from "./SkillCompare";
 import { SkillIcon } from "./SkillIcon";
 import { SkillSelect, useChoicePanel } from "./SkillSelect";
@@ -25,6 +26,7 @@ const initialCount = 6;
 
 export function SkillCatalog({ lang }: { lang: Lang }) {
   const id = lang === "id";
+  const [watch, setWatch] = useState<SkillId | null>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Group | "all">("all");
   const [list, setList] = useState<"all" | "favorites" | "recent">("all");
@@ -230,9 +232,14 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
               <p>{skill.descriptions[lang]}</p>
             </Link>
             <BookmarkButton skill={skill.id} lang={lang} />
+            <button type="button" className="catalog-watch" aria-haspopup="dialog" onClick={() => setWatch(skill.id)}
+              aria-label={(id ? "Tonton video " : "Watch video for ") + skill.name}>
+              <CirclePlay size={17} aria-hidden />{id ? "Tonton video" : "Watch video"} <time dateTime="PT18S">0:18</time>
+            </button>
           </li>)}
         </ul>
       )}
+      {watch && <VideoDialog lang={lang} skill={watch} onClose={() => setWatch(null)} />}
       {browsing && results.length > initialCount && <button type="button" className="skill-btn catalog-more"
         aria-expanded={expanded} aria-controls="catalog-list" onClick={() => {
           setExpanded(!expanded);

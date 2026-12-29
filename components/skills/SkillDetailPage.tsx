@@ -23,6 +23,8 @@ import { SkillExample } from "./SkillExamples";
 import { SkillHeader } from "./SkillHeader";
 import { SkillIcon } from "./SkillIcon";
 import { catalog, groups } from "./catalog";
+import { CirclePlay } from "lucide-react";
+import { SkillVideo } from "./SkillVideo";
 import { SkillFacts } from "./SkillFacts";
 import { DetailActions } from "./SkillLibrary";
 import "./skills.css";
@@ -167,6 +169,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
   const related = catalog.filter(item => item.group === current?.group && item.id !== skill.id).slice(0, 3);
 
   const sections = [
+    { id: "video", label: lang === "id" ? "Video simulasi" : "Video example" },
     { id: "prompt", label: t.prompt },
     { id: "example-result", label: lang === "id" ? "Contoh hasil dan nilai uji" : "Sample result and test" },
     { id: "use-cases", label: t.useCases },
@@ -205,6 +208,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
             <a className="skill-btn" href="#install">
               <BookOpen size={17} aria-hidden="true" /> {lang === "id" ? "Cara pasang" : "How to install"}
             </a>
+            {current && <a className="skill-btn" href="#video"><CirclePlay size={17} />{lang === "id" ? "Tonton video" : "Watch video"}</a>}
             {current && <DetailActions lang={lang} skill={current.id} />}
           </div>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-text-secondary">
@@ -222,6 +226,10 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0">
+            {current && <section id="video" className="skill-video-detail">
+              <h2 className="font-editorial-xl text-2xl tracking-tight sm:text-3xl">{lang === "id" ? "Video simulasi" : "Video example"}</h2>
+              <SkillVideo skill={current.id} lang={lang} />
+            </section>}
             <section id="prompt">
               <h2 className="flex items-center gap-2 font-editorial-xl text-2xl tracking-tight sm:text-3xl">
                 <MessageSquare className="h-5 w-5 text-primary" aria-hidden="true" /> {t.prompt}

@@ -1,0 +1,122 @@
+"use client";
+
+import Link from "next/link";
+import { useId, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Download, Play, X } from "lucide-react";
+import { localePath, type Lang } from "@/lib/i18n";
+import { catalog, type SkillId } from "./catalog";
+import scenes from "./video-scenes.json";
+import examples from "./recorded-examples.json";
+import { SkillExample } from "./SkillExamples";
+
+type Clip = { skill: SkillId; lang: Lang };
+const beat = 6;
+
+function Player({ lang, skill, startOpen = false }: Clip & { startOpen?: boolean }) {
+  const id = lang === "id";
+  const name = catalog.find(item => item.id === skill)!.name;
+  const source = "/skill-videos/" + lang + "/" + skill;
+  const [active, setActive] = useState(-1);
+  const [failed, setFailed] = useState(false);
+  const movie = useRef<HTMLVideoElement>(null);
+  const transcript = useId();
+  const labels = id ? ["Kasus", "Tindakan", "Pemeriksaan"] : ["Scenario", "Action", "Verification"];
+  const descriptions = scenes[skill][lang][1];
+  const prompt = [
+    (id ? "Gunakan " : "Use ") + name + " (" + skill + ").",
+    examples[skill][lang][0],
+    id ? "Usulkan satu tindakan dan jelaskan cara memeriksa hasilnya. Sebutkan informasi yang masih kurang. Ini simulasi. Jangan pakai alat atau mengubah data." :
+      "Suggest one action and explain how to check its result. Identify any missing information. This is a simulation. Do not use tools or change data.",
+  ].join("\n");
+
+  function play(index: number) {
+    const el = movie.current;
+    if (!el || failed) return;
+    // A poster is enough until the user presses play or picks a chapter.
+    if (!el.hasAttribute("src")) el.src = source + ".mp4";
+    el.currentTime = index * beat;
+    setActive(index);
+    el.play().catch(error => {
+      if (error.name === "NotSupportedError") setFailed(true);
+      // Native controls remain available if the browser requires another tap.
+    });
+  }
+
+  useEffect(() => {
+    const el = movie.current!;
+    if (startOpen) play(0);
+    return () => el.pause();
+  }, [startOpen]);
+
+  return <figure className="skill-film">
+    <div className="film-window">
+      <video ref={movie} width={1152} height={648} controls={active >= 0} preload="none" playsInline muted
+        poster={source + ".webp"} aria-label={(id ? "Simulasi " : "Simulation of ") + name} aria-describedby={transcript}
+        onPlay={event => {
+          // Only the requested demo should keep playing when opening the catalog dialog.
+          document.querySelectorAll<HTMLVideoElement>(".skill-film video").forEach(other => {
+            if (event.currentTarget !== other) other.pause();
+          });
+        }}
+        onTimeUpdate={event => setActive(Math.min(2, Math.floor(event.currentTarget.currentTime / beat)))}
+        onError={() => setFailed(true)} />
+      {active < 0 && !failed && <button type="button" className="film-play"
+        aria-label={(id ? "Putar video " : "Play video for ") + name} onClick={() => { play(0); movie.current?.focus(); }}>
+        <span><Play size={17} fill="currentColor" aria-hidden />{id ? "Putar video" : "Play video"} <time dateTime="PT18S">0:18</time></span>
+      </button>}
+      {failed && <p className="film-error" role="status">{id ? "Video belum bisa diputar. Baca ringkasan atau unduh berkas MP4." : "Playback is unavailable. Read the summary or download the MP4."}</p>}
+    </div>
+    <figcaption className="film-script" id={transcript}>
+      <div className="film-heading">
+        <strong>{id ? "Bagian video" : "Video chapters"}</strong>
+        <a href={source + ".mp4"} download aria-label={(id ? "Unduh video " : "Download video for ") + name}>
+          <Download size={15} aria-hidden /> MP4</a>
+      </div>
+      {descriptions.map((description, index) =>
+        <button type="button" key={index} className="film-beat" disabled={failed}
+          aria-current={active === index ? "step" : undefined} onClick={() => play(index)}>
+          <span><time dateTime={"PT" + index * beat + "S"}>{["0:00", "0:06", "0:12"][index]}</time>{labels[index]}</span>
+          {description}
+        </button>)}
+      <small>{id ? "Simulasi tanpa suara dari kasus uji. Pilih waktu untuk melompat ke bagian itu." :
+        "Silent illustration of a test case. Select a time to jump to that part."}</small>
+      <details className="film-prompt">
+        <summary>{id ? "Coba kasus ini dengan prompt" : "Try this case with a prompt"}</summary>
+        <SkillExample lang={lang} title={id ? "Prompt simulasi" : "Simulation prompt"} prompt={prompt} />
+      </details>
+    </figcaption>
+  </figure>;
+}
+
+export function SkillVideo(props: Clip) {
+  return <Player key={props.lang + props.skill} {...props} />;
+}
+
+export function VideoDialog({ lang, skill, onClose }: Clip & { onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const name = catalog.find(item => item.id === skill)!.name;
+  const id = lang === "id";
+  useEffect(() => {
+    const el = dialog.current!;
+    const opener = document.activeElement;
+    el.showModal();
+    return () => {
+      el.close();
+      if (opener instanceof HTMLButtonElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, []);
+
+  return <dialog ref={dialog} className="skill-film-dialog" aria-labelledby="film-title"
+    onCancel={event => { event.preventDefault(); onClose(); }}
+    onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <div>
+      <header><h2 id="film-title">{name}</h2>
+        <button type="button" aria-label={id ? "Tutup video" : "Close video"} onClick={onClose}><X size={21} /></button>
+      </header>
+      <Player lang={lang} skill={skill} startOpen />
+      <Link className="skill-inline" href={localePath("/skills/" + skill, lang)} onNavigate={onClose}>
+        {id ? "Buka panduan skill" : "Open skill guide"} <ArrowUpRight size={16} aria-hidden />
+      </Link>
+    </div>
+  </dialog>;
+}

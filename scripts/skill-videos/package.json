@@ -1,0 +1,6 @@
+{
+  "name": "depup-skill-video-renderer",
+  "private": true,
+  "scripts": { "render": "node render.cjs", "verify": "node verify.cjs" },
+  "dependencies": { "@napi-rs/canvas": "1.2.1" }
+}

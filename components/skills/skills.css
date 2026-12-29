@@ -647,3 +647,118 @@ html:has(.skill-compare[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .explorer-bar button::after { transition: none; }
 }
+
+/* Short demonstrations. Only the selected video gets a media source. */
+.skill-film {
+  display: grid; grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(1.25rem, 3vw, 2.35rem); padding-block: 1.65rem;
+}
+.film-window { position: relative; border-radius: 1.2rem; overflow: hidden; background: var(--soft); box-shadow: 0 0 0 1px var(--line); }
+.film-window video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.film-play {
+  position: absolute; inset: 0; display: grid; align-items: end; justify-items: center;
+  background: linear-gradient(to top, #06163480, transparent 35%); width: 100%;
+  cursor: pointer; padding-bottom: 4%; color: white;
+}
+.film-play > span {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .75rem 1.1rem;
+  border-radius: 3rem; background: var(--blue); font-size: .9rem; font-weight: 600; box-shadow: 0 4px 14px #071f4a33;
+}
+.film-play:hover > span { background: #084da3; }
+.film-play time, .catalog-watch time { font: 500 .75rem/1.25 var(--font-obs-mono); }
+.film-play time { padding-left: .65rem; border-left: 1px solid #ffffff66; }
+.skill-film .film-window .film-play:focus-visible, .film-window video:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; border-radius: inherit; }
+.skill-film .film-error { position: absolute; inset: 0; display: grid; align-content: center; text-align: center; padding: .75rem; color: var(--ink); background: var(--wash); }
+.film-script { display: grid; gap: .35rem; min-width: 0; }
+.film-heading, .film-heading a, .film-beat span, .catalog-watch, .skill-film-dialog header, .skill-film-dialog header button {
+  display: flex; align-items: center;
+}
+.film-heading { justify-content: space-between; gap: .6rem; padding-inline: .85rem; font-size: .98rem; }
+.film-heading a { color: var(--blue); font-size: .85rem; gap: .35rem; min-height: 2.65rem; font-weight: 600; }
+.film-heading a:hover { text-decoration: underline; }
+.film-beat {
+  cursor: pointer; text-align: left; border-radius: .85rem; line-height: 1.5; padding: .6rem .85rem;
+  font-size: .905rem; color: var(--ink); border: 1px solid transparent;
+}
+.film-beat:disabled { cursor: default; }
+.film-beat:hover:not(:disabled) { background: var(--wash); border-color: var(--line); }
+.film-beat[aria-current=step], .film-beat[aria-current=step]:hover:not(:disabled) { background: var(--soft); border-color: #a3c3f0; }
+.film-beat span { gap: .65rem; font-size: .82rem; font-weight: 600; color: var(--blue); margin-bottom: .18rem; }
+.film-beat time { font: 500 .78rem/1.4 var(--font-obs-mono); }
+.film-script > small { padding: .25rem .85rem 0; font-size: .8rem; color: var(--muted); line-height: 1.55; }
+.skill-video-detail { margin-bottom: 2.5rem; }
+.skill-video-detail .skill-film { grid-template-columns: minmax(0,1fr); gap: .85rem; padding: 1.15rem 0 0; }
+.skill-video-detail .film-script { grid-template-columns: repeat(3, minmax(0,1fr)); align-items: stretch; }
+.skill-video-detail .film-script :is(.film-heading, small) { grid-column: 1 / -1; padding-inline: 0; }
+.skill-video-detail .film-beat { border-color: var(--line); background: var(--paper); }
+.skill-video-detail .film-beat[aria-current] { background: var(--soft); border-color: #a3c3f0; }
+.catalog-grid .catalog-item { padding-bottom: 4.15rem; }
+.catalog-watch {
+  position: absolute; bottom: .65rem; left: 1.5rem; gap: .5rem; min-height: 2.75rem;
+  color: var(--blue); font-size: .87rem; font-weight: 600;
+}
+.catalog-watch time { color: var(--muted); }
+.catalog-watch:hover { text-decoration: underline; text-underline-offset: 4px; }
+.skill-film-dialog {
+  margin: auto; width: min(68rem, 94vw); max-height: 92dvh; padding: 0; background: var(--paper);
+  color: var(--ink); border-radius: 1.5rem; overscroll-behavior: contain;
+}
+.skill-film-dialog::backdrop { background: #06163480; backdrop-filter: blur(6px); }
+html:has(.skill-film-dialog[open]) { overflow: hidden; }
+.skill-film-dialog > div { padding: 0 clamp(1rem, 3vw, 2rem) 1rem; }
+.skill-film-dialog header {
+  position: sticky; top: 0; z-index: 2; background: var(--paper); padding-block: .9rem;
+  justify-content: space-between; border-bottom: 1px solid var(--line); gap: 1rem;
+}
+.skill-docs .skill-film-dialog h2 { font-size: clamp(1.05rem, 2.5vw, 1.5rem); }
+.skill-film-dialog header button { flex: none; width: 2.75rem; height: 2.75rem; justify-content: center; border-radius: 50%; background: var(--wash); }
+.skill-film-dialog header button:hover { background: var(--soft); color: var(--blue); }
+.skill-film-dialog .skill-film { padding-bottom: .85rem; }
+@media (max-width: 960px) {
+  .skill-film { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .film-script { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .film-script :is(.film-heading, small) { grid-column: 1 / -1; padding-inline: 0; }
+  .film-beat { border-color: var(--line); }
+  .explorer-bar > div { gap: 1rem; }
+}
+@media (max-width: 740px) {
+  .explorer-bar button { font-size: .825rem; }
+  .explorer-bar button svg { display: none; }
+  .explorer-bar > .skill-inline { font-size: .85rem; }
+  .skill-film { padding-block: 1.15rem; gap: .6rem; }
+  .film-beat { padding: .65rem; }
+  .catalog-watch { left: 1.5rem; }
+}
+@media (max-width: 640px) {
+  .film-script, .skill-video-detail .film-script { grid-template-columns: minmax(0, 1fr); }
+  .film-beat { border-color: transparent; padding: .65rem .65rem; }
+  .film-heading { padding-inline: 0; font-size: .91rem; }
+  .film-script small { font-size: .78rem; }
+  .film-window { border-radius: .88rem; }
+  .film-play { padding-bottom: .55rem; }
+  .film-play > span { padding: .58rem .85rem; font-size: .82rem; gap: .5rem; }
+}
+@media (max-width: 590px) {
+  .explorer-bar > div { gap: .35rem; }
+  .explorer-bar button { font-size: clamp(.74rem, 3.25vw, .85rem); }
+}
+@media (max-width: 560px) {
+  .catalog-watch { left: 4.45rem; bottom: .55rem; }
+}
+
+.film-prompt { grid-column: 1 / -1; }
+.film-prompt summary { color: var(--blue); font-weight: 550; width: fit-content; padding: .65rem .85rem; cursor: pointer; font-size: .9rem; }
+.film-prompt summary:hover { text-decoration: underline; }
+.film-prompt .skill-example { margin: .35rem 0 0; text-align: left; }
+.skill-video-detail .film-prompt summary { padding-inline: 0; }
+.skill-video-detail .film-script small { padding-inline: 0; }
+.skill-docs .skill-film:has(.film-prompt[open]) { align-items: start; }
+.skill-film .film-prompt summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+@media (max-width: 960px) {
+  .film-prompt summary { padding-inline: 0; }
+}
+@media (max-width: 389px) {
+  .explorer-bar button { font-size: .75rem; }
+  .film-prompt .skill-example-head { padding-inline: .65rem; }
+  .film-prompt .skill-example-head > span { gap: .35rem; }
+}
