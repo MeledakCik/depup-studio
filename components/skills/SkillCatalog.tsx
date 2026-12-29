@@ -7,7 +7,7 @@ import { localePath, type Lang } from "@/lib/i18n";
 import { TOOL_EXAMPLES, ACTION_EXAMPLES } from "@/lib/skill-workflow-filters";
 import { catalog, groups, type Group, type SkillId } from "./catalog";
 import { Bookmark, History, CirclePlay } from "lucide-react";
-import { BookmarkButton, useLibrary, clearRecent } from "./SkillLibrary";
+import { BookmarkButton, useLibrary, clearRecent, MarkComplete, LearningProgress } from "./SkillLibrary";
 import { VideoDialog } from "./SkillVideo";
 import { SkillCompare } from "./SkillCompare";
 import { SkillIcon } from "./SkillIcon";
@@ -29,8 +29,9 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
   const [watch, setWatch] = useState<SkillId | null>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Group | "all">("all");
-  const [list, setList] = useState<"all" | "favorites" | "recent">("all");
+  const [list, setList] = useState<"all" | "favorites" | "recent" | "completed" | "remaining">("all");
   const favorites = useLibrary("favorites");
+  const completed = useLibrary("completed");
   const recent = useLibrary("recent");
   const [expanded, setExpanded] = useState(false);
   const [advanced, setAdvanced] = useState(false);
@@ -94,6 +95,8 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
   const active = Object.values(filters).filter(Boolean).length;
   const browsing = list === "all" && category === "all" && !active && !terms.length;
   const candidates = catalog.filter(skill => {
+    if (list === "completed" && !completed.includes(skill.id)) return false;
+    if (list === "remaining" && completed.includes(skill.id)) return false;
     if (list === "favorites" && !favorites.includes(skill.id)) return false;
     if (list === "recent" && !recent.includes(skill.id)) return false;
     if (category !== "all" && skill.group !== category) return false;
@@ -180,8 +183,15 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
         <button type="button" aria-pressed={list === "recent"} onClick={() => setList(list === "recent" ? "all" : "recent")}>
           <History size={16} /> {id ? "Terakhir dibuka" : "Recent"} ({recent.length})
         </button>
+        <button type="button" aria-pressed={list === "completed"} onClick={() => setList(list === "completed" ? "all" : "completed")}>
+          {id ? "Selesai" : "Completed"} ({completed.length})
+        </button>
+        <button type="button" aria-pressed={list === "remaining"} onClick={() => setList(list === "remaining" ? "all" : "remaining")}>
+          {id ? "Belum selesai" : "Remaining"} ({catalog.length - completed.length})
+        </button>
         {list === "recent" && recent.length > 0 && <button type="button" onClick={clearRecent}>{id ? "Hapus riwayat" : "Clear history"}</button>}
       </div>
+      <LearningProgress lang={lang} completed={completed} />
       <div className="catalog-fields" id="skill-filters" hidden={!advanced}>
         {fields.map(({ key, label, choices }) => {
           const available = candidates.filter(skill => passesFilters(skill, key));
@@ -211,7 +221,9 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
       </div>}
       {!results.length ? (
         <div className="catalog-empty" role="status"><SearchX size={28} aria-hidden="true" />
-          {list === "favorites" && !favorites.length ? <strong>{id ? "Tekan ikon penanda di kartu untuk menyimpan favorit." : "Select a card’s bookmark to save a favorite."}</strong>
+          {list === "completed" && !completed.length ? <strong>{id ? "Tandai skill yang sudah Anda coba dengan tanda centang di kartu." : "Use the check mark on a card to record your first skill."}</strong>
+            : list === "remaining" && completed.length === catalog.length ? <strong>{id ? "Semua skill sudah selesai." : "All skills completed."}</strong>
+            : list === "favorites" && !favorites.length ? <strong>{id ? "Tekan ikon penanda di kartu untuk menyimpan favorit." : "Select a card’s bookmark to save a favorite."}</strong>
             : list === "recent" && !recent.length ? <strong>{id ? "Buka detail skill untuk memulai riwayat." : "Open a skill guide to start your history."}</strong>
             : <><strong>{id ? "Belum ada skill yang cocok" : "No matching skills"}</strong>
               <p>{id ? "Coba kata yang lebih singkat atau hapus salah satu filter." : "Try fewer words or remove a filter."}</p></>}
@@ -231,6 +243,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
               <h3>{skill.name}</h3>
               <p>{skill.descriptions[lang]}</p>
             </Link>
+            <MarkComplete skill={skill.id} lang={lang} />
             <BookmarkButton skill={skill.id} lang={lang} />
             <button type="button" className="catalog-watch" aria-haspopup="dialog" onClick={() => setWatch(skill.id)}
               aria-label={(id ? "Tonton video " : "Watch video for ") + skill.name}>

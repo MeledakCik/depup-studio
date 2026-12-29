@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:05.900
+The screen rotates while data loads.
+
+00:00:06.200 --> 00:00:11.900
+Keep the request in a ViewModel.
+
+00:00:12.200 --> 00:00:17.900
+Confirm a single completed request.

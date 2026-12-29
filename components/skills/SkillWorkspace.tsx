@@ -7,11 +7,30 @@ import { localePath, type Lang } from "@/lib/i18n";
 import { scenarios } from "@/lib/skill-scenarios";
 import { catalog, type SkillId } from "./catalog";
 import { SkillExample } from "./SkillExamples";
+import { SkillDemos } from "./SkillVideo";
 import { SkillExplorer } from "./SkillExplorer";
 import { SkillTryout, type Trial } from "./SkillTryout";
 import { SkillInstaller } from "./SkillInstaller";
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
+
+const roles: { id: string; en: string; skills: SkillId[] }[] = [
+  { id: "Mahasiswa & peneliti", en: "Students & researchers", skills: ["deep-research-council", "academic-writing", "research-data-analysis"] },
+  { id: "Analis data", en: "Data analyst", skills: ["business-intelligence", "document-intelligence", "research-data-analysis"] },
+  { id: "Penulis & penerjemah", en: "Writer & translator", skills: ["natural-writing", "localization-engineering", "technical-docs-and-adr"] },
+  { id: "Kreator konten", en: "Content creator", skills: ["ai-video-production", "natural-writing", "deep-research-council"] },
+  { id: "Desainer produk", en: "Product designer", skills: ["web-ui-design", "ui-component-motion", "accessibility-engineering"] },
+  { id: "Manajer produk", en: "Product manager", skills: ["product-discovery-and-specs", "business-intelligence", "technical-docs-and-adr"] },
+  { id: "Pengembang aplikasi", en: "App developer", skills: ["android-compose", "ios-development", "desktop-development"] },
+  { id: "Pengembang web", en: "Web developer", skills: ["project-scaffolding", "web-ui-design", "platform-migration"] },
+  { id: "Pengembang backend", en: "Backend developer", skills: ["api-backend-architecture", "database-and-storage", "performance-and-cost-engineering"] },
+  { id: "Penguji perangkat lunak", en: "QA engineer", skills: ["software-testing", "debugging-and-observability", "accessibility-engineering"] },
+  { id: "Analis keamanan", en: "Security analyst", skills: ["application-security", "incident-response-and-forensics", "skill-security-audit"] },
+  { id: "Teknisi DevOps", en: "DevOps engineer", skills: ["infrastructure-iac", "release-engineering", "performance-and-cost-engineering"] },
+  { id: "Pengembang AI", en: "AI engineer", skills: ["ai-llm-engineering", "agent-evaluation-observability", "token-efficiency"] },
+  { id: "Pengembang agen AI", en: "AI agent developer", skills: ["skill-development-and-evaluation", "mcp-server-development", "hermes-agent"] },
+  { id: "Spesialis otomasi", en: "Automation specialist", skills: ["mcp-workspace", "codebase-memory", "usage-limit-recovery"] },
+];
 
 const levels = [
   ["Ringkas", "Brief", "Utamakan kesimpulan dan satu cara untuk memeriksanya.", "Lead with the conclusion and one way to verify it."],
@@ -23,6 +42,8 @@ const formats = [["Ringkasan", "Summary"], ["Tabel perbandingan", "Comparison ta
 export function SkillWorkspace({ lang, children }: { lang: Lang; children: ReactNode }) {
   const id = lang === "id";
   const [selection, setSelection] = useState<SkillId>("deep-research-council");
+  const [roleIndex, setRoleIndex] = useState<number | null>(null);
+  const role = roleIndex === null ? null : roles[roleIndex];
   const [form, setForm] = useState({ goal: "", context: "", tech: "", limits: "", depth: 1, format: 0 });
   const [trial, setTrial] = useState<Trial | null>(null);
   const [result, setResult] = useState("");
@@ -36,11 +57,25 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
     if (match) setSelection(match.id);
   }, []);
 
+  function showRoles() {
+    if (role) return;
+    const match = roles.findIndex(item => item.skills.includes(selection));
+    if (match >= 0) setRoleIndex(match);
+    else chooseRole(0);
+  }
+  function chooseRole(index: number) {
+    select(roles[index].skills[0]);
+    setRoleIndex(index);
+  }
   function select(next: SkillId) {
+    if (role && !role.skills.includes(next)) setRoleIndex(null);
     if (next === "document-intelligence" && trial && !trial.picked) {
       setTrial({ ...trial, picked: true });
     }
     if (next === selection) return;
+    const url = new URL(location.href);
+    url.searchParams.set("skill", next);
+    window.history.replaceState(window.history.state, "", url);
     setSelection(next);
     setResult("");
     setForm(current => current.goal === example.task ? { ...current, goal: "" } : current);
@@ -71,10 +106,23 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
   return <>
     <section className="skill-start skill-width" id="start" aria-labelledby="start-heading">
       <div>
-        <span className="guide-eyebrow">{id ? "Pilih berdasarkan tujuan" : "Start with a goal"}</span>
-        <h2 id="start-heading">{id ? "Apa yang ingin Anda kerjakan?" : "What do you want to do?"}</h2>
-        <SkillSelect lang={lang} id="task-choice" label={id ? "Pilih tugas" : "Choose a task"} hideLabel
-          value={selection} options={skillOptions(lang, true)} onChange={select} search={find} />
+        <div className="start-mode" role="group" aria-label={id ? "Rekomendasi berdasarkan" : "Recommend by"}>
+          <button type="button" aria-pressed={!role} onClick={() => setRoleIndex(null)}>{id ? "Tugas" : "Task"}</button>
+          <button type="button" aria-pressed={!!role} onClick={showRoles}>{id ? "Profesi" : "Role"}</button>
+        </div>
+        <h2 id="start-heading">{role ? (id ? "Apa profesi Anda?" : "What’s your role?") :
+          (id ? "Apa yang ingin Anda kerjakan?" : "What do you want to do?")}</h2>
+        {role && roleIndex !== null ? <>
+          <SkillSelect lang={lang} id="role-choice" label={id ? "Pilih profesi" : "Choose a role"} hideLabel
+            value={roleIndex} options={roles.map((item, value) => ({ value, label: item[lang], keywords: item.id + " " + item.en }))}
+            onChange={chooseRole} search={id ? "Cari profesi…" : "Search roles…"} />
+          <div className="role-results" role="group" aria-label={id ? "Skill untuk profesi Anda" : "Skills for your role"}>
+            {role.skills.map(key => <button key={key} type="button" aria-pressed={selection === key} onClick={() => select(key)}>
+              {catalog.find(item => item.id === key)!.name}
+            </button>)}
+          </div>
+        </> : <SkillSelect lang={lang} id="task-choice" label={id ? "Pilih tugas" : "Choose a task"} hideLabel
+          value={selection} options={skillOptions(lang, true)} onChange={select} search={find} />}
       </div>
       <div className="guide-match" aria-live="polite">
         <span className="guide-eyebrow">{id ? "Rekomendasi skill" : "Recommended skill"}</span>
@@ -90,6 +138,7 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
     </section>
     <SkillExplorer lang={lang} skill={selection} onSelect={select} />
     {children}
+    <SkillDemos lang={lang} showRoles={showRoles} />
     <section id="builder" className="skill-width skill-section">
       <h2>{id ? "Buat prompt Anda" : "Build your prompt"}</h2>
       <p>{id ? "Pilih contoh atau tulis tugas sendiri. Setelah itu, salin instruksi yang dibuat di sini ke aplikasi AI Anda." : "Start with an example or describe your task. Copy the instructions you build here into your AI app."}</p>

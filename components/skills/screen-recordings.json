@@ -1,0 +1,54 @@
+{
+  "guide-prompt": {
+    "id": [
+      [
+        "Pilih profesi",
+        "Isi tujuan",
+        "Buat prompt"
+      ],
+      [
+        "Pilih profesi analis data untuk melihat rekomendasi skill.",
+        "Buka pembuat prompt dan ubah tujuan menjadi perhitungan konversi.",
+        "Buat prompt. Baca instruksinya sebelum menyalin ke aplikasi AI."
+      ]
+    ],
+    "en": [
+      [
+        "Choose a role",
+        "Review the goal",
+        "Build a prompt"
+      ],
+      [
+        "Choose the data analyst role to see recommended skills.",
+        "Open the prompt builder. Change the goal to calculating a conversion rate.",
+        "Generate the prompt. Read the instructions before copying them to your AI app."
+      ]
+    ]
+  },
+  "guide-data": {
+    "id": [
+      [
+        "Baca data",
+        "Jumlahkan",
+        "Periksa hasil"
+      ],
+      [
+        "Buka lembar kerja dan baca data dari kedua kelompok.",
+        "Jumlahkan semua konversi dan peserta dari kedua kelompok.",
+        "Sepuluh konversi dari seratus peserta menghasilkan sepuluh persen."
+      ]
+    ],
+    "en": [
+      [
+        "Read the data",
+        "Add the counts",
+        "Check the rate"
+      ],
+      [
+        "Read both groups from the example spreadsheet.",
+        "Add up the conversions and the participants across both groups.",
+        "Ten conversions from a hundred participants give a rate of ten percent."
+      ]
+    ]
+  }
+}

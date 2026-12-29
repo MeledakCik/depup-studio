@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:05.900
+An order request times out.
+
+00:00:06.200 --> 00:00:11.900
+Retry with the same payload and key.
+
+00:00:12.200 --> 00:00:17.900
+Verify both requests resolve to one order.

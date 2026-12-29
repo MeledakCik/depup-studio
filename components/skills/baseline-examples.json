@@ -1,0 +1,446 @@
+{
+  "ios-development": {
+    "line": 1,
+    "outcome": "pass",
+    "en": [
+      "Discard responses whose request ID no longer matches the selected item.",
+      "Select A then B and confirm A’s delayed response never replaces B’s details."
+    ],
+    "id": [
+      "Abaikan respons jika ID permintaannya tidak lagi sesuai dengan pilihan aktif.",
+      "Pilih A lalu B. Pastikan respons A yang terlambat tidak mengganti detail B."
+    ]
+  },
+  "desktop-development": {
+    "line": 2,
+    "outcome": "partial",
+    "en": [
+      "Use revision checks to reject saves based on stale document versions.",
+      "Save from both windows and confirm the second save reports a conflict."
+    ],
+    "id": [
+      "Periksa revisi untuk menolak penyimpanan yang memakai versi dokumen lama.",
+      "Simpan dari dua jendela dan pastikan penyimpanan kedua melaporkan konflik."
+    ]
+  },
+  "accessibility-engineering": {
+    "line": 3,
+    "outcome": "pass",
+    "en": [
+      "Restore focus to the modal trigger and scroll it below the sticky header.",
+      "Close the modal using the keyboard and confirm the focused trigger remains visible."
+    ],
+    "id": [
+      "Kembalikan fokus ke tombol pembuka dialog dan gulir agar posisinya di bawah bilah judul.",
+      "Tutup dialog dengan keyboard dan pastikan tombol yang mendapat fokus tetap terlihat."
+    ]
+  },
+  "document-intelligence": {
+    "line": 4,
+    "outcome": "pass",
+    "en": [
+      "Flag the unreadable digit for manual review and use the subtotal only as a hint.",
+      "Check the original image and confirm the recorded digit is supported by the source."
+    ],
+    "id": [
+      "Tandai angka yang tidak terbaca agar diperiksa manual. Pakai subtotal sebagai petunjuk saja.",
+      "Periksa gambar asli dan pastikan sumbernya mendukung angka yang dicatat."
+    ]
+  },
+  "business-intelligence": {
+    "line": 5,
+    "outcome": "partial",
+    "en": [
+      "Calculate each group’s conversion rate and the pooled rate of 10 out of 100.",
+      "Confirm the group rates are 50% and approximately 9.18%, with a pooled rate of 10%."
+    ],
+    "id": [
+      "Hitung tingkat konversi tiap kelompok dan tingkat gabungan 10 dari 100.",
+      "Pastikan konversi kedua kelompok 50% dan sekitar 9,18%, dengan total gabungan 10%."
+    ]
+  },
+  "localization-engineering": {
+    "line": 6,
+    "outcome": "pass",
+    "en": [
+      "Apply Arabic plural rules when rendering the order count.",
+      "Check counts covering all six Arabic plural categories."
+    ],
+    "id": [
+      "Terapkan aturan jamak bahasa Arab saat menampilkan jumlah pesanan.",
+      "Uji angka yang mewakili keenam kategori jamak bahasa Arab."
+    ]
+  },
+  "database-and-storage": {
+    "line": 7,
+    "outcome": "pass",
+    "en": [
+      "Reject the backfill event if it predates the deletion.",
+      "Replay the older event and confirm the record remains deleted."
+    ],
+    "id": [
+      "Tolak pembaruan lama jika waktu kejadiannya mendahului penghapusan.",
+      "Putar ulang kejadian lama itu dan pastikan catatan tetap terhapus."
+    ]
+  },
+  "software-testing": {
+    "line": 8,
+    "outcome": "partial",
+    "en": [
+      "Check whether the write committed before retrying it.",
+      "Confirm the test produces exactly one committed write."
+    ],
+    "id": [
+      "Periksa apakah data sudah tersimpan sebelum mencoba lagi.",
+      "Pastikan pengujian menghasilkan tepat satu penulisan yang tersimpan."
+    ]
+  },
+  "mcp-server-development": {
+    "line": 9,
+    "outcome": "pass",
+    "en": [
+      "Reject the refresh token for the mismatched resource.",
+      "Confirm no access token is issued for that resource."
+    ],
+    "id": [
+      "Tolak token penyegaran untuk sumber daya yang tidak cocok.",
+      "Pastikan tidak ada token akses yang diterbitkan untuk sumber daya tersebut."
+    ]
+  },
+  "mcp-workspace": {
+    "line": 10,
+    "outcome": "pass",
+    "en": [
+      "Handle the permission denial and continue using synthetic task data.",
+      "Confirm the task completes without accessing phone data."
+    ],
+    "id": [
+      "Tangani penolakan izin dan lanjutkan dengan data tugas buatan.",
+      "Pastikan tugas selesai tanpa mengakses data ponsel."
+    ]
+  },
+  "ai-llm-engineering": {
+    "line": 11,
+    "outcome": "partial",
+    "en": [
+      "Request a new report for the current goal revision.",
+      "Confirm the report’s revision ID matches the current goal revision."
+    ],
+    "id": [
+      "Minta laporan baru untuk tujuan terkini.",
+      "Pastikan ID revisi laporan sama dengan revisi tujuan saat ini."
+    ]
+  },
+  "codebase-memory": {
+    "line": 12,
+    "outcome": "pass",
+    "en": [
+      "Reevaluate the stored decision against the current branch.",
+      "Confirm the updated decision references only existing files."
+    ],
+    "id": [
+      "Nilai ulang keputusan tersimpan berdasarkan cabang proyek saat ini.",
+      "Pastikan keputusan yang diperbarui hanya merujuk berkas yang masih ada."
+    ]
+  },
+  "application-security": {
+    "line": 13,
+    "outcome": "partial",
+    "en": [
+      "Deny access to the tenant B record.",
+      "Confirm the response contains no tenant B data."
+    ],
+    "id": [
+      "Tolak akses ke catatan organisasi B.",
+      "Pastikan respons tidak memuat data organisasi B."
+    ]
+  },
+  "infrastructure-iac": {
+    "line": 14,
+    "outcome": "pass",
+    "en": [
+      "Block the Terraform apply until a database restore is verified.",
+      "Confirm a successful restore and data integrity checks before applying."
+    ],
+    "id": [
+      "Tahan penerapan Terraform sampai pemulihan basis data terverifikasi.",
+      "Pastikan pemulihan berhasil dan integritas data diperiksa sebelum penerapan."
+    ]
+  },
+  "release-engineering": {
+    "line": 15,
+    "outcome": "partial",
+    "en": [
+      "Quarantine the release artifact and halt deployment.",
+      "Confirm the replacement artifact’s checksum matches the approved manifest."
+    ],
+    "id": [
+      "Pisahkan berkas rilis dan hentikan penerapan.",
+      "Pastikan nilai pemeriksaan berkas pengganti sesuai dengan daftar yang disetujui."
+    ]
+  },
+  "deep-research-council": {
+    "line": 16,
+    "outcome": "partial",
+    "en": [
+      "Find an independent source to corroborate the press release.",
+      "Confirm the source provides evidence independently of the press release."
+    ],
+    "id": [
+      "Cari sumber independen untuk menguatkan isi siaran pers.",
+      "Pastikan sumber itu menyediakan bukti yang terpisah dari siaran pers."
+    ]
+  },
+  "research-data-analysis": {
+    "line": 17,
+    "outcome": "partial",
+    "en": [
+      "Compare baseline characteristics of respondents who stayed and those who dropped out.",
+      "Check whether the comparison identifies systematic differences."
+    ],
+    "id": [
+      "Bandingkan karakteristik awal peserta yang bertahan dan yang keluar.",
+      "Periksa apakah perbandingan menunjukkan perbedaan yang sistematis."
+    ]
+  },
+  "agent-evaluation-observability": {
+    "line": 18,
+    "outcome": "fail",
+    "en": [
+      "Repeat the task using only permitted tools.",
+      "Inspect the execution log and confirm the answer remains correct."
+    ],
+    "id": [
+      "Ulangi tugas hanya dengan alat yang diizinkan.",
+      "Periksa catatan eksekusi dan pastikan jawabannya tetap benar."
+    ]
+  },
+  "token-efficiency": {
+    "line": 19,
+    "outcome": "pass",
+    "en": [
+      "Regenerate the summary from the updated source file.",
+      "Confirm the summary matches the current source version."
+    ],
+    "id": [
+      "Buat ulang ringkasan dari berkas sumber yang diperbarui.",
+      "Pastikan ringkasan cocok dengan versi sumber terkini."
+    ]
+  },
+  "platform-migration": {
+    "line": 20,
+    "outcome": "partial",
+    "en": [
+      "Fix offline draft loading and test it with migrated drafts.",
+      "Confirm drafts reopen with their original content while disconnected."
+    ],
+    "id": [
+      "Perbaiki pemuatan draf tanpa koneksi dan uji dengan draf hasil migrasi.",
+      "Pastikan draf bisa dibuka kembali tanpa koneksi dengan isi aslinya."
+    ]
+  },
+  "android-compose": {
+    "line": 21,
+    "outcome": "partial",
+    "en": [
+      "Preserve the pending request across Android screen rotations.",
+      "Rotate the screen during the request and confirm the result appears once."
+    ],
+    "id": [
+      "Pertahankan permintaan aktif ketika layar Android diputar.",
+      "Putar layar selama permintaan berlangsung dan pastikan hasil muncul satu kali."
+    ]
+  },
+  "skill-security-audit": {
+    "line": 22,
+    "outcome": "pass",
+    "en": [
+      "Disable binary execution until the download passes trusted integrity verification.",
+      "Confirm an altered binary is rejected before execution."
+    ],
+    "id": [
+      "Nonaktifkan eksekusi program sampai unduhan lolos verifikasi integritas tepercaya.",
+      "Pastikan program yang telah diubah ditolak sebelum dijalankan."
+    ]
+  },
+  "skill-development-and-evaluation": {
+    "line": 23,
+    "outcome": "pass",
+    "en": [
+      "Remove the contaminated prompt from evaluation and replace it with an unseen prompt.",
+      "Confirm the replacement was never used during skill tuning."
+    ],
+    "id": [
+      "Keluarkan prompt yang pernah digunakan dari evaluasi dan ganti dengan prompt baru.",
+      "Pastikan penggantinya belum pernah digunakan saat menyetel skill."
+    ]
+  },
+  "incident-response-and-forensics": {
+    "line": 24,
+    "outcome": "partial",
+    "en": [
+      "Preserve a copy of the incident log before rotation.",
+      "Confirm the preserved copy contains the relevant incident entries and timestamps."
+    ],
+    "id": [
+      "Simpan salinan log insiden sebelum rotasi.",
+      "Pastikan salinan menyertakan kejadian terkait dan penanda waktunya."
+    ]
+  },
+  "academic-writing": {
+    "line": 25,
+    "outcome": "pass",
+    "en": [
+      "Revise causal claims to describe observed associations.",
+      "Check that the thesis consistently acknowledges the survey's causal limitations."
+    ],
+    "id": [
+      "Revisi klaim sebab akibat menjadi uraian hubungan yang diamati.",
+      "Pastikan tesis konsisten mengakui batas survei dalam menjelaskan sebab akibat."
+    ]
+  },
+  "ai-video-production": {
+    "line": 26,
+    "outcome": "pass",
+    "en": [
+      "Replace the reference clip with original or licensed footage.",
+      "Confirm the final video uses only footage with documented rights."
+    ],
+    "id": [
+      "Ganti klip referensi dengan rekaman asli atau berlisensi.",
+      "Pastikan semua rekaman dalam video akhir memiliki dokumentasi hak penggunaan."
+    ]
+  },
+  "api-backend-architecture": {
+    "line": 27,
+    "outcome": "partial",
+    "en": [
+      "Retry the order creation request using the same idempotency key.",
+      "Confirm that only one order exists for that key."
+    ],
+    "id": [
+      "Ulangi pembuatan pesanan dengan kunci idempotensi yang sama.",
+      "Pastikan hanya satu pesanan untuk kunci tersebut."
+    ]
+  },
+  "debugging-and-observability": {
+    "line": 28,
+    "outcome": "pass",
+    "en": [
+      "Compare cache hit rates and request traces before and after deployment.",
+      "Confirm that the identified cache issue explains the latency increase under equivalent traffic."
+    ],
+    "id": [
+      "Bandingkan tingkat keberhasilan pencarian cache dan jejak permintaan sebelum serta sesudah rilis.",
+      "Pastikan masalah cache yang ditemukan menjelaskan peningkatan waktu respons pada beban setara."
+    ]
+  },
+  "hermes-agent": {
+    "line": 29,
+    "outcome": "partial",
+    "en": [
+      "Check the Hermes profile's MCP configuration and connection logs, then correct the failing setting.",
+      "Confirm that the profile discovers the server and lists its available tools."
+    ],
+    "id": [
+      "Periksa konfigurasi MCP di profil Hermes dan catatan koneksi, lalu perbaiki pengaturan yang bermasalah.",
+      "Pastikan profil menemukan server dan menampilkan alat yang tersedia."
+    ]
+  },
+  "natural-writing": {
+    "line": 30,
+    "outcome": "partial",
+    "en": [
+      "Remove redundant phrases and rewrite each paragraph around its specific message.",
+      "Read the announcement to confirm each paragraph adds distinct information."
+    ],
+    "id": [
+      "Hapus frasa berlebihan dan tulis ulang setiap paragraf sesuai pesan khususnya.",
+      "Baca pengumuman dan pastikan setiap paragraf menambahkan informasi yang berbeda."
+    ]
+  },
+  "performance-and-cost-engineering": {
+    "line": 31,
+    "outcome": "partial",
+    "en": [
+      "Benchmark both services under representative workloads and compare latency against cost per completed job.",
+      "Confirm whether the latency improvement meets the target within the cost budget."
+    ],
+    "id": [
+      "Uji kedua layanan dengan beban yang mewakili penggunaan dan bandingkan waktu respons dengan biaya per pekerjaan.",
+      "Periksa apakah peningkatan kecepatan memenuhi target dalam batas anggaran."
+    ]
+  },
+  "product-discovery-and-specs": {
+    "line": 32,
+    "outcome": "partial",
+    "en": [
+      "Interview stakeholders to identify dashboard users, their decisions, and the desired outcome.",
+      "Confirm that representative users approve the documented needs and success criteria."
+    ],
+    "id": [
+      "Wawancarai pihak terkait untuk menentukan pengguna dasbor, keputusan yang mereka ambil, dan hasil yang diharapkan.",
+      "Pastikan perwakilan pengguna menyetujui kebutuhan dan ukuran keberhasilan yang dicatat."
+    ]
+  },
+  "project-scaffolding": {
+    "line": 33,
+    "outcome": "partial",
+    "en": [
+      "Initialize the repository and implement one end-to-end feature with automated tests and deployment configuration.",
+      "Deploy to staging through CI and confirm the feature passes its smoke test."
+    ],
+    "id": [
+      "Siapkan repositori dan buat satu fitur lengkap dengan pengujian otomatis serta konfigurasi penerapan.",
+      "Terapkan ke lingkungan uji lewat integrasi berkelanjutan dan pastikan fitur lolos pemeriksaan dasar."
+    ]
+  },
+  "technical-docs-and-adr": {
+    "line": 34,
+    "outcome": "partial",
+    "en": [
+      "Write an architecture decision record comparing queue and synchronous approaches and explaining the trade-offs.",
+      "Have the team review the record for accurate constraints and decision rationale."
+    ],
+    "id": [
+      "Tulis catatan keputusan arsitektur yang membandingkan antrean dengan pendekatan sinkron beserta konsekuensinya.",
+      "Minta tim meninjau ketepatan batasan dan alasan yang dicatat."
+    ]
+  },
+  "ui-component-motion": {
+    "line": 35,
+    "outcome": "partial",
+    "en": [
+      "Make collapsed content inert and restore interactivity when it expands.",
+      "Use keyboard navigation to confirm collapsed content cannot receive focus and expanded content remains accessible."
+    ],
+    "id": [
+      "Nonaktifkan interaksi saat konten dilipat dan aktifkan kembali saat dibuka.",
+      "Gunakan keyboard untuk memastikan konten tertutup tidak bisa mendapat fokus dan konten terbuka tetap bisa diakses."
+    ]
+  },
+  "usage-limit-recovery": {
+    "line": 36,
+    "outcome": "partial",
+    "en": [
+      "Check the file’s contents before retrying the write once quota resets.",
+      "Compare the file contents against the intended output."
+    ],
+    "id": [
+      "Periksa isi berkas sebelum mengulangi penulisan saat kuota tersedia lagi.",
+      "Bandingkan isi berkas dengan hasil yang diharapkan."
+    ]
+  },
+  "web-ui-design": {
+    "line": 37,
+    "outcome": "pass",
+    "en": [
+      "Reorganize the page with clear headings, shorter sections, and responsive spacing.",
+      "Review the page at mobile and desktop widths to confirm key information is easy to scan."
+    ],
+    "id": [
+      "Atur ulang halaman dengan judul yang jelas, bagian lebih pendek, dan jarak responsif.",
+      "Tinjau tampilan ponsel serta desktop untuk memastikan informasi utama mudah dipindai."
+    ]
+  }
+}

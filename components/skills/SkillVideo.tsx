@@ -5,23 +5,25 @@ import { useId, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Download, Play, X } from "lucide-react";
 import { localePath, type Lang } from "@/lib/i18n";
 import { catalog, type SkillId } from "./catalog";
+import recordings from "./screen-recordings.json";
 import scenes from "./video-scenes.json";
 import examples from "./recorded-examples.json";
 import { SkillExample } from "./SkillExamples";
 
 type Clip = { skill: SkillId; lang: Lang };
+type Recording = keyof typeof recordings;
 const beat = 6;
 
-function Player({ lang, skill, startOpen = false }: Clip & { startOpen?: boolean }) {
+function Player({ lang, skill, recording, startOpen = false }: Clip & { recording?: Recording; startOpen?: boolean }) {
   const id = lang === "id";
-  const name = catalog.find(item => item.id === skill)!.name;
-  const source = "/skill-videos/" + lang + "/" + skill;
+  const name = recording ? (recording === "guide-data" ? "JupyterLab" : "Depup Studio") : catalog.find(item => item.id === skill)!.name;
+  const source = "/skill-videos/" + lang + "/" + (recording ?? skill);
   const [active, setActive] = useState(-1);
   const [failed, setFailed] = useState(false);
   const movie = useRef<HTMLVideoElement>(null);
   const transcript = useId();
-  const labels = id ? ["Kasus", "Tindakan", "Pemeriksaan"] : ["Scenario", "Action", "Verification"];
-  const descriptions = scenes[skill][lang][1];
+  const labels = recording ? recordings[recording][lang][0] : id ? ["Kasus", "Tindakan", "Pemeriksaan"] : ["Scenario", "Action", "Verification"];
+  const descriptions = (recording ? recordings[recording] : scenes[skill])[lang][1];
   const prompt = [
     (id ? "Gunakan " : "Use ") + name + " (" + skill + ").",
     examples[skill][lang][0],
@@ -50,8 +52,8 @@ function Player({ lang, skill, startOpen = false }: Clip & { startOpen?: boolean
 
   return <figure className="skill-film">
     <div className="film-window">
-      <video ref={movie} width={1152} height={648} controls={active >= 0} preload="none" playsInline muted
-        poster={source + ".webp"} aria-label={(id ? "Simulasi " : "Simulation of ") + name} aria-describedby={transcript}
+      <video ref={movie} width={1152} height={648} controls={active >= 0} preload="none" playsInline
+        poster={source + ".webp"} aria-label={(recording ? (id ? "Rekaman layar " : "Screen recording of ") : id ? "Simulasi " : "Simulation of ") + name} aria-describedby={transcript}
         onPlay={event => {
           // Only the requested demo should keep playing when opening the catalog dialog.
           document.querySelectorAll<HTMLVideoElement>(".skill-film video").forEach(other => {
@@ -59,7 +61,9 @@ function Player({ lang, skill, startOpen = false }: Clip & { startOpen?: boolean
           });
         }}
         onTimeUpdate={event => setActive(Math.min(2, Math.floor(event.currentTarget.currentTime / beat)))}
-        onError={() => setFailed(true)} />
+        onError={() => setFailed(true)}>
+        <track kind="captions" srcLang={lang} label={id ? "Bahasa Indonesia" : "English"} src={source + ".vtt"} />
+      </video>
       {active < 0 && !failed && <button type="button" className="film-play"
         aria-label={(id ? "Putar video " : "Play video for ") + name} onClick={() => { play(0); movie.current?.focus(); }}>
         <span><Play size={17} fill="currentColor" aria-hidden />{id ? "Putar video" : "Play video"} <time dateTime="PT18S">0:18</time></span>
@@ -78,14 +82,37 @@ function Player({ lang, skill, startOpen = false }: Clip & { startOpen?: boolean
           <span><time dateTime={"PT" + index * beat + "S"}>{["0:00", "0:06", "0:12"][index]}</time>{labels[index]}</span>
           {description}
         </button>)}
-      <small>{id ? "Simulasi tanpa suara dari kasus uji. Pilih waktu untuk melompat ke bagian itu." :
-        "Silent illustration of a test case. Select a time to jump to that part."}</small>
-      <details className="film-prompt">
+      <small>{recording ? (id ? "Rekaman layar" : "Screen recording") : (id ? "Simulasi kasus uji" : "Test case simulation")} · {id ? "Narasi sintetis dan takarir Indonesia" : "Synthetic narration and English captions"}</small>
+      {!recording && <details className="film-prompt">
         <summary>{id ? "Coba kasus ini dengan prompt" : "Try this case with a prompt"}</summary>
         <SkillExample lang={lang} title={id ? "Prompt simulasi" : "Simulation prompt"} prompt={prompt} />
-      </details>
+      </details>}
     </figcaption>
   </figure>;
+}
+
+export function SkillDemos({ lang, showRoles }: { lang: Lang; showRoles: () => void }) {
+  const id = lang === "id";
+  const [selected, setSelected] = useState<Recording>("guide-prompt");
+  const notebook = selected === "guide-data";
+  const files = "/skill-examples/" + lang + "/";
+  return <section id="demos" className="skill-width skill-section skill-demos" aria-labelledby="demos-heading">
+    <h2 id="demos-heading">{id ? "Lihat praktiknya di layar" : "Watch the workflow on screen"}</h2>
+    <p>{id ? "Dua rekaman dengan data contoh. Ikuti cara menyiapkan instruksi di Depup Studio, lalu cek sendiri perhitungan konversi di JupyterLab." :
+      "Two screen recordings with sample data. Prepare instructions in Depup Studio, then check a conversion rate yourself in JupyterLab."}</p>
+    <div className="demo-switch" role="group" aria-label={id ? "Pilih rekaman" : "Choose a recording"}>
+      <button type="button" aria-pressed={!notebook} onClick={() => setSelected("guide-prompt")}>{id ? "Susun prompt" : "Build a prompt"}</button>
+      <button type="button" aria-pressed={notebook} onClick={() => setSelected("guide-data")}>{id ? "Cek tingkat konversi" : "Check the conversion rate"}</button>
+    </div>
+    <Player key={lang + selected} lang={lang} skill="business-intelligence" recording={selected} />
+    <div className="film-links">
+      {notebook ? <>
+        <a download className="skill-inline" href={files + "depup-skills.xlsx"}><Download size={16} />{id ? "Data latihan" : "Practice data"} · XLSX</a>
+        <a download className="skill-inline" href={files + "BI-" + lang + ".ipynb"}><Download size={16} />JupyterLab · IPYNB</a>
+        <small>{id ? "Simpan kedua berkas di folder yang sama. Buka notebook dengan Python dan openpyxl." : "Save both files in the same folder. Open the notebook with Python and openpyxl."}</small>
+      </> : <a href="#start" className="skill-inline" onClick={showRoles}>{id ? "Coba pilih profesi Anda" : "Try choosing your role"} <ArrowUpRight size={16} /></a>}
+    </div>
+  </section>;
 }
 
 export function SkillVideo(props: Clip) {

@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Bookmark, BookmarkCheck, Share2 } from "lucide-react";
+import { Bookmark, BookmarkCheck, Share2, CircleCheck, Circle, Award, ChevronDown } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import { catalog, type SkillId } from "./catalog";
 
-type List = "favorites" | "recent";
+type List = "favorites" | "recent" | "completed";
 const empty: SkillId[] = [];
+const catalogIds = new Set<SkillId>(catalog.map(item => item.id));
 const fallback = new Map<List, string>();
 const event = "depup-skill-library";
 
@@ -22,7 +23,7 @@ function read(key: List) {
 function decode(raw: string): SkillId[] {
   try {
     const ids: unknown = JSON.parse(raw);
-    if (Array.isArray(ids)) return [...new Set(ids.filter(id => catalog.some(item => item.id === id)))];
+    if (Array.isArray(ids)) return [...new Set(ids.filter(id => catalogIds.has(id)))];
   } catch { /* A damaged list should not block browsing. */ }
   return empty;
 }
@@ -54,6 +55,47 @@ export function useLibrary(key: List) {
 
 export function clearRecent() {
   save("recent", []);
+}
+
+export function MarkComplete({ lang, skill }: { lang: Lang; skill: SkillId }) {
+  const done = useLibrary("completed").includes(skill);
+  function toggle() {
+    // Several cards may be activated before React renders the next snapshot.
+    const latest = decode(read("completed"));
+    save("completed", latest.includes(skill) ? latest.filter(key => key !== skill) : [...latest, skill]);
+  }
+  const id = lang === "id";
+  const label = (done ? (id ? "Batalkan tanda selesai" : "Undo completion") : (id ? "Tandai selesai" : "Mark complete"));
+  const name = catalog.find(item => item.id === skill)!.name;
+  return <button type="button" className="mark-complete" title={label} aria-label={label + " · " + name}
+    aria-pressed={done} onClick={toggle}>
+    <CircleCheck size={20} aria-hidden /><span>{done ? (id ? "Selesai" : "Completed") : label}</span>
+  </button>;
+}
+
+export function LearningProgress({ lang, completed }: { lang: Lang; completed: SkillId[] }) {
+  const id = lang === "id";
+  const count = completed.length;
+  const groups = new Set(catalog.filter(item => completed.includes(item.id)).map(item => item.group));
+  const goals = [
+    [count >= 1, id ? "Skill pertama" : "First skill"],
+    [count >= 5, id ? "5 skill selesai" : "5 skills complete"],
+    [groups.size >= 3, id ? "3 kategori berbeda" : "3 different categories"],
+    [count === catalog.length, id ? "Seluruh katalog" : "Full catalog"],
+  ] as const;
+  const title = id ? "Progres belajar" : "Learning progress";
+  return <details className="learning-progress" id="progress">
+    <summary>
+      <span aria-live="polite"><Award size={19} aria-hidden />{title} · {count}/{catalog.length}</span>
+      <progress value={count} max={catalog.length} aria-label={title} />
+      <span>{id ? "Pencapaian" : "Milestones"} · {goals.filter(([earned]) => earned).length}/{goals.length} <ChevronDown size={16} /></span>
+    </summary>
+    <p>{id ? "Setelah mencoba skill, pilih tanda centang di kartunya. Tekan lagi untuk membatalkan. Progres tersimpan di browser ini jika penyimpanan tersedia." :
+      "After trying a skill, select the check mark on its card. Select it again to undo. Progress stays in this browser when storage is available."}</p>
+    <ul>{goals.map(([earned, title]) => <li key={title} data-earned={earned}>
+      {earned ? <CircleCheck size={17} /> : <Circle size={17} />}<span className="sr-only">{earned ? (id ? "Tercapai" : "Earned") : (id ? "Belum" : "Pending")} </span>{title}
+    </li>)}</ul>
+  </details>;
 }
 
 export function BookmarkButton({ skill, lang }: { skill: SkillId; lang: Lang }) {

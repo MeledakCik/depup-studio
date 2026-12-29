@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:05.900
+Focus enters a collapsed panel.
+
+00:00:06.200 --> 00:00:11.900
+Return focus to the toggle button.
+
+00:00:12.200 --> 00:00:17.900
+Check Tab and Shift+Tab order.

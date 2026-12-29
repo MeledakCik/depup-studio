@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:05.900
+Account A requests organization B’s data.
+
+00:00:06.200 --> 00:00:11.900
+No permission grants access to B.
+
+00:00:12.200 --> 00:00:17.900
+Verify that B’s records stay protected.

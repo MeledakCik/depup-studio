@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:05.900
+A token for A is presented for B.
+
+00:00:06.200 --> 00:00:11.900
+Reject a resource mismatch.
+
+00:00:12.200 --> 00:00:17.900
+Check that a correctly bound token works.

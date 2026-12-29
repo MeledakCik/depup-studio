@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:05.900
+Two windows edit the same document.
+
+00:00:06.200 --> 00:00:11.900
+Detect conflicting revisions before saving.
+
+00:00:12.200 --> 00:00:17.900
+Check that both versions are preserved.

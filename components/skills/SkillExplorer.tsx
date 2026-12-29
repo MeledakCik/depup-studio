@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, BookOpenCheck, CheckCheck, Layers, MessageSquareText, CirclePlay } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpenCheck, CheckCheck, Layers, MessageSquareText, CirclePlay, FileText, Sheet } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import evidence from "@/lib/skill-evidence.json";
+import baselines from "./baseline-examples.json";
 import examples from "./recorded-examples.json";
 import { catalog, type SkillId } from "./catalog";
 import { SkillIcon } from "./SkillIcon";
@@ -21,9 +22,16 @@ function RecordedAnswer({ lang, skill }: Pick<Selection, "lang" | "skill">) {
   const [original, setOriginal] = useState(false);
   const data = examples[skill];
   const record = evidence[skill];
-  const pass = record.outcome === "pass";
+  const baseline = baselines[skill];
   const language = original ? "en" : lang;
   const [task, action, check] = data[language];
+  const answers = [
+    { title: id ? "Tanpa skill" : "Without skill", line: baseline.line, grade: baseline.outcome, text: baseline[language] },
+    { title: id ? "Dengan skill" : "With skill", line: data.line, grade: record.outcome, text: [action, check] },
+  ];
+  const grades: Record<string, string> = id
+    ? { pass: "Lulus penuh", partial: "Sebagian", fail: "Belum lulus" }
+    : { pass: "Full pass", partial: "Partial pass", fail: "Failed" };
   return <div className="recorded-example">
     <div className="case-intro">
       <div className="case-byline"><SkillIcon id={skill} /><strong>{nameOf(skill)}</strong></div>
@@ -32,23 +40,32 @@ function RecordedAnswer({ lang, skill }: Pick<Selection, "lang" | "skill">) {
       {id && <button className="case-language" type="button" aria-pressed={original} onClick={() => setOriginal(!original)}>
         {original ? "Baca terjemahan Indonesia" : "Baca teks asli (EN)"}</button>}
     </div>
-    <div className="case-answer" aria-live="polite" aria-atomic="true">
-      <div><MessageSquareText size={19} aria-hidden="true" /><strong>{id ? "Jawaban AI" : "AI response"}</strong>
-        <p lang={language}>{action}</p></div>
-      <div><CheckCheck size={19} aria-hidden="true" /><strong>{id ? "Cara mengecek" : "How to check"}</strong>
-        <p lang={language}>{check}</p></div>
+    <div className="case-downloads">
+      <a download href={"/skill-examples/" + lang + "/" + skill + ".pdf"}><FileText size={18} />{id ? "Laporan kasus" : "Case report"} · PDF</a>
+      <a download href={"/skill-examples/" + lang + "/depup-skills.xlsx"}><Sheet size={18} />{id ? "37 kasus & kalkulator" : "37 cases & calculator"} · XLSX</a>
     </div>
-    <details className="case-record">
-      <summary>{id ? "Penilaian jawaban" : "Response grade"} · {pass ? (id ? "Lulus penuh" : "Passed in full") : (id ? "Lulus sebagian" : "Partial pass")}</summary>
-      <p>{id ? "Ini satu jawaban tertulis dari uji v18.3. Model yang sama menilainya kembali dengan kriteria v18.4. Pengujian ini tidak menjalankan aplikasi dan belum diperiksa penilai independen." : "This is one recorded response from the v18.3 test. The same model scored it with the v18.4 criteria. No apps were run in this test. Independent review is pending."}</p>
-      <a className="skill-inline" href={source + "semantic-grading/runs/v18.4.0-merged/report.json"} target="_blank" rel="noopener noreferrer">
-        {id ? "Buka laporan penilaian" : "View scoring report"} <ArrowUpRight size={15} />
+    {answers.map(({ title, grade, text, line }) => <section key={line} className="case-answer">
+      <header><h4>{title}</h4><span>{grades[grade]}</span></header>
+      <div><MessageSquareText size={19} aria-hidden /><strong>{id ? "Tindakan" : "Action"}</strong>
+        <p lang={language}>{text[0]}</p></div>
+      <div><CheckCheck size={19} aria-hidden /><strong>{id ? "Cara mengecek" : "How to check"}</strong>
+        <p lang={language}>{text[1]}</p></div>
+      <a className="skill-inline case-source" target="_blank" rel="noopener noreferrer"
+        href={source + "catalog-audit/runs/artifacts-v18.3.0-02/results.jsonl#L" + line}>
+        {id ? "Jawaban asli" : "Recorded answer"} <span className="sr-only">{title}</span> <ArrowUpRight size={15} />
       </a>
-    </details>
-    <a className="skill-inline case-source" target="_blank" rel="noopener noreferrer"
-      href={source + "catalog-audit/runs/artifacts-v18.3.0-02/results.jsonl#L" + data.line}>
-      {id ? "Lihat jawaban asli" : "View recorded answer"} <ArrowUpRight size={15} />
-    </a>
+    </section>)}
+    <div className="case-record">
+      <p>{id ? "Dari 37 kasus, nilai dengan skill lebih tinggi pada 5 kasus, sama pada 27, dan lebih rendah pada 5." :
+        "Across 37 cases, scores with a skill were higher in 5, unchanged in 27 and lower in 5."}</p>
+      <details><summary>{id ? "Cara membaca perbandingan" : "How to read the comparison"}</summary>
+        <p>{id ? "Setiap skill diuji pada satu skenario buatan. Model yang menulis kedua jawaban pada v18.3 juga menilainya dengan kriteria v18.4. Uji ini tidak menjalankan aplikasi dan belum dinilai secara independen. Nilainya hanya berlaku untuk kasus tersebut." :
+          "Each skill had one synthetic scenario. The model that wrote both answers in v18.3 graded them against the v18.4 criteria. No apps were run in this test. There was no independent review. Scores apply only to these cases."}</p>
+        <a className="skill-inline" href={source + "semantic-grading/runs/v18.4.0-merged/report.json"} target="_blank" rel="noopener noreferrer">
+          {id ? "Buka laporan penilaian" : "View scoring report"} <ArrowUpRight size={15} />
+        </a>
+      </details>
+    </div>
   </div>;
 }
 
@@ -120,15 +137,25 @@ export function SkillExplorer(props: Selection) {
       <div role="group" id="video" aria-label={id ? "Pilih tampilan" : "Choose a view"}>
         <button type="button" aria-controls="explore-content" aria-pressed={view === "video"} onClick={() => switchView("video")}>
           <CirclePlay size={18} aria-hidden />Video</button>
-        <button type="button" aria-controls="explore-content" aria-pressed={view === "preview"} onClick={() => switchView("preview")}>
-          <BookOpenCheck size={18} aria-hidden />{id ? "Contoh hasil" : "Sample result"}</button>
+        <button type="button" aria-controls="explore-content" id="show-results" aria-pressed={view === "preview"} onClick={() => switchView("preview")}>
+          <BookOpenCheck size={18} aria-hidden />{id ? "Hasil & berkas" : "Results & files"}</button>
         <button type="button" aria-controls="explore-content" aria-pressed={view === "projects"} onClick={() => switchView("projects")}>
           <Layers size={18} aria-hidden />{id ? "Kombinasi skill" : "Skill combinations"}</button>
       </div>
       <a className="skill-inline" href="#installation">{id ? "Pasang dan coba" : "Set up and try"} <ArrowDown size={15} /></a>
     </div>
     <div id="explore-content">
-      {view === "video" && <SkillVideo lang={props.lang} skill={props.skill} />}
+      {view === "video" && <>
+        <SkillVideo lang={props.lang} skill={props.skill} />
+        <div className="film-links">
+          <button type="button" className="skill-inline" onClick={() => {
+            switchView("preview");
+            document.getElementById("show-results")?.focus({ preventScroll: true });
+            document.getElementById("preview")?.scrollIntoView();
+          }}>{id ? "Bandingkan jawaban dan unduh laporan" : "Compare answers and download report"} <FileText size={16} /></button>
+          <a href="#demos" className="skill-inline">{id ? "Lihat rekaman layar" : "See screen recordings"} <ArrowDown size={15} /></a>
+        </div>
+      </>}
       <div hidden={view !== "preview"}><RecordedAnswer lang={props.lang} skill={props.skill} /></div>
       <div hidden={view !== "projects"}><ProjectPlan {...props} /></div>
     </div>

@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:05.900
+A script is about to run an unknown file.
+
+00:00:06.200 --> 00:00:11.900
+Wait for origin and signature checks.
+
+00:00:12.200 --> 00:00:17.900
+Verify that unsigned files are rejected.

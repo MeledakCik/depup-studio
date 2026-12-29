@@ -1,3 +1,4 @@
+import { MarkComplete } from "./SkillLibrary";
 import Link from "next/link";
 import { localePath, type Lang } from "@/lib/i18n";
 import evidence from "@/lib/skill-evidence.json";
@@ -23,6 +24,14 @@ export function SkillFacts({ skill, lang }: { skill: SkillId; lang: Lang }) {
       <div><strong>{id ? "Ilustrasi hasil" : "Illustrative output"}</strong><p>{guide.output}</p></div>
     </div>
     <Link className="skill-inline" href={hub + "?skill=" + skill + "#builder"}>{id ? "Sesuaikan prompt untuk tugas Anda" : "Build a prompt for your task"} →</Link>
+    <div className="film-links">
+      <a href={hub + "?skill=" + skill + "#preview"} className="skill-inline">{id ? "Bandingkan dua jawaban" : "Compare two answers"} →</a>
+      <a href={"/skill-examples/" + lang + "/" + skill + ".pdf"} download className="skill-inline">{id ? "Unduh laporan" : "Download report"} · PDF</a>
+      {skill === "business-intelligence" && <a href={hub + "?skill=" + skill + "#demos"} className="skill-inline">
+        {id ? "Lihat rekaman latihan" : "Watch the walkthroughs"} →
+      </a>}
+      <MarkComplete skill={skill} lang={lang} />
+    </div>
     <details className="skill-evidence">
       <summary>{id ? "Hasil uji jawaban tertulis" : "Written answer test"} · {result}</summary>
       <p>{id ? "Satu jawaban dari audit sintetis v18.3 dinilai ulang dengan rubrik v18.4. Model penulis juga menjadi penilai. Hasil ini hanya berlaku untuk kasus tersebut. Belum ada validasi manusia independen." : "One written response from the synthetic v18.3 audit was rescored using the v18.4 rubric. The same model wrote and graded it. This result applies to that case alone. Independent human review is pending."}</p>
