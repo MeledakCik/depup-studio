@@ -1,0 +1,190 @@
+{
+  "skill": "api-backend-architecture",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Designs API contracts and backend runtime behavior, including pagination, idempotency, rate limits, retries and service evolution. Use for API architecture. Security audits belong to application-security; new repo setup belongs to project-scaffolding.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Design an API that prevents duplicate orders on retry.",
+      "base": [
+        "usage-limit-recovery",
+        "api-backend-architecture",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "api-backend-architecture",
+        "usage-limit-recovery",
+        "database-and-storage"
+      ],
+      "ms": 3.384,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A client retries a timed-out order creation request.",
+      "base": [
+        "usage-limit-recovery",
+        "release-engineering",
+        "mcp-server-development"
+      ],
+      "scope": [
+        "api-backend-architecture",
+        "mcp-server-development",
+        "usage-limit-recovery"
+      ],
+      "ms": 3.002,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Design a paginated ticket API.",
+      "base": [
+        "api-backend-architecture",
+        "web-ui-design",
+        "database-and-storage"
+      ],
+      "scope": [
+        "api-backend-architecture",
+        "document-intelligence",
+        "usage-limit-recovery"
+      ],
+      "ms": 3.358,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "A retry could create a new order.",
+      "base": [
+        "release-engineering",
+        "usage-limit-recovery",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "usage-limit-recovery",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.348,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The retry response may differ from the original.",
+      "base": [
+        "incident-response-and-forensics",
+        "usage-limit-recovery",
+        "release-engineering"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "usage-limit-recovery",
+        "agent-evaluation-observability"
+      ],
+      "ms": 2.843,
+      "tokens": 12
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Rancang API yang mencegah pesanan ganda saat dicoba ulang.",
+      "base": [
+        "business-intelligence",
+        "application-security",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "application-security",
+        "api-backend-architecture",
+        "business-intelligence"
+      ],
+      "ms": 3.983,
+      "tokens": 24
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Aplikasi mengulang permintaan pembuatan pesanan setelah batas waktu terlewati.",
+      "base": [
+        "skill-development-and-evaluation",
+        "academic-writing",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "academic-writing",
+        "token-efficiency",
+        "desktop-development"
+      ],
+      "ms": 5.513,
+      "tokens": 32
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Rancang API tiket dengan pagination.",
+      "base": [
+        "usage-limit-recovery",
+        "business-intelligence",
+        "technical-docs-and-adr"
+      ],
+      "scope": [
+        "api-backend-architecture",
+        "business-intelligence",
+        "usage-limit-recovery"
+      ],
+      "ms": 4.34,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Percobaan ulang bisa dianggap pesanan baru.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "software-testing"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "mcp-server-development",
+        "academic-writing"
+      ],
+      "ms": 3.639,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Respons kedua belum cocok dengan pesanan awal.",
+      "base": [
+        "incident-response-and-forensics",
+        "natural-writing",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "academic-writing",
+        "incident-response-and-forensics",
+        "business-intelligence"
+      ],
+      "ms": 3.463,
+      "tokens": 19
+    }
+  ],
+  "metrics": {
+    "base": 1,
+    "scope": 4,
+    "top3": 5,
+    "id": 1,
+    "ms": 3.42,
+    "tokens": 170
+  }
+}

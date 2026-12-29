@@ -1,0 +1,190 @@
+{
+  "skill": "infrastructure-iac",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Plans, writes and reviews cloud infrastructure and delivery pipelines (Terraform or OpenTofu, Kubernetes, CI/CD, observability, backups and DR) using an author/reviewer workflow with human approval before any production change. Use for IaC, Kubernetes deployment pipelines, cloud architecture and infrastructure rollback, including planning-only requests. Not for application feature code.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Plan a service upgrade in staging.",
+      "base": [
+        "platform-migration",
+        "release-engineering",
+        "mcp-server-development"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "release-engineering",
+        "project-scaffolding"
+      ],
+      "ms": 3.046,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A Terraform plan replaces a database with no verified restore.",
+      "base": [
+        "database-and-storage",
+        "usage-limit-recovery",
+        "platform-migration"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "database-and-storage",
+        "project-scaffolding"
+      ],
+      "ms": 3.14,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Plan a staging deployment.",
+      "base": [
+        "release-engineering",
+        "platform-migration",
+        "mcp-server-development"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "project-scaffolding",
+        "release-engineering"
+      ],
+      "ms": 2.251,
+      "tokens": 7
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The configuration impact is unknown.",
+      "base": [
+        "release-engineering",
+        "mcp-server-development",
+        "product-discovery-and-specs"
+      ],
+      "scope": [
+        "hermes-agent",
+        "product-discovery-and-specs",
+        "desktop-development"
+      ],
+      "ms": 3.33,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "There is no condition for stopping the rollout.",
+      "base": [
+        "release-engineering",
+        "usage-limit-recovery",
+        "debugging-and-observability"
+      ],
+      "scope": [
+        "release-engineering",
+        "usage-limit-recovery",
+        "debugging-and-observability"
+      ],
+      "ms": 3.261,
+      "tokens": 12
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Rencanakan pembaruan layanan di lingkungan uji.",
+      "base": [
+        "skill-development-and-evaluation",
+        "natural-writing",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "localization-engineering",
+        "ios-development",
+        "ui-component-motion"
+      ],
+      "ms": 3.589,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Rencana Terraform akan mengganti basis data, padahal pemulihannya belum diuji.",
+      "base": [
+        "research-data-analysis",
+        "localization-engineering",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "research-data-analysis",
+        "database-and-storage"
+      ],
+      "ms": 4.645,
+      "tokens": 28
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Rencanakan deployment staging.",
+      "base": [
+        "release-engineering",
+        "platform-migration",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "release-engineering",
+        "project-scaffolding"
+      ],
+      "ms": 2.475,
+      "tokens": 8
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Dampak konfigurasi belum terlihat.",
+      "base": [
+        "natural-writing",
+        "ui-component-motion",
+        "accessibility-engineering"
+      ],
+      "scope": [
+        "ui-component-motion",
+        "accessibility-engineering",
+        "localization-engineering"
+      ],
+      "ms": 4.138,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Belum ada syarat menghentikan pembaruan.",
+      "base": [
+        "research-data-analysis",
+        "natural-writing",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "database-and-storage",
+        "business-intelligence",
+        "ai-video-production"
+      ],
+      "ms": 3.468,
+      "tokens": 16
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 5,
+    "top3": 5,
+    "id": 2,
+    "ms": 3.3,
+    "tokens": 137
+  }
+}

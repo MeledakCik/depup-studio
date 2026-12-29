@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Security Audit · Depup Studio</title>
+<style>body{background:#f6f8fc;color:#0a1428;margin:5vw auto;padding:0 5vw;max-width:920px;font:16px/1.6 system-ui}aside,main{background:white;border:1px solid #dee5ef;border-radius:22px;padding:clamp(16px,4vw,32px);margin:18px 0}h1{line-height:1.2;letter-spacing:-.04em}h2{font-size:1.25rem}small,b,summary{color:#0057c3}summary{cursor:pointer}label{display:block;padding:12px 0}input{width:18px;height:18px;accent-color:#0057c3}div{overflow:auto}table{border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #dee5ef;text-align:left}th{background:#eaf2ff}@media print{div{overflow:visible}td,th{font-size:11px}}</style>
+<small>Depup Studio / AI Skills · v18.4.0</small><h1>Skill Security Audit</h1><main>
+<b>Permission review · Exercise</b><h2>Review file permissions requested by a plugin before installation.</h2>
+<p>Skill folder, scripts and requested permissions.</p><p>The plugin access boundary is unclear. Extra access has no stated purpose.</p>
+<label><input type="checkbox"> Identify the project folder boundary</label><label><input type="checkbox"> Defer unexplained permissions</label>
+<details><summary>Reveal sample result</summary><p>Flag access outside the project folder for clarification. Defer installation while its purpose is unclear.</p></details></main>
+<aside><b>Local run · 2026-12-30</b>
+<h2>Task matching · all-MiniLM-L6-v2 INT8</h2>
+<p>Each row is a sample task for Skill Security Audit. A check mark means the first result matched the target. The timing covers one query encoding and two local searches.</p>
+<div><table><thead><tr><th>Task</th><th>Name only</th><th>Name and scope</th><th>Token</th><th>ms</th></tr></thead><tbody><tr><td>Review file permissions requested by a plugin before installation.</td><td>Application Security —</td><td>Application Security —</td><td>14</td><td>3.632</td></tr><tr><td>A skill script downloads and executes an unverified binary.</td><td>Skill Security Audit ✓</td><td>Skill Security Audit ✓</td><td>15</td><td>3.972</td></tr><tr><td>Review a local skill package.</td><td>Skill Development and Evaluation —</td><td>Skill Security Audit ✓</td><td>8</td><td>2.306</td></tr><tr><td>The plugin access boundary is unclear.</td><td>Application Security —</td><td>Desktop Development —</td><td>10</td><td>2.889</td></tr><tr><td>Extra access has no stated purpose.</td><td>Application Security —</td><td>Token Efficiency —</td><td>9</td><td>2.358</td></tr></tbody></table></div>
+<p>This test measures ranking only. Answer quality needs a separate evaluation.</p></aside>
+<small>© Cikawan (Kasyaf) &amp; Ival Ramzi · MIT</small></html>

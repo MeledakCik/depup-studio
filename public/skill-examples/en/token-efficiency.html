@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Efficiency · Depup Studio</title>
+<style>body{background:#f6f8fc;color:#0a1428;margin:5vw auto;padding:0 5vw;max-width:920px;font:16px/1.6 system-ui}aside,main{background:white;border:1px solid #dee5ef;border-radius:22px;padding:clamp(16px,4vw,32px);margin:18px 0}h1{line-height:1.2;letter-spacing:-.04em}h2{font-size:1.25rem}small,b,summary{color:#0057c3}summary{cursor:pointer}label{display:block;padding:12px 0}input{width:18px;height:18px;accent-color:#0057c3}div{overflow:auto}table{border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #dee5ef;text-align:left}th{background:#eaf2ff}@media print{div{overflow:visible}td,th{font-size:11px}}</style>
+<small>Depup Studio / AI Skills · v18.4.0</small><h1>Token Efficiency</h1><main>
+<b>Context size · Exercise</b><h2>Trim repeated context without losing project decisions.</h2>
+<p>Example conversation, required context and token counts.</p><p>Repeated instructions increase context length. The summary might omit important evidence.</p>
+<label><input type="checkbox"> Merge repeated instructions</label><label><input type="checkbox"> Check decisions and sources</label>
+<details><summary>Reveal sample result</summary><p>Merge duplicate instructions. Retain decisions and sources, then compare token counts and test results.</p></details></main>
+<aside><b>Local run · 2026-12-30</b>
+<h2>Task matching · all-MiniLM-L6-v2 INT8</h2>
+<p>Each row is a sample task for Token Efficiency. A check mark means the first result matched the target. The timing covers one query encoding and two local searches.</p>
+<div><table><thead><tr><th>Task</th><th>Name only</th><th>Name and scope</th><th>Token</th><th>ms</th></tr></thead><tbody><tr><td>Trim repeated context without losing project decisions.</td><td>Project Scaffolding —</td><td>Codebase Memory —</td><td>10</td><td>3.834</td></tr><tr><td>A source file changed after a cached summary was produced.</td><td>Incident Response and Forensics —</td><td>Codebase Memory —</td><td>14</td><td>3.475</td></tr><tr><td>Reduce repeated reads in an agent workflow.</td><td>Agent Evaluation and Observability —</td><td>Agent Evaluation and Observability —</td><td>11</td><td>2.645</td></tr><tr><td>Repeated instructions increase context length.</td><td>Usage Limit Recovery —</td><td>Usage Limit Recovery —</td><td>8</td><td>2.248</td></tr><tr><td>The summary might omit important evidence.</td><td>Incident Response and Forensics —</td><td>Incident Response and Forensics —</td><td>10</td><td>5.554</td></tr></tbody></table></div>
+<p>This test measures ranking only. Answer quality needs a separate evaluation.</p></aside>
+<small>© Cikawan (Kasyaf) &amp; Ival Ramzi · MIT</small></html>

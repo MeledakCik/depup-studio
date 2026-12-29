@@ -1,0 +1,190 @@
+{
+  "skill": "software-testing",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Plans, writes, reviews and debugs tests for existing software across unit, integration, API, browser and mobile layers, including one-off test matrices for a single agent workflow. Use for test strategy, test implementation or flaky-test diagnosis. Cross-version agent benchmarks and runtime trace programs belong to agent-evaluation-observability; skill routing/evaluation to skill-development-and-evaluation; live computer/phone operation to mcp-workspace.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Test order resubmission after a connection drop.",
+      "base": [
+        "software-testing",
+        "debugging-and-observability",
+        "release-engineering"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "software-testing",
+        "debugging-and-observability"
+      ],
+      "ms": 3.45,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A test passes only after a retry and a write may already have committed.",
+      "base": [
+        "software-testing",
+        "skill-security-audit",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "software-testing",
+        "incident-response-and-forensics"
+      ],
+      "ms": 4.104,
+      "tokens": 18
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Test a retrying order handler.",
+      "base": [
+        "debugging-and-observability",
+        "software-testing",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "incident-response-and-forensics",
+        "debugging-and-observability"
+      ],
+      "ms": 3.518,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The disconnect case is untested.",
+      "base": [
+        "debugging-and-observability",
+        "release-engineering",
+        "software-testing"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "accessibility-engineering",
+        "hermes-agent"
+      ],
+      "ms": 3.291,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Two payments could share an order number.",
+      "base": [
+        "token-efficiency",
+        "release-engineering",
+        "android-compose"
+      ],
+      "scope": [
+        "api-backend-architecture",
+        "android-compose",
+        "ui-component-motion"
+      ],
+      "ms": 2.596,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Uji kirim ulang pesanan ketika koneksi terputus.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "academic-writing"
+      ],
+      "scope": [
+        "academic-writing",
+        "skill-security-audit",
+        "business-intelligence"
+      ],
+      "ms": 4.152,
+      "tokens": 22
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Pengujian baru lulus saat diulang. Percobaan pertama mungkin sudah menyimpan data.",
+      "base": [
+        "research-data-analysis",
+        "business-intelligence",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "research-data-analysis",
+        "product-discovery-and-specs",
+        "academic-writing"
+      ],
+      "ms": 5.971,
+      "tokens": 32
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Uji handler pesanan yang mencoba ulang.",
+      "base": [
+        "skill-development-and-evaluation",
+        "application-security",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "application-security",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.18,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Kasus koneksi putus belum diuji.",
+      "base": [
+        "natural-writing",
+        "research-data-analysis",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "academic-writing",
+        "ai-video-production",
+        "business-intelligence"
+      ],
+      "ms": 3.038,
+      "tokens": 16
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Dua pembayaran bisa memiliki nomor pesanan yang sama.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "application-security"
+      ],
+      "scope": [
+        "mcp-server-development",
+        "academic-writing",
+        "technical-docs-and-adr"
+      ],
+      "ms": 4.452,
+      "tokens": 24
+    }
+  ],
+  "metrics": {
+    "base": 2,
+    "scope": 0,
+    "top3": 2,
+    "id": 0,
+    "ms": 3.48,
+    "tokens": 171
+  }
+}

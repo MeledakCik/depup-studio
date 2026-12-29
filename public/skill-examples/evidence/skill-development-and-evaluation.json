@@ -1,0 +1,190 @@
+{
+  "skill": "skill-development-and-evaluation",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Creates, improves and behaviorally evaluates reusable AI-agent skills. Use for skill briefs, trigger routing, baseline comparisons and regression packs. Runtime agent trace evaluation belongs to agent-evaluation-observability; application code tests belong to software-testing; script and supply-chain security audits belong to skill-security-audit.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Test when an academic writing skill should activate.",
+      "base": [
+        "academic-writing",
+        "skill-development-and-evaluation",
+        "natural-writing"
+      ],
+      "scope": [
+        "academic-writing",
+        "natural-writing",
+        "skill-development-and-evaluation"
+      ],
+      "ms": 3.73,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A held-out prompt was used to tune the skill.",
+      "base": [
+        "skill-development-and-evaluation",
+        "skill-security-audit",
+        "ai-video-production"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "skill-development-and-evaluation",
+        "token-efficiency"
+      ],
+      "ms": 3.244,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Creating a new skill from a proven team procedure.",
+      "base": [
+        "skill-development-and-evaluation",
+        "skill-security-audit",
+        "ai-video-production"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "skill-development-and-evaluation",
+        "product-discovery-and-specs"
+      ],
+      "ms": 2.857,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The positive example is untested.",
+      "base": [
+        "agent-evaluation-observability",
+        "software-testing",
+        "debugging-and-observability"
+      ],
+      "scope": [
+        "debugging-and-observability",
+        "agent-evaluation-observability",
+        "software-testing"
+      ],
+      "ms": 3.164,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "An unrelated task could activate this skill.",
+      "base": [
+        "skill-security-audit",
+        "skill-development-and-evaluation",
+        "document-intelligence"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "token-efficiency",
+        "skill-development-and-evaluation"
+      ],
+      "ms": 3.574,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Uji pemilihan skill penulisan akademik.",
+      "base": [
+        "skill-development-and-evaluation",
+        "skill-security-audit",
+        "android-compose"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "skill-development-and-evaluation",
+        "academic-writing"
+      ],
+      "ms": 3.946,
+      "tokens": 17
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Prompt yang disisihkan untuk ujian akhir ikut dipakai untuk menyetel skill.",
+      "base": [
+        "skill-development-and-evaluation",
+        "skill-security-audit",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "skill-development-and-evaluation",
+        "product-discovery-and-specs"
+      ],
+      "ms": 4.406,
+      "tokens": 28
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Membuat skill baru dari prosedur tim yang sudah terbukti.",
+      "base": [
+        "skill-development-and-evaluation",
+        "skill-security-audit",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "academic-writing",
+        "skill-development-and-evaluation"
+      ],
+      "ms": 4.312,
+      "tokens": 21
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Contoh yang tepat belum diuji.",
+      "base": [
+        "natural-writing",
+        "ios-development",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "ai-video-production",
+        "localization-engineering",
+        "product-discovery-and-specs"
+      ],
+      "ms": 4.309,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Tugas lain bisa memicu skill ini.",
+      "base": [
+        "skill-development-and-evaluation",
+        "ai-llm-engineering",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "academic-writing",
+        "skill-security-audit",
+        "localization-engineering"
+      ],
+      "ms": 3.38,
+      "tokens": 15
+    }
+  ],
+  "metrics": {
+    "base": 6,
+    "scope": 0,
+    "top3": 7,
+    "id": 0,
+    "ms": 3.65,
+    "tokens": 153
+  }
+}

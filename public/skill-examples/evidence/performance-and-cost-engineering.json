@@ -1,0 +1,190 @@
+{
+  "skill": "performance-and-cost-engineering",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Measures and improves runtime performance and unit economics across clients, services and edge caches, including React/Next.js routes and bundles. Use for workload, latency, memory or cost optimization. AI context efficiency belongs to token-efficiency.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Compute cost per successful export for $100 and 200 exports.",
+      "base": [
+        "performance-and-cost-engineering",
+        "token-efficiency",
+        "product-discovery-and-specs"
+      ],
+      "scope": [
+        "performance-and-cost-engineering",
+        "product-discovery-and-specs",
+        "infrastructure-iac"
+      ],
+      "ms": 4.432,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A service has lower latency but twice the cost per completed job.",
+      "base": [
+        "performance-and-cost-engineering",
+        "token-efficiency",
+        "infrastructure-iac"
+      ],
+      "scope": [
+        "performance-and-cost-engineering",
+        "token-efficiency",
+        "database-and-storage"
+      ],
+      "ms": 3.784,
+      "tokens": 16
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Measure checkout latency and cost.",
+      "base": [
+        "performance-and-cost-engineering",
+        "accessibility-engineering",
+        "token-efficiency"
+      ],
+      "scope": [
+        "performance-and-cost-engineering",
+        "accessibility-engineering",
+        "token-efficiency"
+      ],
+      "ms": 3.621,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The cost figure is incomplete.",
+      "base": [
+        "performance-and-cost-engineering",
+        "project-scaffolding",
+        "token-efficiency"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "performance-and-cost-engineering",
+        "deep-research-council"
+      ],
+      "ms": 3.698,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Failed exports are in the denominator.",
+      "base": [
+        "usage-limit-recovery",
+        "infrastructure-iac",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "infrastructure-iac",
+        "release-engineering"
+      ],
+      "ms": 3.994,
+      "tokens": 11
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Hitung biaya per ekspor yang berhasil dari Rp100.000 untuk 200 ekspor.",
+      "base": [
+        "technical-docs-and-adr",
+        "performance-and-cost-engineering",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "academic-writing",
+        "business-intelligence",
+        "technical-docs-and-adr"
+      ],
+      "ms": 6.59,
+      "tokens": 30
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Sebuah layanan merespons lebih cepat, tetapi biaya per pekerjaan selesai menjadi dua kali lipat.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "android-compose"
+      ],
+      "scope": [
+        "academic-writing",
+        "desktop-development",
+        "android-compose"
+      ],
+      "ms": 9.274,
+      "tokens": 40
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Ukur latensi dan biaya checkout.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "web-ui-design"
+      ],
+      "scope": [
+        "localization-engineering",
+        "android-compose",
+        "business-intelligence"
+      ],
+      "ms": 3.765,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Angka biaya belum lengkap.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "software-testing"
+      ],
+      "scope": [
+        "ai-video-production",
+        "software-testing",
+        "business-intelligence"
+      ],
+      "ms": 3.704,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Ekspor yang gagal ikut dihitung.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "business-intelligence"
+      ],
+      "scope": [
+        "business-intelligence",
+        "ui-component-motion",
+        "skill-security-audit"
+      ],
+      "ms": 4.007,
+      "tokens": 14
+    }
+  ],
+  "metrics": {
+    "base": 4,
+    "scope": 3,
+    "top3": 4,
+    "id": 0,
+    "ms": 3.89,
+    "tokens": 169
+  }
+}

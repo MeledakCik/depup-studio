@@ -1,3 +1,5 @@
+import { RoutingScore } from "./SkillEvidence";
+import { Feedback } from "./SkillToolkit";
 import { SkillContext } from "./SkillInsights";
 import { MarkComplete } from "./SkillLibrary";
 import Link from "next/link";
@@ -32,6 +34,7 @@ export function SkillFacts({ skill, lang }: { skill: SkillId; lang: Lang }) {
       {skill === "business-intelligence" && <a href={hub + "?skill=" + skill + "#demos"} className="skill-inline">
         {id ? "Lihat rekaman latihan" : "Watch the walkthroughs"} →
       </a>}
+      <a className="skill-inline" href={hub+"?skill="+skill+"#toolkit"}>{id?"Template dan pemeriksaan":"Templates and checks"} →</a>
       <MarkComplete skill={skill} lang={lang} />
     </div>
     <details className="skill-evidence">
@@ -42,5 +45,7 @@ export function SkillFacts({ skill, lang }: { skill: SkillId; lang: Lang }) {
         <a href={hub + "#semantic-grading"} className="skill-inline">{id ? "Cara membaca nilai" : "How scoring works"}</a>
       </div>
     </details>
+    <RoutingScore lang={lang} skill={skill}/>
+    <Feedback lang={lang} skill={skill}/>
   </section>;
 }

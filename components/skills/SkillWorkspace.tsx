@@ -12,6 +12,7 @@ import { SaveText, Shelf } from "./SkillShelf";
 import { useLibrary, MarkComplete } from "./SkillLibrary";
 import { HubFold } from "./SkillInsights";
 import { SkillCatalog } from "./SkillCatalog";
+import { Finder, Orientation, ProfileNote, Terms } from "./SkillJourney";
 import { SkillExplorer } from "./SkillExplorer";
 import { SkillTryout, type Trial } from "./SkillTryout";
 import { SkillInstaller } from "./SkillInstaller";
@@ -43,14 +44,16 @@ const levels = [
 ];
 const formats = [["Ringkasan", "Summary"], ["Tabel perbandingan", "Comparison table"], ["Panduan langkah demi langkah", "Step-by-step guide"], ["Daftar periksa", "Checklist"], ["Laporan", "Report"]];
 
-export function SkillWorkspace({ lang, children }: { lang: Lang; children: ReactNode }) {
+export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang; intro: string; artwork: ReactNode; children: ReactNode }) {
   const id = lang === "id";
+  const [pro, setPro] = useState(false);
   const [selection, setSelection] = useState<SkillId>("deep-research-council");
   const [preferred, setPreferred] = useState(0);
   const completed = useLibrary("completed");
   const [roleIndex, setRoleIndex] = useState<number | null>(null);
   const role = roleIndex === null ? null : roles[roleIndex];
-  const [form, setForm] = useState({ goal: "", context: "", tech: "", limits: "", depth: 1, format: 0 });
+  const [form, setForm] = useState({ goal: "", context: "", tech: "", limits: "", depth: null as number | null, format: 0 });
+  const depth = form.depth ?? (pro ? 2 : 1);
   const [trial, setTrial] = useState<Trial | null>(null);
   const [result, setResult] = useState("");
   const skill = catalog.find(item => item.id === selection)!;
@@ -58,6 +61,7 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
   const find = id ? "Cari tugas atau skill…" : "Search tasks or skills…";
 
   useEffect(() => {
+    try { setPro(localStorage.getItem("depup.skills.mode") === "pro"); } catch { /* Optional preference. */ }
     const param = new URLSearchParams(location.search).get("skill");
     const match = catalog.find(item => item.id === param);
     if (match) setSelection(match.id);
@@ -101,7 +105,7 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
       form.tech.trim() && (id ? "Teknologi — " : "Technology — ") + form.tech.trim(),
       form.limits.trim() && (id ? "Batasan — " : "Constraints — ") + form.limits.trim(),
       (id ? "Format hasil — " : "Output format — ") + formats[form.format][id ? 0 : 1] + ".",
-      levels[form.depth][id ? 2 : 3],
+      levels[depth][id ? 2 : 3],
       (id ? "Pastikan bahan berikut tersedia sebelum menyimpulkan. " : "Confirm the following inputs before drawing conclusions. ") + example.inputs + ".",
       id ? "Jika bukti kurang, sebutkan apa yang belum bisa dipastikan." : "If evidence is missing, explain what remains uncertain.",
     ].filter(Boolean).join("\n");
@@ -113,6 +117,32 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
   }
 
   return <>
+    <div className="skill-hero">
+      {artwork}
+      <div className="skill-width skill-hero-text">
+        <div className="skill-kicker">Depup Studio · Deep Research Council · v18.4.0</div>
+        <h1>{id ? "Skill AI untuk" : "AI skills for"}{" "}
+          <span>{(id ? ["setiap", "tugas."] : ["every", "task."]).map((word, index) =>
+            <i key={word} className="st-shimmer">{index ? " " : ""}{word}</i>)}</span>
+        </h1>
+        <p>{intro}</p>
+        <div className="skill-actions">
+          <Finder lang={lang} onSelect={select} />
+          <a className="skill-btn" href="#playground">{id ? "Coba tanpa instalasi" : "Try without installing"}</a>
+        </div>
+        <a className="hero-index" href="#catalog">{id ? "Jelajahi 37 skill" : "Browse all 37 skills"} <ArrowDown size={15}/></a>
+      </div>
+    </div>
+    <Orientation lang={lang} professional={pro} change={value=>{
+      setPro(value);
+      if (form.depth === null) setResult("");
+      try { localStorage.setItem("depup.skills.mode", value ? "pro" : "beginner"); } catch { /* Keep in memory. */ }
+    }} onUse={useExample}/>
+    <ProfileNote lang={lang} pro={pro}>
+      <a href="#preview">{id?"Bandingkan jawaban":"Compare responses"} →</a>
+      <a href="#installation">{id?"Kompatibilitas":"Compatibility"} →</a>
+      <a href="#learning-paths">{id?"Dokumentasi teknis":"Technical references"} →</a>
+    </ProfileNote>
     <div className="quick-rail skill-width" id="start">
       {([["#start", id ? "Pilih tugas" : "Pick a task"], ["#playground", id ? "Coba latihan" : "Try it"], ["#builder", id ? "Buat prompt" : "Build a prompt"]] as const).map(([url, label],i) =>
         <a key={url} href={url} onClick={i === 2 ? useExample : undefined}><b>{i+1}</b>{label}</a>)}
@@ -143,6 +173,10 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
         <span className="guide-eyebrow">{id ? "Rekomendasi skill" : "Recommended skill"}</span>
         <h3>{skill.name}</h3>
         <p key={skill.id} className="match-copy">{skill.descriptions[lang]}</p>
+        {pro ? <p className="pro-scope">{example.inputs}. {example.boundary}</p> :
+          <details className="why-choice"><summary>{id?"Mengapa skill ini?":"Why this skill?"}</summary>
+            <p>{example.audience} · {example.inputs}. {example.boundary}</p>
+          </details>}
         <div className="skill-actions">
           <a href="#playground">{id ? "Coba latihan" : "Try the exercise"} <ArrowDown size={16} /></a>
           <Link href={localePath("/skills/" + selection, lang)}>{id ? "Lihat panduan" : "View guide"} <ArrowUpRight size={16} /></Link>
@@ -152,7 +186,7 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
         </div>
       </div>
     </section>
-    <SkillExplorer preferred={preferred} setPreferred={setPreferred} lang={lang} skill={selection} onSelect={select} onUse={useExample} />
+    <SkillExplorer pro={pro} useGoal={goal=>edit({goal})} preferred={preferred} setPreferred={setPreferred} lang={lang} skill={selection} onSelect={select} onUse={useExample} />
     <SkillCatalog lang={lang} onTry={select} />
     <HubFold title={id ? "Jalur belajar profesi" : "Career learning paths"} note={id ? "15 profesi · 3 tahap dengan latihan dan kriteria hasil" : "15 roles · 3 stages with hands-on checks"}>
       <section id="roadmap" className="skill-width skill-section">
@@ -178,6 +212,7 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
     <section id="builder" className="skill-width skill-section">
       <h2>{id ? "Buat prompt Anda" : "Build your prompt"}</h2>
       <p>{id ? "Pilih contoh atau tulis tugas sendiri. Setelah itu, salin instruksi yang dibuat di sini ke aplikasi AI Anda." : "Start with an example or describe your task. Copy the instructions you build here into your AI app."}</p>
+      {!pro && <Terms lang={lang} terms={["Prompt","API","Token"]} />}
       <div className="builder-grid">
         <form autoComplete="off" method="post" onSubmit={event => { event.preventDefault(); build(); }}>
           <SkillSelect lang={lang} id="builder-skill" wide label="Skill" value={selection}
@@ -191,13 +226,13 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
           </label>
           <label>{id ? "Teknologi" : "Technology"}<input name="tech" maxLength={250} placeholder="PDF, Excel, React…" value={form.tech} onChange={event => edit({ tech: event.target.value })} /></label>
           <label>{id ? "Batasan" : "Constraints"}<input name="limits" maxLength={650} placeholder={id ? "Biaya, izin, waktu…" : "Budget, permissions, time…"} value={form.limits} onChange={event => edit({ limits: event.target.value })} /></label>
-          <SkillSelect lang={lang} id="builder-depth" label={id ? "Kedalaman" : "Depth"} value={form.depth}
+          <SkillSelect lang={lang} id="builder-depth" label={id ? "Kedalaman" : "Depth"} value={depth}
             options={levels.map((row, value) => ({ value, label: row[id ? 0 : 1] }))} onChange={depth => edit({ depth })} />
           <SkillSelect lang={lang} id="builder-format" label={id ? "Format hasil" : "Output format"} value={form.format}
             options={formats.map((row, value) => ({ value, label: row[id ? 0 : 1] }))} onChange={format => edit({ format })} />
           <div className="skill-actions wide">
             <button className="skill-btn primary" type="submit" disabled={!form.goal.trim()}>{id ? "Buat prompt" : "Generate prompt"} <ArrowRight size={17} /></button>
-            <button type="button" className="skill-btn" onClick={() => edit({ goal: "", context: "", tech: "", limits: "", depth: 1, format: 0 })}><RotateCcw size={15} /> Reset</button>
+            <button type="button" className="skill-btn" onClick={() => edit({ goal: "", context: "", tech: "", limits: "", depth: null, format: 0 })}><RotateCcw size={15} /> Reset</button>
           </div>
         </form>
         <div id="generated-prompt" tabIndex={-1} aria-live="polite">

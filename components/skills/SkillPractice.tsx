@@ -97,6 +97,7 @@ export function Practice({ skill, lang, onUse }: Props & { onUse: () => void }) 
     <div className="film-links">
       {complete && <MarkComplete lang={lang} skill={skill} />}
       <a className="skill-inline" onClick={onUse} href="#builder">{id ? "Buat prompt dari latihan" : "Use this practice in a prompt"} <ArrowRight size={16} /></a>
+      <a className="skill-inline" href="#toolkit">{id ? "Template dan pemeriksaan" : "Templates and checks"} <ArrowRight size={16}/></a>
       <a className="skill-inline" href="#preview">{id ? "Bandingkan jawaban AI" : "Compare AI answers"} <ArrowRight size={16} /></a>
     </div>
   </div>;

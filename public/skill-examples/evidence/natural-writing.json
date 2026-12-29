@@ -1,0 +1,190 @@
+{
+  "skill": "natural-writing",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Drafts or rewrites prose so it reads like a skilled human instead of an AI. Use for reports, emails, articles, captions, documentation and UI copy when the user wants natural, specific writing or asks to remove AI-sounding text. Not for code, data analysis or research gathering.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Simplify “Please facilitate the submission of documents prior to Friday.”",
+      "base": [
+        "document-intelligence",
+        "academic-writing",
+        "natural-writing"
+      ],
+      "scope": [
+        "document-intelligence",
+        "technical-docs-and-adr",
+        "infrastructure-iac"
+      ],
+      "ms": 3.768,
+      "tokens": 16
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A public announcement repeats the same generic phrase in every paragraph.",
+      "base": [
+        "natural-writing",
+        "academic-writing",
+        "release-engineering"
+      ],
+      "scope": [
+        "natural-writing",
+        "product-discovery-and-specs",
+        "technical-docs-and-adr"
+      ],
+      "ms": 3.876,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Edit a studio announcement.",
+      "base": [
+        "release-engineering",
+        "ios-development",
+        "ai-video-production"
+      ],
+      "scope": [
+        "ai-video-production",
+        "localization-engineering",
+        "natural-writing"
+      ],
+      "ms": 3.211,
+      "tokens": 7
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The action is buried in passive wording.",
+      "base": [
+        "natural-writing",
+        "agent-evaluation-observability",
+        "academic-writing"
+      ],
+      "scope": [
+        "natural-writing",
+        "codebase-memory",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.17,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The shorter draft omits the deadline.",
+      "base": [
+        "academic-writing",
+        "release-engineering",
+        "document-intelligence"
+      ],
+      "scope": [
+        "natural-writing",
+        "infrastructure-iac",
+        "deep-research-council"
+      ],
+      "ms": 2.499,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Sederhanakan “Mohon dilakukan pengiriman dokumen sebelum Jumat.”",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "android-compose"
+      ],
+      "scope": [
+        "academic-writing",
+        "desktop-development",
+        "skill-security-audit"
+      ],
+      "ms": 4.452,
+      "tokens": 26
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Pengumuman publik mengulang frasa umum yang sama di setiap paragraf.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "performance-and-cost-engineering"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "mcp-server-development",
+        "accessibility-engineering"
+      ],
+      "ms": 5.744,
+      "tokens": 25
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Sunting pengumuman studio.",
+      "base": [
+        "project-scaffolding",
+        "desktop-development",
+        "performance-and-cost-engineering"
+      ],
+      "scope": [
+        "mcp-server-development",
+        "ai-video-production",
+        "desktop-development"
+      ],
+      "ms": 3.341,
+      "tokens": 9
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Tindakan utama tersembunyi dalam kalimat pasif.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "application-security"
+      ],
+      "scope": [
+        "academic-writing",
+        "business-intelligence",
+        "database-and-storage"
+      ],
+      "ms": 3.626,
+      "tokens": 19
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Versi pendek kehilangan tenggat.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "software-testing"
+      ],
+      "scope": [
+        "academic-writing",
+        "ai-video-production",
+        "deep-research-council"
+      ],
+      "ms": 3.164,
+      "tokens": 15
+    }
+  ],
+  "metrics": {
+    "base": 2,
+    "scope": 3,
+    "top3": 4,
+    "id": 0,
+    "ms": 3.48,
+    "tokens": 152
+  }
+}

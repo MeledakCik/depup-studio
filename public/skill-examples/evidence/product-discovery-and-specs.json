@@ -1,0 +1,190 @@
+{
+  "skill": "product-discovery-and-specs",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Turns an uncertain product request into a scoped PRD, measurable outcome and testable acceptance criteria. Use for feature discovery and prioritization. Technical research belongs to deep-research-council; new repo setup belongs to project-scaffolding.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Scope an autosave feature.",
+      "base": [
+        "usage-limit-recovery",
+        "ai-video-production",
+        "ui-component-motion"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "codebase-memory",
+        "ai-video-production"
+      ],
+      "ms": 2.986,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A team asks for a dashboard without identifying its users or outcome.",
+      "base": [
+        "business-intelligence",
+        "skill-security-audit",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "hermes-agent",
+        "business-intelligence",
+        "product-discovery-and-specs"
+      ],
+      "ms": 3.521,
+      "tokens": 15
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Define a shared inbox PRD.",
+      "base": [
+        "android-compose",
+        "application-security",
+        "codebase-memory"
+      ],
+      "scope": [
+        "mcp-server-development",
+        "product-discovery-and-specs",
+        "android-compose"
+      ],
+      "ms": 2.51,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The feature goal is not testable yet.",
+      "base": [
+        "software-testing",
+        "ios-development",
+        "release-engineering"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "agent-evaluation-observability",
+        "software-testing"
+      ],
+      "ms": 2.557,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "A visible draft may not be saved.",
+      "base": [
+        "release-engineering",
+        "usage-limit-recovery",
+        "natural-writing"
+      ],
+      "scope": [
+        "natural-writing",
+        "usage-limit-recovery",
+        "codebase-memory"
+      ],
+      "ms": 2.404,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Tentukan cakupan fitur simpan draf otomatis.",
+      "base": [
+        "application-security",
+        "software-testing",
+        "desktop-development"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "desktop-development",
+        "ui-component-motion"
+      ],
+      "ms": 3.265,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Tim meminta dasbor tanpa menyebut pengguna atau hasil yang diinginkan.",
+      "base": [
+        "research-data-analysis",
+        "desktop-development",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "desktop-development",
+        "ui-component-motion",
+        "accessibility-engineering"
+      ],
+      "ms": 4.45,
+      "tokens": 27
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Susun PRD kotak masuk bersama.",
+      "base": [
+        "skill-development-and-evaluation",
+        "desktop-development",
+        "mcp-server-development"
+      ],
+      "scope": [
+        "mcp-server-development",
+        "skill-security-audit",
+        "ai-llm-engineering"
+      ],
+      "ms": 3.929,
+      "tokens": 14
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Tujuan fitur belum bisa diuji.",
+      "base": [
+        "research-data-analysis",
+        "natural-writing",
+        "business-intelligence"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "ai-video-production"
+      ],
+      "ms": 3.209,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Draf yang terlihat belum tentu tersimpan.",
+      "base": [
+        "natural-writing",
+        "project-scaffolding",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "localization-engineering",
+        "ai-video-production"
+      ],
+      "ms": 3.314,
+      "tokens": 17
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 3,
+    "top3": 5,
+    "id": 2,
+    "ms": 3.24,
+    "tokens": 146
+  }
+}

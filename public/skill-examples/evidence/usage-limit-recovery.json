@@ -1,0 +1,190 @@
+{
+  "skill": "usage-limit-recovery",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier limits approach or a host reports quota exhaustion. Use for cutoffs, rate limits and durable handoff. Routine active-session compression belongs to token-efficiency; repository knowledge belongs to codebase-memory.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Prepare a handoff before the session limit.",
+      "base": [
+        "usage-limit-recovery",
+        "accessibility-engineering",
+        "release-engineering"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "codebase-memory",
+        "accessibility-engineering"
+      ],
+      "ms": 3.004,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A session reaches its quota after an uncertain file write.",
+      "base": [
+        "usage-limit-recovery",
+        "database-and-storage",
+        "token-efficiency"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "token-efficiency",
+        "codebase-memory"
+      ],
+      "ms": 3.777,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Checkpoint an interrupted migration.",
+      "base": [
+        "platform-migration",
+        "usage-limit-recovery",
+        "infrastructure-iac"
+      ],
+      "scope": [
+        "platform-migration",
+        "release-engineering",
+        "infrastructure-iac"
+      ],
+      "ms": 2.842,
+      "tokens": 7
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The next session might repeat work.",
+      "base": [
+        "usage-limit-recovery",
+        "agent-evaluation-observability",
+        "token-efficiency"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "codebase-memory",
+        "token-efficiency"
+      ],
+      "ms": 2.73,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The next step is unclear.",
+      "base": [
+        "project-scaffolding",
+        "release-engineering",
+        "hermes-agent"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "product-discovery-and-specs",
+        "accessibility-engineering"
+      ],
+      "ms": 2.289,
+      "tokens": 8
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Siapkan catatan lanjutan sebelum kuota sesi habis.",
+      "base": [
+        "skill-development-and-evaluation",
+        "android-compose",
+        "desktop-development"
+      ],
+      "scope": [
+        "academic-writing",
+        "skill-security-audit",
+        "document-intelligence"
+      ],
+      "ms": 3.595,
+      "tokens": 21
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Kuota sesi habis saat status penyimpanan berkas belum jelas.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "desktop-development"
+      ],
+      "scope": [
+        "academic-writing",
+        "business-intelligence",
+        "database-and-storage"
+      ],
+      "ms": 3.776,
+      "tokens": 24
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Simpan kemajuan migrasi yang terputus.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "desktop-development"
+      ],
+      "scope": [
+        "academic-writing",
+        "ai-video-production",
+        "ui-component-motion"
+      ],
+      "ms": 3.423,
+      "tokens": 16
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Sesi berikutnya bisa mengulang pekerjaan.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "desktop-development"
+      ],
+      "scope": [
+        "academic-writing",
+        "desktop-development",
+        "business-intelligence"
+      ],
+      "ms": 3.458,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Langkah selanjutnya masih samar.",
+      "base": [
+        "software-testing",
+        "skill-development-and-evaluation",
+        "android-compose"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "android-compose"
+      ],
+      "ms": 3.107,
+      "tokens": 15
+    }
+  ],
+  "metrics": {
+    "base": 3,
+    "scope": 3,
+    "top3": 3,
+    "id": 0,
+    "ms": 3.27,
+    "tokens": 142
+  }
+}

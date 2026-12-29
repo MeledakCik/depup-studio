@@ -1,0 +1,190 @@
+{
+  "skill": "desktop-development",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Implements installed Windows, macOS and Linux app behavior. Use for window lifecycle, local files, system integration and IPC, including Electron renderer/main file boundaries. Route platform comparison to platform-migration and artifact publication to release-engineering.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Handle closing a window with unsaved changes.",
+      "base": [
+        "release-engineering",
+        "debugging-and-observability",
+        "ui-component-motion"
+      ],
+      "scope": [
+        "codebase-memory",
+        "accessibility-engineering",
+        "usage-limit-recovery"
+      ],
+      "ms": 4.712,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "Two windows save different revisions of the same document.",
+      "base": [
+        "document-intelligence",
+        "release-engineering",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "document-intelligence",
+        "technical-docs-and-adr",
+        "usage-limit-recovery"
+      ],
+      "ms": 3.543,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Resolve conflicting saves in two windows.",
+      "base": [
+        "debugging-and-observability",
+        "database-and-storage",
+        "release-engineering"
+      ],
+      "scope": [
+        "codebase-memory",
+        "database-and-storage",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.039,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Closing the window could discard the draft.",
+      "base": [
+        "release-engineering",
+        "usage-limit-recovery",
+        "document-intelligence"
+      ],
+      "scope": [
+        "natural-writing",
+        "usage-limit-recovery",
+        "codebase-memory"
+      ],
+      "ms": 3.224,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The draft state after cancellation is unknown.",
+      "base": [
+        "release-engineering",
+        "agent-evaluation-observability",
+        "usage-limit-recovery"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "natural-writing",
+        "product-discovery-and-specs"
+      ],
+      "ms": 3.448,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Tangani penutupan jendela dengan draf yang belum disimpan.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "natural-writing"
+      ],
+      "scope": [
+        "localization-engineering",
+        "academic-writing",
+        "web-ui-design"
+      ],
+      "ms": 4.829,
+      "tokens": 23
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Dua jendela menyimpan revisi berbeda dari dokumen yang sama.",
+      "base": [
+        "research-data-analysis",
+        "natural-writing",
+        "business-intelligence"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "ai-video-production"
+      ],
+      "ms": 5.319,
+      "tokens": 25
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Tangani konflik simpan dua jendela.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "android-compose",
+        "academic-writing",
+        "localization-engineering"
+      ],
+      "ms": 4.107,
+      "tokens": 16
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Draf bisa hilang saat jendela ditutup.",
+      "base": [
+        "research-data-analysis",
+        "academic-writing",
+        "natural-writing"
+      ],
+      "scope": [
+        "localization-engineering",
+        "academic-writing",
+        "product-discovery-and-specs"
+      ],
+      "ms": 5.445,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Isi draf setelah pembatalan belum jelas.",
+      "base": [
+        "project-scaffolding",
+        "skill-development-and-evaluation",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "academic-writing",
+        "ai-video-production",
+        "project-scaffolding"
+      ],
+      "ms": 4.492,
+      "tokens": 18
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 0,
+    "top3": 0,
+    "id": 0,
+    "ms": 4.3,
+    "tokens": 154
+  }
+}

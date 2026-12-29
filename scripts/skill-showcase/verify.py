@@ -1,0 +1,102 @@
+"""Verify checked-in evidence and matching clips offline. Requires Python 3.11+ and ffprobe."""
+from concurrent.futures import ThreadPoolExecutor
+from html import escape
+import hashlib
+import json
+from pathlib import Path
+import statistics
+import subprocess
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "components" / "skills"
+EXAMPLES = ROOT / "public" / "skill-examples"
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def verify_packages(keys):
+    packages = load(DATA / "package-audit.json")
+    bundles = packages["packages"]
+    assert set(bundles) == {"claude", "codex", "gemini", "opencode", "hermes", "copilot"}
+    folder = ROOT / "public" / "skill-downloads" / packages["release"]
+    digests = load(folder / "sha256.json")
+    for host, names in bundles.items():
+        assert sorted(names) == sorted(keys)
+        archive = folder / ("platform-" + host + ".zip")
+        with archive.open("rb") as stream:
+            assert hashlib.file_digest(stream, "sha256").hexdigest() == digests[archive.name]
+        with ZipFile(archive) as z:
+            assert z.testzip() is None
+            for key in keys:
+                name = "council-hermes-agent" if (host, key) == ("hermes", "hermes-agent") else key
+                prefix = {"copilot": ".github/", "opencode": ".opencode/", "gemini": ".gemini/"}.get(host, "")
+                doc = z.read(prefix + "skills/" + name + "/SKILL.md").decode("utf-8-sig").replace("\r", "")
+                assert "name: " + name + "\n" in doc and "description:" in doc
+    discovery = load(DATA / "discovery.json")
+    assert sorted(keys) == discovery["skills"] and discovery["version"].startswith("codex-cli ")
+
+
+def verify_film(task):
+    key, lang, hits = task
+    clip = ROOT / "public" / "skill-videos" / lang / "matching" / (key + ".mp4")
+    metadata = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-of", "json", "-show_streams", "-show_format", str(clip)
+    ]))
+    assert abs(float(metadata["format"]["duration"]) - 18) < .1, clip
+    assert {s["codec_name"] for s in metadata["streams"]} == {"aac", "h264"}, clip
+    assert clip.with_suffix(".webp").read_bytes()[8:12] == b"WEBP"
+    vtt = clip.with_suffix(".vtt").read_text("utf8")
+    assert vtt.startswith("WEBVTT") and vtt.count("-->") == 3
+    starts = {"id": ["Kedua pilihan pertama meleset", "Satu dari dua", "Kedua pilihan pertama sesuai"],
+              "en": ["Both first choices missed", "One out of two", "Both first choices matched"]}
+    assert starts[lang][hits] in vtt, clip
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Please run with Python assertions enabled.")
+    films = []
+    inputs = load(DATA / "practice.json")
+    summary = load(DATA / "model-audit.json")
+    choices = load(DATA / "film-matches.json")
+    goals = load(DATA / "template-goals.json")
+    assert len(inputs) == 37 and inputs.keys() == summary["skills"].keys() == choices.keys() == goals.keys()
+    verify_packages(inputs)
+    for key, record in summary["skills"].items():
+        report = load(EXAMPLES / "evidence" / (key + ".json"))
+        assert report["skill"] == key and report["date"] == summary["date"] and report["model"] == summary["model"]
+        rows = report["rows"]
+        assert len(rows) == 10 and all(r["ms"] > 0 and r["tokens"] > 0 for r in rows)
+        assert all(len(set(r[k])) == 3 and set(r[k]) <= inputs.keys() for k in ("base","scope") for r in rows)
+        assert report["metrics"] == record == dict(
+            base=sum(r["base"][0] == key for r in rows),
+            scope=sum(r["scope"][0] == key for r in rows),
+            top3=sum(key in r["scope"] for r in rows),
+            id=sum(r["lang"] == "id" and r["scope"][0] == key for r in rows),
+            ms=round(statistics.median(r["ms"] for r in rows), 2),
+            tokens=sum(r["tokens"] for r in rows),
+        ), key
+        for lang in ("id", "en"):
+            localized = [r for r in rows if r["lang"] == lang]
+            assert [r["case"] for r in localized] == [1, 2, 3, 4, 5]
+            assert len({r["query"] for r in localized}) == 5
+            assert goals[key][lang] == localized[2]["query"]
+            assert choices[key][lang] == [r["scope"][0] for r in localized[:2]]
+            films.append((key, lang, choices[key][lang].count(key)))
+            html = (EXAMPLES / lang / (key + ".html")).read_text("utf8")
+            assert "<script" not in html and html.count('type="checkbox"') == 2
+            assert all(escape(r["query"]) in html for r in localized)
+    code = load(DATA / "tested-code.json")
+    assert len(code) == 6 and all(s["skill"] in inputs and s["before"] and s["after"] and s["tests"]
+                                  and s["checks"] == ["pass", "pass"] for s in code)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(verify_film, films))
+    print("6 archives, 37 skills, 370 queries, 74 worksheets, 74 narrated clips and 6 code pairs verified.")
+    print({k: sum(row[k] for row in summary["skills"].values()) for k in ("base", "scope", "top3", "id")})
+
+
+if __name__ == "__main__":
+    main()

@@ -4,11 +4,14 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, BookOpenCheck, CheckCheck, Layers, MessageSquareText, CirclePlay, FileText, Sheet } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import evidence from "@/lib/skill-evidence.json";
+import codeSamples from "./tested-code.json";
 import baselines from "./baseline-examples.json";
 import examples from "./recorded-examples.json";
 import { catalog, type SkillId } from "./catalog";
 import { SkillIcon } from "./SkillIcon";
 import { SkillExample } from "./SkillExamples";
+import { Toolkit } from "./SkillToolkit";
+import { RoutingScore } from "./SkillEvidence";
 import { SaveText } from "./SkillShelf";
 import { Practice } from "./SkillPractice";
 import { SkillVideo } from "./SkillVideo";
@@ -112,9 +115,9 @@ function ProjectPlan({ lang, skill, onSelect, preferred, setPreferred }: Selecti
   </div>;
 }
 
-type View = "playground" | "video" | "preview" | "projects";
+type View = "toolkit" | "playground" | "video" | "preview" | "projects";
 
-export function SkillExplorer(props: Selection & { onUse: () => void }) {
+export function SkillExplorer(props: Selection & { onUse: () => void; useGoal: (goal: string) => void; pro: boolean }) {
   const id = props.lang === "id";
   const [view, setView] = useState<View>("playground");
   function switchView(next: View) {
@@ -124,7 +127,7 @@ export function SkillExplorer(props: Selection & { onUse: () => void }) {
   useEffect(() => {
     function followLink() {
       const hash = location.hash.slice(1);
-      if (hash === "playground" || hash === "projects" || hash === "preview" || hash === "video") setView(hash);
+      if (hash === "toolkit" || hash === "playground" || hash === "projects" || hash === "preview" || hash === "video") setView(hash);
       if (hash === "start") setView("playground");
     }
     followLink();
@@ -134,12 +137,15 @@ export function SkillExplorer(props: Selection & { onUse: () => void }) {
 
   return <section className="skill-explorer skill-width" id="preview" aria-label={id ? "Coba skill" : "Explore the skill"}>
     <div id="playground" />
+    <div id="toolkit" />
     <div className="explorer-bar" id="projects">
       <div role="group" id="video" aria-label={id ? "Pilih tampilan" : "Choose a view"}>
         <button type="button" aria-controls="explore-content" aria-pressed={view === "playground"} onClick={() => switchView("playground")}>
           <CheckCheck size={18} aria-hidden />{id ? "Coba" : "Try it"}</button>
         <button type="button" aria-controls="explore-content" aria-pressed={view === "video"} onClick={() => switchView("video")}>
           <CirclePlay size={18} aria-hidden />Video</button>
+        <button type="button" aria-controls="explore-content" aria-pressed={view === "toolkit"} onClick={() => switchView("toolkit")}>
+          <FileText size={18} aria-hidden />{id ? "Template" : "Templates"}</button>
         <button type="button" aria-controls="explore-content" id="show-results" aria-pressed={view === "preview"} onClick={() => switchView("preview")}>
           <BookOpenCheck size={18} aria-hidden />{id ? "Hasil uji" : "Results"}</button>
         <button type="button" aria-controls="explore-content" aria-pressed={view === "projects"} onClick={() => switchView("projects")}>
@@ -160,7 +166,15 @@ export function SkillExplorer(props: Selection & { onUse: () => void }) {
           <a href="#demos" className="skill-inline">{id ? "Lihat rekaman layar" : "See screen recordings"} <ArrowDown size={15} /></a>
         </div>
       </>}
-      <div hidden={view !== "preview"}><RecordedAnswer lang={props.lang} skill={props.skill} /></div>
+      <div hidden={view !== "toolkit"}><Toolkit key={props.skill} lang={props.lang} skill={props.skill} onUse={props.useGoal} /></div>
+      <div hidden={view !== "preview"}>
+        <RecordedAnswer lang={props.lang} skill={props.skill} />
+        {codeSamples.some(entry=>entry.skill===props.skill) && <a className="skill-inline" href={"#python-"+props.skill}>
+          {id ? "Lihat contoh kode Python dan pengujiannya" : "Inspect a Python sample and its tests"} <ArrowDown size={15}/>
+        </a>}
+        <RoutingScore lang={props.lang} skill={props.skill} />
+      </div>
+      {props.pro && view === "playground" && <RoutingScore lang={props.lang} skill={props.skill} />}
       <div hidden={view !== "projects"}><ProjectPlan {...props} /></div>
     </div>
   </section>;

@@ -1,0 +1,190 @@
+{
+  "skill": "accessibility-engineering",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Audits and remediates barriers in a complete user journey with keyboard and assistive technology. Use for evidence by criterion and retesting. Route visual redesign to web-ui-design and component motion to ui-component-motion.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Test a signup form using only a keyboard.",
+      "base": [
+        "software-testing",
+        "accessibility-engineering",
+        "android-compose"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "mcp-workspace",
+        "natural-writing"
+      ],
+      "ms": 3.771,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A modal closes and keyboard focus is hidden behind a sticky header.",
+      "base": [
+        "accessibility-engineering",
+        "ui-component-motion",
+        "android-compose"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "performance-and-cost-engineering",
+        "web-ui-design"
+      ],
+      "ms": 5.099,
+      "tokens": 16
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Audit keyboard focus in checkout.",
+      "base": [
+        "skill-security-audit",
+        "accessibility-engineering",
+        "document-intelligence"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "skill-security-audit",
+        "mcp-workspace"
+      ],
+      "ms": 3.114,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The registration button is unreachable.",
+      "base": [
+        "accessibility-engineering",
+        "ui-component-motion",
+        "android-compose"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "hermes-agent",
+        "natural-writing"
+      ],
+      "ms": 3.309,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The field with the error is unclear.",
+      "base": [
+        "business-intelligence",
+        "incident-response-and-forensics",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "database-and-storage",
+        "business-intelligence",
+        "product-discovery-and-specs"
+      ],
+      "ms": 3.138,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Uji formulir pendaftaran hanya dengan keyboard.",
+      "base": [
+        "accessibility-engineering",
+        "android-compose",
+        "technical-docs-and-adr"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "academic-writing",
+        "technical-docs-and-adr"
+      ],
+      "ms": 4.638,
+      "tokens": 17
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Setelah dialog ditutup, fokus keyboard tertutup bilah judul yang tetap di atas.",
+      "base": [
+        "accessibility-engineering",
+        "natural-writing",
+        "android-compose"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "localization-engineering",
+        "academic-writing"
+      ],
+      "ms": 7.443,
+      "tokens": 33
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Audit fokus keyboard saat checkout.",
+      "base": [
+        "skill-security-audit",
+        "accessibility-engineering",
+        "application-security"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "accessibility-engineering",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.399,
+      "tokens": 12
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Tombol Daftar tidak terjangkau.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "document-intelligence"
+      ],
+      "scope": [
+        "document-intelligence",
+        "academic-writing",
+        "ai-video-production"
+      ],
+      "ms": 3.73,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Pengguna belum tahu bagian yang salah.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "business-intelligence"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "mcp-server-development",
+        "academic-writing"
+      ],
+      "ms": 4.923,
+      "tokens": 15
+    }
+  ],
+  "metrics": {
+    "base": 4,
+    "scope": 6,
+    "top3": 7,
+    "id": 2,
+    "ms": 3.75,
+    "tokens": 150
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "skill": "localization-engineering",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Implements multilingual interfaces and locale-aware formatting. Use for message catalogs, plurals, bidirectional layout and fallback. Route prose editing to natural-writing and page styling to web-ui-design.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Localize a download button and file counts into English.",
+      "base": [
+        "localization-engineering",
+        "document-intelligence",
+        "usage-limit-recovery"
+      ],
+      "scope": [
+        "localization-engineering",
+        "usage-limit-recovery",
+        "document-intelligence"
+      ],
+      "ms": 3.169,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "An Arabic order count changes while the UI uses English plural rules.",
+      "base": [
+        "natural-writing",
+        "document-intelligence",
+        "android-compose"
+      ],
+      "scope": [
+        "localization-engineering",
+        "business-intelligence",
+        "release-engineering"
+      ],
+      "ms": 3.702,
+      "tokens": 15
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Check Arabic plurals and layout.",
+      "base": [
+        "android-compose",
+        "business-intelligence",
+        "hermes-agent"
+      ],
+      "scope": [
+        "localization-engineering",
+        "android-compose",
+        "academic-writing"
+      ],
+      "ms": 3.045,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "One file still has a plural label.",
+      "base": [
+        "document-intelligence",
+        "natural-writing",
+        "technical-docs-and-adr"
+      ],
+      "scope": [
+        "document-intelligence",
+        "localization-engineering",
+        "technical-docs-and-adr"
+      ],
+      "ms": 2.633,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Zero has not been tested.",
+      "base": [
+        "software-testing",
+        "debugging-and-observability",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "hermes-agent",
+        "debugging-and-observability"
+      ],
+      "ms": 2.394,
+      "tokens": 8
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Lokalkan tombol unduhan dan pesan jumlah berkas ke bahasa Inggris.",
+      "base": [
+        "skill-development-and-evaluation",
+        "software-testing",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "academic-writing",
+        "business-intelligence",
+        "database-and-storage"
+      ],
+      "ms": 4.172,
+      "tokens": 26
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Jumlah pesanan berubah di antarmuka Arab yang masih memakai aturan jamak bahasa Inggris.",
+      "base": [
+        "software-testing",
+        "infrastructure-iac",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "localization-engineering",
+        "business-intelligence",
+        "database-and-storage"
+      ],
+      "ms": 6.342,
+      "tokens": 33
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Periksa plural dan arah teks bahasa Arab.",
+      "base": [
+        "software-testing",
+        "skill-development-and-evaluation",
+        "business-intelligence"
+      ],
+      "scope": [
+        "localization-engineering",
+        "business-intelligence",
+        "release-engineering"
+      ],
+      "ms": 3.288,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Satu berkas masih memakai bentuk jamak.",
+      "base": [
+        "software-testing",
+        "desktop-development",
+        "ai-llm-engineering"
+      ],
+      "scope": [
+        "document-intelligence",
+        "desktop-development",
+        "deep-research-council"
+      ],
+      "ms": 3.619,
+      "tokens": 17
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Jumlah nol belum diuji.",
+      "base": [
+        "natural-writing",
+        "research-data-analysis",
+        "ai-video-production"
+      ],
+      "scope": [
+        "ai-video-production",
+        "academic-writing",
+        "localization-engineering"
+      ],
+      "ms": 2.97,
+      "tokens": 13
+    }
+  ],
+  "metrics": {
+    "base": 1,
+    "scope": 5,
+    "top3": 7,
+    "id": 2,
+    "ms": 3.23,
+    "tokens": 159
+  }
+}

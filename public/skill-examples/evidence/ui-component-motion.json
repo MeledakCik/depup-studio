@@ -1,0 +1,190 @@
+{
+  "skill": "ui-component-motion",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Builds custom interactive web components and purposeful UI animations around a product workflow. Use for state transitions, microinteractions and keyboard or reduced-motion equivalents. Not for screenshot-driven page redesign or visual direction; use web-ui-design.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Build a filter panel that closes via keyboard.",
+      "base": [
+        "accessibility-engineering",
+        "web-ui-design",
+        "desktop-development"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "mcp-workspace",
+        "hermes-agent"
+      ],
+      "ms": 2.959,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A disclosure animation leaves hidden content keyboard-focusable.",
+      "base": [
+        "accessibility-engineering",
+        "ui-component-motion",
+        "android-compose"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "ui-component-motion",
+        "codebase-memory"
+      ],
+      "ms": 2.874,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Build a keyboard accessible drawer.",
+      "base": [
+        "accessibility-engineering",
+        "desktop-development",
+        "web-ui-design"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "mcp-workspace",
+        "codebase-memory"
+      ],
+      "ms": 2.423,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Keyboard users need a way to close the panel.",
+      "base": [
+        "accessibility-engineering",
+        "ui-component-motion",
+        "android-compose"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "web-ui-design",
+        "ui-component-motion"
+      ],
+      "ms": 3.117,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Focus could be lost after closing.",
+      "base": [
+        "accessibility-engineering",
+        "mcp-workspace",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "codebase-memory",
+        "usage-limit-recovery"
+      ],
+      "ms": 3.268,
+      "tokens": 9
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Buat panel filter yang bisa ditutup dengan keyboard.",
+      "base": [
+        "accessibility-engineering",
+        "web-ui-design",
+        "desktop-development"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "web-ui-design",
+        "mcp-workspace"
+      ],
+      "ms": 4.05,
+      "tokens": 17
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Konten yang disembunyikan oleh animasi panel masih dapat dijangkau dengan keyboard.",
+      "base": [
+        "accessibility-engineering",
+        "web-ui-design",
+        "desktop-development"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "localization-engineering",
+        "web-ui-design"
+      ],
+      "ms": 5.032,
+      "tokens": 32
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Buat panel geser yang mendukung keyboard.",
+      "base": [
+        "accessibility-engineering",
+        "desktop-development",
+        "web-ui-design"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "localization-engineering",
+        "web-ui-design"
+      ],
+      "ms": 3.631,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Pengguna keyboard perlu cara menutup panel.",
+      "base": [
+        "accessibility-engineering",
+        "android-compose",
+        "desktop-development"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "mcp-workspace",
+        "hermes-agent"
+      ],
+      "ms": 4.072,
+      "tokens": 14
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Fokus bisa hilang setelah panel ditutup.",
+      "base": [
+        "web-ui-design",
+        "project-scaffolding",
+        "accessibility-engineering"
+      ],
+      "scope": [
+        "localization-engineering",
+        "academic-writing",
+        "web-ui-design"
+      ],
+      "ms": 3.96,
+      "tokens": 18
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 0,
+    "top3": 2,
+    "id": 0,
+    "ms": 3.45,
+    "tokens": 147
+  }
+}

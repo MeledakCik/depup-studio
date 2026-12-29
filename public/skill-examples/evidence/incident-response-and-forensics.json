@@ -1,0 +1,190 @@
+{
+  "skill": "incident-response-and-forensics",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Preserves evidence and guides authorized containment, eradication and recovery after suspected compromise. Use for active or completed security incidents. Preventive code review belongs to application-security; ordinary bugs belong to debugging-and-observability.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Draft an initial record of suspected unauthorized access.",
+      "base": [
+        "skill-security-audit",
+        "application-security",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "application-security",
+        "natural-writing"
+      ],
+      "ms": 3.562,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "An incident log is about to rotate away.",
+      "base": [
+        "incident-response-and-forensics",
+        "skill-security-audit",
+        "usage-limit-recovery"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "debugging-and-observability",
+        "usage-limit-recovery"
+      ],
+      "ms": 2.707,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Prepare an evidence-preserving incident plan.",
+      "base": [
+        "incident-response-and-forensics",
+        "project-scaffolding",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "deep-research-council",
+        "agent-evaluation-observability"
+      ],
+      "ms": 2.48,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The alert is not traceable yet.",
+      "base": [
+        "skill-security-audit",
+        "incident-response-and-forensics",
+        "debugging-and-observability"
+      ],
+      "scope": [
+        "skill-development-and-evaluation",
+        "incident-response-and-forensics",
+        "skill-security-audit"
+      ],
+      "ms": 2.47,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "An alert does not prove access.",
+      "base": [
+        "skill-security-audit",
+        "agent-evaluation-observability",
+        "debugging-and-observability"
+      ],
+      "scope": [
+        "application-security",
+        "accessibility-engineering",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.182,
+      "tokens": 9
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Susun catatan awal untuk dugaan akses tidak sah.",
+      "base": [
+        "natural-writing",
+        "skill-development-and-evaluation",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "academic-writing",
+        "skill-security-audit",
+        "business-intelligence"
+      ],
+      "ms": 5.092,
+      "tokens": 21
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Log insiden akan segera tertimpa rotasi otomatis.",
+      "base": [
+        "natural-writing",
+        "application-security",
+        "technical-docs-and-adr"
+      ],
+      "scope": [
+        "academic-writing",
+        "natural-writing",
+        "application-security"
+      ],
+      "ms": 3.748,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Siapkan respons insiden dengan preservasi bukti.",
+      "base": [
+        "skill-development-and-evaluation",
+        "database-and-storage",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "android-compose",
+        "academic-writing",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.452,
+      "tokens": 19
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Asal peringatan belum bisa dilacak.",
+      "base": [
+        "software-testing",
+        "application-security",
+        "natural-writing"
+      ],
+      "scope": [
+        "natural-writing",
+        "academic-writing",
+        "application-security"
+      ],
+      "ms": 4.287,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Peringatan belum membuktikan akses.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "desktop-development"
+      ],
+      "scope": [
+        "academic-writing",
+        "database-and-storage",
+        "business-intelligence"
+      ],
+      "ms": 4.366,
+      "tokens": 15
+    }
+  ],
+  "metrics": {
+    "base": 2,
+    "scope": 3,
+    "top3": 6,
+    "id": 0,
+    "ms": 3.51,
+    "tokens": 141
+  }
+}

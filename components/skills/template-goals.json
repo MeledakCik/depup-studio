@@ -1,0 +1,150 @@
+{
+  "deep-research-council": {
+    "id": "Membandingkan layanan, alat, atau pustaka dengan kriteria dan anggaran yang jelas.",
+    "en": "Comparing services, tools, or libraries against clear criteria and a budget."
+  },
+  "research-data-analysis": {
+    "id": "Merapikan dan memeriksa dataset sebelum analisis atau pembuatan laporan.",
+    "en": "Profiling and checking a dataset before analysis or reporting."
+  },
+  "mcp-server-development": {
+    "id": "Membuat server MCP lokal untuk alat baca-saja atau data internal.",
+    "en": "Building a local MCP server for read-only tools or internal data."
+  },
+  "application-security": {
+    "id": "Threat model awal sebelum membangun fitur autentikasi atau unggah file.",
+    "en": "Initial threat modeling before building authentication or file upload features."
+  },
+  "android-compose": {
+    "id": "Merancang layar Compose baru dengan state dan event yang jelas.",
+    "en": "Designing a new Compose screen with clear state and events."
+  },
+  "ai-llm-engineering": {
+    "id": "Merancang pipeline RAG dengan sumber dan kutipan yang dapat diperiksa.",
+    "en": "Designing a RAG pipeline with checkable sources and citations."
+  },
+  "skill-development-and-evaluation": {
+    "id": "Membuat skill baru dari prosedur tim yang sudah terbukti.",
+    "en": "Creating a new skill from a proven team procedure."
+  },
+  "agent-evaluation-observability": {
+    "id": "Membandingkan dua versi agen atau dua konfigurasi model pada tugas yang sama.",
+    "en": "Comparing two agent versions or model configurations on the same tasks."
+  },
+  "platform-migration": {
+    "id": "Rencanakan migrasi editor offline.",
+    "en": "Plan an offline editor migration."
+  },
+  "web-ui-design": {
+    "id": "Tinjau halaman inventori responsif.",
+    "en": "Review a responsive inventory page."
+  },
+  "ui-component-motion": {
+    "id": "Buat panel geser yang mendukung keyboard.",
+    "en": "Build a keyboard accessible drawer."
+  },
+  "natural-writing": {
+    "id": "Sunting pengumuman studio.",
+    "en": "Edit a studio announcement."
+  },
+  "academic-writing": {
+    "id": "Susun kerangka metode skripsi.",
+    "en": "Outline a thesis methods chapter."
+  },
+  "project-scaffolding": {
+    "id": "Siapkan proyek layanan tiket baru.",
+    "en": "Bootstrap a ticket service."
+  },
+  "infrastructure-iac": {
+    "id": "Rencanakan deployment staging.",
+    "en": "Plan a staging deployment."
+  },
+  "database-and-storage": {
+    "id": "Rancang impor pesanan yang aman saat diulang.",
+    "en": "Design replay-safe order ingestion."
+  },
+  "api-backend-architecture": {
+    "id": "Rancang API tiket dengan pagination.",
+    "en": "Design a paginated ticket API."
+  },
+  "debugging-and-observability": {
+    "id": "Diagnosis trace checkout yang lambat.",
+    "en": "Diagnose a slow checkout trace."
+  },
+  "release-engineering": {
+    "id": "Siapkan rilis bertahap.",
+    "en": "Prepare a staged release."
+  },
+  "performance-and-cost-engineering": {
+    "id": "Ukur latensi dan biaya checkout.",
+    "en": "Measure checkout latency and cost."
+  },
+  "incident-response-and-forensics": {
+    "id": "Siapkan respons insiden dengan preservasi bukti.",
+    "en": "Prepare an evidence-preserving incident plan."
+  },
+  "technical-docs-and-adr": {
+    "id": "Tulis ADR layanan antrean.",
+    "en": "Write an ADR for a queue service."
+  },
+  "product-discovery-and-specs": {
+    "id": "Susun PRD kotak masuk bersama.",
+    "en": "Define a shared inbox PRD."
+  },
+  "skill-security-audit": {
+    "id": "Tinjau paket skill lokal.",
+    "en": "Review a local skill package."
+  },
+  "software-testing": {
+    "id": "Uji handler pesanan yang mencoba ulang.",
+    "en": "Test a retrying order handler."
+  },
+  "ai-video-production": {
+    "id": "Rencanakan video produk dari foto yang diberikan.",
+    "en": "Plan a product video from supplied photos."
+  },
+  "token-efficiency": {
+    "id": "Kurangi pembacaan berulang pada alur agen.",
+    "en": "Reduce repeated reads in an agent workflow."
+  },
+  "mcp-workspace": {
+    "id": "Baca tiket demo pada perangkat terpilih.",
+    "en": "Read a synthetic ticket on the selected device."
+  },
+  "codebase-memory": {
+    "id": "Verifikasi keputusan arsitektur tersimpan.",
+    "en": "Verify a saved architecture decision."
+  },
+  "hermes-agent": {
+    "id": "Periksa profil Hermes yang dipilih.",
+    "en": "Inspect the selected Hermes profile."
+  },
+  "usage-limit-recovery": {
+    "id": "Simpan kemajuan migrasi yang terputus.",
+    "en": "Checkpoint an interrupted migration."
+  },
+  "ios-development": {
+    "id": "Pulihkan draf SwiftUI setelah interupsi.",
+    "en": "Restore a SwiftUI draft after interruption."
+  },
+  "desktop-development": {
+    "id": "Tangani konflik simpan dua jendela.",
+    "en": "Resolve conflicting saves in two windows."
+  },
+  "accessibility-engineering": {
+    "id": "Audit fokus keyboard saat checkout.",
+    "en": "Audit keyboard focus in checkout."
+  },
+  "document-intelligence": {
+    "id": "Ekstrak tabel faktur beserta bukti halaman.",
+    "en": "Extract invoice tables with page evidence."
+  },
+  "business-intelligence": {
+    "id": "Cocokkan dashboard retensi mingguan.",
+    "en": "Reconcile a weekly retention dashboard."
+  },
+  "localization-engineering": {
+    "id": "Periksa plural dan arah teks bahasa Arab.",
+    "en": "Check Arabic plurals and layout."
+  }
+}

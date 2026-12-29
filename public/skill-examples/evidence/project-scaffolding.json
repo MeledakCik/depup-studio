@@ -1,0 +1,190 @@
+{
+  "skill": "project-scaffolding",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Sets up new software projects: stack research with versions verified from official registries, architecture decision records, repo structure, quality rails and one working vertical slice. Use for a genuinely new app, repo or monorepo. Not for migrating an existing product between platforms; use platform-migration first.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Set up a new task list project.",
+      "base": [
+        "project-scaffolding",
+        "desktop-development",
+        "mcp-workspace"
+      ],
+      "scope": [
+        "project-scaffolding",
+        "codebase-memory",
+        "deep-research-council"
+      ],
+      "ms": 3.826,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A new service needs an initial repository and deployment-ready vertical slice.",
+      "base": [
+        "release-engineering",
+        "platform-migration",
+        "api-backend-architecture"
+      ],
+      "scope": [
+        "project-scaffolding",
+        "desktop-development",
+        "release-engineering"
+      ],
+      "ms": 3.636,
+      "tokens": 16
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Bootstrap a ticket service.",
+      "base": [
+        "accessibility-engineering",
+        "hermes-agent",
+        "agent-evaluation-observability"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "hermes-agent",
+        "infrastructure-iac"
+      ],
+      "ms": 2.506,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "There is no task to open yet.",
+      "base": [
+        "release-engineering",
+        "mcp-workspace",
+        "android-compose"
+      ],
+      "scope": [
+        "hermes-agent",
+        "accessibility-engineering",
+        "codebase-memory"
+      ],
+      "ms": 2.792,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Storage has not been tested.",
+      "base": [
+        "database-and-storage",
+        "codebase-memory",
+        "usage-limit-recovery"
+      ],
+      "scope": [
+        "database-and-storage",
+        "usage-limit-recovery",
+        "debugging-and-observability"
+      ],
+      "ms": 2.465,
+      "tokens": 8
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Siapkan proyek baru untuk daftar tugas sederhana.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "academic-writing",
+        "skill-security-audit"
+      ],
+      "ms": 3.786,
+      "tokens": 22
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Layanan baru membutuhkan repositori awal dan satu alur lengkap yang siap diluncurkan.",
+      "base": [
+        "research-data-analysis",
+        "desktop-development",
+        "software-testing"
+      ],
+      "scope": [
+        "document-intelligence",
+        "deep-research-council",
+        "research-data-analysis"
+      ],
+      "ms": 5.286,
+      "tokens": 35
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Siapkan proyek layanan tiket baru.",
+      "base": [
+        "skill-development-and-evaluation",
+        "desktop-development",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "academic-writing",
+        "ai-video-production",
+        "skill-security-audit"
+      ],
+      "ms": 3.244,
+      "tokens": 17
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Belum ada tugas yang bisa dibuka.",
+      "base": [
+        "research-data-analysis",
+        "business-intelligence",
+        "software-testing"
+      ],
+      "scope": [
+        "business-intelligence",
+        "database-and-storage",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.933,
+      "tokens": 14
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Penyimpanan belum teruji.",
+      "base": [
+        "natural-writing",
+        "skill-development-and-evaluation",
+        "application-security"
+      ],
+      "scope": [
+        "academic-writing",
+        "ai-video-production",
+        "natural-writing"
+      ],
+      "ms": 3.576,
+      "tokens": 13
+    }
+  ],
+  "metrics": {
+    "base": 1,
+    "scope": 2,
+    "top3": 2,
+    "id": 0,
+    "ms": 3.61,
+    "tokens": 154
+  }
+}

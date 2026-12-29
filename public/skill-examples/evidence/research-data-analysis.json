@@ -1,0 +1,190 @@
+{
+  "skill": "research-data-analysis",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Analyzes datasets and quantitative evidence reproducibly, including data quality, uncertainty, study design and sensitivity checks. Use for statistical analysis or evidence synthesis. Not for spreadsheet formatting or academic prose.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Calculate overall conversion from 2/10 and 18/90.",
+      "base": [
+        "performance-and-cost-engineering",
+        "skill-development-and-evaluation",
+        "token-efficiency"
+      ],
+      "scope": [
+        "document-intelligence",
+        "platform-migration",
+        "skill-security-audit"
+      ],
+      "ms": 4.257,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A survey loses many respondents at follow-up.",
+      "base": [
+        "research-data-analysis",
+        "usage-limit-recovery",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "document-intelligence",
+        "research-data-analysis",
+        "natural-writing"
+      ],
+      "ms": 4.29,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Profiling and checking a dataset before analysis or reporting.",
+      "base": [
+        "research-data-analysis",
+        "product-discovery-and-specs",
+        "business-intelligence"
+      ],
+      "scope": [
+        "research-data-analysis",
+        "business-intelligence",
+        "debugging-and-observability"
+      ],
+      "ms": 4.115,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Only ten visits are counted.",
+      "base": [
+        "usage-limit-recovery",
+        "codebase-memory",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "hermes-agent",
+        "codebase-memory"
+      ],
+      "ms": 2.766,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The denominator is unchecked for duplicates.",
+      "base": [
+        "usage-limit-recovery",
+        "skill-security-audit",
+        "codebase-memory"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "codebase-memory",
+        "token-efficiency"
+      ],
+      "ms": 4.056,
+      "tokens": 14
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Hitung konversi gabungan dari 2/10 dan 18/90.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "android-compose",
+        "document-intelligence"
+      ],
+      "ms": 6.779,
+      "tokens": 22
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Banyak peserta survei tidak mengikuti tahap lanjutan.",
+      "base": [
+        "research-data-analysis",
+        "usage-limit-recovery",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "academic-writing",
+        "mcp-server-development",
+        "business-intelligence"
+      ],
+      "ms": 5.589,
+      "tokens": 23
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Merapikan dan memeriksa dataset sebelum analisis atau pembuatan laporan.",
+      "base": [
+        "research-data-analysis",
+        "business-intelligence",
+        "database-and-storage"
+      ],
+      "scope": [
+        "research-data-analysis",
+        "document-intelligence",
+        "business-intelligence"
+      ],
+      "ms": 5.991,
+      "tokens": 28
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Hanya sepuluh kunjungan yang dihitung.",
+      "base": [
+        "web-ui-design",
+        "ios-development",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "web-ui-design",
+        "localization-engineering",
+        "ios-development"
+      ],
+      "ms": 5.406,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Penyebut belum diperiksa untuk duplikasi.",
+      "base": [
+        "skill-development-and-evaluation",
+        "natural-writing",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "desktop-development",
+        "academic-writing",
+        "natural-writing"
+      ],
+      "ms": 4.766,
+      "tokens": 19
+    }
+  ],
+  "metrics": {
+    "base": 4,
+    "scope": 2,
+    "top3": 3,
+    "id": 1,
+    "ms": 4.53,
+    "tokens": 169
+  }
+}

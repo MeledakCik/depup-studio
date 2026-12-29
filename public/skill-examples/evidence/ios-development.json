@@ -1,0 +1,190 @@
+{
+  "skill": "ios-development",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Builds native iPhone and iPad features with Swift and SwiftUI. Use for view state, scene lifecycle, persistence and device integration. Route migration studies to platform-migration and phone operation to mcp-workspace.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Prevent stale search results replacing a newer iOS selection.",
+      "base": [
+        "ios-development",
+        "product-discovery-and-specs",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "ios-development",
+        "platform-migration",
+        "product-discovery-and-specs"
+      ],
+      "ms": 2.881,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "An async iOS detail request for A finishes after B is selected.",
+      "base": [
+        "ios-development",
+        "incident-response-and-forensics",
+        "ui-component-motion"
+      ],
+      "scope": [
+        "ios-development",
+        "ai-video-production",
+        "infrastructure-iac"
+      ],
+      "ms": 3.57,
+      "tokens": 17
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Restore a SwiftUI draft after interruption.",
+      "base": [
+        "ios-development",
+        "release-engineering",
+        "usage-limit-recovery"
+      ],
+      "scope": [
+        "ios-development",
+        "natural-writing",
+        "infrastructure-iac"
+      ],
+      "ms": 3.746,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The latest selection has not been tested.",
+      "base": [
+        "software-testing",
+        "product-discovery-and-specs",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "software-testing",
+        "hermes-agent"
+      ],
+      "ms": 3.304,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The response for A replaces the selection of B.",
+      "base": [
+        "agent-evaluation-observability",
+        "incident-response-and-forensics",
+        "document-intelligence"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "product-discovery-and-specs",
+        "agent-evaluation-observability"
+      ],
+      "ms": 3.298,
+      "tokens": 12
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Cegah hasil pencarian lama menimpa pilihan terbaru di iOS.",
+      "base": [
+        "ios-development",
+        "android-compose",
+        "natural-writing"
+      ],
+      "scope": [
+        "ios-development",
+        "localization-engineering",
+        "academic-writing"
+      ],
+      "ms": 4.861,
+      "tokens": 23
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Permintaan detail A di iOS selesai setelah pengguna memilih B.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "database-and-storage"
+      ],
+      "scope": [
+        "business-intelligence",
+        "localization-engineering",
+        "database-and-storage"
+      ],
+      "ms": 5.788,
+      "tokens": 25
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Pulihkan draf SwiftUI setelah interupsi.",
+      "base": [
+        "ios-development",
+        "natural-writing",
+        "accessibility-engineering"
+      ],
+      "scope": [
+        "ios-development",
+        "localization-engineering",
+        "ai-video-production"
+      ],
+      "ms": 4.247,
+      "tokens": 17
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Pilihan terbaru belum diuji.",
+      "base": [
+        "natural-writing",
+        "business-intelligence",
+        "document-intelligence"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "ai-video-production",
+        "localization-engineering"
+      ],
+      "ms": 3.686,
+      "tokens": 14
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Respons A menggantikan hasil pilihan B.",
+      "base": [
+        "business-intelligence",
+        "research-data-analysis",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "business-intelligence",
+        "database-and-storage",
+        "deep-research-council"
+      ],
+      "ms": 4.428,
+      "tokens": 17
+    }
+  ],
+  "metrics": {
+    "base": 5,
+    "scope": 5,
+    "top3": 5,
+    "id": 2,
+    "ms": 3.72,
+    "tokens": 157
+  }
+}

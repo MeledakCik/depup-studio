@@ -1,5 +1,6 @@
 "use client";
 
+import { Compatibility } from "./SkillEvidence";
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
 import { useRef, useState, type ReactNode } from "react";
@@ -33,6 +34,7 @@ export function SkillInstaller({ lang, skill, onSelect }: { lang: Lang; skill: S
     <div className="skill-width">
       <h2>{id ? "Pasang di aplikasi Anda" : "Set up your app"}</h2>
       <p>{id ? "Pilih aplikasi dan skill. Ikuti petunjuknya, lalu coba satu permintaan dan periksa jawaban AI." : "Choose an app and a skill. Follow the setup steps, try a request and check the reply."}</p>
+      <Compatibility lang={lang} skill={skill}/>
       <div className="setup-guide">
         <div className="setup-fields">
           <SkillSelect lang={lang} label={id ? "Aplikasi" : "App"} id="setup-host" value={index}

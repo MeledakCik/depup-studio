@@ -1,6 +1,6 @@
 import { SkillLearningHub } from "./SkillLearningHub";
 import type { Metadata } from "next";
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, FileText, Folder, Terminal } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, FileText, Folder, Terminal } from "lucide-react";
 import { SkillHeader } from "./SkillHeader";
 import { LANG_META, languageAlternates, localePath, type Lang } from "@/lib/i18n";
 import { STUDIO } from "@/lib/products";
@@ -276,22 +276,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
       <a className="skill-skip" href="#catalog">{id ? "Langsung ke katalog" : "Skip to catalog"}</a>
       <SkillHeader lang={lang} />
       <main>
-        <div className="skill-hero">
-          <SkillArtwork />
-          <div className="skill-width skill-hero-text">
-            <div className="skill-kicker">Depup Studio · Deep Research Council · v18.4.0</div>
-            <h1>{id ? "Skill AI untuk" : "AI skills for"}{" "}
-              <span>{(id ? ["setiap", "tugas."] : ["every", "task."]).map((word, index) =>
-                <i key={word} className="st-shimmer">{index ? " " : ""}{word}</i>)}</span>
-            </h1>
-            <p>{t.intro}</p>
-            <div className="skill-actions">
-              <a className="skill-btn primary" href="#start">{id ? "Mulai latihan" : "Try a skill"} <ArrowRight size={16} aria-hidden="true" /></a>
-              <a className="skill-btn" href="#catalog">{id ? "Lihat 37 skill" : "Browse 37 skills"}</a>
-            </div>
-          </div>
-        </div>
-        <SkillWorkspace lang={lang}>
+        <SkillWorkspace lang={lang} artwork={<SkillArtwork />} intro={t.intro}>
           <section className="skill-band" id="how-it-works">
             <div className="skill-width skill-split">
               <div>

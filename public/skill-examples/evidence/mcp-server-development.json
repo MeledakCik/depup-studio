@@ -1,0 +1,190 @@
+{
+  "skill": "mcp-server-development",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Designs, implements and reviews MCP servers, tools, resources, prompts, transports and authorization. Use for server-side protocol work. Connecting to or operating an existing MCP belongs to mcp-workspace; application agent architecture belongs to ai-llm-engineering.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Design an MCP tool to read product stock.",
+      "base": [
+        "mcp-server-development",
+        "product-discovery-and-specs",
+        "mcp-workspace"
+      ],
+      "scope": [
+        "mcp-workspace",
+        "mcp-server-development",
+        "product-discovery-and-specs"
+      ],
+      "ms": 3.52,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A refresh token is presented for a different resource.",
+      "base": [
+        "token-efficiency",
+        "api-backend-architecture",
+        "usage-limit-recovery"
+      ],
+      "scope": [
+        "token-efficiency",
+        "performance-and-cost-engineering",
+        "usage-limit-recovery"
+      ],
+      "ms": 4.459,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Building a local MCP server for read-only tools or internal data.",
+      "base": [
+        "mcp-server-development",
+        "mcp-workspace",
+        "database-and-storage"
+      ],
+      "scope": [
+        "mcp-workspace",
+        "mcp-server-development",
+        "hermes-agent"
+      ],
+      "ms": 5.92,
+      "tokens": 17
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Warehouse access is unverified.",
+      "base": [
+        "business-intelligence",
+        "infrastructure-iac",
+        "product-discovery-and-specs"
+      ],
+      "scope": [
+        "database-and-storage",
+        "business-intelligence",
+        "product-discovery-and-specs"
+      ],
+      "ms": 2.763,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The age of the inventory figure is unknown.",
+      "base": [
+        "product-discovery-and-specs",
+        "release-engineering",
+        "business-intelligence"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "business-intelligence",
+        "database-and-storage"
+      ],
+      "ms": 4.027,
+      "tokens": 11
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Rancang alat MCP untuk membaca stok produk.",
+      "base": [
+        "mcp-workspace",
+        "mcp-server-development",
+        "product-discovery-and-specs"
+      ],
+      "scope": [
+        "mcp-workspace",
+        "product-discovery-and-specs",
+        "mcp-server-development"
+      ],
+      "ms": 6.377,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Token penyegaran dipakai untuk sumber daya yang berbeda.",
+      "base": [
+        "token-efficiency",
+        "research-data-analysis",
+        "application-security"
+      ],
+      "scope": [
+        "token-efficiency",
+        "academic-writing",
+        "codebase-memory"
+      ],
+      "ms": 4.157,
+      "tokens": 22
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Membuat server MCP lokal untuk alat baca-saja atau data internal.",
+      "base": [
+        "mcp-server-development",
+        "database-and-storage",
+        "infrastructure-iac"
+      ],
+      "scope": [
+        "mcp-server-development",
+        "database-and-storage",
+        "mcp-workspace"
+      ],
+      "ms": 4.639,
+      "tokens": 26
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Izin gudang belum diperiksa.",
+      "base": [
+        "web-ui-design",
+        "ui-component-motion",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "web-ui-design",
+        "ui-component-motion",
+        "android-compose"
+      ],
+      "ms": 2.906,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Usia informasi stok belum diketahui.",
+      "base": [
+        "business-intelligence",
+        "document-intelligence",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "localization-engineering",
+        "document-intelligence",
+        "business-intelligence"
+      ],
+      "ms": 4.196,
+      "tokens": 15
+    }
+  ],
+  "metrics": {
+    "base": 3,
+    "scope": 1,
+    "top3": 4,
+    "id": 1,
+    "ms": 4.18,
+    "tokens": 158
+  }
+}

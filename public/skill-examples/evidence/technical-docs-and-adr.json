@@ -1,0 +1,190 @@
+{
+  "skill": "technical-docs-and-adr",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Creates and maintains engineering ADRs, RFCs, architecture diagrams, runbooks and onboarding docs. Use for technical documentation in new or existing systems. Academic papers belong to academic-writing; style editing belongs to natural-writing.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Document a decision to queue report exports.",
+      "base": [
+        "business-intelligence",
+        "release-engineering",
+        "document-intelligence"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "business-intelligence",
+        "product-discovery-and-specs"
+      ],
+      "ms": 3.607,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A team must record why it chose a queue over synchronous calls.",
+      "base": [
+        "agent-evaluation-observability",
+        "skill-security-audit",
+        "debugging-and-observability"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "token-efficiency",
+        "database-and-storage"
+      ],
+      "ms": 4.596,
+      "tokens": 18
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Write an ADR for a queue service.",
+      "base": [
+        "technical-docs-and-adr",
+        "hermes-agent",
+        "usage-limit-recovery"
+      ],
+      "scope": [
+        "technical-docs-and-adr",
+        "database-and-storage",
+        "business-intelligence"
+      ],
+      "ms": 3.607,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The rationale is missing.",
+      "base": [
+        "agent-evaluation-observability",
+        "debugging-and-observability",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "debugging-and-observability",
+        "accessibility-engineering",
+        "project-scaffolding"
+      ],
+      "ms": 2.996,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Operational impact is missing.",
+      "base": [
+        "incident-response-and-forensics",
+        "release-engineering",
+        "debugging-and-observability"
+      ],
+      "scope": [
+        "business-intelligence",
+        "release-engineering",
+        "incident-response-and-forensics"
+      ],
+      "ms": 2.525,
+      "tokens": 7
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Catat keputusan memakai antrean untuk ekspor laporan.",
+      "base": [
+        "skill-development-and-evaluation",
+        "desktop-development",
+        "academic-writing"
+      ],
+      "scope": [
+        "academic-writing",
+        "desktop-development",
+        "natural-writing"
+      ],
+      "ms": 3.784,
+      "tokens": 23
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Tim ingin mencatat alasan memilih antrean alih-alih panggilan langsung yang menunggu respons.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "infrastructure-iac"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "ios-development"
+      ],
+      "ms": 5.919,
+      "tokens": 36
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Tulis ADR layanan antrean.",
+      "base": [
+        "technical-docs-and-adr",
+        "natural-writing",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "technical-docs-and-adr",
+        "academic-writing",
+        "ai-video-production"
+      ],
+      "ms": 3.803,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Alasan keputusan belum tercatat.",
+      "base": [
+        "skill-development-and-evaluation",
+        "natural-writing",
+        "infrastructure-iac"
+      ],
+      "scope": [
+        "academic-writing",
+        "infrastructure-iac",
+        "ai-video-production"
+      ],
+      "ms": 3.041,
+      "tokens": 14
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Dampak operasi belum dibahas.",
+      "base": [
+        "natural-writing",
+        "agent-evaluation-observability",
+        "web-ui-design"
+      ],
+      "scope": [
+        "debugging-and-observability",
+        "api-backend-architecture",
+        "ui-component-motion"
+      ],
+      "ms": 2.85,
+      "tokens": 12
+    }
+  ],
+  "metrics": {
+    "base": 2,
+    "scope": 2,
+    "top3": 2,
+    "id": 1,
+    "ms": 3.61,
+    "tokens": 152
+  }
+}

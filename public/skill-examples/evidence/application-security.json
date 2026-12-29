@@ -1,0 +1,190 @@
+{
+  "skill": "application-security",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Threat-models and reviews security in user-owned web applications and APIs, including agentic trust boundaries, identities and tool access. Use for secure implementation, code review and local verification. Agent runtime evaluation belongs to agent-evaluation-observability; skill/plugin audits, IaC and Android-only reviews have their own skills.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Review invoice access in our API design.",
+      "base": [
+        "api-backend-architecture",
+        "business-intelligence",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "api-backend-architecture",
+        "application-security",
+        "infrastructure-iac"
+      ],
+      "ms": 4.015,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A user from tenant A requests a tenant B record.",
+      "base": [
+        "database-and-storage",
+        "skill-security-audit",
+        "application-security"
+      ],
+      "scope": [
+        "api-backend-architecture",
+        "application-security",
+        "agent-evaluation-observability"
+      ],
+      "ms": 3.103,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Initial threat modeling before building authentication or file upload features.",
+      "base": [
+        "application-security",
+        "release-engineering",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "application-security",
+        "api-backend-architecture",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.092,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The interface alone cannot prove read permission.",
+      "base": [
+        "accessibility-engineering",
+        "debugging-and-observability",
+        "application-security"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "application-security",
+        "mcp-workspace"
+      ],
+      "ms": 2.962,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The second account must be denied.",
+      "base": [
+        "skill-security-audit",
+        "usage-limit-recovery",
+        "application-security"
+      ],
+      "scope": [
+        "application-security",
+        "usage-limit-recovery",
+        "hermes-agent"
+      ],
+      "ms": 2.745,
+      "tokens": 9
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Tinjau izin baca faktur dalam rancangan API tim saya.",
+      "base": [
+        "api-backend-architecture",
+        "application-security",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "api-backend-architecture",
+        "application-security",
+        "academic-writing"
+      ],
+      "ms": 4.922,
+      "tokens": 22
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Pengguna dari organisasi A meminta data organisasi B.",
+      "base": [
+        "research-data-analysis",
+        "database-and-storage",
+        "business-intelligence"
+      ],
+      "scope": [
+        "research-data-analysis",
+        "database-and-storage",
+        "business-intelligence"
+      ],
+      "ms": 4.016,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Threat model awal sebelum membangun fitur autentikasi atau unggah file.",
+      "base": [
+        "application-security",
+        "research-data-analysis",
+        "release-engineering"
+      ],
+      "scope": [
+        "application-security",
+        "incident-response-and-forensics",
+        "api-backend-architecture"
+      ],
+      "ms": 4.939,
+      "tokens": 27
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Tampilan saja belum membuktikan izin baca.",
+      "base": [
+        "skill-development-and-evaluation",
+        "desktop-development",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "database-and-storage"
+      ],
+      "ms": 4.085,
+      "tokens": 19
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Perlu bukti bahwa akun kedua ditolak.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "natural-writing"
+      ],
+      "scope": [
+        "academic-writing",
+        "product-discovery-and-specs",
+        "business-intelligence"
+      ],
+      "ms": 4.269,
+      "tokens": 16
+    }
+  ],
+  "metrics": {
+    "base": 2,
+    "scope": 3,
+    "top3": 7,
+    "id": 1,
+    "ms": 4.02,
+    "tokens": 162
+  }
+}

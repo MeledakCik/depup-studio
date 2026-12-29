@@ -1,0 +1,86 @@
+[
+  {
+    "id": "csv-totals",
+    "skill": "research-data-analysis",
+    "file": "totals.py",
+    "starter": "def totals(rows):\n    raise NotImplementedError\n",
+    "prompt": "Implement totals(rows). Rows are dictionaries with 'group' (string) and 'count' (nonnegative int). Return a dict of summed counts by group. Reject negative counts with ValueError. Empty input returns {}. Preserve input.",
+    "tests": "import unittest\nfrom totals import totals\nclass Tests(unittest.TestCase):\n def test_sum(self): self.assertEqual(totals([{'group':'a','count':2},{'group':'b','count':1},{'group':'a','count':3}]), {'a':5,'b':1})\n def test_empty(self): self.assertEqual(totals([]), {})\n def test_negative(self):\n  with self.assertRaises(ValueError): totals([{'group':'x','count':-1}])\n def test_preserve(self):\n  rows=[{'group':'a','count':2}]; totals(rows); self.assertEqual(rows,[{'group':'a','count':2}])\n",
+    "before": "def totals(rows):\n    result = {}\n    for row in rows:\n        group = row['group']\n        count = row['count']\n        if count < 0:\n            raise ValueError('Count must be nonnegative')\n        result[group] = result.get(group, 0) + count\n    return result\n",
+    "after": "def totals(rows):\n    result = {}\n    for row in rows:\n        group = row['group']\n        count = row['count']\n        if count < 0:\n            raise ValueError('count must be nonnegative')\n        result[group] = result.get(group, 0) + count\n    return result\n",
+    "checks": [
+      "pass",
+      "pass"
+    ]
+  },
+  {
+    "id": "retry-budget",
+    "skill": "api-backend-architecture",
+    "file": "retry.py",
+    "starter": "def run(operation, attempts):\n    raise NotImplementedError\n",
+    "prompt": "Implement run(operation, attempts). attempts is a positive integer, otherwise raise ValueError before calling. Call operation until it returns, retry only TimeoutError up to attempts total calls, re-raise the last TimeoutError on exhaustion, and propagate other exceptions immediately.",
+    "tests": "import unittest\nfrom retry import run\nclass Tests(unittest.TestCase):\n def test_success(self):\n  calls=[]\n  def op():\n   calls.append(1)\n   if len(calls)<2: raise TimeoutError()\n   return 7\n  self.assertEqual(run(op,3),7); self.assertEqual(len(calls),2)\n def test_exhaust(self):\n  calls=[]\n  def op(): calls.append(1); raise TimeoutError('last')\n  with self.assertRaisesRegex(TimeoutError,'last'): run(op,2)\n  self.assertEqual(len(calls),2)\n def test_other(self):\n  calls=[]\n  def op(): calls.append(1); raise KeyError()\n  with self.assertRaises(KeyError): run(op,4)\n  self.assertEqual(len(calls),1)\n def test_invalid(self):\n  with self.assertRaises(ValueError): run(lambda: self.fail(),0)\n",
+    "before": "def run(operation, attempts):\n    if type(attempts) is not int or attempts <= 0:\n        raise ValueError(\"attempts must be a positive integer\")\n\n    for attempt in range(attempts):\n        try:\n            return operation()\n        except TimeoutError:\n            if attempt == attempts - 1:\n                raise\n",
+    "after": "def run(operation, attempts):\n    if not isinstance(attempts, int) or isinstance(attempts, bool) or attempts < 1:\n        raise ValueError('attempts must be a positive integer')\n\n    for attempt in range(attempts):\n        try:\n            return operation()\n        except TimeoutError:\n            if attempt == attempts - 1:\n                raise\n",
+    "checks": [
+      "pass",
+      "pass"
+    ]
+  },
+  {
+    "id": "revision-merge",
+    "skill": "ai-llm-engineering",
+    "file": "merge.py",
+    "starter": "def accept(active_revision, results):\n    raise NotImplementedError\n",
+    "prompt": "Implement accept(active_revision, results). Each result is a dict with 'revision' and 'value'. Return a list of values whose revision equals active_revision, in input order. Ignore stale results. Do not mutate input.",
+    "tests": "import unittest\nfrom merge import accept\nclass Tests(unittest.TestCase):\n def test_filter(self):\n  r=[{'revision':1,'value':'old'},{'revision':2,'value':'a'},{'revision':2,'value':'b'}]\n  self.assertEqual(accept(2,r),['a','b']); self.assertEqual(len(r),3)\n def test_empty(self): self.assertEqual(accept(3,[]),[])\n def test_none(self): self.assertEqual(accept(3,[{'revision':2,'value':'x'}]),[])\n",
+    "before": "def accept(active_revision, results):\n    return [result['value'] for result in results if result['revision'] == active_revision]\n",
+    "after": "def accept(active_revision, results):\n    return [result['value'] for result in results if result['revision'] == active_revision]\n",
+    "checks": [
+      "pass",
+      "pass"
+    ]
+  },
+  {
+    "id": "scoped-memory",
+    "skill": "codebase-memory",
+    "file": "memory.py",
+    "starter": "def recall(records, project, revision):\n    raise NotImplementedError\n",
+    "prompt": "Implement recall(records, project, revision). Records have project, revision, value keys. Return values matching BOTH project and revision in original order. Return [] if no matches. Do not mutate records.",
+    "tests": "import unittest\nfrom memory import recall\nclass Tests(unittest.TestCase):\n def test_scope(self):\n  r=[{'project':'a','revision':2,'value':'yes'},{'project':'b','revision':2,'value':'no'},{'project':'a','revision':1,'value':'old'},{'project':'a','revision':2,'value':'next'}]\n  self.assertEqual(recall(r,'a',2),['yes','next']); self.assertEqual(len(r),4)\n def test_empty(self): self.assertEqual(recall([],'a',1),[])\n",
+    "before": "def recall(records, project, revision):\n    return [record['value'] for record in records\n            if record['project'] == project and record['revision'] == revision]\n",
+    "after": "def recall(records, project, revision):\n    return [\n        record['value']\n        for record in records\n        if record['project'] == project and record['revision'] == revision\n    ]\n",
+    "checks": [
+      "pass",
+      "pass"
+    ]
+  },
+  {
+    "id": "evidence-origins",
+    "skill": "deep-research-council",
+    "file": "evidence.py",
+    "starter": "def origins(records, claim):\n    raise NotImplementedError\n",
+    "prompt": "Implement origins(records, claim). Records contain 'claim' and 'origin' strings. Return sorted unique origin strings for the given claim. Ignore other claims and empty origins. Empty input returns [].",
+    "tests": "import unittest\nfrom evidence import origins\nclass Tests(unittest.TestCase):\n def test_dedup(self):\n  r=[{'claim':'x','origin':'b'},{'claim':'x','origin':'a'},{'claim':'x','origin':'b'},{'claim':'y','origin':'c'},{'claim':'x','origin':''}]\n  self.assertEqual(origins(r,'x'),['a','b'])\n def test_empty(self): self.assertEqual(origins([],'x'),[])\n",
+    "before": "def origins(records, claim):\n    return sorted({record['origin'] for record in records\n                   if record['claim'] == claim and record['origin']})\n",
+    "after": "def origins(records, claim):\n    return sorted({record['origin'] for record in records if record['claim'] == claim and record['origin']})\n",
+    "checks": [
+      "pass",
+      "pass"
+    ]
+  },
+  {
+    "id": "tenant-access",
+    "skill": "application-security",
+    "file": "access.py",
+    "starter": "def allowed(principal, resource):\n    raise NotImplementedError\n",
+    "prompt": "Implement allowed(principal, resource). Both are dicts with 'tenant' strings. Principal also has 'permissions' list and resource has 'permission' string. Return True only when both tenant strings are nonempty and equal and resource permission is in principal permissions. Missing fields deny access. Do not mutate inputs.",
+    "tests": "import unittest\nfrom access import allowed\nclass Tests(unittest.TestCase):\n def test_allow(self): self.assertTrue(allowed({'tenant':'a','permissions':['read']},{'tenant':'a','permission':'read'}))\n def test_cross(self): self.assertFalse(allowed({'tenant':'a','permissions':['read']},{'tenant':'b','permission':'read'}))\n def test_missing(self): self.assertFalse(allowed({},{})); self.assertFalse(allowed({'tenant':'','permissions':['read']},{'tenant':'','permission':'read'}))\n def test_permission(self): self.assertFalse(allowed({'tenant':'a','permissions':[]},{'tenant':'a','permission':'read'}))\n",
+    "before": "def allowed(principal, resource):\n    if not isinstance(principal, dict) or not isinstance(resource, dict):\n        return False\n\n    principal_tenant = principal.get('tenant')\n    resource_tenant = resource.get('tenant')\n    permissions = principal.get('permissions')\n    permission = resource.get('permission')\n\n    return (\n        isinstance(principal_tenant, str)\n        and isinstance(resource_tenant, str)\n        and bool(principal_tenant)\n        and bool(resource_tenant)\n        and principal_tenant == resource_tenant\n        and isinstance(permissions, list)\n        and isinstance(permission, str)\n        and permission in permissions\n    )\n",
+    "after": "def allowed(principal, resource):\n    if not isinstance(principal, dict) or not isinstance(resource, dict):\n        return False\n\n    principal_tenant = principal.get('tenant')\n    resource_tenant = resource.get('tenant')\n    permissions = principal.get('permissions')\n    permission = resource.get('permission')\n\n    return (\n        isinstance(principal_tenant, str)\n        and isinstance(resource_tenant, str)\n        and bool(principal_tenant)\n        and bool(resource_tenant)\n        and principal_tenant == resource_tenant\n        and isinstance(permissions, list)\n        and isinstance(permission, str)\n        and permission in permissions\n    )\n",
+    "checks": [
+      "pass",
+      "pass"
+    ]
+  }
+]

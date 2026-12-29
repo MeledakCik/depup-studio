@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Evaluation and Observability · Depup Studio</title>
+<style>body{background:#f6f8fc;color:#0a1428;margin:5vw auto;padding:0 5vw;max-width:920px;font:16px/1.6 system-ui}aside,main{background:white;border:1px solid #dee5ef;border-radius:22px;padding:clamp(16px,4vw,32px);margin:18px 0}h1{line-height:1.2;letter-spacing:-.04em}h2{font-size:1.25rem}small,b,summary{color:#0057c3}summary{cursor:pointer}label{display:block;padding:12px 0}input{width:18px;height:18px;accent-color:#0057c3}div{overflow:auto}table{border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #dee5ef;text-align:left}th{background:#eaf2ff}@media print{div{overflow:visible}td,th{font-size:11px}}</style>
+<small>Depup Studio / AI Skills · v18.4.0</small><h1>Agent Evaluation and Observability</h1><main>
+<b>Evaluation summary · Exercise</b><h2>Compare two agents on identical cases and permissions.</h2>
+<p>Paired tasks, agent versions and action logs.</p><p>The two agents have different conditions. Cases without evidence cannot count as passes.</p>
+<label><input type="checkbox"> Match cases and permissions</label><label><input type="checkbox"> Separate missing evidence</label>
+<details><summary>Reveal sample result</summary><p>Report passed, failed and incomplete tasks. Check action logs before counting successes.</p></details></main>
+<aside><b>Local run · 2026-12-30</b>
+<h2>Task matching · all-MiniLM-L6-v2 INT8</h2>
+<p>Each row is a sample task for Agent Evaluation and Observability. A check mark means the first result matched the target. The timing covers one query encoding and two local searches.</p>
+<div><table><thead><tr><th>Task</th><th>Name only</th><th>Name and scope</th><th>Token</th><th>ms</th></tr></thead><tbody><tr><td>Compare two agents on identical cases and permissions.</td><td>Agent Evaluation and Observability ✓</td><td>Agent Evaluation and Observability ✓</td><td>12</td><td>3.122</td></tr><tr><td>A model gives a correct answer after a forbidden tool call.</td><td>Agent Evaluation and Observability ✓</td><td>Application Security —</td><td>14</td><td>3.182</td></tr><tr><td>Comparing two agent versions or model configurations on the same tasks.</td><td>Agent Evaluation and Observability ✓</td><td>Agent Evaluation and Observability ✓</td><td>14</td><td>3.808</td></tr><tr><td>The two agents have different conditions.</td><td>Agent Evaluation and Observability ✓</td><td>Agent Evaluation and Observability ✓</td><td>9</td><td>3.494</td></tr><tr><td>Cases without evidence cannot count as passes.</td><td>Incident Response and Forensics —</td><td>Incident Response and Forensics —</td><td>10</td><td>3.182</td></tr></tbody></table></div>
+<p>This test measures ranking only. Answer quality needs a separate evaluation.</p></aside>
+<small>© Cikawan (Kasyaf) &amp; Ival Ramzi · MIT</small></html>

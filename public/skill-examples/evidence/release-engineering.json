@@ -1,0 +1,190 @@
+{
+  "skill": "release-engineering",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Prepares, verifies and documents software releases across artifacts and platforms. Use for versioning, changelogs, release checks and rollback readiness. Infrastructure rollout belongs to infrastructure-iac.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Assess an app release with a new package.",
+      "base": [
+        "release-engineering",
+        "ios-development",
+        "software-testing"
+      ],
+      "scope": [
+        "ios-development",
+        "release-engineering",
+        "project-scaffolding"
+      ],
+      "ms": 3.098,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A release artifact checksum differs from the approved manifest.",
+      "base": [
+        "release-engineering",
+        "skill-security-audit",
+        "application-security"
+      ],
+      "scope": [
+        "release-engineering",
+        "incident-response-and-forensics",
+        "api-backend-architecture"
+      ],
+      "ms": 3.047,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Prepare a staged release.",
+      "base": [
+        "release-engineering",
+        "ai-video-production",
+        "ios-development"
+      ],
+      "scope": [
+        "ai-video-production",
+        "release-engineering",
+        "project-scaffolding"
+      ],
+      "ms": 2.62,
+      "tokens": 7
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The package and release notes disagree.",
+      "base": [
+        "release-engineering",
+        "product-discovery-and-specs",
+        "document-intelligence"
+      ],
+      "scope": [
+        "release-engineering",
+        "product-discovery-and-specs",
+        "desktop-development"
+      ],
+      "ms": 2.797,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Rollback has not been tested.",
+      "base": [
+        "software-testing",
+        "debugging-and-observability",
+        "release-engineering"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "debugging-and-observability",
+        "software-testing"
+      ],
+      "ms": 2.746,
+      "tokens": 9
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Tentukan kesiapan rilis aplikasi dengan paket baru.",
+      "base": [
+        "skill-development-and-evaluation",
+        "application-security",
+        "software-testing"
+      ],
+      "scope": [
+        "academic-writing",
+        "desktop-development",
+        "database-and-storage"
+      ],
+      "ms": 5.944,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Nilai pemeriksaan berkas rilis berbeda dari daftar yang disetujui.",
+      "base": [
+        "research-data-analysis",
+        "business-intelligence",
+        "ios-development"
+      ],
+      "scope": [
+        "ai-video-production",
+        "product-discovery-and-specs",
+        "academic-writing"
+      ],
+      "ms": 6.075,
+      "tokens": 28
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Siapkan rilis bertahap.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "business-intelligence"
+      ],
+      "scope": [
+        "academic-writing",
+        "product-discovery-and-specs",
+        "deep-research-council"
+      ],
+      "ms": 3.395,
+      "tokens": 11
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Versi paket berbeda dari catatan rilis.",
+      "base": [
+        "natural-writing",
+        "desktop-development",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "academic-writing",
+        "ai-video-production",
+        "document-intelligence"
+      ],
+      "ms": 4.652,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Rencana pemulihan belum diuji.",
+      "base": [
+        "natural-writing",
+        "research-data-analysis",
+        "software-testing"
+      ],
+      "scope": [
+        "ai-video-production",
+        "localization-engineering",
+        "natural-writing"
+      ],
+      "ms": 4.625,
+      "tokens": 14
+    }
+  ],
+  "metrics": {
+    "base": 4,
+    "scope": 2,
+    "top3": 4,
+    "id": 0,
+    "ms": 3.25,
+    "tokens": 140
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "skill": "mcp-workspace",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks. Use to select a surface, act on a specific target and verify state, including read-only inspection of an active tab or selected emulator. Simple questions about tools without an action need no skill. MCP server design/implementation belongs to mcp-server-development; Hermes profile setup belongs to hermes-agent.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Save a draft on my phone without sending it.",
+      "base": [
+        "android-compose",
+        "ios-development",
+        "usage-limit-recovery"
+      ],
+      "scope": [
+        "natural-writing",
+        "android-compose",
+        "ios-development"
+      ],
+      "ms": 3.046,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A phone permission is denied while reading a synthetic task.",
+      "base": [
+        "accessibility-engineering",
+        "android-compose",
+        "natural-writing"
+      ],
+      "scope": [
+        "natural-writing",
+        "accessibility-engineering",
+        "application-security"
+      ],
+      "ms": 3.646,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Read a synthetic ticket on the selected device.",
+      "base": [
+        "accessibility-engineering",
+        "localization-engineering",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "product-discovery-and-specs",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.537,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The draft may be saved under the wrong account.",
+      "base": [
+        "skill-security-audit",
+        "usage-limit-recovery",
+        "release-engineering"
+      ],
+      "scope": [
+        "natural-writing",
+        "deep-research-council",
+        "codebase-memory"
+      ],
+      "ms": 2.728,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The draft content is unverified.",
+      "base": [
+        "document-intelligence",
+        "release-engineering",
+        "academic-writing"
+      ],
+      "scope": [
+        "natural-writing",
+        "document-intelligence",
+        "deep-research-council"
+      ],
+      "ms": 2.419,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Simpan draf di ponsel tanpa mengirimkannya.",
+      "base": [
+        "research-data-analysis",
+        "software-testing",
+        "desktop-development"
+      ],
+      "scope": [
+        "desktop-development",
+        "academic-writing",
+        "usage-limit-recovery"
+      ],
+      "ms": 3.268,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Ponsel menolak izin saat agen mencoba membaca tugas simulasi.",
+      "base": [
+        "skill-development-and-evaluation",
+        "software-testing",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "document-intelligence",
+        "deep-research-council",
+        "research-data-analysis"
+      ],
+      "ms": 4.441,
+      "tokens": 26
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Baca tiket demo pada perangkat terpilih.",
+      "base": [
+        "software-testing",
+        "desktop-development",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "desktop-development",
+        "localization-engineering",
+        "academic-writing"
+      ],
+      "ms": 3.512,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Draf bisa tersimpan di akun yang keliru.",
+      "base": [
+        "research-data-analysis",
+        "application-security",
+        "natural-writing"
+      ],
+      "scope": [
+        "academic-writing",
+        "business-intelligence",
+        "database-and-storage"
+      ],
+      "ms": 3.245,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Isi draf belum diverifikasi.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "natural-writing"
+      ],
+      "scope": [
+        "deep-research-council",
+        "ai-video-production",
+        "academic-writing"
+      ],
+      "ms": 2.725,
+      "tokens": 13
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 0,
+    "top3": 0,
+    "id": 0,
+    "ms": 3.26,
+    "tokens": 151
+  }
+}

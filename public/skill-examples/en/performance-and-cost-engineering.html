@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance and Cost Engineering · Depup Studio</title>
+<style>body{background:#f6f8fc;color:#0a1428;margin:5vw auto;padding:0 5vw;max-width:920px;font:16px/1.6 system-ui}aside,main{background:white;border:1px solid #dee5ef;border-radius:22px;padding:clamp(16px,4vw,32px);margin:18px 0}h1{line-height:1.2;letter-spacing:-.04em}h2{font-size:1.25rem}small,b,summary{color:#0057c3}summary{cursor:pointer}label{display:block;padding:12px 0}input{width:18px;height:18px;accent-color:#0057c3}div{overflow:auto}table{border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #dee5ef;text-align:left}th{background:#eaf2ff}@media print{div{overflow:visible}td,th{font-size:11px}}</style>
+<small>Depup Studio / AI Skills · v18.4.0</small><h1>Performance and Cost Engineering</h1><main>
+<b>Cost per export · Exercise</b><h2>Compute cost per successful export for $100 and 200 exports.</h2>
+<p>Workload, timings and redacted cost data.</p><p>The cost figure is incomplete. Failed exports are in the denominator.</p>
+<label><input type="checkbox"> Include the full cost</label><label><input type="checkbox"> Count successful exports only</label>
+<details><summary>Reveal sample result</summary><p>Cost is $0.50 per export if all succeed. Recalculate using actual successes if any fail.</p></details></main>
+<aside><b>Local run · 2026-12-30</b>
+<h2>Task matching · all-MiniLM-L6-v2 INT8</h2>
+<p>Each row is a sample task for Performance and Cost Engineering. A check mark means the first result matched the target. The timing covers one query encoding and two local searches.</p>
+<div><table><thead><tr><th>Task</th><th>Name only</th><th>Name and scope</th><th>Token</th><th>ms</th></tr></thead><tbody><tr><td>Compute cost per successful export for $100 and 200 exports.</td><td>Performance and Cost Engineering ✓</td><td>Performance and Cost Engineering ✓</td><td>14</td><td>4.432</td></tr><tr><td>A service has lower latency but twice the cost per completed job.</td><td>Performance and Cost Engineering ✓</td><td>Performance and Cost Engineering ✓</td><td>16</td><td>3.784</td></tr><tr><td>Measure checkout latency and cost.</td><td>Performance and Cost Engineering ✓</td><td>Performance and Cost Engineering ✓</td><td>10</td><td>3.621</td></tr><tr><td>The cost figure is incomplete.</td><td>Performance and Cost Engineering ✓</td><td>Product Discovery and Specs —</td><td>8</td><td>3.698</td></tr><tr><td>Failed exports are in the denominator.</td><td>Usage Limit Recovery —</td><td>Usage Limit Recovery —</td><td>11</td><td>3.994</td></tr></tbody></table></div>
+<p>This test measures ranking only. Answer quality needs a separate evaluation.</p></aside>
+<small>© Cikawan (Kasyaf) &amp; Ival Ramzi · MIT</small></html>

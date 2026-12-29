@@ -1,0 +1,190 @@
+{
+  "skill": "web-ui-design",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Designs page-level product UIs and adapts supplied screenshots across mobile and desktop. Use for layout, visual direction, typography, grids, themes and page usability. Not for implementing custom component behavior or animation; use ui-component-motion.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Improve a checkout that hides the total on phones.",
+      "base": [
+        "usage-limit-recovery",
+        "ios-development",
+        "localization-engineering"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "ios-development",
+        "usage-limit-recovery"
+      ],
+      "ms": 3.952,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A product page is hard to scan on mobile and desktop.",
+      "base": [
+        "product-discovery-and-specs",
+        "technical-docs-and-adr",
+        "desktop-development"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "product-discovery-and-specs",
+        "document-intelligence"
+      ],
+      "ms": 3.328,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Review a responsive inventory page.",
+      "base": [
+        "web-ui-design",
+        "product-discovery-and-specs",
+        "release-engineering"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "web-ui-design",
+        "accessibility-engineering"
+      ],
+      "ms": 2.487,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The total is hidden at payment time.",
+      "base": [
+        "usage-limit-recovery",
+        "token-efficiency",
+        "codebase-memory"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "accessibility-engineering",
+        "business-intelligence"
+      ],
+      "ms": 2.595,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The button is clipped at 360 pixels.",
+      "base": [
+        "ui-component-motion",
+        "accessibility-engineering",
+        "web-ui-design"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "web-ui-design",
+        "ui-component-motion"
+      ],
+      "ms": 3.33,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Perbaiki halaman pembayaran yang menyembunyikan total di ponsel.",
+      "base": [
+        "skill-development-and-evaluation",
+        "desktop-development",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "business-intelligence",
+        "ui-component-motion"
+      ],
+      "ms": 5.674,
+      "tokens": 24
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Halaman produk sulit dipindai di ponsel dan desktop.",
+      "base": [
+        "desktop-development",
+        "product-discovery-and-specs",
+        "web-ui-design"
+      ],
+      "scope": [
+        "desktop-development",
+        "product-discovery-and-specs",
+        "web-ui-design"
+      ],
+      "ms": 3.807,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Tinjau halaman inventori responsif.",
+      "base": [
+        "research-data-analysis",
+        "product-discovery-and-specs",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "deep-research-council",
+        "academic-writing"
+      ],
+      "ms": 3.248,
+      "tokens": 14
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Pengguna belum melihat total saat menekan Bayar.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "application-security"
+      ],
+      "scope": [
+        "mcp-server-development",
+        "academic-writing",
+        "skill-security-audit"
+      ],
+      "ms": 4.457,
+      "tokens": 19
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Tombol terpotong pada lebar 360 piksel.",
+      "base": [
+        "application-security",
+        "software-testing",
+        "hermes-agent"
+      ],
+      "scope": [
+        "desktop-development",
+        "localization-engineering",
+        "academic-writing"
+      ],
+      "ms": 4.509,
+      "tokens": 16
+    }
+  ],
+  "metrics": {
+    "base": 1,
+    "scope": 0,
+    "top3": 3,
+    "id": 0,
+    "ms": 3.57,
+    "tokens": 146
+  }
+}

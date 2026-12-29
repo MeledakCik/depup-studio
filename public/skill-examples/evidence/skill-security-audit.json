@@ -1,0 +1,190 @@
+{
+  "skill": "skill-security-audit",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Audits AI agent skills, plugins and scripts for remote execution, secret access, unsafe shell, path traversal and unverified downloads, with a scored report. Use before installing/publishing a skill or reviewing its scripts. Skill design/evaluation belongs to skill-development-and-evaluation; application-code vulnerabilities belong to application-security. Defensive use only.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Review file permissions requested by a plugin before installation.",
+      "base": [
+        "application-security",
+        "skill-security-audit",
+        "debugging-and-observability"
+      ],
+      "scope": [
+        "application-security",
+        "skill-security-audit",
+        "debugging-and-observability"
+      ],
+      "ms": 3.632,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A skill script downloads and executes an unverified binary.",
+      "base": [
+        "skill-security-audit",
+        "software-testing",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "skill-development-and-evaluation",
+        "mcp-workspace"
+      ],
+      "ms": 3.972,
+      "tokens": 15
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Review a local skill package.",
+      "base": [
+        "skill-development-and-evaluation",
+        "skill-security-audit",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "skill-development-and-evaluation",
+        "localization-engineering"
+      ],
+      "ms": 2.306,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The plugin access boundary is unclear.",
+      "base": [
+        "application-security",
+        "accessibility-engineering",
+        "api-backend-architecture"
+      ],
+      "scope": [
+        "desktop-development",
+        "api-backend-architecture",
+        "application-security"
+      ],
+      "ms": 2.889,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Extra access has no stated purpose.",
+      "base": [
+        "application-security",
+        "accessibility-engineering",
+        "database-and-storage"
+      ],
+      "scope": [
+        "token-efficiency",
+        "accessibility-engineering",
+        "usage-limit-recovery"
+      ],
+      "ms": 2.358,
+      "tokens": 9
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Tinjau permintaan akses berkas dari plugin sebelum instalasi.",
+      "base": [
+        "business-intelligence",
+        "research-data-analysis",
+        "ios-development"
+      ],
+      "scope": [
+        "business-intelligence",
+        "localization-engineering",
+        "desktop-development"
+      ],
+      "ms": 4.283,
+      "tokens": 25
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Skrip skill mengunduh dan menjalankan program yang belum diverifikasi.",
+      "base": [
+        "skill-development-and-evaluation",
+        "skill-security-audit",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "skill-development-and-evaluation",
+        "academic-writing"
+      ],
+      "ms": 4.541,
+      "tokens": 22
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Tinjau paket skill lokal.",
+      "base": [
+        "skill-development-and-evaluation",
+        "skill-security-audit",
+        "ai-llm-engineering"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "skill-development-and-evaluation",
+        "academic-writing"
+      ],
+      "ms": 3.755,
+      "tokens": 11
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Batas akses plugin belum jelas.",
+      "base": [
+        "research-data-analysis",
+        "business-intelligence",
+        "application-security"
+      ],
+      "scope": [
+        "academic-writing",
+        "ai-video-production",
+        "android-compose"
+      ],
+      "ms": 3.331,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Tujuan akses tambahan belum diketahui.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "natural-writing"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "database-and-storage"
+      ],
+      "ms": 3.222,
+      "tokens": 17
+    }
+  ],
+  "metrics": {
+    "base": 1,
+    "scope": 4,
+    "top3": 5,
+    "id": 2,
+    "ms": 3.48,
+    "tokens": 144
+  }
+}

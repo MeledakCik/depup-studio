@@ -1,0 +1,190 @@
+{
+  "skill": "agent-evaluation-observability",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Designs and reviews benchmark/observability programs for existing LLM agent configurations across task sets, model/prompt/tool versions and runtime traces. Use for repeatable comparisons and monitoring/release decisions. One-off application test plans or test implementation belong to software-testing; skill-document evaluation to skill-development-and-evaluation; incident diagnosis to debugging-and-observability.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Compare two agents on identical cases and permissions.",
+      "base": [
+        "agent-evaluation-observability",
+        "debugging-and-observability",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "debugging-and-observability",
+        "application-security"
+      ],
+      "ms": 3.122,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A model gives a correct answer after a forbidden tool call.",
+      "base": [
+        "agent-evaluation-observability",
+        "debugging-and-observability",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "application-security",
+        "api-backend-architecture",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.182,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Comparing two agent versions or model configurations on the same tasks.",
+      "base": [
+        "agent-evaluation-observability",
+        "api-backend-architecture",
+        "ai-llm-engineering"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "software-testing",
+        "debugging-and-observability"
+      ],
+      "ms": 3.808,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The two agents have different conditions.",
+      "base": [
+        "agent-evaluation-observability",
+        "hermes-agent",
+        "ai-llm-engineering"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "debugging-and-observability",
+        "skill-development-and-evaluation"
+      ],
+      "ms": 3.494,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Cases without evidence cannot count as passes.",
+      "base": [
+        "incident-response-and-forensics",
+        "debugging-and-observability",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "agent-evaluation-observability",
+        "accessibility-engineering"
+      ],
+      "ms": 3.182,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Bandingkan dua agen dengan kasus dan izin yang sama.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "application-security"
+      ],
+      "scope": [
+        "localization-engineering",
+        "business-intelligence",
+        "skill-security-audit"
+      ],
+      "ms": 3.498,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Model memberi jawaban benar setelah memanggil alat yang dilarang.",
+      "base": [
+        "ai-llm-engineering",
+        "performance-and-cost-engineering",
+        "product-discovery-and-specs"
+      ],
+      "scope": [
+        "ai-llm-engineering",
+        "product-discovery-and-specs",
+        "desktop-development"
+      ],
+      "ms": 4.68,
+      "tokens": 24
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Membandingkan dua versi agen atau dua konfigurasi model pada tugas yang sama.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "ai-llm-engineering"
+      ],
+      "scope": [
+        "ai-llm-engineering",
+        "accessibility-engineering",
+        "ai-video-production"
+      ],
+      "ms": 6.167,
+      "tokens": 31
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Kedua agen diuji dengan kondisi berbeda.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "android-compose"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "skill-security-audit"
+      ],
+      "ms": 3.813,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Kasus tanpa bukti belum bisa dihitung lulus.",
+      "base": [
+        "research-data-analysis",
+        "natural-writing",
+        "business-intelligence"
+      ],
+      "scope": [
+        "database-and-storage",
+        "academic-writing",
+        "business-intelligence"
+      ],
+      "ms": 3.654,
+      "tokens": 18
+    }
+  ],
+  "metrics": {
+    "base": 4,
+    "scope": 3,
+    "top3": 4,
+    "id": 0,
+    "ms": 3.58,
+    "tokens": 170
+  }
+}

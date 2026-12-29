@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI and LLM Engineering · Depup Studio</title>
+<style>body{background:#f6f8fc;color:#0a1428;margin:5vw auto;padding:0 5vw;max-width:920px;font:16px/1.6 system-ui}aside,main{background:white;border:1px solid #dee5ef;border-radius:22px;padding:clamp(16px,4vw,32px);margin:18px 0}h1{line-height:1.2;letter-spacing:-.04em}h2{font-size:1.25rem}small,b,summary{color:#0057c3}summary{cursor:pointer}label{display:block;padding:12px 0}input{width:18px;height:18px;accent-color:#0057c3}div{overflow:auto}table{border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #dee5ef;text-align:left}th{background:#eaf2ff}@media print{div{overflow:visible}td,th{font-size:11px}}</style>
+<small>Depup Studio / AI Skills · v18.4.0</small><h1>AI and LLM Engineering</h1><main>
+<b>Grounded reply · Exercise</b><h2>Design an assistant for product manual questions.</h2>
+<p>Agent goal, example inputs, tools and budget.</p><p>The answer has no supporting passage. Ask for clarification if evidence is missing.</p>
+<label><input type="checkbox"> Locate the relevant section</label><label><input type="checkbox"> Limit claims to evidence</label>
+<details><summary>Reveal sample result</summary><p>Retrieve relevant manual sections, cite them and ask for clarification if evidence is absent.</p></details></main>
+<aside><b>Local run · 2026-12-30</b>
+<h2>Task matching · all-MiniLM-L6-v2 INT8</h2>
+<p>Each row is a sample task for AI and LLM Engineering. A check mark means the first result matched the target. The timing covers one query encoding and two local searches.</p>
+<div><table><thead><tr><th>Task</th><th>Name only</th><th>Name and scope</th><th>Token</th><th>ms</th></tr></thead><tbody><tr><td>Design an assistant for product manual questions.</td><td>Product Discovery and Specs —</td><td>Product Discovery and Specs —</td><td>10</td><td>3.296</td></tr><tr><td>A worker returns a report for a superseded goal revision.</td><td>Incident Response and Forensics —</td><td>Incident Response and Forensics —</td><td>13</td><td>3.901</td></tr><tr><td>Designing a RAG pipeline with checkable sources and citations.</td><td>Document Intelligence —</td><td>Infrastructure and IaC —</td><td>13</td><td>3.446</td></tr><tr><td>The answer has no supporting passage.</td><td>Hermes Agent —</td><td>Hermes Agent —</td><td>9</td><td>2.499</td></tr><tr><td>Ask for clarification if evidence is missing.</td><td>Incident Response and Forensics —</td><td>Research Data Analysis —</td><td>12</td><td>2.784</td></tr></tbody></table></div>
+<p>This test measures ranking only. Answer quality needs a separate evaluation.</p></aside>
+<small>© Cikawan (Kasyaf) &amp; Ival Ramzi · MIT</small></html>

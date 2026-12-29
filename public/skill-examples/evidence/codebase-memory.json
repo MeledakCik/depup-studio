@@ -1,0 +1,190 @@
+{
+  "skill": "codebase-memory",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree. Use for source-anchored architecture, decisions and entry points. Active-session compaction belongs to token-efficiency; task cutoff recovery belongs to usage-limit-recovery.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Save the reason for a new export format for the next session.",
+      "base": [
+        "android-compose",
+        "release-engineering",
+        "usage-limit-recovery"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "codebase-memory",
+        "token-efficiency"
+      ],
+      "ms": 3.417,
+      "tokens": 15
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A stored decision refers to a file removed on the current branch.",
+      "base": [
+        "release-engineering",
+        "document-intelligence",
+        "database-and-storage"
+      ],
+      "scope": [
+        "codebase-memory",
+        "database-and-storage",
+        "usage-limit-recovery"
+      ],
+      "ms": 3.329,
+      "tokens": 15
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Verify a saved architecture decision.",
+      "base": [
+        "debugging-and-observability",
+        "release-engineering",
+        "agent-evaluation-observability"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "api-backend-architecture",
+        "database-and-storage"
+      ],
+      "ms": 2.577,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The reason for the change is missing.",
+      "base": [
+        "platform-migration",
+        "accessibility-engineering",
+        "token-efficiency"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "token-efficiency",
+        "ios-development"
+      ],
+      "ms": 2.503,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The note may be stale.",
+      "base": [
+        "natural-writing",
+        "android-compose",
+        "academic-writing"
+      ],
+      "scope": [
+        "natural-writing",
+        "codebase-memory",
+        "token-efficiency"
+      ],
+      "ms": 2.145,
+      "tokens": 8
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Simpan alasan perubahan format ekspor untuk sesi berikutnya.",
+      "base": [
+        "academic-writing",
+        "skill-development-and-evaluation",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "technical-docs-and-adr"
+      ],
+      "ms": 3.65,
+      "tokens": 23
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Keputusan tersimpan merujuk ke berkas yang sudah dihapus dari cabang proyek ini.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "desktop-development"
+      ],
+      "scope": [
+        "academic-writing",
+        "desktop-development",
+        "product-discovery-and-specs"
+      ],
+      "ms": 5.434,
+      "tokens": 33
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Verifikasi keputusan arsitektur tersimpan.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "academic-writing",
+        "skill-security-audit",
+        "skill-development-and-evaluation"
+      ],
+      "ms": 3.514,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Alasan perubahan tidak bisa dilacak.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "software-testing"
+      ],
+      "scope": [
+        "document-intelligence",
+        "skill-security-audit",
+        "ai-video-production"
+      ],
+      "ms": 2.986,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Catatan bisa kedaluwarsa.",
+      "base": [
+        "research-data-analysis",
+        "application-security",
+        "business-intelligence"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "desktop-development"
+      ],
+      "ms": 2.751,
+      "tokens": 13
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 1,
+    "top3": 3,
+    "id": 0,
+    "ms": 3.16,
+    "tokens": 160
+  }
+}

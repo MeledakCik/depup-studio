@@ -1,0 +1,190 @@
+{
+  "skill": "debugging-and-observability",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Finds runtime root causes with hypotheses, logs, metrics, traces and profiling. Use for production-like defects, latency, races or memory leaks. Agent evaluation programs and version comparisons belong to agent-evaluation-observability; test authoring and flaky-test diagnosis belong to software-testing.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Investigate a latency spike after a release.",
+      "base": [
+        "release-engineering",
+        "product-discovery-and-specs",
+        "ios-development"
+      ],
+      "scope": [
+        "release-engineering",
+        "debugging-and-observability",
+        "product-discovery-and-specs"
+      ],
+      "ms": 3.24,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "Latency rises only after a cache deployment.",
+      "base": [
+        "codebase-memory",
+        "mcp-server-development",
+        "infrastructure-iac"
+      ],
+      "scope": [
+        "performance-and-cost-engineering",
+        "software-testing",
+        "codebase-memory"
+      ],
+      "ms": 3.565,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Diagnose a slow checkout trace.",
+      "base": [
+        "debugging-and-observability",
+        "usage-limit-recovery",
+        "release-engineering"
+      ],
+      "scope": [
+        "debugging-and-observability",
+        "software-testing",
+        "skill-development-and-evaluation"
+      ],
+      "ms": 2.651,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The spike has no baseline.",
+      "base": [
+        "natural-writing",
+        "codebase-memory",
+        "academic-writing"
+      ],
+      "scope": [
+        "codebase-memory",
+        "project-scaffolding",
+        "hermes-agent"
+      ],
+      "ms": 2.223,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Total time cannot isolate the bottleneck.",
+      "base": [
+        "usage-limit-recovery",
+        "performance-and-cost-engineering",
+        "codebase-memory"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "performance-and-cost-engineering",
+        "codebase-memory"
+      ],
+      "ms": 2.791,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Cari penyebab lonjakan waktu respons setelah rilis.",
+      "base": [
+        "desktop-development",
+        "research-data-analysis",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "academic-writing",
+        "ai-video-production",
+        "localization-engineering"
+      ],
+      "ms": 4.317,
+      "tokens": 24
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Waktu respons meningkat setelah sistem penyimpanan sementara diperbarui.",
+      "base": [
+        "desktop-development",
+        "application-security",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "desktop-development",
+        "web-ui-design",
+        "academic-writing"
+      ],
+      "ms": 6.347,
+      "tokens": 29
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Diagnosis trace checkout yang lambat.",
+      "base": [
+        "product-discovery-and-specs",
+        "debugging-and-observability",
+        "software-testing"
+      ],
+      "scope": [
+        "debugging-and-observability",
+        "software-testing",
+        "skill-development-and-evaluation"
+      ],
+      "ms": 2.839,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Belum ada pembanding untuk lonjakan ini.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "natural-writing"
+      ],
+      "scope": [
+        "ai-video-production",
+        "academic-writing",
+        "localization-engineering"
+      ],
+      "ms": 3.681,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Total waktu belum menunjukkan letak hambatan.",
+      "base": [
+        "desktop-development",
+        "skill-development-and-evaluation",
+        "software-testing"
+      ],
+      "scope": [
+        "desktop-development",
+        "localization-engineering",
+        "ui-component-motion"
+      ],
+      "ms": 3.459,
+      "tokens": 19
+    }
+  ],
+  "metrics": {
+    "base": 1,
+    "scope": 2,
+    "top3": 3,
+    "id": 1,
+    "ms": 3.35,
+    "tokens": 151
+  }
+}

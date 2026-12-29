@@ -1,0 +1,190 @@
+{
+  "skill": "android-compose",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Builds and reviews Android apps with Kotlin and Jetpack Compose: modularization, MVI, Navigation 3, coroutines, Koin, Gradle convention plugins, tests and OWASP MASVS security. Use for Android or Kotlin Compose code, architecture and performance work. Not for iOS, web or backend projects.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Keep an Android draft across rotation.",
+      "base": [
+        "android-compose",
+        "ios-development",
+        "release-engineering"
+      ],
+      "scope": [
+        "android-compose",
+        "ios-development",
+        "platform-migration"
+      ],
+      "ms": 2.975,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "An Android screen rotates during a pending request.",
+      "base": [
+        "android-compose",
+        "ui-component-motion",
+        "ios-development"
+      ],
+      "scope": [
+        "android-compose",
+        "ui-component-motion",
+        "web-ui-design"
+      ],
+      "ms": 3.188,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Designing a new Compose screen with clear state and events.",
+      "base": [
+        "android-compose",
+        "web-ui-design",
+        "ui-component-motion"
+      ],
+      "scope": [
+        "ui-component-motion",
+        "android-compose",
+        "web-ui-design"
+      ],
+      "ms": 3.667,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Rotation clears the draft.",
+      "base": [
+        "skill-development-and-evaluation",
+        "academic-writing",
+        "release-engineering"
+      ],
+      "scope": [
+        "natural-writing",
+        "codebase-memory",
+        "document-intelligence"
+      ],
+      "ms": 3.744,
+      "tokens": 7
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "A late reply may overwrite the latest text.",
+      "base": [
+        "incident-response-and-forensics",
+        "android-compose",
+        "natural-writing"
+      ],
+      "scope": [
+        "natural-writing",
+        "incident-response-and-forensics",
+        "token-efficiency"
+      ],
+      "ms": 3.189,
+      "tokens": 12
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Pertahankan draf saat layar Android berputar.",
+      "base": [
+        "android-compose",
+        "desktop-development",
+        "ios-development"
+      ],
+      "scope": [
+        "desktop-development",
+        "platform-migration",
+        "android-compose"
+      ],
+      "ms": 3.691,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Layar Android diputar saat permintaan masih berjalan.",
+      "base": [
+        "android-compose",
+        "desktop-development",
+        "ios-development"
+      ],
+      "scope": [
+        "android-compose",
+        "platform-migration",
+        "desktop-development"
+      ],
+      "ms": 5.004,
+      "tokens": 21
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Merancang layar Compose baru dengan state dan event yang jelas.",
+      "base": [
+        "android-compose",
+        "research-data-analysis",
+        "natural-writing"
+      ],
+      "scope": [
+        "localization-engineering",
+        "academic-writing",
+        "ai-video-production"
+      ],
+      "ms": 4.836,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Rotasi menghapus isi draf.",
+      "base": [
+        "research-data-analysis",
+        "hermes-agent",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "deep-research-council"
+      ],
+      "ms": 2.897,
+      "tokens": 12
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Respons lama bisa menimpa teks baru.",
+      "base": [
+        "incident-response-and-forensics",
+        "research-data-analysis",
+        "application-security"
+      ],
+      "scope": [
+        "academic-writing",
+        "incident-response-and-forensics",
+        "token-efficiency"
+      ],
+      "ms": 3.397,
+      "tokens": 16
+    }
+  ],
+  "metrics": {
+    "base": 6,
+    "scope": 3,
+    "top3": 5,
+    "id": 1,
+    "ms": 3.53,
+    "tokens": 140
+  }
+}

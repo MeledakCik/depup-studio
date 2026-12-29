@@ -1,0 +1,372 @@
+{
+  "deep-research-council": {
+    "id": [
+      "mcp-server-development",
+      "ai-video-production"
+    ],
+    "en": [
+      "performance-and-cost-engineering",
+      "release-engineering"
+    ]
+  },
+  "research-data-analysis": {
+    "id": [
+      "skill-security-audit",
+      "academic-writing"
+    ],
+    "en": [
+      "document-intelligence",
+      "document-intelligence"
+    ]
+  },
+  "mcp-server-development": {
+    "id": [
+      "mcp-workspace",
+      "token-efficiency"
+    ],
+    "en": [
+      "mcp-workspace",
+      "token-efficiency"
+    ]
+  },
+  "application-security": {
+    "id": [
+      "api-backend-architecture",
+      "research-data-analysis"
+    ],
+    "en": [
+      "api-backend-architecture",
+      "api-backend-architecture"
+    ]
+  },
+  "android-compose": {
+    "id": [
+      "desktop-development",
+      "android-compose"
+    ],
+    "en": [
+      "android-compose",
+      "android-compose"
+    ]
+  },
+  "ai-llm-engineering": {
+    "id": [
+      "product-discovery-and-specs",
+      "skill-security-audit"
+    ],
+    "en": [
+      "product-discovery-and-specs",
+      "incident-response-and-forensics"
+    ]
+  },
+  "skill-development-and-evaluation": {
+    "id": [
+      "skill-security-audit",
+      "skill-security-audit"
+    ],
+    "en": [
+      "academic-writing",
+      "skill-security-audit"
+    ]
+  },
+  "agent-evaluation-observability": {
+    "id": [
+      "localization-engineering",
+      "ai-llm-engineering"
+    ],
+    "en": [
+      "agent-evaluation-observability",
+      "application-security"
+    ]
+  },
+  "platform-migration": {
+    "id": [
+      "desktop-development",
+      "academic-writing"
+    ],
+    "en": [
+      "platform-migration",
+      "natural-writing"
+    ]
+  },
+  "web-ui-design": {
+    "id": [
+      "product-discovery-and-specs",
+      "desktop-development"
+    ],
+    "en": [
+      "accessibility-engineering",
+      "accessibility-engineering"
+    ]
+  },
+  "ui-component-motion": {
+    "id": [
+      "accessibility-engineering",
+      "accessibility-engineering"
+    ],
+    "en": [
+      "accessibility-engineering",
+      "accessibility-engineering"
+    ]
+  },
+  "natural-writing": {
+    "id": [
+      "academic-writing",
+      "product-discovery-and-specs"
+    ],
+    "en": [
+      "document-intelligence",
+      "natural-writing"
+    ]
+  },
+  "academic-writing": {
+    "id": [
+      "academic-writing",
+      "academic-writing"
+    ],
+    "en": [
+      "academic-writing",
+      "incident-response-and-forensics"
+    ]
+  },
+  "project-scaffolding": {
+    "id": [
+      "product-discovery-and-specs",
+      "document-intelligence"
+    ],
+    "en": [
+      "project-scaffolding",
+      "project-scaffolding"
+    ]
+  },
+  "infrastructure-iac": {
+    "id": [
+      "localization-engineering",
+      "infrastructure-iac"
+    ],
+    "en": [
+      "infrastructure-iac",
+      "infrastructure-iac"
+    ]
+  },
+  "database-and-storage": {
+    "id": [
+      "desktop-development",
+      "database-and-storage"
+    ],
+    "en": [
+      "usage-limit-recovery",
+      "usage-limit-recovery"
+    ]
+  },
+  "api-backend-architecture": {
+    "id": [
+      "application-security",
+      "academic-writing"
+    ],
+    "en": [
+      "api-backend-architecture",
+      "api-backend-architecture"
+    ]
+  },
+  "debugging-and-observability": {
+    "id": [
+      "academic-writing",
+      "desktop-development"
+    ],
+    "en": [
+      "release-engineering",
+      "performance-and-cost-engineering"
+    ]
+  },
+  "release-engineering": {
+    "id": [
+      "academic-writing",
+      "ai-video-production"
+    ],
+    "en": [
+      "ios-development",
+      "release-engineering"
+    ]
+  },
+  "performance-and-cost-engineering": {
+    "id": [
+      "academic-writing",
+      "academic-writing"
+    ],
+    "en": [
+      "performance-and-cost-engineering",
+      "performance-and-cost-engineering"
+    ]
+  },
+  "incident-response-and-forensics": {
+    "id": [
+      "academic-writing",
+      "academic-writing"
+    ],
+    "en": [
+      "incident-response-and-forensics",
+      "incident-response-and-forensics"
+    ]
+  },
+  "technical-docs-and-adr": {
+    "id": [
+      "academic-writing",
+      "academic-writing"
+    ],
+    "en": [
+      "infrastructure-iac",
+      "usage-limit-recovery"
+    ]
+  },
+  "product-discovery-and-specs": {
+    "id": [
+      "product-discovery-and-specs",
+      "desktop-development"
+    ],
+    "en": [
+      "usage-limit-recovery",
+      "hermes-agent"
+    ]
+  },
+  "skill-security-audit": {
+    "id": [
+      "business-intelligence",
+      "skill-security-audit"
+    ],
+    "en": [
+      "application-security",
+      "skill-security-audit"
+    ]
+  },
+  "software-testing": {
+    "id": [
+      "academic-writing",
+      "research-data-analysis"
+    ],
+    "en": [
+      "agent-evaluation-observability",
+      "agent-evaluation-observability"
+    ]
+  },
+  "ai-video-production": {
+    "id": [
+      "academic-writing",
+      "ai-video-production"
+    ],
+    "en": [
+      "ios-development",
+      "ai-video-production"
+    ]
+  },
+  "token-efficiency": {
+    "id": [
+      "academic-writing",
+      "deep-research-council"
+    ],
+    "en": [
+      "codebase-memory",
+      "codebase-memory"
+    ]
+  },
+  "mcp-workspace": {
+    "id": [
+      "desktop-development",
+      "document-intelligence"
+    ],
+    "en": [
+      "natural-writing",
+      "natural-writing"
+    ]
+  },
+  "codebase-memory": {
+    "id": [
+      "academic-writing",
+      "academic-writing"
+    ],
+    "en": [
+      "usage-limit-recovery",
+      "codebase-memory"
+    ]
+  },
+  "hermes-agent": {
+    "id": [
+      "academic-writing",
+      "mcp-server-development"
+    ],
+    "en": [
+      "hermes-agent",
+      "hermes-agent"
+    ]
+  },
+  "usage-limit-recovery": {
+    "id": [
+      "academic-writing",
+      "academic-writing"
+    ],
+    "en": [
+      "usage-limit-recovery",
+      "usage-limit-recovery"
+    ]
+  },
+  "ios-development": {
+    "id": [
+      "ios-development",
+      "business-intelligence"
+    ],
+    "en": [
+      "ios-development",
+      "ios-development"
+    ]
+  },
+  "desktop-development": {
+    "id": [
+      "localization-engineering",
+      "academic-writing"
+    ],
+    "en": [
+      "codebase-memory",
+      "document-intelligence"
+    ]
+  },
+  "accessibility-engineering": {
+    "id": [
+      "accessibility-engineering",
+      "accessibility-engineering"
+    ],
+    "en": [
+      "accessibility-engineering",
+      "accessibility-engineering"
+    ]
+  },
+  "document-intelligence": {
+    "id": [
+      "document-intelligence",
+      "document-intelligence"
+    ],
+    "en": [
+      "document-intelligence",
+      "document-intelligence"
+    ]
+  },
+  "business-intelligence": {
+    "id": [
+      "desktop-development",
+      "academic-writing"
+    ],
+    "en": [
+      "business-intelligence",
+      "codebase-memory"
+    ]
+  },
+  "localization-engineering": {
+    "id": [
+      "academic-writing",
+      "localization-engineering"
+    ],
+    "en": [
+      "localization-engineering",
+      "localization-engineering"
+    ]
+  }
+}

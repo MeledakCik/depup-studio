@@ -1,0 +1,190 @@
+{
+  "skill": "database-and-storage",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Designs application data models, queries, migrations, caches, ETL pipelines, CDC, backfills and verified restore paths. Use for storage and replay correctness. KPI semantics belong to business-intelligence and provisioning to infrastructure-iac.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Plan a restore of an order backup.",
+      "base": [
+        "usage-limit-recovery",
+        "incident-response-and-forensics",
+        "database-and-storage"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "incident-response-and-forensics",
+        "database-and-storage"
+      ],
+      "ms": 2.933,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A deleted record receives an older backfill event.",
+      "base": [
+        "incident-response-and-forensics",
+        "usage-limit-recovery",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "incident-response-and-forensics",
+        "api-backend-architecture"
+      ],
+      "ms": 3.037,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Design replay-safe order ingestion.",
+      "base": [
+        "release-engineering",
+        "usage-limit-recovery",
+        "application-security"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "api-backend-architecture",
+        "product-discovery-and-specs"
+      ],
+      "ms": 3.306,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Keep recovery separate from live data.",
+      "base": [
+        "usage-limit-recovery",
+        "database-and-storage",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "codebase-memory",
+        "database-and-storage"
+      ],
+      "ms": 3.085,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Row counts alone are insufficient.",
+      "base": [
+        "codebase-memory",
+        "usage-limit-recovery",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "research-data-analysis",
+        "codebase-memory"
+      ],
+      "ms": 2.406,
+      "tokens": 8
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Rencanakan pemulihan cadangan pesanan.",
+      "base": [
+        "skill-development-and-evaluation",
+        "desktop-development",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "desktop-development",
+        "project-scaffolding",
+        "token-efficiency"
+      ],
+      "ms": 3.036,
+      "tokens": 16
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Data lama masuk setelah catatan dihapus.",
+      "base": [
+        "research-data-analysis",
+        "database-and-storage",
+        "natural-writing"
+      ],
+      "scope": [
+        "database-and-storage",
+        "research-data-analysis",
+        "business-intelligence"
+      ],
+      "ms": 3.082,
+      "tokens": 16
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Rancang impor pesanan yang aman saat diulang.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "technical-docs-and-adr"
+      ],
+      "scope": [
+        "debugging-and-observability",
+        "skill-security-audit",
+        "business-intelligence"
+      ],
+      "ms": 3.436,
+      "tokens": 19
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Pemulihan harus terpisah dari data aktif.",
+      "base": [
+        "research-data-analysis",
+        "database-and-storage",
+        "business-intelligence"
+      ],
+      "scope": [
+        "database-and-storage",
+        "research-data-analysis",
+        "business-intelligence"
+      ],
+      "ms": 4.658,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Jumlah baris saja belum cukup.",
+      "base": [
+        "natural-writing",
+        "mcp-server-development",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "academic-writing",
+        "mcp-server-development",
+        "mcp-workspace"
+      ],
+      "ms": 3.264,
+      "tokens": 15
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 2,
+    "top3": 4,
+    "id": 2,
+    "ms": 3.08,
+    "tokens": 135
+  }
+}

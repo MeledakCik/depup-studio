@@ -1,0 +1,190 @@
+{
+  "skill": "hermes-agent",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections. Use for Hermes CLI and active-profile checks. General MCP, browser, computer or phone operations belong to mcp-workspace.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Find why a skill disappears after changing Hermes profiles.",
+      "base": [
+        "hermes-agent",
+        "skill-security-audit",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "hermes-agent",
+        "skill-security-audit",
+        "mcp-workspace"
+      ],
+      "ms": 3.108,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A Hermes profile cannot discover a configured MCP server.",
+      "base": [
+        "mcp-server-development",
+        "hermes-agent",
+        "mcp-workspace"
+      ],
+      "scope": [
+        "hermes-agent",
+        "mcp-workspace",
+        "mcp-server-development"
+      ],
+      "ms": 3.377,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Inspect the selected Hermes profile.",
+      "base": [
+        "hermes-agent",
+        "product-discovery-and-specs",
+        "business-intelligence"
+      ],
+      "scope": [
+        "hermes-agent",
+        "mcp-workspace",
+        "ai-llm-engineering"
+      ],
+      "ms": 2.543,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The active profile uses another folder.",
+      "base": [
+        "database-and-storage",
+        "mcp-workspace",
+        "technical-docs-and-adr"
+      ],
+      "scope": [
+        "codebase-memory",
+        "database-and-storage",
+        "hermes-agent"
+      ],
+      "ms": 2.406,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The old list may persist in the session.",
+      "base": [
+        "usage-limit-recovery",
+        "codebase-memory",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "codebase-memory",
+        "usage-limit-recovery",
+        "token-efficiency"
+      ],
+      "ms": 2.531,
+      "tokens": 11
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Cari penyebab skill hilang saat berganti profil Hermes.",
+      "base": [
+        "hermes-agent",
+        "skill-development-and-evaluation",
+        "academic-writing"
+      ],
+      "scope": [
+        "academic-writing",
+        "hermes-agent",
+        "skill-security-audit"
+      ],
+      "ms": 3.579,
+      "tokens": 20
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Profil Hermes tidak menemukan server MCP yang sudah dikonfigurasi.",
+      "base": [
+        "mcp-server-development",
+        "mcp-workspace",
+        "business-intelligence"
+      ],
+      "scope": [
+        "mcp-server-development",
+        "mcp-workspace",
+        "hermes-agent"
+      ],
+      "ms": 3.892,
+      "tokens": 23
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Periksa profil Hermes yang dipilih.",
+      "base": [
+        "hermes-agent",
+        "android-compose",
+        "business-intelligence"
+      ],
+      "scope": [
+        "hermes-agent",
+        "academic-writing",
+        "product-discovery-and-specs"
+      ],
+      "ms": 3.216,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Profil aktif memakai folder berbeda.",
+      "base": [
+        "database-and-storage",
+        "android-compose",
+        "software-testing"
+      ],
+      "scope": [
+        "ai-video-production",
+        "deep-research-council",
+        "database-and-storage"
+      ],
+      "ms": 3.146,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Daftar lama bisa tersimpan di sesi.",
+      "base": [
+        "research-data-analysis",
+        "application-security",
+        "technical-docs-and-adr"
+      ],
+      "scope": [
+        "academic-writing",
+        "technical-docs-and-adr",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.174,
+      "tokens": 16
+    }
+  ],
+  "metrics": {
+    "base": 4,
+    "scope": 4,
+    "top3": 7,
+    "id": 1,
+    "ms": 3.16,
+    "tokens": 140
+  }
+}

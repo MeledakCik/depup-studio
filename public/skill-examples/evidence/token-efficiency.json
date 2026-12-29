@@ -1,0 +1,190 @@
+{
+  "skill": "token-efficiency",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Reduces token use in agent, chat and research workflows while retaining evidence and checks. Use for active-session compression and prompt/tool-output efficiency. Quota exhaustion needs usage-limit-recovery; durable repository facts need codebase-memory.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Trim repeated context without losing project decisions.",
+      "base": [
+        "project-scaffolding",
+        "usage-limit-recovery",
+        "mcp-workspace"
+      ],
+      "scope": [
+        "codebase-memory",
+        "usage-limit-recovery",
+        "performance-and-cost-engineering"
+      ],
+      "ms": 3.834,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A source file changed after a cached summary was produced.",
+      "base": [
+        "incident-response-and-forensics",
+        "release-engineering",
+        "codebase-memory"
+      ],
+      "scope": [
+        "codebase-memory",
+        "deep-research-council",
+        "usage-limit-recovery"
+      ],
+      "ms": 3.475,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Reduce repeated reads in an agent workflow.",
+      "base": [
+        "agent-evaluation-observability",
+        "usage-limit-recovery",
+        "document-intelligence"
+      ],
+      "scope": [
+        "agent-evaluation-observability",
+        "ai-llm-engineering",
+        "skill-development-and-evaluation"
+      ],
+      "ms": 2.645,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Repeated instructions increase context length.",
+      "base": [
+        "usage-limit-recovery",
+        "codebase-memory",
+        "natural-writing"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "token-efficiency",
+        "performance-and-cost-engineering"
+      ],
+      "ms": 2.248,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The summary might omit important evidence.",
+      "base": [
+        "incident-response-and-forensics",
+        "research-data-analysis",
+        "document-intelligence"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "research-data-analysis",
+        "deep-research-council"
+      ],
+      "ms": 5.554,
+      "tokens": 10
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Ringkas konteks berulang tanpa kehilangan keputusan proyek.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "application-security"
+      ],
+      "scope": [
+        "academic-writing",
+        "android-compose",
+        "skill-security-audit"
+      ],
+      "ms": 5.537,
+      "tokens": 24
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Berkas sumber berubah setelah ringkasannya disimpan.",
+      "base": [
+        "database-and-storage",
+        "skill-development-and-evaluation",
+        "android-compose"
+      ],
+      "scope": [
+        "deep-research-council",
+        "agent-evaluation-observability",
+        "skill-security-audit"
+      ],
+      "ms": 4.998,
+      "tokens": 22
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Kurangi pembacaan berulang pada alur agen.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "natural-writing"
+      ],
+      "scope": [
+        "localization-engineering",
+        "academic-writing",
+        "ui-component-motion"
+      ],
+      "ms": 4.144,
+      "tokens": 19
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Pengulangan menambah panjang konteks.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "application-security"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "mcp-server-development",
+        "token-efficiency"
+      ],
+      "ms": 3.099,
+      "tokens": 16
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Ringkasan bisa kehilangan bukti penting.",
+      "base": [
+        "natural-writing",
+        "skill-development-and-evaluation",
+        "academic-writing"
+      ],
+      "scope": [
+        "academic-writing",
+        "natural-writing",
+        "technical-docs-and-adr"
+      ],
+      "ms": 3.126,
+      "tokens": 16
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 0,
+    "top3": 2,
+    "id": 0,
+    "ms": 3.65,
+    "tokens": 150
+  }
+}

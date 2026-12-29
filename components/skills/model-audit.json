@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "skills": {
+    "deep-research-council": {
+      "base": 0,
+      "scope": 2,
+      "top3": 2,
+      "id": 0,
+      "ms": 4.06,
+      "tokens": 163
+    },
+    "research-data-analysis": {
+      "base": 4,
+      "scope": 2,
+      "top3": 3,
+      "id": 1,
+      "ms": 4.53,
+      "tokens": 169
+    },
+    "mcp-server-development": {
+      "base": 3,
+      "scope": 1,
+      "top3": 4,
+      "id": 1,
+      "ms": 4.18,
+      "tokens": 158
+    },
+    "application-security": {
+      "base": 2,
+      "scope": 3,
+      "top3": 7,
+      "id": 1,
+      "ms": 4.02,
+      "tokens": 162
+    },
+    "android-compose": {
+      "base": 6,
+      "scope": 3,
+      "top3": 5,
+      "id": 1,
+      "ms": 3.53,
+      "tokens": 140
+    },
+    "ai-llm-engineering": {
+      "base": 0,
+      "scope": 0,
+      "top3": 2,
+      "id": 0,
+      "ms": 3.81,
+      "tokens": 167
+    },
+    "skill-development-and-evaluation": {
+      "base": 6,
+      "scope": 0,
+      "top3": 7,
+      "id": 0,
+      "ms": 3.65,
+      "tokens": 153
+    },
+    "agent-evaluation-observability": {
+      "base": 4,
+      "scope": 3,
+      "top3": 4,
+      "id": 0,
+      "ms": 3.58,
+      "tokens": 170
+    },
+    "platform-migration": {
+      "base": 2,
+      "scope": 2,
+      "top3": 3,
+      "id": 0,
+      "ms": 3.4,
+      "tokens": 133
+    },
+    "web-ui-design": {
+      "base": 1,
+      "scope": 0,
+      "top3": 3,
+      "id": 0,
+      "ms": 3.57,
+      "tokens": 146
+    },
+    "ui-component-motion": {
+      "base": 0,
+      "scope": 0,
+      "top3": 2,
+      "id": 0,
+      "ms": 3.45,
+      "tokens": 147
+    },
+    "natural-writing": {
+      "base": 2,
+      "scope": 3,
+      "top3": 4,
+      "id": 0,
+      "ms": 3.48,
+      "tokens": 152
+    },
+    "academic-writing": {
+      "base": 1,
+      "scope": 6,
+      "top3": 7,
+      "id": 5,
+      "ms": 3.35,
+      "tokens": 148
+    },
+    "project-scaffolding": {
+      "base": 1,
+      "scope": 2,
+      "top3": 2,
+      "id": 0,
+      "ms": 3.61,
+      "tokens": 154
+    },
+    "infrastructure-iac": {
+      "base": 0,
+      "scope": 5,
+      "top3": 5,
+      "id": 2,
+      "ms": 3.3,
+      "tokens": 137
+    },
+    "database-and-storage": {
+      "base": 0,
+      "scope": 2,
+      "top3": 4,
+      "id": 2,
+      "ms": 3.08,
+      "tokens": 135
+    },
+    "api-backend-architecture": {
+      "base": 1,
+      "scope": 4,
+      "top3": 5,
+      "id": 1,
+      "ms": 3.42,
+      "tokens": 170
+    },
+    "debugging-and-observability": {
+      "base": 1,
+      "scope": 2,
+      "top3": 3,
+      "id": 1,
+      "ms": 3.35,
+      "tokens": 151
+    },
+    "release-engineering": {
+      "base": 4,
+      "scope": 2,
+      "top3": 4,
+      "id": 0,
+      "ms": 3.25,
+      "tokens": 140
+    },
+    "performance-and-cost-engineering": {
+      "base": 4,
+      "scope": 3,
+      "top3": 4,
+      "id": 0,
+      "ms": 3.89,
+      "tokens": 169
+    },
+    "incident-response-and-forensics": {
+      "base": 2,
+      "scope": 3,
+      "top3": 6,
+      "id": 0,
+      "ms": 3.51,
+      "tokens": 141
+    },
+    "technical-docs-and-adr": {
+      "base": 2,
+      "scope": 2,
+      "top3": 2,
+      "id": 1,
+      "ms": 3.61,
+      "tokens": 152
+    },
+    "product-discovery-and-specs": {
+      "base": 0,
+      "scope": 3,
+      "top3": 5,
+      "id": 2,
+      "ms": 3.24,
+      "tokens": 146
+    },
+    "skill-security-audit": {
+      "base": 1,
+      "scope": 4,
+      "top3": 5,
+      "id": 2,
+      "ms": 3.48,
+      "tokens": 144
+    },
+    "software-testing": {
+      "base": 2,
+      "scope": 0,
+      "top3": 2,
+      "id": 0,
+      "ms": 3.48,
+      "tokens": 171
+    },
+    "ai-video-production": {
+      "base": 5,
+      "scope": 5,
+      "top3": 7,
+      "id": 2,
+      "ms": 3.07,
+      "tokens": 151
+    },
+    "token-efficiency": {
+      "base": 0,
+      "scope": 0,
+      "top3": 2,
+      "id": 0,
+      "ms": 3.65,
+      "tokens": 150
+    },
+    "mcp-workspace": {
+      "base": 0,
+      "scope": 0,
+      "top3": 0,
+      "id": 0,
+      "ms": 3.26,
+      "tokens": 151
+    },
+    "codebase-memory": {
+      "base": 0,
+      "scope": 1,
+      "top3": 3,
+      "id": 0,
+      "ms": 3.16,
+      "tokens": 160
+    },
+    "hermes-agent": {
+      "base": 4,
+      "scope": 4,
+      "top3": 7,
+      "id": 1,
+      "ms": 3.16,
+      "tokens": 140
+    },
+    "usage-limit-recovery": {
+      "base": 3,
+      "scope": 3,
+      "top3": 3,
+      "id": 0,
+      "ms": 3.27,
+      "tokens": 142
+    },
+    "ios-development": {
+      "base": 5,
+      "scope": 5,
+      "top3": 5,
+      "id": 2,
+      "ms": 3.72,
+      "tokens": 157
+    },
+    "desktop-development": {
+      "base": 0,
+      "scope": 0,
+      "top3": 0,
+      "id": 0,
+      "ms": 4.3,
+      "tokens": 154
+    },
+    "accessibility-engineering": {
+      "base": 4,
+      "scope": 6,
+      "top3": 7,
+      "id": 2,
+      "ms": 3.75,
+      "tokens": 150
+    },
+    "document-intelligence": {
+      "base": 3,
+      "scope": 5,
+      "top3": 5,
+      "id": 2,
+      "ms": 3.58,
+      "tokens": 165
+    },
+    "business-intelligence": {
+      "base": 3,
+      "scope": 3,
+      "top3": 4,
+      "id": 0,
+      "ms": 3.33,
+      "tokens": 156
+    },
+    "localization-engineering": {
+      "base": 1,
+      "scope": 5,
+      "top3": 7,
+      "id": 2,
+      "ms": 3.23,
+      "tokens": 159
+    }
+  }
+}

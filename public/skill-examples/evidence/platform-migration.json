@@ -1,0 +1,190 @@
+{
+  "skill": "platform-migration",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Researches and plans migrations of existing products between web, Android, iOS, desktop and macOS. Use for feasibility, architecture choices, feature parity and phased migration. Not for greenfield projects or implementation confined to one platform.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Assess moving a web app to desktop.",
+      "base": [
+        "desktop-development",
+        "platform-migration",
+        "application-security"
+      ],
+      "scope": [
+        "platform-migration",
+        "desktop-development",
+        "web-ui-design"
+      ],
+      "ms": 3.491,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A migrated editor cannot reopen offline drafts.",
+      "base": [
+        "platform-migration",
+        "release-engineering",
+        "android-compose"
+      ],
+      "scope": [
+        "natural-writing",
+        "platform-migration",
+        "release-engineering"
+      ],
+      "ms": 3.85,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Plan an offline editor migration.",
+      "base": [
+        "platform-migration",
+        "release-engineering",
+        "desktop-development"
+      ],
+      "scope": [
+        "platform-migration",
+        "project-scaffolding",
+        "document-intelligence"
+      ],
+      "ms": 2.667,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Desktop file access remains uncertain.",
+      "base": [
+        "desktop-development",
+        "application-security",
+        "database-and-storage"
+      ],
+      "scope": [
+        "desktop-development",
+        "database-and-storage",
+        "skill-security-audit"
+      ],
+      "ms": 2.311,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The schedule is still uncertain.",
+      "base": [
+        "project-scaffolding",
+        "agent-evaluation-observability",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "infrastructure-iac",
+        "agent-evaluation-observability"
+      ],
+      "ms": 2.291,
+      "tokens": 8
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Nilai kelayakan memindahkan aplikasi web ke desktop.",
+      "base": [
+        "desktop-development",
+        "web-ui-design",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "desktop-development",
+        "web-ui-design",
+        "database-and-storage"
+      ],
+      "ms": 4.29,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Setelah migrasi, editor tidak bisa membuka lagi draf tanpa koneksi.",
+      "base": [
+        "natural-writing",
+        "academic-writing",
+        "ai-video-production"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "ai-video-production"
+      ],
+      "ms": 5.843,
+      "tokens": 28
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Rencanakan migrasi editor offline.",
+      "base": [
+        "academic-writing",
+        "document-intelligence",
+        "android-compose"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "document-intelligence"
+      ],
+      "ms": 3.299,
+      "tokens": 12
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Akses berkas desktop belum terbukti.",
+      "base": [
+        "desktop-development",
+        "web-ui-design",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "desktop-development",
+        "database-and-storage",
+        "web-ui-design"
+      ],
+      "ms": 3.114,
+      "tokens": 14
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Jadwal belum bisa ditetapkan.",
+      "base": [
+        "research-data-analysis",
+        "application-security",
+        "business-intelligence"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "android-compose",
+        "business-intelligence"
+      ],
+      "ms": 3.687,
+      "tokens": 14
+    }
+  ],
+  "metrics": {
+    "base": 2,
+    "scope": 2,
+    "top3": 3,
+    "id": 0,
+    "ms": 3.4,
+    "tokens": 133
+  }
+}

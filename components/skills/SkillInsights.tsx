@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { localePath, type Lang } from "@/lib/i18n";
+import { ModelGallery, Compatibility } from "./SkillEvidence";
 import scores from "@/lib/skill-evidence.json";
 import benchmark from "@/lib/skill-benchmark.json";
 import { catalog, type SkillId } from "./catalog";
@@ -51,6 +52,11 @@ export function Quality({ lang }: { lang: Lang }) {
     <h2>{id ? "Seberapa sering nilai berubah?" : "How often did scores change?"}</h2>
     <p>{id ? "Satu kasus simulasi per skill, dengan dua jawaban untuk pertanyaan yang sama. Model yang menulis juga menilai. Belum ada penilaian independen." :
       "One synthetic case per skill, with two responses to the same question. The same model wrote and graded them. No independent review yet."}</p>
+    <div className="review-labels">
+      <span className="proof-tag">{id ? "Simulasi" : "Simulation"}</span>
+      <span className="proof-tag">{id ? "Dinilai model" : "Model-graded"}</span>
+      <span>{id ? "Belum ditinjau manusia secara independen" : "Independent human review pending"}</span>
+    </div>
     <div className="score-lines">{[1,0,-1].map((sign,i) => {
       const count = changes.filter(value => value === sign).length;
       return <div key={sign}><span>{(id ? ["Lebih tinggi","Setara","Lebih rendah"] : ["Higher","Unchanged","Lower"])[i]}</span>
@@ -62,6 +68,7 @@ export function Quality({ lang }: { lang: Lang }) {
       <p>{id ? "Untuk masing-masing dari 37 latihan, pengujian browser mencocokkan empat kondisi dengan hasil yang diharapkan. Kedua tindakan dicoba secara terpisah, bersama, dan saat belum dipilih. Pemeriksaan ini menguji antarmuka dalam dua bahasa. Nilai jawaban AI di atas dihitung terpisah." :
         "For each of the 37 exercises, a browser test checks both actions separately, together, and before selection. This checks interface behavior in two languages. AI response scores above come from a separate evaluation."}</p>
     </details>
+    <ModelGallery lang={lang}/>
     <h3>{id ? "Uji kode terpisah" : "Separate coding test"}</h3>
     <p>{id ? "Enam tugas Python, pengujian kedua v18.1. Waktu dan token ini hanya berlaku untuk tugas tersebut." :
       "Six Python tasks in the second v18.1 run. Time and token figures apply to this set only."}</p>
@@ -95,6 +102,7 @@ export function SkillContext({ lang, skill }: { lang: Lang; skill: SkillId }) {
       <a className="skill-inline" href={hub+"#playground"}>{id ? "Coba latihan" : "Try exercise"} →</a>
       <a className="skill-inline" href={hub+"#installation"}>{id ? "Pilih aplikasi" : "Choose an app"} →</a>
     </div>
+    <Compatibility lang={lang} skill={skill}/>
     {project && <details><summary>{id ? "Skill pendamping" : "Related skills"}</summary>
       {project.steps.filter(([key]) => key !== skill).map(([key,indo,en]) => <p key={key}>
         <Link className="skill-inline" href={localePath("/skills/"+key, lang)}>{catalog.find(item => item.id === key)!.name} ↗</Link> · {id ? indo : en}</p>)}

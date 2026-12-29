@@ -1,0 +1,190 @@
+{
+  "skill": "ai-llm-engineering",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Designs LLM-backed applications and agent workflows, including planning loops, memory, tool policy, RAG, structured output and model routing. Use for system design and implementation; cross-version agent trace evaluation belongs to agent-evaluation-observability, skill-document evaluation to skill-development-and-evaluation, and Hermes profile setup to hermes-agent.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Design an assistant for product manual questions.",
+      "base": [
+        "product-discovery-and-specs",
+        "technical-docs-and-adr",
+        "accessibility-engineering"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "ai-llm-engineering",
+        "document-intelligence"
+      ],
+      "ms": 3.296,
+      "tokens": 10
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A worker returns a report for a superseded goal revision.",
+      "base": [
+        "incident-response-and-forensics",
+        "skill-security-audit",
+        "release-engineering"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "agent-evaluation-observability",
+        "document-intelligence"
+      ],
+      "ms": 3.901,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Designing a RAG pipeline with checkable sources and citations.",
+      "base": [
+        "document-intelligence",
+        "product-discovery-and-specs",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "deep-research-council",
+        "document-intelligence"
+      ],
+      "ms": 3.446,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The answer has no supporting passage.",
+      "base": [
+        "hermes-agent",
+        "natural-writing",
+        "document-intelligence"
+      ],
+      "scope": [
+        "hermes-agent",
+        "desktop-development",
+        "natural-writing"
+      ],
+      "ms": 2.499,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Ask for clarification if evidence is missing.",
+      "base": [
+        "incident-response-and-forensics",
+        "research-data-analysis",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "research-data-analysis",
+        "incident-response-and-forensics",
+        "deep-research-council"
+      ],
+      "ms": 2.784,
+      "tokens": 12
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Rancang asisten untuk menjawab pertanyaan dari panduan produk.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "product-discovery-and-specs"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "project-scaffolding",
+        "technical-docs-and-adr"
+      ],
+      "ms": 4.981,
+      "tokens": 27
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Agen mengembalikan laporan untuk versi tujuan yang sudah diganti.",
+      "base": [
+        "skill-development-and-evaluation",
+        "research-data-analysis",
+        "desktop-development"
+      ],
+      "scope": [
+        "skill-security-audit",
+        "academic-writing",
+        "research-data-analysis"
+      ],
+      "ms": 5.988,
+      "tokens": 27
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Merancang pipeline RAG dengan sumber dan kutipan yang dapat diperiksa.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "desktop-development"
+      ],
+      "scope": [
+        "infrastructure-iac",
+        "ai-llm-engineering",
+        "desktop-development"
+      ],
+      "ms": 4.691,
+      "tokens": 24
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Jawaban belum terhubung ke panduan.",
+      "base": [
+        "skill-development-and-evaluation",
+        "natural-writing",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "natural-writing",
+        "token-efficiency",
+        "academic-writing"
+      ],
+      "ms": 3.71,
+      "tokens": 16
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Jika bukti kurang, minta penjelasan.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "software-testing"
+      ],
+      "scope": [
+        "academic-writing",
+        "business-intelligence",
+        "skill-security-audit"
+      ],
+      "ms": 4.064,
+      "tokens": 16
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 0,
+    "top3": 2,
+    "id": 0,
+    "ms": 3.81,
+    "tokens": 167
+  }
+}

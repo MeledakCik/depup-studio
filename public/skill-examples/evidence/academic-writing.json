@@ -1,0 +1,190 @@
+{
+  "skill": "academic-writing",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Guides academic writing for skripsi, tesis and disertasi (S1-S3, Bab I-V), journal papers, research proposals and lab reports, with claim-evidence mapping and verified citations. Use when writing or reviewing thesis chapters, academic literature reviews or papers. Not for business research briefs or casual writing.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Outline a thesis methods section for a student survey.",
+      "base": [
+        "research-data-analysis",
+        "project-scaffolding",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "academic-writing",
+        "project-scaffolding",
+        "deep-research-council"
+      ],
+      "ms": 3.467,
+      "tokens": 12
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "A thesis draft claims causation from a cross-sectional survey.",
+      "base": [
+        "research-data-analysis",
+        "incident-response-and-forensics",
+        "debugging-and-observability"
+      ],
+      "scope": [
+        "incident-response-and-forensics",
+        "deep-research-council",
+        "research-data-analysis"
+      ],
+      "ms": 4.32,
+      "tokens": 16
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Outline a thesis methods chapter.",
+      "base": [
+        "project-scaffolding",
+        "research-data-analysis",
+        "desktop-development"
+      ],
+      "scope": [
+        "project-scaffolding",
+        "academic-writing",
+        "product-discovery-and-specs"
+      ],
+      "ms": 2.691,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The reader cannot identify the sample.",
+      "base": [
+        "accessibility-engineering",
+        "document-intelligence",
+        "natural-writing"
+      ],
+      "scope": [
+        "natural-writing",
+        "document-intelligence",
+        "accessibility-engineering"
+      ],
+      "ms": 2.405,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "Conclusions could be too broad.",
+      "base": [
+        "research-data-analysis",
+        "debugging-and-observability",
+        "product-discovery-and-specs"
+      ],
+      "scope": [
+        "deep-research-council",
+        "product-discovery-and-specs",
+        "debugging-and-observability"
+      ],
+      "ms": 2.535,
+      "tokens": 8
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Susun kerangka metode skripsi untuk survei mahasiswa.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "academic-writing",
+        "android-compose",
+        "skill-security-audit"
+      ],
+      "ms": 5.078,
+      "tokens": 22
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Draf tesis menyimpulkan sebab akibat dari survei satu waktu.",
+      "base": [
+        "research-data-analysis",
+        "project-scaffolding",
+        "infrastructure-iac"
+      ],
+      "scope": [
+        "academic-writing",
+        "research-data-analysis",
+        "database-and-storage"
+      ],
+      "ms": 5.683,
+      "tokens": 28
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Susun kerangka metode skripsi.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "android-compose"
+      ],
+      "scope": [
+        "academic-writing",
+        "android-compose",
+        "skill-security-audit"
+      ],
+      "ms": 2.907,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Pembaca belum tahu siapa yang diteliti.",
+      "base": [
+        "research-data-analysis",
+        "natural-writing",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "academic-writing",
+        "incident-response-and-forensics",
+        "database-and-storage"
+      ],
+      "ms": 3.24,
+      "tokens": 16
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Kesimpulan berisiko terlalu luas.",
+      "base": [
+        "academic-writing",
+        "skill-development-and-evaluation",
+        "hermes-agent"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "ai-video-production"
+      ],
+      "ms": 4.127,
+      "tokens": 16
+    }
+  ],
+  "metrics": {
+    "base": 1,
+    "scope": 6,
+    "top3": 7,
+    "id": 5,
+    "ms": 3.35,
+    "tokens": 148
+  }
+}

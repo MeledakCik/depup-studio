@@ -53,6 +53,12 @@ export function useLibrary(key: List) {
   return decode(raw);
 }
 
+export function mergeLibrary(key: List, ids: SkillId[]) {
+  const combined = [...new Set([...decode(read(key)), ...ids])];
+  save(key, key === "recent" ? combined.slice(0, 8) : combined);
+  return !fallback.has(key);
+}
+
 export function clearRecent() {
   save("recent", []);
 }

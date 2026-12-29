@@ -1,0 +1,190 @@
+{
+  "skill": "business-intelligence",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Defines operational KPI semantics, recurring dashboards and reconciliation reports. Use for metric ownership, filters and drill-down. Route causal inference to research-data-analysis and ETL implementation to database-and-storage.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Explain a revenue mismatch between dashboard and daily report.",
+      "base": [
+        "business-intelligence",
+        "research-data-analysis",
+        "performance-and-cost-engineering"
+      ],
+      "scope": [
+        "business-intelligence",
+        "token-efficiency",
+        "accessibility-engineering"
+      ],
+      "ms": 3.355,
+      "tokens": 14
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "Two disjoint groups have 1 of 2 and 9 of 98 conversions.",
+      "base": [
+        "token-efficiency",
+        "codebase-memory",
+        "release-engineering"
+      ],
+      "scope": [
+        "codebase-memory",
+        "platform-migration",
+        "localization-engineering"
+      ],
+      "ms": 3.537,
+      "tokens": 18
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Reconcile a weekly retention dashboard.",
+      "base": [
+        "usage-limit-recovery",
+        "research-data-analysis",
+        "business-intelligence"
+      ],
+      "scope": [
+        "usage-limit-recovery",
+        "token-efficiency",
+        "business-intelligence"
+      ],
+      "ms": 3.196,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Two transactions fall on different days.",
+      "base": [
+        "release-engineering",
+        "business-intelligence",
+        "database-and-storage"
+      ],
+      "scope": [
+        "business-intelligence",
+        "debugging-and-observability",
+        "usage-limit-recovery"
+      ],
+      "ms": 2.747,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "The report still uses gross revenue.",
+      "base": [
+        "business-intelligence",
+        "research-data-analysis",
+        "token-efficiency"
+      ],
+      "scope": [
+        "business-intelligence",
+        "usage-limit-recovery",
+        "token-efficiency"
+      ],
+      "ms": 2.513,
+      "tokens": 9
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Jelaskan selisih omzet dasbor dan laporan harian.",
+      "base": [
+        "skill-development-and-evaluation",
+        "desktop-development",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "desktop-development",
+        "academic-writing",
+        "android-compose"
+      ],
+      "ms": 3.568,
+      "tokens": 19
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Dua kelompok terpisah mencatat 1 konversi dari 2 orang dan 9 konversi dari 98 orang.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "accessibility-engineering"
+      ],
+      "scope": [
+        "academic-writing",
+        "localization-engineering",
+        "skill-security-audit"
+      ],
+      "ms": 5.459,
+      "tokens": 36
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Cocokkan dashboard retensi mingguan.",
+      "base": [
+        "ui-component-motion",
+        "desktop-development",
+        "hermes-agent"
+      ],
+      "scope": [
+        "ui-component-motion",
+        "performance-and-cost-engineering",
+        "ios-development"
+      ],
+      "ms": 3.684,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Dua transaksi masuk hari yang berbeda.",
+      "base": [
+        "business-intelligence",
+        "ios-development",
+        "desktop-development"
+      ],
+      "scope": [
+        "localization-engineering",
+        "ai-llm-engineering",
+        "ai-video-production"
+      ],
+      "ms": 3.314,
+      "tokens": 15
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Laporan masih memakai omzet kotor.",
+      "base": [
+        "software-testing",
+        "desktop-development",
+        "application-security"
+      ],
+      "scope": [
+        "desktop-development",
+        "localization-engineering",
+        "academic-writing"
+      ],
+      "ms": 3.006,
+      "tokens": 15
+    }
+  ],
+  "metrics": {
+    "base": 3,
+    "scope": 3,
+    "top3": 4,
+    "id": 0,
+    "ms": 3.33,
+    "tokens": 156
+  }
+}

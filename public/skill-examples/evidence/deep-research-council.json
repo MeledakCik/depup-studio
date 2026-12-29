@@ -1,0 +1,190 @@
+{
+  "skill": "deep-research-council",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Runs a rigorous, budget-aware research process and writes cited, calibrated reports. Use for deep research, literature reviews, decision briefs, technical investigations, platform-migration feasibility, or current/high-stakes fact checks that need verified sources, including \"deep research:\" / \"riset mendalam:\" requests. Routine stable one-fact lookups, coding and design implementation are out of scope.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Compare two hosting plans with a $15 monthly budget.",
+      "base": [
+        "performance-and-cost-engineering",
+        "mcp-server-development",
+        "token-efficiency"
+      ],
+      "scope": [
+        "performance-and-cost-engineering",
+        "token-efficiency",
+        "usage-limit-recovery"
+      ],
+      "ms": 4.435,
+      "tokens": 13
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "Three articles repeat one press release.",
+      "base": [
+        "release-engineering",
+        "document-intelligence",
+        "academic-writing"
+      ],
+      "scope": [
+        "release-engineering",
+        "academic-writing",
+        "technical-docs-and-adr"
+      ],
+      "ms": 2.675,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Comparing services, tools, or libraries against clear criteria and a budget.",
+      "base": [
+        "performance-and-cost-engineering",
+        "research-data-analysis",
+        "business-intelligence"
+      ],
+      "scope": [
+        "deep-research-council",
+        "debugging-and-observability",
+        "performance-and-cost-engineering"
+      ],
+      "ms": 3.568,
+      "tokens": 16
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "Plan B is over budget.",
+      "base": [
+        "performance-and-cost-engineering",
+        "usage-limit-recovery",
+        "project-scaffolding"
+      ],
+      "scope": [
+        "deep-research-council",
+        "product-discovery-and-specs",
+        "project-scaffolding"
+      ],
+      "ms": 2.368,
+      "tokens": 8
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "A discount cannot establish next year's cost.",
+      "base": [
+        "usage-limit-recovery",
+        "performance-and-cost-engineering",
+        "accessibility-engineering"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "accessibility-engineering",
+        "usage-limit-recovery"
+      ],
+      "ms": 3.115,
+      "tokens": 12
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Bandingkan dua paket hosting dengan anggaran Rp150.000 per bulan.",
+      "base": [
+        "performance-and-cost-engineering",
+        "mcp-server-development",
+        "database-and-storage"
+      ],
+      "scope": [
+        "mcp-server-development",
+        "technical-docs-and-adr",
+        "usage-limit-recovery"
+      ],
+      "ms": 7.381,
+      "tokens": 25
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Tiga artikel mengulang isi satu siaran pers.",
+      "base": [
+        "research-data-analysis",
+        "ai-llm-engineering",
+        "business-intelligence"
+      ],
+      "scope": [
+        "ai-video-production",
+        "academic-writing",
+        "business-intelligence"
+      ],
+      "ms": 4.823,
+      "tokens": 19
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Membandingkan layanan, alat, atau pustaka dengan kriteria dan anggaran yang jelas.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "desktop-development"
+      ],
+      "scope": [
+        "desktop-development",
+        "research-data-analysis",
+        "academic-writing"
+      ],
+      "ms": 7.106,
+      "tokens": 31
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Paket B melebihi anggaran.",
+      "base": [
+        "software-testing",
+        "skill-development-and-evaluation",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "localization-engineering",
+        "academic-writing",
+        "android-compose"
+      ],
+      "ms": 3.677,
+      "tokens": 13
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Harga promo belum menjamin biaya tahun depan.",
+      "base": [
+        "software-testing",
+        "natural-writing",
+        "application-security"
+      ],
+      "scope": [
+        "codebase-memory",
+        "ai-video-production",
+        "usage-limit-recovery"
+      ],
+      "ms": 4.815,
+      "tokens": 17
+    }
+  ],
+  "metrics": {
+    "base": 0,
+    "scope": 2,
+    "top3": 2,
+    "id": 0,
+    "ms": 4.06,
+    "tokens": 163
+  }
+}

@@ -1,0 +1,34 @@
+# AI Skills evidence
+
+These tools run locally from the website root. The deployed page uses the resulting static data. It does not contact a model, install a package or upload user prompts.
+
+## Check the published data
+
+Use Python 3.11+ and ffprobe for the first check. Run the browser checks with Playwright and Chromium available to Node and a local production server at 127.0.0.1 port 3217. No model files or accounts are required for these checks.
+
+```sh
+python -B -X utf8 scripts/skill-showcase/verify.py
+node scripts/skill-videos/check-practice.cjs
+node scripts/skill-showcase/check-templates.cjs
+```
+
+The verifier recalculates each skill's metrics, checks the six platform archives against their local digests and validates the 74 worksheets and 74 narrated matching clips. The browser checks cover the four states of each exercise and five prompt presets per skill in both languages.
+
+## Reproduce the run
+
+Use a new working folder outside the repository. Set DEPUP_LAB to its absolute path. Use NumPy, ONNX Runtime 1.32.0 and tokenizers 0.21.4. From the [pinned model revision](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9), place `onnx/model_quantized.onnx` and `tokenizer.json` in that folder under the names `mini-model_quantized.onnx` and `mini-tokenizer.json`. The evaluator checks both digests before loading them.
+
+1. Run `node scripts/skill-showcase/inputs.cjs` to collect the website examples. Run `python -B -X utf8 scripts/skill-showcase/evaluate.py --check` for archive checks alone.
+2. To test discovery, run `python -B -X utf8 scripts/skill-showcase/discovery.py` with Codex CLI available. It uses a temporary home, requests the list of enabled skills and closes the process. No agent task is run. Other hosts have archive checks only.
+3. For a data run, use `python -B -X utf8 scripts/skill-showcase/evaluate.py`. For a full refresh, use `node scripts/skill-showcase/record.cjs` instead. It runs the evaluator, repeats the first two queries of each language per skill in a local browser, compares the decisions with the saved results and captures screenshots of each step.
+4. For clips, use `python -B -X utf8 scripts/skill-showcase/render.py` on Windows with FFmpeg, pywin32 and the Andika and Zira OneCore voices. The screenshots are held for reading and synthetic narration. They show recorded local ranking results, with edited timing. Use `--resume` only to finish an interrupted render from the same run.
+5. Run `python -B -X utf8 scripts/skill-showcase/reports.py` to export worksheets, chapter choices, related examples and original code pairs. It reads the adjacent `deep-research-domain-council-plugin` checkout at commit `47aacee661914cdaf3c27e5255e862a7db9d1099`. The six Python tasks are from the [second v18.1 run](https://github.com/MeledakCik/skill-ai-deepresearch/tree/47aacee661914cdaf3c27e5255e862a7db9d1099/evals/real-task-benchmark/runs/v18.1.0-02). The export reads recorded pass statuses and source files. It does not execute downloaded code.
+6. Repeat the checks above. Review differences in outputs before publishing a refreshed run.
+
+## What the scores measure
+
+Each skill has five related inputs in both Indonesian and English. These are the practice goal, a simulation prompt, a use case and the two practice problems. The catalogue ID is the expected match. Some requests could reasonably fit multiple skills. The examples are paired across languages and are drawn from the catalogue itself.
+
+The model ranks 37 precomputed candidates using cosine similarity with the mean of the token embeddings. The two candidate sets contain either names alone or names with descriptions from the v18.4 packages. Runtime covers encoding the query and ranking both sets on the local CPU. Input tokens count the encoded sequence once, including special tokens. Timing varies across machines. Per-skill data is in `public/skill-examples/evidence`.
+
+These scores measure retrieval. They cannot establish the quality of a generated answer, the execution of a full agent workflow or human approval. The on-page finder uses explicit choices independently of these scores.

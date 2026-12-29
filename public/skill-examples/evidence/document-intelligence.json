@@ -1,0 +1,190 @@
+{
+  "skill": "document-intelligence",
+  "version": "18.4.0",
+  "date": "2026-12-30",
+  "model": "all-MiniLM-L6-v2 INT8",
+  "source": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
+  "engine": "ONNX Runtime 1.32.0",
+  "scope": "Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
+  "description": "Extracts structured records from scans, PDFs and mixed layouts with page evidence. Use for OCR, table reconstruction and uncertain fields. Route writing to academic-writing and exported document QA to software-testing.",
+  "rows": [
+    {
+      "lang": "en",
+      "case": 1,
+      "query": "Read the invoice total from a blurred second page of a PDF.",
+      "base": [
+        "document-intelligence",
+        "performance-and-cost-engineering",
+        "business-intelligence"
+      ],
+      "scope": [
+        "document-intelligence",
+        "technical-docs-and-adr",
+        "agent-evaluation-observability"
+      ],
+      "ms": 4.344,
+      "tokens": 17
+    },
+    {
+      "lang": "en",
+      "case": 2,
+      "query": "An OCR currency digit is unreadable and the subtotal suggests a value.",
+      "base": [
+        "document-intelligence",
+        "incident-response-and-forensics",
+        "natural-writing"
+      ],
+      "scope": [
+        "document-intelligence",
+        "localization-engineering",
+        "deep-research-council"
+      ],
+      "ms": 3.721,
+      "tokens": 20
+    },
+    {
+      "lang": "en",
+      "case": 3,
+      "query": "Extract invoice tables with page evidence.",
+      "base": [
+        "document-intelligence",
+        "business-intelligence",
+        "incident-response-and-forensics"
+      ],
+      "scope": [
+        "document-intelligence",
+        "technical-docs-and-adr",
+        "academic-writing"
+      ],
+      "ms": 2.583,
+      "tokens": 11
+    },
+    {
+      "lang": "en",
+      "case": 4,
+      "query": "The total row cannot be traced.",
+      "base": [
+        "debugging-and-observability",
+        "incident-response-and-forensics",
+        "skill-security-audit"
+      ],
+      "scope": [
+        "research-data-analysis",
+        "debugging-and-observability",
+        "incident-response-and-forensics"
+      ],
+      "ms": 3.136,
+      "tokens": 9
+    },
+    {
+      "lang": "en",
+      "case": 5,
+      "query": "A guessed value may be wrong.",
+      "base": [
+        "token-efficiency",
+        "skill-development-and-evaluation",
+        "hermes-agent"
+      ],
+      "scope": [
+        "product-discovery-and-specs",
+        "skill-security-audit",
+        "agent-evaluation-observability"
+      ],
+      "ms": 2.908,
+      "tokens": 9
+    },
+    {
+      "lang": "id",
+      "case": 1,
+      "query": "Salin total faktur dari halaman dua PDF yang buram.",
+      "base": [
+        "application-security",
+        "document-intelligence",
+        "research-data-analysis"
+      ],
+      "scope": [
+        "document-intelligence",
+        "localization-engineering",
+        "technical-docs-and-adr"
+      ],
+      "ms": 3.438,
+      "tokens": 19
+    },
+    {
+      "lang": "id",
+      "case": 2,
+      "query": "Satu angka pada nominal hasil pemindaian tidak terbaca. Subtotal memberi petunjuk nilainya.",
+      "base": [
+        "research-data-analysis",
+        "skill-development-and-evaluation",
+        "document-intelligence"
+      ],
+      "scope": [
+        "document-intelligence",
+        "academic-writing",
+        "mcp-server-development"
+      ],
+      "ms": 5.453,
+      "tokens": 34
+    },
+    {
+      "lang": "id",
+      "case": 3,
+      "query": "Ekstrak tabel faktur beserta bukti halaman.",
+      "base": [
+        "accessibility-engineering",
+        "research-data-analysis",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "accessibility-engineering",
+        "localization-engineering",
+        "database-and-storage"
+      ],
+      "ms": 3.932,
+      "tokens": 18
+    },
+    {
+      "lang": "id",
+      "case": 4,
+      "query": "Baris total tidak bisa ditelusuri.",
+      "base": [
+        "performance-and-cost-engineering",
+        "token-efficiency",
+        "codebase-memory"
+      ],
+      "scope": [
+        "academic-writing",
+        "performance-and-cost-engineering",
+        "localization-engineering"
+      ],
+      "ms": 4.145,
+      "tokens": 14
+    },
+    {
+      "lang": "id",
+      "case": 5,
+      "query": "Angka yang ditebak bisa salah.",
+      "base": [
+        "research-data-analysis",
+        "business-intelligence",
+        "skill-development-and-evaluation"
+      ],
+      "scope": [
+        "desktop-development",
+        "business-intelligence",
+        "database-and-storage"
+      ],
+      "ms": 2.945,
+      "tokens": 14
+    }
+  ],
+  "metrics": {
+    "base": 3,
+    "scope": 5,
+    "top3": 5,
+    "id": 2,
+    "ms": 3.58,
+    "tokens": 165
+  }
+}
