@@ -7,6 +7,8 @@ import { localePath, type Lang } from "@/lib/i18n";
 import { scenarios } from "@/lib/skill-scenarios";
 import { catalog, type SkillId } from "./catalog";
 import { SkillExample } from "./SkillExamples";
+import { SkillExplorer } from "./SkillExplorer";
+import { SkillTryout, type Trial } from "./SkillTryout";
 import { SkillInstaller } from "./SkillInstaller";
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
@@ -22,6 +24,7 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
   const id = lang === "id";
   const [selection, setSelection] = useState<SkillId>("deep-research-council");
   const [form, setForm] = useState({ goal: "", context: "", tech: "", limits: "", depth: 1, format: 0 });
+  const [trial, setTrial] = useState<Trial | null>(null);
   const [result, setResult] = useState("");
   const skill = catalog.find(item => item.id === selection)!;
   const example = scenarios[selection][lang];
@@ -34,6 +37,10 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
   }, []);
 
   function select(next: SkillId) {
+    if (next === "document-intelligence" && trial && !trial.picked) {
+      setTrial({ ...trial, picked: true });
+    }
+    if (next === selection) return;
     setSelection(next);
     setResult("");
     setForm(current => current.goal === example.task ? { ...current, goal: "" } : current);
@@ -54,6 +61,9 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
       (id ? "Pastikan bahan berikut tersedia sebelum menyimpulkan. " : "Confirm the following inputs before drawing conclusions. ") + example.inputs + ".",
       id ? "Jika bukti kurang, sebutkan apa yang belum bisa dipastikan." : "If evidence is missing, explain what remains uncertain.",
     ].filter(Boolean).join("\n");
+    if (selection === "document-intelligence" && trial && !trial.built) {
+      setTrial({ ...trial, picked: true, built: true });
+    }
     setResult(text);
     requestAnimationFrame(() => document.getElementById("generated-prompt")?.focus());
   }
@@ -69,7 +79,7 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
       <div className="guide-match" aria-live="polite">
         <span className="guide-eyebrow">{id ? "Rekomendasi skill" : "Recommended skill"}</span>
         <h3>{skill.name}</h3>
-        <p>{skill.descriptions[lang]}</p>
+        <p key={skill.id} className="match-copy">{skill.descriptions[lang]}</p>
         <div className="skill-actions">
           <Link href={localePath("/skills/" + selection, lang)}>{id ? "Lihat panduan" : "View guide"} <ArrowUpRight size={16} /></Link>
           <a href="#builder" onClick={() => {
@@ -78,10 +88,11 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
         </div>
       </div>
     </section>
+    <SkillExplorer lang={lang} skill={selection} onSelect={select} />
     {children}
     <section id="builder" className="skill-width skill-section">
       <h2>{id ? "Buat prompt Anda" : "Build your prompt"}</h2>
-      <p>{id ? "Sesuaikan instruksi dengan tugas Anda. Teks disusun di browser, tanpa panggilan ke model AI." : "Adapt the instructions to your task. Your browser assembles the text without calling an AI model."}</p>
+      <p>{id ? "Pilih contoh atau tulis tugas sendiri. Setelah itu, salin instruksi yang dibuat di sini ke aplikasi AI Anda." : "Start with an example or describe your task. Copy the instructions you build here into your AI app."}</p>
       <div className="builder-grid">
         <form autoComplete="off" method="post" onSubmit={event => { event.preventDefault(); build(); }}>
           <SkillSelect lang={lang} id="builder-skill" wide label="Skill" value={selection}
@@ -107,11 +118,12 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
         <div id="generated-prompt" tabIndex={-1} aria-live="polite">
           {result ? <SkillExample key={result} lang={lang} title={id ? "Prompt siap disalin" : "Ready to copy"} prompt={result} /> :
             <div className="builder-hint"><span className="guide-eyebrow">{id ? "Sebelum mulai" : "Before you start"}</span>
-              <h3>{skill.name}</h3><p>{example.inputs}.</p><p>{id ? "Isi tujuan atau pilih contoh, lalu buat prompt. Hindari memasukkan kata sandi atau data pribadi." : "Enter your goal or use the sample, then generate a prompt. Leave out passwords and personal data."}</p></div>}
+              <h3>{skill.name}</h3><p>{example.inputs}.</p><p>{id ? "Teks disusun di perangkat ini. Jangan masukkan kata sandi atau data pribadi." : "Your prompt is built on this device. Leave out passwords and personal data."}</p></div>}
           <a className="skill-inline" href="#installation">{id ? "Pasang skill ini" : "Install this skill"} <ArrowDown size={16} /></a>
         </div>
       </div>
     </section>
     <SkillInstaller lang={lang} skill={selection} onSelect={select} />
+    <SkillTryout lang={lang} trial={trial} onChange={setTrial} />
   </>;
 }

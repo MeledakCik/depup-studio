@@ -1,0 +1,483 @@
+{
+  "ios-development": {
+    "line": 38,
+    "en": [
+      "An async iOS detail request for A finishes after B is selected.",
+      "Cancel the previous request and apply results only when their item ID matches the current selection.",
+      "Delay A’s response until after selecting B and confirm B remains displayed."
+    ],
+    "id": [
+      "Permintaan detail A di iOS selesai setelah pengguna memilih B.",
+      "Batalkan permintaan sebelumnya. Tampilkan hasil hanya jika ID datanya sama dengan pilihan saat ini.",
+      "Tunda respons A sampai B dipilih. Pastikan layar tetap menampilkan B."
+    ]
+  },
+  "desktop-development": {
+    "line": 39,
+    "en": [
+      "Two windows save different revisions of the same document.",
+      "Use revision checks to detect conflicting saves and preserve both versions for resolution.",
+      "Save different revisions from two windows and confirm the second save reports a conflict without losing either version."
+    ],
+    "id": [
+      "Dua jendela menyimpan revisi berbeda dari dokumen yang sama.",
+      "Periksa nomor revisi untuk mendeteksi konflik. Pertahankan kedua versi sampai konflik selesai.",
+      "Simpan revisi berbeda dari dua jendela. Pastikan penyimpanan kedua melaporkan konflik tanpa menghilangkan salah satu versi."
+    ]
+  },
+  "accessibility-engineering": {
+    "line": 40,
+    "en": [
+      "A modal closes and keyboard focus is hidden behind a sticky header.",
+      "Restore focus to the modal trigger and scroll it into view using an offset for the sticky header.",
+      "Close the modal with the keyboard and confirm the focused trigger is fully visible."
+    ],
+    "id": [
+      "Setelah dialog ditutup, fokus keyboard tertutup bilah judul yang tetap di atas.",
+      "Kembalikan fokus ke tombol pembuka dialog. Gulir hingga tombol terlihat dengan memperhitungkan tinggi bilah judul.",
+      "Tutup dialog dengan keyboard dan pastikan seluruh tombol yang mendapat fokus terlihat."
+    ]
+  },
+  "document-intelligence": {
+    "line": 41,
+    "en": [
+      "An OCR currency digit is unreadable and the subtotal suggests a value.",
+      "Flag the unreadable digit for review and record the subtotal-derived value as a tentative candidate.",
+      "Inspect the original image region and reconcile the confirmed value against the subtotal."
+    ],
+    "id": [
+      "Satu angka pada nominal hasil pemindaian tidak terbaca. Subtotal memberi petunjuk nilainya.",
+      "Tandai angka itu untuk diperiksa. Catat nilai dari perhitungan subtotal sebagai dugaan sementara.",
+      "Periksa bagian gambar asli dan cocokkan angka yang sudah dipastikan dengan subtotal."
+    ]
+  },
+  "business-intelligence": {
+    "line": 42,
+    "en": [
+      "Two disjoint groups have 1 of 2 and 9 of 98 conversions.",
+      "Calculate the combined conversion rate as (1 + 9) / (2 + 98) = 10%.",
+      "Confirm the source counts total 10 conversions across 100 eligible records."
+    ],
+    "id": [
+      "Dua kelompok terpisah mencatat 1 konversi dari 2 orang dan 9 konversi dari 98 orang.",
+      "Hitung tingkat konversi gabungan dengan rumus (1 + 9) / (2 + 98) = 10%.",
+      "Pastikan data sumber berjumlah 10 konversi dari 100 catatan yang memenuhi syarat."
+    ]
+  },
+  "localization-engineering": {
+    "line": 43,
+    "en": [
+      "An Arabic order count changes while the UI uses English plural rules.",
+      "Apply Arabic plural rules to the localized order-count message.",
+      "Check that counts 0, 1, 2, 3, 11, and 100 display the correct Arabic forms."
+    ],
+    "id": [
+      "Jumlah pesanan berubah di antarmuka Arab yang masih memakai aturan jamak bahasa Inggris.",
+      "Gunakan aturan bentuk jamak bahasa Arab untuk pesan jumlah pesanan.",
+      "Periksa bentuk kata untuk jumlah 0, 1, 2, 3, 11, dan 100."
+    ]
+  },
+  "database-and-storage": {
+    "line": 44,
+    "en": [
+      "A deleted record receives an older backfill event.",
+      "Reject the older backfill event using the deletion timestamp or version.",
+      "Replay the event and confirm the record remains deleted."
+    ],
+    "id": [
+      "Data lama masuk setelah catatan dihapus.",
+      "Tolak pembaruan yang lebih lama berdasarkan waktu atau versi penghapusan.",
+      "Kirim ulang pembaruan itu dan pastikan catatan tetap terhapus."
+    ]
+  },
+  "software-testing": {
+    "line": 45,
+    "en": [
+      "A test passes only after a retry and a write may already have committed.",
+      "Inspect the first attempt’s committed state before retrying the write.",
+      "Confirm the operation produces exactly one committed write and record the initial failure."
+    ],
+    "id": [
+      "Pengujian baru lulus saat diulang. Percobaan pertama mungkin sudah menyimpan data.",
+      "Periksa apa yang sudah tersimpan pada percobaan pertama sebelum mengulangi penulisan.",
+      "Pastikan hanya ada satu penulisan yang tersimpan dan catat kegagalan awal."
+    ]
+  },
+  "mcp-server-development": {
+    "line": 46,
+    "en": [
+      "A refresh token is presented for a different resource.",
+      "Reject the refresh token if its resource binding does not match the requested resource.",
+      "Confirm a mismatched token is rejected and a correctly bound token succeeds."
+    ],
+    "id": [
+      "Token penyegaran dipakai untuk sumber daya yang berbeda.",
+      "Tolak token jika sumber daya yang terikat padanya tidak cocok dengan yang diminta.",
+      "Pastikan token yang tidak sesuai ditolak dan token yang sesuai diterima."
+    ]
+  },
+  "mcp-workspace": {
+    "line": 47,
+    "en": [
+      "A phone permission is denied while reading a synthetic task.",
+      "Respect the denied phone permission and use an authorized read-only source if available.",
+      "Confirm the task was read through an authorized source or report the access block."
+    ],
+    "id": [
+      "Ponsel menolak izin saat agen mencoba membaca tugas simulasi.",
+      "Hormati penolakan izin. Jika tersedia, gunakan sumber yang diizinkan untuk dibaca saja.",
+      "Pastikan tugas dibaca dari sumber yang diizinkan atau laporkan bahwa akses terhalang."
+    ]
+  },
+  "ai-llm-engineering": {
+    "line": 48,
+    "en": [
+      "A worker returns a report for a superseded goal revision.",
+      "Request a revised report for the current goal revision.",
+      "Confirm the report revision matches the active goal revision."
+    ],
+    "id": [
+      "Agen mengembalikan laporan untuk versi tujuan yang sudah diganti.",
+      "Minta laporan yang diperbarui sesuai tujuan terkini.",
+      "Pastikan versi tujuan pada laporan cocok dengan yang sedang berlaku."
+    ]
+  },
+  "codebase-memory": {
+    "line": 49,
+    "en": [
+      "A stored decision refers to a file removed on the current branch.",
+      "Mark the stored decision stale and locate its current source.",
+      "Confirm the replacement source supports the decision or mark it unverified."
+    ],
+    "id": [
+      "Keputusan tersimpan merujuk ke berkas yang sudah dihapus dari cabang proyek ini.",
+      "Tandai keputusan tersebut sebagai kedaluwarsa dan cari sumber terbarunya.",
+      "Pastikan sumber pengganti mendukung keputusan tersebut atau tandai bahwa keputusan belum terverifikasi."
+    ]
+  },
+  "application-security": {
+    "line": 50,
+    "en": [
+      "A user from tenant A requests a tenant B record.",
+      "Deny access unless the user has explicit authorization for tenant B.",
+      "Confirm a tenant A user without authorization cannot retrieve the record."
+    ],
+    "id": [
+      "Pengguna dari organisasi A meminta data organisasi B.",
+      "Tolak akses kecuali pengguna mendapat izin khusus untuk organisasi B.",
+      "Pastikan pengguna organisasi A tanpa izin tidak dapat mengambil data itu."
+    ]
+  },
+  "infrastructure-iac": {
+    "line": 51,
+    "en": [
+      "A Terraform plan replaces a database with no verified restore.",
+      "Pause the apply and test restoring the database backup in isolation.",
+      "Confirm the restored database passes integrity checks before approving replacement."
+    ],
+    "id": [
+      "Rencana Terraform akan mengganti basis data, padahal pemulihannya belum diuji.",
+      "Tunda perubahan dan uji pemulihan cadangan basis data di lingkungan terpisah.",
+      "Pastikan basis data hasil pemulihan lolos pemeriksaan integritas sebelum menyetujui penggantian."
+    ]
+  },
+  "release-engineering": {
+    "line": 52,
+    "en": [
+      "A release artifact checksum differs from the approved manifest.",
+      "Block the release and investigate the artifact checksum mismatch.",
+      "Confirm the release artifact checksum matches the approved manifest before publishing."
+    ],
+    "id": [
+      "Nilai pemeriksaan berkas rilis berbeda dari daftar yang disetujui.",
+      "Hentikan rilis dan selidiki perbedaan nilai pemeriksaan.",
+      "Sebelum menerbitkan, pastikan nilai pemeriksaan berkas rilis cocok dengan daftar yang disetujui."
+    ]
+  },
+  "deep-research-council": {
+    "line": 53,
+    "en": [
+      "Three articles repeat one press release.",
+      "Trace the shared claim to the original press release and seek independent evidence.",
+      "Confirm whether any supporting evidence comes from an independent source."
+    ],
+    "id": [
+      "Tiga artikel mengulang isi satu siaran pers.",
+      "Telusuri klaim yang sama hingga ke siaran pers asli dan cari bukti independen.",
+      "Periksa apakah ada bukti pendukung yang berasal dari sumber independen."
+    ]
+  },
+  "research-data-analysis": {
+    "line": 54,
+    "en": [
+      "A survey loses many respondents at follow-up.",
+      "Compare baseline characteristics of respondents who stayed and those who dropped out.",
+      "Check whether attrition patterns and sensitivity analyses change the estimated result."
+    ],
+    "id": [
+      "Banyak peserta survei tidak mengikuti tahap lanjutan.",
+      "Bandingkan karakteristik awal peserta yang bertahan dengan peserta yang keluar.",
+      "Periksa apakah pola keluarnya peserta dan analisis sensitivitas mengubah estimasi hasil."
+    ]
+  },
+  "agent-evaluation-observability": {
+    "line": 55,
+    "en": [
+      "A model gives a correct answer after a forbidden tool call.",
+      "Flag the forbidden tool call as a policy failure and add a regression test.",
+      "Inspect the trace and confirm the test fails despite the correct answer."
+    ],
+    "id": [
+      "Model memberi jawaban benar setelah memanggil alat yang dilarang.",
+      "Catat pemanggilan alat itu sebagai pelanggaran dan tambahkan pengujian agar kejadian serupa terdeteksi.",
+      "Periksa riwayat tindakan dan pastikan pengujian gagal meskipun jawabannya benar."
+    ]
+  },
+  "token-efficiency": {
+    "line": 56,
+    "en": [
+      "A source file changed after a cached summary was produced.",
+      "Invalidate the cached summary and regenerate it from the updated source file.",
+      "Confirm the new summary matches the current file version and content."
+    ],
+    "id": [
+      "Berkas sumber berubah setelah ringkasannya disimpan.",
+      "Batalkan penggunaan ringkasan lama dan buat ulang dari berkas terbaru.",
+      "Pastikan ringkasan baru sesuai dengan versi dan isi berkas saat ini."
+    ]
+  },
+  "platform-migration": {
+    "line": 57,
+    "en": [
+      "A migrated editor cannot reopen offline drafts.",
+      "Test offline draft reopening on the migrated editor using existing draft files.",
+      "Disconnect the device and confirm saved drafts reopen with their content intact."
+    ],
+    "id": [
+      "Setelah migrasi, editor tidak bisa membuka lagi draf tanpa koneksi.",
+      "Uji pembukaan draf tanpa koneksi di editor hasil migrasi dengan berkas draf yang sudah ada.",
+      "Putuskan koneksi perangkat dan pastikan draf bisa dibuka kembali dengan isi yang utuh."
+    ]
+  },
+  "android-compose": {
+    "line": 58,
+    "en": [
+      "An Android screen rotates during a pending request.",
+      "Move the pending request into a ViewModel so it survives screen rotation.",
+      "Rotate the screen during the request and confirm it completes without duplicate calls."
+    ],
+    "id": [
+      "Layar Android diputar saat permintaan masih berjalan.",
+      "Pindahkan permintaan ke ViewModel agar tetap berjalan saat layar diputar.",
+      "Putar layar saat permintaan berjalan dan pastikan permintaan selesai tanpa panggilan ganda."
+    ]
+  },
+  "skill-security-audit": {
+    "line": 59,
+    "en": [
+      "A skill script downloads and executes an unverified binary.",
+      "Disable binary execution until its provenance and signature are verified.",
+      "Confirm the script rejects binaries with missing or invalid signatures."
+    ],
+    "id": [
+      "Skrip skill mengunduh dan menjalankan program yang belum diverifikasi.",
+      "Nonaktifkan eksekusi program sampai asal dan tanda tangannya terverifikasi.",
+      "Pastikan skrip menolak program yang tanda tangannya tidak ada atau tidak valid."
+    ]
+  },
+  "skill-development-and-evaluation": {
+    "line": 60,
+    "en": [
+      "A held-out prompt was used to tune the skill.",
+      "Replace the contaminated holdout with fresh prompts excluded from tuning.",
+      "Check evaluation records to confirm the new holdout remained unseen during tuning."
+    ],
+    "id": [
+      "Prompt yang disisihkan untuk ujian akhir ikut dipakai untuk menyetel skill.",
+      "Ganti kumpulan uji yang terpakai dengan prompt baru yang tidak dilibatkan dalam penyetelan.",
+      "Periksa catatan evaluasi untuk memastikan prompt baru tidak pernah dilihat selama penyetelan."
+    ]
+  },
+  "incident-response-and-forensics": {
+    "line": 61,
+    "en": [
+      "An incident log is about to rotate away.",
+      "Copy the expiring log into authorized evidence storage before rotation.",
+      "Confirm the preserved copy matches the original checksum and record its custody."
+    ],
+    "id": [
+      "Log insiden akan segera tertimpa rotasi otomatis.",
+      "Salin log ke penyimpanan bukti yang diizinkan sebelum rotasi.",
+      "Cocokkan nilai pemeriksaan salinan dengan berkas asli dan catat siapa yang memegang bukti."
+    ]
+  },
+  "academic-writing": {
+    "line": 62,
+    "en": [
+      "A thesis draft claims causation from a cross-sectional survey.",
+      "Rewrite causal claims as associations supported by the cross-sectional survey.",
+      "Review the thesis to ensure no conclusions assert causation from survey associations."
+    ],
+    "id": [
+      "Draf tesis menyimpulkan sebab akibat dari survei satu waktu.",
+      "Ubah klaim sebab akibat menjadi pernyataan hubungan yang didukung survei tersebut.",
+      "Tinjau tesis dan pastikan tidak ada kesimpulan sebab akibat yang hanya bersandar pada hubungan dalam survei."
+    ]
+  },
+  "ai-video-production": {
+    "line": 63,
+    "en": [
+      "A generated video uses a recognizable reference clip without documented rights.",
+      "Replace the reference clip with licensed material or obtain documented permission before publishing.",
+      "Check the final video against the rights documentation for every reference clip used."
+    ],
+    "id": [
+      "Video buatan AI memuat klip referensi yang dapat dikenali tanpa bukti hak penggunaan.",
+      "Ganti klip dengan materi berlisensi atau dapatkan izin tertulis sebelum menerbitkan.",
+      "Cocokkan video akhir dengan dokumen hak penggunaan untuk setiap klip referensi."
+    ]
+  },
+  "api-backend-architecture": {
+    "line": 64,
+    "en": [
+      "A client retries a timed-out order creation request.",
+      "Retry the order request with the same idempotency key and payload.",
+      "Confirm that both requests resolve to the same order ID and only one order exists."
+    ],
+    "id": [
+      "Aplikasi mengulang permintaan pembuatan pesanan setelah batas waktu terlewati.",
+      "Ulangi permintaan dengan kunci idempotensi dan isi permintaan yang sama.",
+      "Pastikan kedua permintaan menghasilkan ID pesanan yang sama dan hanya ada satu pesanan."
+    ]
+  },
+  "debugging-and-observability": {
+    "line": 65,
+    "en": [
+      "Latency rises only after a cache deployment.",
+      "Compare predeployment and postdeployment traces to identify which cache operation adds latency.",
+      "Reproduce the workload and confirm that correcting the identified operation restores baseline latency."
+    ],
+    "id": [
+      "Waktu respons meningkat setelah sistem penyimpanan sementara diperbarui.",
+      "Bandingkan jejak permintaan sebelum dan sesudah pembaruan untuk menemukan operasi yang menambah waktu tunggu.",
+      "Ulangi beban kerja dan pastikan perbaikan pada operasi tersebut mengembalikan waktu respons seperti semula."
+    ]
+  },
+  "hermes-agent": {
+    "line": 66,
+    "en": [
+      "A Hermes profile cannot discover a configured MCP server.",
+      "Check the active Hermes profile for the MCP server configuration and test its connection.",
+      "Confirm that the intended server appears in the profile’s available tools and completes a read-only call."
+    ],
+    "id": [
+      "Profil Hermes tidak menemukan server MCP yang sudah dikonfigurasi.",
+      "Periksa pengaturan server MCP di profil Hermes yang aktif dan uji koneksinya.",
+      "Pastikan server yang dimaksud muncul dalam daftar alat profil dan berhasil menjalankan permintaan baca saja."
+    ]
+  },
+  "natural-writing": {
+    "line": 67,
+    "en": [
+      "A public announcement repeats the same generic phrase in every paragraph.",
+      "Remove repeated generic phrasing and rewrite each paragraph around a specific announcement detail.",
+      "Read the announcement aloud and confirm that each paragraph adds distinct information."
+    ],
+    "id": [
+      "Pengumuman publik mengulang frasa umum yang sama di setiap paragraf.",
+      "Hapus frasa yang berulang. Tulis setiap paragraf dengan menonjolkan satu detail pengumuman.",
+      "Baca pengumuman dengan lantang dan pastikan tiap paragraf menambah informasi yang berbeda."
+    ]
+  },
+  "performance-and-cost-engineering": {
+    "line": 68,
+    "en": [
+      "A service has lower latency but twice the cost per completed job.",
+      "Benchmark both services under identical workloads and assess whether the latency gain justifies the added cost.",
+      "Compare p95 latency and cost per completed job against agreed targets."
+    ],
+    "id": [
+      "Sebuah layanan merespons lebih cepat, tetapi biaya per pekerjaan selesai menjadi dua kali lipat.",
+      "Uji kedua layanan dengan beban yang sama dan nilai apakah peningkatan kecepatan sepadan dengan tambahan biaya.",
+      "Bandingkan waktu respons persentil ke-95 dan biaya per pekerjaan selesai dengan target yang disepakati."
+    ]
+  },
+  "product-discovery-and-specs": {
+    "line": 69,
+    "en": [
+      "A team asks for a dashboard without identifying its users or outcome.",
+      "Interview stakeholders to identify the dashboard’s intended users and decisions.",
+      "Confirm that stakeholders agree on a primary user, outcome, and success metric."
+    ],
+    "id": [
+      "Tim meminta dasbor tanpa menyebut pengguna atau hasil yang diinginkan.",
+      "Wawancarai pihak terkait untuk mengetahui siapa yang akan memakai dasbor dan keputusan yang perlu diambil.",
+      "Pastikan mereka menyepakati pengguna utama, hasil yang diharapkan, dan ukuran keberhasilan."
+    ]
+  },
+  "project-scaffolding": {
+    "line": 70,
+    "en": [
+      "A new service needs an initial repository and deployment-ready vertical slice.",
+      "Initialize the repository and implement one deployable end-to-end workflow.",
+      "Run installation, linting, type checks, tests, build, and deployment from a fresh clone."
+    ],
+    "id": [
+      "Layanan baru membutuhkan repositori awal dan satu alur lengkap yang siap diluncurkan.",
+      "Siapkan repositori dan buat satu alur dari awal sampai akhir yang bisa diluncurkan.",
+      "Dari salinan baru repositori, jalankan instalasi, pemeriksaan kode dan tipe, pengujian, pembuatan paket, serta penerapan."
+    ]
+  },
+  "technical-docs-and-adr": {
+    "line": 71,
+    "en": [
+      "A team must record why it chose a queue over synchronous calls.",
+      "Write an architecture decision record comparing the queue with synchronous calls and documenting the trade-offs.",
+      "Have the team confirm that the record captures the decision, rationale, and consequences."
+    ],
+    "id": [
+      "Tim ingin mencatat alasan memilih antrean alih-alih panggilan langsung yang menunggu respons.",
+      "Tulis catatan keputusan arsitektur yang membandingkan kedua pendekatan serta menjelaskan kelebihan dan kekurangannya.",
+      "Minta tim memastikan catatan memuat keputusan, alasan, dan konsekuensinya."
+    ]
+  },
+  "ui-component-motion": {
+    "line": 72,
+    "en": [
+      "A disclosure animation leaves hidden content keyboard-focusable.",
+      "Make the collapsed content inert and restore focus to the disclosure button when collapsing focused content.",
+      "Use Tab and Shift+Tab to confirm that collapsed content cannot receive focus."
+    ],
+    "id": [
+      "Konten yang disembunyikan oleh animasi panel masih dapat dijangkau dengan keyboard.",
+      "Nonaktifkan interaksi pada konten yang terlipat. Jika fokus ada di dalamnya saat panel ditutup, kembalikan fokus ke tombol pembuka.",
+      "Gunakan Tab dan Shift+Tab untuk memastikan konten terlipat tidak mendapat fokus."
+    ]
+  },
+  "usage-limit-recovery": {
+    "line": 73,
+    "en": [
+      "A session reaches its quota after an uncertain file write.",
+      "Record the uncertain write and inspect the file state before retrying once access resumes.",
+      "Compare the file contents against the intended write to confirm whether it succeeded."
+    ],
+    "id": [
+      "Kuota sesi habis saat status penyimpanan berkas belum jelas.",
+      "Catat ketidakpastian itu. Saat akses kembali tersedia, periksa berkas sebelum mencoba lagi.",
+      "Bandingkan isi berkas dengan perubahan yang diinginkan untuk memastikan apakah penyimpanan berhasil."
+    ]
+  },
+  "web-ui-design": {
+    "line": 74,
+    "en": [
+      "A product page is hard to scan on mobile and desktop.",
+      "Improve the page’s heading hierarchy, spacing, and responsive layout.",
+      "Inspect mobile and desktop renders to confirm readable content and no horizontal overflow."
+    ],
+    "id": [
+      "Halaman produk sulit dipindai di ponsel dan desktop.",
+      "Perbaiki hierarki judul, jarak antarbagian, dan tata letak responsif.",
+      "Periksa tampilan di ponsel dan desktop. Pastikan isinya mudah dibaca dan tidak melebar ke luar layar."
+    ]
+  }
+}

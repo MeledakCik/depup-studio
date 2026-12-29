@@ -2,8 +2,10 @@
 
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
-import { useState } from "react";
-import { ArrowUpRight, Download } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import { SkillExample } from "./SkillExamples";
+import { scenarios } from "@/lib/skill-scenarios";
+import { ArrowRight, ArrowUpRight, Check, Download, RotateCcw } from "lucide-react";
 import { catalog, type SkillId } from "./catalog";
 import type { Lang } from "@/lib/i18n";
 
@@ -23,54 +25,42 @@ export function SkillInstaller({ lang, skill, onSelect }: { lang: Lang; skill: S
   const [index, setIndex] = useState(0);
   const [name, key, root, docs] = platforms[index];
   const chat = key === "chatgpt";
-  const selected = catalog.find(item => item.id === skill)!;
   // The Hermes bundle namespaces its own guide to avoid a profile name collision.
   const hermesGuide = key === "hermes" && skill === "hermes-agent";
   const source = "skills/" + (hermesGuide ? "council-hermes-agent" : skill) + "/";
   const folder = root + "/" + source;
-  const test = (key === "codex" ? "$" + skill : selected.name) + (id
-    ? " — Jelaskan bahan yang diperlukan dan satu cara memeriksa hasil. Jangan ubah berkas."
-    : " — List the necessary inputs and one way to verify the result. Do not change files.");
   return <section id="installation" className="skill-band">
     <div className="skill-width">
       <h2>{id ? "Pasang di aplikasi Anda" : "Set up your app"}</h2>
-      <p>{id ? "Pilih aplikasi dan skill untuk melihat langkah pemasangan, cara mencoba, dan bantuan." : "Choose an app and skill for setup instructions, a first test and troubleshooting."}</p>
+      <p>{id ? "Pilih aplikasi dan skill. Ikuti petunjuknya, lalu coba satu permintaan dan periksa jawaban AI." : "Choose an app and a skill. Follow the setup steps, try a request and check the reply."}</p>
       <div className="setup-guide">
         <div className="setup-fields">
           <SkillSelect lang={lang} label={id ? "Aplikasi" : "App"} id="setup-host" value={index}
             options={platforms.map(([title], value) => ({ value, label: title }))} onChange={setIndex} />
           <SkillSelect lang={lang} label="Skill" id="setup-skill" value={skill}
             options={skillOptions(lang)} onChange={onSelect} search={id ? "Cari tugas atau skill…" : "Search tasks or skills…"} />
-          {chat ? <a className="skill-btn primary" href={repo + "/blob/main/skills/" + skill + "/SKILL.md"}>{id ? "Buka instruksi" : "Open instructions"} <ArrowUpRight size={16} /></a> :
+          {chat ? <a className="skill-btn primary" target="_blank" rel="noopener noreferrer" href={repo + "/blob/main/skills/" + skill + "/SKILL.md"}>{id ? "Buka instruksi" : "Open instructions"} <ArrowUpRight size={16} /></a> :
             <a className="skill-btn primary" href={"/skill-downloads/18.4.0/" + (hermesGuide ? "platform-hermes" : skill) + ".zip"} download><Download size={17} />{hermesGuide ? (id ? "Unduh paket Hermes" : "Download Hermes bundle") : (id ? "Unduh skill" : "Download skill")}</a>}
-          <a className="skill-inline" href={docs}>{id ? "Panduan resmi" : "Official guide"} {name} <ArrowUpRight size={15} /></a>
+          <a className="skill-inline" href={docs} target="_blank" rel="noopener noreferrer">{id ? "Panduan resmi " + name : "Official " + name + " guide"} <ArrowUpRight size={15} /></a>
         </div>
-        <div className="setup-instructions" aria-live="polite">
-          <h3>{name} · {selected.name}</h3>
+        <FirstRun key={key + skill} name={name} skill={skill} lang={lang} codex={key === "codex"} chat={chat}>
           <ol className="skill-steps">
             {chat ? <>
               <li><strong>{id ? "Siapkan instruksi" : "Prepare the instructions"}</strong>
-                <p>{id ? "Buka SKILL.md dan salin panduan setelah blok metadata. ChatGPT menggunakan instruksi proyek untuk alur ini." : "Open SKILL.md and copy the guide below the metadata block. This workflow uses project instructions in ChatGPT."}</p></li>
+                <p>{id ? "Buka SKILL.md. Lewati bagian di antara dua baris tanda hubung di awal berkas, lalu salin isi panduannya." : "Open SKILL.md. Skip the section between the first two lines of dashes, then copy the guide."}</p></li>
               <li><strong>{id ? "Tempel di proyek ChatGPT" : "Paste into a ChatGPT project"}</strong>
                 <p>{id ? "Tambahkan teks pada instruksi proyek. Unggah hanya referensi yang relevan dan boleh dibagikan." : "Add the text to project instructions. Upload only relevant references you may share."}</p>
-                <a className="skill-inline" href={repo + "/blob/main/adapters/chatgpt/INSTRUCTIONS.md"}>{id ? "Panduan lintas bidang" : "Multi-domain instructions"} <ArrowUpRight size={15} /></a></li>
+                <a className="skill-inline" target="_blank" rel="noopener noreferrer" href={repo + "/blob/main/adapters/chatgpt/INSTRUCTIONS.md"}>{id ? "Panduan lintas bidang" : "Multi-domain instructions"} <ArrowUpRight size={15} /></a></li>
             </> : <>
               <li><strong>{id ? "Ekstrak ZIP" : "Extract the ZIP"}</strong>
                 <p>{id ? "Ambil folder berikut beserta SKILL.md, referensi, dan berkas pendukungnya." : "Locate this folder with its SKILL.md, references and supporting files."}</p>
                 <code>{source}</code></li>
-              <li><strong>{key === "hermes" ? (id ? "Salin ke profil Hermes" : "Copy into the Hermes profile") : (id ? "Salin ke proyek Anda" : "Copy into your project")}</strong>
-                <p>{id ? "Pastikan berkas utama berada tepat di lokasi ini." : "Check that the main file is at this exact path."}</p>
+              <li><strong>{key === "hermes" ? (id ? "Salin ke profil Hermes" : "Copy into the Hermes profile") : (id ? "Salin ke folder proyek" : "Copy into your project")}</strong>
+                <p>{id ? "Periksa lokasi berkas utama setelah disalin." : "Check that the main file is at this exact path."}</p>
                 <code>{folder}SKILL.md</code></li>
             </>}
-            <li><strong>{id ? "Buka sesi baru dan coba" : "Start a fresh session and test"}</strong>
-              <p>{test}</p>
-              <p>{id ? "Periksa apakah bahan dan cara verifikasi cocok dengan panduan skill ini." : "Check that the inputs and verification match this guide."}</p></li>
           </ol>
-          <details key={key}><summary>{id ? "Skill belum terbaca?" : "Skill not detected?"}</summary>
-            <p>{chat ? (id ? "Pastikan percakapan berada di proyek yang sama, instruksi tersimpan, dan referensi yang disebut tersedia." : "Check that your chat belongs to the same project, instructions are saved and the referenced files are available.")
-              : (id ? "Periksa folder ganda setelah ekstraksi, nama SKILL.md, dan izin baca. Pastikan aplikasi membuka proyek atau profil yang benar dan mendukung skill." : "Check for a nested folder, the SKILL.md filename and read access. Confirm the active project or profile and skill support in the app.")}</p>
-          </details>
-        </div>
+        </FirstRun>
       </div>
       <details className="setup-bundles">
         <summary>{id ? "Unduh koleksi lengkap untuk enam platform" : "Download the full collection for six platforms"}</summary>
@@ -87,4 +77,81 @@ export function SkillInstaller({ lang, skill, onSelect }: { lang: Lang; skill: S
       </details>
     </div>
   </section>;
+}
+
+function FirstRun({ name, skill, lang, codex, chat, children }: {
+  name: string; skill: SkillId; lang: Lang; codex: boolean; chat: boolean; children: ReactNode;
+}) {
+  const id = lang === "id";
+  const [step, setStep] = useState(0);
+  const [result, setResult] = useState<"ok" | "retry" | null>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const selected = catalog.find(item => item.id === skill)!;
+  const labels = id ? ["Pasang", "Coba", "Periksa"] : ["Set up", "Try", "Check"];
+  const example = scenarios[skill][lang];
+  const test = [
+    codex ? "$" + skill : selected.name,
+    id ? "Untuk contoh di bawah, jelaskan bahan yang diperlukan dan satu cara memeriksa hasil. Jangan jalankan tugas, gunakan alat, atau ubah berkas."
+      : "For the example below, list the inputs needed and one way to verify the result. Do not perform the task, use tools or change files.",
+    "“" + example.task + "”",
+  ].join("\n");
+  function go(next: number) {
+    setStep(next);
+    setResult(null);
+    requestAnimationFrame(() => {
+      const el = content.current;
+      el?.focus({ preventScroll: true });
+      if (el && (el.getBoundingClientRect().top < 65 || el.getBoundingClientRect().top > window.innerHeight / 2)) {
+        el.scrollIntoView({ block: "start" });
+      }
+    });
+  }
+
+  return <div className="setup-instructions">
+    <h3>{name} · {selected.name}</h3>
+    <div className="first-steps" role="group" aria-label={id ? "Langkah penggunaan" : "Getting started"}>
+      {labels.map((label, i) => <button type="button" key={label} onClick={() => go(i)}
+        aria-current={i === step ? "step" : undefined} aria-controls="first-content">
+        <span>{i + 1}</span>{label}
+      </button>)}
+    </div>
+    <div ref={content} tabIndex={-1} id="first-content" aria-label={labels[step]} role="region">
+      {step === 0 && children}
+      {step === 1 && <>
+        <p>{id ? "Buka percakapan baru di proyek atau profil tadi. Salin dan kirim permintaan ini di aplikasi Anda, lalu kembali ke sini." :
+          "Open a new chat in the same project or profile. Copy this request, run it in your app and come back here."}</p>
+        <SkillExample lang={lang} title={id ? "Permintaan uji" : "Test request"} prompt={test} />
+      </>}
+      {step === 2 && <>
+        <strong>{id ? "Apakah jawabannya sesuai?" : "Does the reply fit?"}</strong>
+        <p>{(id ? "Bahan yang perlu disebutkan — " : "Expected inputs — ") + example.inputs}.</p>
+        <p>{id ? "Cari satu cara konkret untuk memeriksa hasil. Pastikan aplikasi tidak mengubah berkas. Hanya Anda yang bisa menilai jawaban di aplikasi." :
+          "Look for a concrete way to check the result. Confirm no files changed. Only you can assess the reply in your app."}</p>
+        <div className="first-actions">
+          <button type="button" className="skill-btn primary" aria-pressed={result === "ok"} onClick={() => setResult("ok")}>
+            <Check size={16} />{id ? "Sesuai" : "Looks right"}</button>
+          <button type="button" className="skill-btn" aria-pressed={result === "retry"} onClick={() => setResult("retry")}>
+            {id ? "Belum sesuai" : "Something is off"}</button>
+        </div>
+        <div role="status">
+          {result === "ok" && <div className="first-feedback">
+            <strong>{id ? "Anda menandai jawaban ini sesuai." : "You marked this reply as a match."}</strong>
+            <a href="#builder" className="skill-inline">{id ? "Buat prompt untuk tugas Anda" : "Build a prompt for your task"} <ArrowRight size={16} /></a>
+          </div>}
+          {result === "retry" && <div className="first-feedback">
+            <p>{id ? "Periksa kembali nama skill, bahan yang diminta, dan langkah pemasangan. Mulai percakapan baru setelah memperbaikinya." :
+              "Check the skill name, requested inputs and setup steps. Start a new chat after making corrections."}</p>
+            <button type="button" className="skill-inline" onClick={() => go(0)}><RotateCcw size={16} />{id ? "Ulangi panduan" : "Repeat setup"}</button>
+          </div>}
+        </div>
+      </>}
+      {step < 2 && <button type="button" className="skill-btn primary first-next" onClick={() => go(step + 1)}>
+        {step === 0 ? (id ? "Lanjut ke contoh" : "Try an example") : (id ? "Periksa jawaban" : "Check the reply")} <ArrowRight size={16} />
+      </button>}
+    </div>
+    <details><summary>{id ? "Skill belum terbaca?" : "Skill not detected?"}</summary>
+      <p>{chat ? (id ? "Pastikan percakapan berada di proyek yang sama, instruksi tersimpan, dan referensi yang disebut tersedia." : "Check that your chat belongs to the same project, instructions are saved and the referenced files are available.")
+        : (id ? "Periksa folder ganda setelah ekstraksi, nama SKILL.md, dan izin baca. Pastikan aplikasi membuka proyek atau profil yang benar." : "Check for a nested folder, the SKILL.md filename and read access. Confirm the active project or profile and skill support in the app.")}</p>
+    </details>
+  </div>;
 }

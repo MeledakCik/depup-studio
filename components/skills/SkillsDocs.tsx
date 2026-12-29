@@ -22,10 +22,10 @@ const skill = "deep-research-council";
 const copy = {
   id: {
     intro: "Pilih dari 37 panduan kerja untuk membantu AI menelusuri sumber, mendesain web, atau menguji aplikasi. Setiap panduan menunjukkan cara memeriksa hasilnya.",
-    steps: [["Pilih dan pasang satu skill", "Buka kartu yang sesuai dengan tugas Anda. Unduh foldernya dan ikuti petunjuk pemasangan."], ["Jelaskan tugasnya", "Mulai sesi baru. Sebutkan nama skill, tujuan, dan batasan Anda. Gunakan contoh prompt sebagai titik awal."], ["Periksa hasilnya", "Cocokkan jawaban dengan sumber atau hasil pengujian. Pastikan setiap tindakan sesuai izin Anda."]],
+    steps: [["Pilih dan pasang satu skill", "Lihat contoh hasil, lalu ikuti langkah pemasangan untuk aplikasi Anda."], ["Jelaskan tugasnya", "Mulai sesi baru. Sebutkan nama skill, tujuan, dan batasan Anda. Gunakan contoh prompt sebagai titik awal."], ["Periksa hasilnya", "Cocokkan jawaban dengan sumber atau hasil pengujian. Pastikan setiap tindakan sesuai izin Anda."]],
     catalogTitle: "Katalog {count} skill AI",
     catalogIntro: "Pilih panduan berdasarkan hasil yang ingin Anda capai.",
-    trainingTitle: "Materi latihan dan laporan teknis",
+    trainingTitle: "Untuk pengembang · Latihan dan laporan teknis",
     trainingIntro: "Jelajahi 172 kasus sintetis, pengujian browser dan Android, serta pemeriksaan MCP. Hasil latihan berlaku untuk skenario yang diuji.",
     sources: "Batas penggunaan dan referensi",
     choose: "Pilih kedalaman sesuai keputusan yang ingin Anda ambil. Tingkatan ini hanya berlaku untuk Deep Research Council.",
@@ -87,7 +87,7 @@ const copy = {
   },
   en: {
     intro: "Choose from 37 guides that help AI research a topic, design a website or test an app. Each guide shows you how to check the result.",
-    steps: [["Pick and install one skill", "Open the card that matches your task. Download the folder and follow the installation steps."], ["Describe your task", "Start a new session. Name the skill, your goal and any constraints. Use the sample prompt as a starting point."], ["Verify the result", "Check the sources or test results. Make sure every action stays within your permissions."]],
+    steps: [["Pick and install one skill", "Review a sample result and follow the setup steps for your app."], ["Describe your task", "Start a new session. Name the skill, your goal and any constraints. Use the sample prompt as a starting point."], ["Verify the result", "Check the sources or test results. Make sure every action stays within your permissions."]],
     catalogTitle: "Catalog of {count} AI skills",
     catalogIntro: "Choose a guide based on what you want to accomplish.",
     trainingTitle: "Exercises and technical reports",
@@ -297,7 +297,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             <div className="skill-width skill-split">
               <div>
                 <h2>{id ? "Cara memakai skill" : "How to use a skill"}</h2>
-                <p>{id ? "Skill adalah panduan yang dibaca AI saat mengerjakan tugas tertentu. Cukup pasang sekali di proyek Anda." : "A skill is a guide your AI reads when handling a specific task. Install it once in your project."}</p>
+                <p>{id ? "Skill adalah panduan kerja untuk AI. Pilih satu sesuai tugas Anda, coba di aplikasi yang Anda pakai, lalu periksa hasilnya." : "A skill gives AI a method for a particular task. Pick one, try it in your app and check the result."}</p>
                 <ol className="skill-steps">
                   {t.steps.map(([title, detail]) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}
                 </ol>
@@ -310,7 +310,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
         <section className="skill-band" id="learning-paths">
           <div className="skill-width skill-resources">
             <h2>{id ? "Latihan dan evaluasi" : "Practice and evaluation"}</h2>
-            <p>{id ? "Coba latihan di halaman ini atau lihat bagaimana kami menguji kemampuan dan batas skill." : "Try the exercises here or see how we test what skills can and cannot do."}</p>
+            <p>{id ? "Mulai dari satu proyek atau latihan singkat. Buka laporan teknis jika ingin memeriksa metode pengujian." : "Start with one project or a short exercise. Open the technical reports to explore the test methods."}</p>
             <div className="skill-folds">
               <SkillLearningHub lang={lang} />
               <details>
@@ -350,6 +350,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
         <span>© 2026 Cikawan (Kasyaf) &amp; Ival Ramzi</span>
         <a href={repo + "/blob/main/LICENSE"} {...externalLinkProps}>{id ? "Lisensi MIT" : "MIT License"}</a>
         <a href={repo} {...externalLinkProps}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <a href="#usability">{id ? "Uji coba pengunjung baru" : "First-time visitor test"}</a>
         <a href="#overview">{id ? "Ke atas" : "Back to top"} <ArrowUp size={14} aria-hidden="true" /></a>
       </footer>
     </div>
