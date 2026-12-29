@@ -8,6 +8,10 @@ import { scenarios } from "@/lib/skill-scenarios";
 import { catalog, type SkillId } from "./catalog";
 import { SkillExample } from "./SkillExamples";
 import { SkillDemos } from "./SkillVideo";
+import { SaveText, Shelf } from "./SkillShelf";
+import { useLibrary, MarkComplete } from "./SkillLibrary";
+import { HubFold } from "./SkillInsights";
+import { SkillCatalog } from "./SkillCatalog";
 import { SkillExplorer } from "./SkillExplorer";
 import { SkillTryout, type Trial } from "./SkillTryout";
 import { SkillInstaller } from "./SkillInstaller";
@@ -42,6 +46,8 @@ const formats = [["Ringkasan", "Summary"], ["Tabel perbandingan", "Comparison ta
 export function SkillWorkspace({ lang, children }: { lang: Lang; children: ReactNode }) {
   const id = lang === "id";
   const [selection, setSelection] = useState<SkillId>("deep-research-council");
+  const [preferred, setPreferred] = useState(0);
+  const completed = useLibrary("completed");
   const [roleIndex, setRoleIndex] = useState<number | null>(null);
   const role = roleIndex === null ? null : roles[roleIndex];
   const [form, setForm] = useState({ goal: "", context: "", tech: "", limits: "", depth: 1, format: 0 });
@@ -84,6 +90,9 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
     setForm({ ...form, ...changes });
     setResult("");
   }
+  function useExample() {
+    if (!form.goal.trim() || form.goal === example.task) edit({ goal: example.task });
+  }
   function build() {
     const text = [
       (id ? "Gunakan skill " : "Use the skill ") + skill.name + " (" + skill.id + ").",
@@ -104,7 +113,12 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
   }
 
   return <>
-    <section className="skill-start skill-width" id="start" aria-labelledby="start-heading">
+    <div className="quick-rail skill-width" id="start">
+      {([["#start", id ? "Pilih tugas" : "Pick a task"], ["#playground", id ? "Coba latihan" : "Try it"], ["#builder", id ? "Buat prompt" : "Build a prompt"]] as const).map(([url, label],i) =>
+        <a key={url} href={url} onClick={i === 2 ? useExample : undefined}><b>{i+1}</b>{label}</a>)}
+      <a href="#gallery">{id ? "Galeri hasil" : "Sample gallery"} <ArrowDown size={15} /></a>
+    </div>
+    <section className="skill-start skill-width" aria-labelledby="start-heading">
       <div>
         <div className="start-mode" role="group" aria-label={id ? "Rekomendasi berdasarkan" : "Recommend by"}>
           <button type="button" aria-pressed={!role} onClick={() => setRoleIndex(null)}>{id ? "Tugas" : "Task"}</button>
@@ -121,6 +135,7 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
               {catalog.find(item => item.id === key)!.name}
             </button>)}
           </div>
+          <a className="role-jump" href="#roadmap">{id ? "Lihat jalur profesi" : "View your role path"} ↓</a>
         </> : <SkillSelect lang={lang} id="task-choice" label={id ? "Pilih tugas" : "Choose a task"} hideLabel
           value={selection} options={skillOptions(lang, true)} onChange={select} search={find} />}
       </div>
@@ -129,6 +144,7 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
         <h3>{skill.name}</h3>
         <p key={skill.id} className="match-copy">{skill.descriptions[lang]}</p>
         <div className="skill-actions">
+          <a href="#playground">{id ? "Coba latihan" : "Try the exercise"} <ArrowDown size={16} /></a>
           <Link href={localePath("/skills/" + selection, lang)}>{id ? "Lihat panduan" : "View guide"} <ArrowUpRight size={16} /></Link>
           <a href="#builder" onClick={() => {
             if (!form.goal.trim()) edit({ goal: example.task });
@@ -136,9 +152,29 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
         </div>
       </div>
     </section>
-    <SkillExplorer lang={lang} skill={selection} onSelect={select} />
-    {children}
-    <SkillDemos lang={lang} showRoles={showRoles} />
+    <SkillExplorer preferred={preferred} setPreferred={setPreferred} lang={lang} skill={selection} onSelect={select} onUse={useExample} />
+    <SkillCatalog lang={lang} onTry={select} />
+    <HubFold title={id ? "Jalur belajar profesi" : "Career learning paths"} note={id ? "15 profesi · 3 tahap dengan latihan dan kriteria hasil" : "15 roles · 3 stages with hands-on checks"}>
+      <section id="roadmap" className="skill-width skill-section">
+        <h2>{id ? "Belajar sesuai profesi" : "Learn by role"}</h2>
+        <SkillSelect lang={lang} id="path-role" label={id ? "Pilih profesi" : "Choose your role"}
+          value={roleIndex ?? 0} options={roles.map((row, value) => ({ value, label: row[lang] }))} onChange={chooseRole}
+          search={id ? "Cari profesi…" : "Search roles…"} />
+        <ol className="career-steps">{(role ?? roles[0]).skills.map((key,i) => {
+          const stage = scenarios[key][lang];
+          return <li key={key}>
+            <span className="guide-eyebrow">{i+1} · {(id ? ["Dasar", "Penerapan", "Pendalaman"] : ["Basics","Application","Advanced"])[i]}</span>
+            <h3>{catalog.find(item => item.id === key)!.name}</h3>
+            <p>{stage.task}</p>
+            <details><summary>{id ? "Periksa hasil" : "Check your work"}</summary><p>{stage.output}</p></details>
+            <a href="#playground" className="skill-inline" onClick={() => { select(key); setRoleIndex(roleIndex ?? 0); }}>
+              {completed.includes(key) ? (id ? "Ulangi" : "Repeat") : (id ? "Mulai latihan" : "Start practice")} →</a>
+            <MarkComplete lang={lang} skill={key} />
+          </li>;
+        })}</ol>
+      </section>
+    </HubFold>
+    <HubFold title={id ? "Buat prompt Anda" : "Build your prompt"} note={id ? "Gunakan contoh atau tulis tugas sendiri" : "Start with an example or write your own task"}>
     <section id="builder" className="skill-width skill-section">
       <h2>{id ? "Buat prompt Anda" : "Build your prompt"}</h2>
       <p>{id ? "Pilih contoh atau tulis tugas sendiri. Setelah itu, salin instruksi yang dibuat di sini ke aplikasi AI Anda." : "Start with an example or describe your task. Copy the instructions you build here into your AI app."}</p>
@@ -168,11 +204,23 @@ export function SkillWorkspace({ lang, children }: { lang: Lang; children: React
           {result ? <SkillExample key={result} lang={lang} title={id ? "Prompt siap disalin" : "Ready to copy"} prompt={result} /> :
             <div className="builder-hint"><span className="guide-eyebrow">{id ? "Sebelum mulai" : "Before you start"}</span>
               <h3>{skill.name}</h3><p>{example.inputs}.</p><p>{id ? "Teks disusun di perangkat ini. Jangan masukkan kata sandi atau data pribadi." : "Your prompt is built on this device. Leave out passwords and personal data."}</p></div>}
+          {result && <SaveText lang={lang} skill={selection} text={result} />}
           <a className="skill-inline" href="#installation">{id ? "Pasang skill ini" : "Install this skill"} <ArrowDown size={16} /></a>
         </div>
       </div>
     </section>
+    </HubFold>
+    <HubFold title={id ? "Panduan dan pemasangan" : "Guides and setup"} note={id ? "Contoh, rekaman layar, unduhan, dan langkah pemasangan" : "Examples, screen recordings, downloads and installation"}>
+    {children}
+    <SkillDemos lang={lang} showRoles={showRoles} />
     <SkillInstaller lang={lang} skill={selection} onSelect={select} />
     <SkillTryout lang={lang} trial={trial} onChange={setTrial} />
+    </HubFold>
+    <HubFold title={id ? "Koleksi saya" : "My library"} note={id ? "Lanjutkan latihan atau buka prompt dan proyek tersimpan" : "Resume practice or open saved prompts and projects"}>
+      <Shelf lang={lang} onOpen={(key, project) => {
+        if (project !== undefined) setPreferred(project);
+        select(key);
+      }} />
+    </HubFold>
   </>;
 }

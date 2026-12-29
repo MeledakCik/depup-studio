@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:07.900
+Rancang API yang mencegah pesanan ganda saat dicoba ulang.
+
+00:00:08.200 --> 00:00:15.900
+Percobaan ulang bisa dianggap pesanan baru.
+
+00:00:16.200 --> 00:00:23.900
+Pilih tindakan pertama. Simpan identitas operasi.
+
+00:00:24.200 --> 00:00:31.900
+Respons kedua belum cocok dengan pesanan awal.
+
+00:00:32.200 --> 00:00:39.900
+Sekarang, Kembalikan pesanan semula.
+
+00:00:40.200 --> 00:00:47.900
+Periksa contoh hasilnya dan unduh catatan latihan untuk dicoba kembali.

@@ -79,3 +79,46 @@ for (const [key, scene] of Object.entries({ ...scenes, ...recordings })) {
   }
 }
 console.log("Verified " + fingerprints.size + " distinct narrated clips, captions, posters and paired results.");
+
+const practice = require("../../components/skills/practice.json");
+const tutorial = require("../../components/skills/tutorial-lines.json");
+const history = require("../../components/skills/skill-history.json");
+for (const collection of [practice, history]) assert.deepEqual(Object.keys(collection).sort(), Object.keys(scenes).sort());
+for (const key of Object.keys(scenes)) {
+  assert.ok(history[key].length && history[key].every(([sha]) => /^[a-f0-9]{40}$/.test(sha)));
+  for (const lang of ["id","en"]) {
+    let demo;
+    for (const type of ["practice", "tutorial"]) {
+      const file = path.resolve(__dirname, "../../public/skill-videos", lang, type, key);
+      const seconds = type === "tutorial" ? 128 : 48;
+      const captions = fs.readFileSync(file + ".vtt", "utf8").trim().split(/\r?\n\r?\n/).slice(1);
+      assert.equal(captions.length, seconds / 8, file);
+      const lines = captions.map(cue => cue.split(/\r?\n/)[1]);
+      assert.equal(lines[1], practice[key][lang][2], file);
+      assert.equal(lines[3], practice[key][lang][4], file);
+      if (demo) assert.deepEqual(lines, [...demo, ...tutorial[lang]], file);
+      else demo = lines;
+      assert.equal(fs.readFileSync(file + ".webp").toString("ascii", 8, 12), "WEBP", file);
+      const bytes = fs.readFileSync(file + ".mp4");
+      assert.ok(bytes.indexOf("moov") > 0 && bytes.indexOf("moov") < bytes.indexOf("mdat"),file);
+      const fingerprint = createHash("sha256").update(bytes).digest("hex");
+      assert.ok(!fingerprints.has(fingerprint), file);
+      fingerprints.add(fingerprint);
+      const { streams: [video, audio] } = JSON.parse(execFileSync("ffprobe", [
+        "-v", "error", "-show_streams", "-of", "json", file + ".mp4",
+      ], { windowsHide:true, encoding:"utf8" }));
+      assert.deepEqual([video.width,video.height,video.codec_name,video.pix_fmt,+video.duration,+video.nb_frames],
+        [1024,576,"h264","yuv420p",seconds,10*seconds],file);
+      assert.equal(audio.tags.language,lang === "id" ? "ind" : "eng",file);
+      assert.ok(audio.codec_name === "aac" && Math.abs(+audio.duration-seconds) < .1,file);
+      const pcm = execFileSync("ffmpeg",["-v","error","-i",file+".mp4","-vn","-ac","1","-ar","8000","-f","s16le","-"],
+        {windowsHide:true,maxBuffer:3000000});
+      for (let t=0; t<seconds; t+=8) {
+        let voiced=0;
+        for (let i=t*16000; i<(t+7.9)*16000; i+=2) if (Math.abs(pcm.readInt16LE(i)) > 300) voiced++;
+        assert.ok(voiced>2400,file+" silent chapter "+t);
+      }
+    }
+  }
+}
+console.log("Verified " + fingerprints.size + " distinct narrated clips across both languages.");

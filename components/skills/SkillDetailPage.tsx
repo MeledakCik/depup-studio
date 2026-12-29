@@ -169,7 +169,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
   const related = catalog.filter(item => item.group === current?.group && item.id !== skill.id).slice(0, 3);
 
   const sections = [
-    { id: "video", label: lang === "id" ? "Video simulasi" : "Video example" },
+    { id: "video", label: lang === "id" ? "Video dan tutorial" : "Videos and tutorials" },
     { id: "prompt", label: t.prompt },
     { id: "example-result", label: lang === "id" ? "Contoh hasil dan nilai uji" : "Sample result and test" },
     { id: "use-cases", label: t.useCases },
@@ -227,7 +227,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0">
             {current && <section id="video" className="skill-video-detail">
-              <h2 className="font-editorial-xl text-2xl tracking-tight sm:text-3xl">{lang === "id" ? "Video simulasi" : "Video example"}</h2>
+              <h2 className="font-editorial-xl text-2xl tracking-tight sm:text-3xl">{lang === "id" ? "Video dan tutorial" : "Videos and tutorials"}</h2>
               <SkillVideo skill={current.id} lang={lang} />
             </section>}
             <section id="prompt">

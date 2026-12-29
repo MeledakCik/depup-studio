@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:07.900
+Review invoice access in our API design.
+
+00:00:08.200 --> 00:00:15.900
+The interface alone cannot prove read permission.
+
+00:00:16.200 --> 00:00:23.900
+Choose the first action. Check ownership on the server.
+
+00:00:24.200 --> 00:00:31.900
+The second account must be denied.
+
+00:00:32.200 --> 00:00:39.900
+Next, Test two sample accounts.
+
+00:00:40.200 --> 00:00:47.900
+Review the example result and download your notes to repeat the exercise.

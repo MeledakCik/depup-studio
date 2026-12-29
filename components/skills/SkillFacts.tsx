@@ -1,3 +1,4 @@
+import { SkillContext } from "./SkillInsights";
 import { MarkComplete } from "./SkillLibrary";
 import Link from "next/link";
 import { localePath, type Lang } from "@/lib/i18n";
@@ -19,6 +20,7 @@ export function SkillFacts({ skill, lang }: { skill: SkillId; lang: Lang }) {
       <div><dt>{id ? "Siapkan" : "Inputs"}</dt><dd>{guide.inputs}</dd></div>
       <div><dt>{id ? "Kapan perlu skill lain" : "When to switch"}</dt><dd>{guide.boundary}</dd></div>
     </dl>
+    <SkillContext skill={skill} lang={lang} />
     <div className="example-pair">
       <div><strong>{id ? "Contoh tugas" : "Example task"}</strong><p>{guide.task}</p></div>
       <div><strong>{id ? "Ilustrasi hasil" : "Illustrative output"}</strong><p>{guide.output}</p></div>

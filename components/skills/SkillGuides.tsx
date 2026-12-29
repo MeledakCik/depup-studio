@@ -14,19 +14,21 @@ export function SkillNavigation({ lang, hub }: { lang: Lang; hub: string }) {
 
   useEffect(() => {
     if (hub) return;
-    const sections = ["overview", "catalog", "how-it-works", "builder", "installation", "learning-paths", "faq"]
+    const sections = ["start", "catalog", "builder", "how-it-works", "installation", "workspace", "learning-paths", "quality", "faq"]
       .map(anchor => document.getElementById(anchor)).filter((el): el is HTMLElement => !!el);
     function track() {
-      const current = sections.filter(el => el.getBoundingClientRect().top <= 102).at(-1);
+      const current = sections.filter(el => !el.closest("details:not([open])") && el.getBoundingClientRect().top <= 110).at(-1);
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
       setActive(atEnd ? "faq" : current?.id ?? "overview");
     }
     track();
     window.addEventListener("scroll", track, { passive: true });
     window.addEventListener("resize", track);
+    document.addEventListener("toggle", track, true);
     return () => {
       window.removeEventListener("scroll", track);
       window.removeEventListener("resize", track);
+      document.removeEventListener("toggle", track, true);
     };
   }, [hub]);
 
@@ -44,14 +46,15 @@ export function SkillNavigation({ lang, hub }: { lang: Lang; hub: string }) {
       </button>
       <div id="guide-links" data-open={open}>
         {[
-          ["overview", "AI Skills"],
+          ["start", id ? "Mulai" : "Start"],
           ["catalog", id ? "Katalog" : "Catalog"],
-          ["how-it-works", id ? "Cara pakai" : "How to use"],
-          ["builder", id ? "Buat prompt" : "Prompt builder"],
-          ["installation", id ? "Pemasangan" : "Install"],
+          ["builder", "Prompt"],
+          ["how-it-works", id ? "Panduan" : "Guide"],
+          ["workspace", id ? "Koleksi" : "Library"],
           ["learning-paths", id ? "Latihan" : "Practice"],
-          ["faq", "FAQ"],
-        ].map(([anchor, label]) => <a key={anchor} aria-current={active === anchor ? "location" : undefined} href={hub + "#" + anchor} onClick={() => setOpen(false)}>{label}</a>)}
+          ["quality", id ? "Evaluasi" : "Results"],
+          ["faq", id ? "Bantuan" : "Help"],
+        ].map(([anchor, label]) => <a key={anchor} aria-current={(active === anchor || (active === "overview" && anchor === "start") || (active === "installation" && anchor === "how-it-works")) ? "location" : undefined} href={hub + "#" + anchor} onClick={() => setOpen(false)}>{label}</a>)}
       </div>
     </nav>
   );

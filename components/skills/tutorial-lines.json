@@ -1,0 +1,26 @@
+{
+  "id": [
+    "Pilih Buat prompt dari latihan. Periksa apakah tujuan yang muncul sesuai dengan tugas Anda.",
+    "Tambahkan konteks dan batasan bila perlu. Biarkan informasi pribadi di luar formulir.",
+    "Pilih format daftar periksa, lalu buat prompt untuk melihat langkah yang akan diminta.",
+    "Baca hasilnya. Salin jika sudah sesuai, lalu buka petunjuk pemasangan untuk aplikasi Anda.",
+    "Di contoh ini kami memilih Codex. Pastikan nama skill dan tujuan folder sudah tepat.",
+    "Unduh paket yang sesuai. Ikuti langkah di layar dalam proyek Anda sebelum melanjutkan.",
+    "Buka langkah kedua. Coba permintaan uji di aplikasi Anda dan perhatikan bahan yang diminta.",
+    "Di langkah ketiga, periksa sumber dan cara menguji hasil sebelum menandai jawaban sesuai.",
+    "Kembali ke Hasil uji. Lihat perbedaan kedua jawaban pada kasus pembanding yang terpisah.",
+    "Buka jawaban asli untuk melihat sumbernya. Unduh laporan dan ulangi latihan dengan contoh Anda."
+  ],
+  "en": [
+    "Choose the practice prompt link. Check that the goal matches the task you want to complete.",
+    "Add project context and constraints if needed. Keep personal information out of the form.",
+    "Choose a checklist as the output format and generate the prompt to see the instructions.",
+    "Read the result. Copy it when ready, then open the setup instructions for your application.",
+    "Here we selected Codex. Check the skill name and the destination folder before you continue.",
+    "Download the matching package. Follow the instructions in your own project before proceeding.",
+    "Open the second step. Try the test request in your app and check the inputs it asks for.",
+    "In step three, verify sources and look for a concrete check before marking the response as a match.",
+    "Return to Results. Compare both answers to the separate test case shown in this view.",
+    "Open the original answers to check the source. Download the report and repeat with your own example."
+  ]
+}

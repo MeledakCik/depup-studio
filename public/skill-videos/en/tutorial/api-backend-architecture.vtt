@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:07.900
+Design an API that prevents duplicate orders on retry.
+
+00:00:08.200 --> 00:00:15.900
+A retry could create a new order.
+
+00:00:16.200 --> 00:00:23.900
+Choose the first action. Save the operation ID.
+
+00:00:24.200 --> 00:00:31.900
+The retry response may differ from the original.
+
+00:00:32.200 --> 00:00:39.900
+Next, Return the original order.
+
+00:00:40.200 --> 00:00:47.900
+Review the example result and download your notes to repeat the exercise.
+
+00:00:48.200 --> 00:00:55.900
+Choose the practice prompt link. Check that the goal matches the task you want to complete.
+
+00:00:56.200 --> 00:01:03.900
+Add project context and constraints if needed. Keep personal information out of the form.
+
+00:01:04.200 --> 00:01:11.900
+Choose a checklist as the output format and generate the prompt to see the instructions.
+
+00:01:12.200 --> 00:01:19.900
+Read the result. Copy it when ready, then open the setup instructions for your application.
+
+00:01:20.200 --> 00:01:27.900
+Here we selected Codex. Check the skill name and the destination folder before you continue.
+
+00:01:28.200 --> 00:01:35.900
+Download the matching package. Follow the instructions in your own project before proceeding.
+
+00:01:36.200 --> 00:01:43.900
+Open the second step. Try the test request in your app and check the inputs it asks for.
+
+00:01:44.200 --> 00:01:51.900
+In step three, verify sources and look for a concrete check before marking the response as a match.
+
+00:01:52.200 --> 00:01:59.900
+Return to Results. Compare both answers to the separate test case shown in this view.
+
+00:02:00.200 --> 00:02:07.900
+Open the original answers to check the source. Download the report and repeat with your own example.

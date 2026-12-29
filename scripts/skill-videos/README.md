@@ -31,3 +31,27 @@ The renderer replaces the video stream and clears the old audio. Always run narr
 Use an isolated browser profile, sample files and a clean notebook. Capture the viewport only. For `guide-prompt` select the analyst role, change the task to computing the combined rate in Excel, then generate and review the prompt. For `guide-data` run the three provided cells in order. Verify the outputs of 10 conversions, 100 participants and 10%. Never include personal data, browser chrome or notebook server tokens.
 
 Use three six-second chapters. Export 1152 × 648 at 20 fps, 360 frames, H.264 yuv420p and a matching WebP cover. Run `python -X utf8 scripts/skill-videos/narrate.py guide-prompt guide-data` and the verification command above. Review both languages, captions and chapter jumps at 0, 6 and 12 seconds on a narrow screen. Commit the updated MP4, VTT, covers and text together.
+
+## Exercises and longer walkthroughs
+
+Each skill has two more screen recordings in each language. The 48-second practice captures the working two-action exercise. The 128-second tutorial adds task setup, the prompt builder, installation instructions and the separate reference case. Captures show the local website with sample data. Pauses, chapter timing and a pointer highlight make the controls easier to follow. No AI service, installer or external application is invoked by the exercise.
+
+Run a production build on 127.0.0.1 port 3217, then use the following commands from a separate PowerShell session. The optional recording tools require Playwright with Chromium available to Node, Python with pywin32, FFmpeg and the two voices above. Choose an empty work directory outside the site. Screenshots, voice files and timing manifests are private build inputs.
+
+```powershell
+$work = Join-Path $env:TEMP ("depup-practice-" + [guid]::NewGuid())
+node scripts/skill-videos/check-practice.cjs
+node scripts/skill-videos/capture.cjs "$work"
+$env:CAPTURE_GUIDE = "1"
+node scripts/skill-videos/capture.cjs "$work"
+Remove-Item Env:CAPTURE_GUIDE
+python -B -X utf8 scripts/skill-videos/walkthroughs.py "$work" web-ui-design
+python -B -X utf8 scripts/skill-videos/tutorials.py "$work" web-ui-design
+node scripts/skill-videos/verify.cjs
+```
+
+Replace the skill ID with the keys you changed. Omitting all keys skips already-built recordings. Generate the practice first so the tutorial can reuse its narration. To refresh every recording, pass all keys from `components/skills/practice.json` to both Python commands. Check the visual content again if the page or sample data changes.
+
+The browser checks open the bilingual gallery on desktop and mobile, compare all four exercise states to the case text, test reset and ensure no video loads before interaction. The media checks inspect each delivered movie, audio, captions, cover and duration. Browser outcomes describe the interface. They do not measure the model's performance.
+
+The reference history includes up to two recent Markdown reference changes per skill at the pinned source revision, excluding package version bumps. Each entry links to its actual source commit. Keep the linked history and topic labels aligned when updating that revision.

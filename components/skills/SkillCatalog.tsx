@@ -6,9 +6,12 @@ import { ArrowUpRight, ChevronDown, ChevronUp, Search, SearchX, SlidersHorizonta
 import { localePath, type Lang } from "@/lib/i18n";
 import { TOOL_EXAMPLES, ACTION_EXAMPLES } from "@/lib/skill-workflow-filters";
 import { catalog, groups, type Group, type SkillId } from "./catalog";
-import { Bookmark, History, CirclePlay } from "lucide-react";
+import { Bookmark, History, CirclePlay, LayoutGrid, List, GalleryHorizontalEnd } from "lucide-react";
 import { BookmarkButton, useLibrary, clearRecent, MarkComplete, LearningProgress } from "./SkillLibrary";
 import { VideoDialog } from "./SkillVideo";
+import { scenarios } from "@/lib/skill-scenarios";
+import { GallerySample } from "./SkillPractice";
+import practice from "./practice.json";
 import { SkillCompare } from "./SkillCompare";
 import { SkillIcon } from "./SkillIcon";
 import { SkillSelect, useChoicePanel } from "./SkillSelect";
@@ -24,9 +27,18 @@ const focusGroups = [
 
 const initialCount = 6;
 
-export function SkillCatalog({ lang }: { lang: Lang }) {
+export function SkillCatalog({ lang, onTry }: { lang: Lang; onTry: (key: SkillId) => void }) {
   const id = lang === "id";
   const [watch, setWatch] = useState<SkillId | null>(null);
+  const [display, setDisplay] = useState<"grid" | "list" | "gallery">("grid");
+  useEffect(() => {
+    function follow() {
+      if (location.hash === "#gallery") setDisplay("gallery");
+    }
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Group | "all">("all");
   const [list, setList] = useState<"all" | "favorites" | "recent" | "completed" | "remaining">("all");
@@ -49,6 +61,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
   useEffect(() => {
     const saved = window.history.state?.skillCatalog;
     if (!saved) return;
+    setDisplay(saved.display ?? "grid");
     setList(saved.list ?? "all");
     setQuery(saved.query);
     setCategory(saved.category);
@@ -128,7 +141,7 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
 
   return (
     <section id="catalog" className="skill-catalog skill-width" ref={panel} aria-labelledby="catalog-title">
-      <div className="catalog-head">
+      <div className="catalog-head" id="gallery">
         <h2 id="catalog-title">{id ? "Katalog skill" : "Skill catalog"} <span aria-live="polite" aria-atomic="true">{results.length}<span className="sr-only">{id ? " skill ditemukan" : " skills found"}</span></span></h2>
         <div className="catalog-tools" role="search">
           <div className="catalog-search" ref={anchor} onClick={event => { if (event.target === event.currentTarget) search.current?.focus(); }}>
@@ -174,6 +187,13 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
         {(Object.keys(groups) as Group[]).map(key => (
           <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{groups[key][lang]}</button>
         ))}
+      </div>
+      <div className="catalog-view" role="group" aria-label={id ? "Tampilan katalog" : "Catalog view"}>
+        {([["grid", LayoutGrid, id ? "Kartu" : "Grid"], ["list", List, id ? "Daftar" : "List"], ["gallery", GalleryHorizontalEnd, id ? "Galeri hasil" : "Gallery"]] as const).map(([mode,Icon,label]) =>
+          <button key={mode} type="button" aria-pressed={display === mode} onClick={() => {
+            setDisplay(mode);
+            if (location.hash === "#gallery" && mode !== "gallery") window.history.replaceState(window.history.state, "", "#catalog");
+          }}><Icon size={16} aria-hidden />{label}</button>)}
       </div>
       <div className="catalog-library">
         <SkillCompare lang={lang} />
@@ -229,20 +249,25 @@ export function SkillCatalog({ lang }: { lang: Lang }) {
               <p>{id ? "Coba kata yang lebih singkat atau hapus salah satu filter." : "Try fewer words or remove a filter."}</p></>}
         </div>
       ) : (
-        <ul className="catalog-grid" id="catalog-list">
+        <ul className="catalog-grid" data-view={display} id="catalog-list">
           {visible.map(skill => <li key={skill.id}>
             <Link className="catalog-item" id={"entry-" + skill.id}
               href={localePath(`/skills/${skill.id}`, lang)} prefetch={false}
               onNavigate={() => window.history.replaceState({
-                ...window.history.state, skillCatalog: { query, category, list, filters, expanded, advanced, selected: skill.id },
+                ...window.history.state, skillCatalog: { display, query, category, list, filters, expanded, advanced, selected: skill.id },
               }, "")}>
+              {display === "gallery" && <GallerySample skill={skill.id} lang={lang} />}
               <span className="catalog-top">
                 <SkillIcon id={skill.id} />
                 <ArrowUpRight size={20} aria-hidden="true" />
               </span>
-              <h3>{skill.name}</h3>
-              <p>{skill.descriptions[lang]}</p>
+              <h3>{display === "gallery" ? practice[skill.id][lang][0] : skill.name}</h3>
+              {display === "gallery" && <small>{skill.name}</small>}
+              <p>{display === "gallery" ? scenarios[skill.id][lang].output : skill.descriptions[lang]}</p>
             </Link>
+            {display === "gallery" && <a className="gallery-try" href="#playground" onClick={() => onTry(skill.id)}>
+              {id ? "Coba" : "Try"} <span className="sr-only">{skill.name}</span> →
+            </a>}
             <MarkComplete skill={skill.id} lang={lang} />
             <BookmarkButton skill={skill.id} lang={lang} />
             <button type="button" className="catalog-watch" aria-haspopup="dialog" onClick={() => setWatch(skill.id)}

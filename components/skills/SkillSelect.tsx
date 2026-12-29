@@ -4,7 +4,7 @@ import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefO
 import { Check, ChevronDown, Search, SearchX } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import { SkillIcon } from "./SkillIcon";
-import { matchesTerms } from "./skill-options";
+import { matchesTerms, matchesSkill } from "./skill-options";
 import type { SkillId } from "./catalog";
 
 type Option<T> = {
@@ -125,7 +125,7 @@ export function SkillSelect<T extends string | number>({
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = terms.length ? options.filter(item => {
     const text = item.keywords ?? item.label.toLowerCase();
-    return matchesTerms(text, terms);
+    return item.icon ? matchesSkill(item.icon, terms) : matchesTerms(text.toLowerCase(), terms);
   }) : options;
   const enabled = matches.filter(item => !item.disabled);
   const active = enabled[cursor] ?? enabled[0];

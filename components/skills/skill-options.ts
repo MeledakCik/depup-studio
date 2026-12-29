@@ -72,19 +72,55 @@ const searchTerms: Record<string, string> = {
   "agent-evaluation-observability": "benchmark paired evaluation latency cost evaluasi agen",
 };
 
+// Use the same vocabulary for the task picker and catalog. Preserve exact skill names.
+const aliases: Record<string, string> = {
+  skripsiku:"skripsi", skripsian:"skripsi", thesis:"tesis", disertasi:"tesis",
+  situs:"website", webiste:"website", webpage:"website", laman:"website", dasbor:"dashboard",
+  tagihan:"faktur", invoice:"faktur", struk:"faktur", invois:"faktur", errornya:"error",
+  handphone:"phone", ponsel:"phone", hp:"phone", ngoding:"kode", bugs:"bug", crashes:"crash",
+  pengujian:"testing", nguji:"testing", ngetes:"testing", ngecek:"cek", menganalisis:"analisis",
+  mengolah:"analisis", menghemat:"hemat", desainin:"desain", bikin:"buat", membangun:"buat",
+};
+const filler = new Set(("aku saya kami kita ingin mau pengen lagi tolong dong caranya cara bantu bantuin bisa untuk tentang di dan yang dengan ke dari pada sebuah agar " +
+  "how can i my do to a an the please help me want with of on for need is would like").split(" "));
+function simplified(terms: string[]) {
+  const words = terms.join(" ").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word && !filler.has(word));
+  const primary = words.filter(word => !["buat","membuat","bikin","cek","check","build","create","use","pakai","using","menulis","write","read","baca","membaca"].includes(word));
+  return (primary.length ? primary : words).map(word => aliases[word] ?? word);
+}
+const extra: Partial<Record<SkillId, string>> = {
+  "academic-writing": "tesis proposal jurnal kuliah makalah bab metodologi referensi paper",
+  "web-ui-design": "website landing page checkout responsif tampilan toko online redesign design",
+  "software-testing": "testing tes fitur tombol regression unit website",
+  "document-intelligence": "faktur pdf tabel excel ekstrak ambil data scan foto kuitansi invoice table",
+  "debugging-and-observability": "aplikasi app website crash bug error gagal rusak penyebab fix",
+  "business-intelligence": "dashboard omzet penjualan laporan excel sales chart revenue",
+  "research-data-analysis": "analisis excel data angka statistik survei kuesioner analisa survey",
+  "application-security": "audit review aplikasi website api keamanan aman permission",
+  "token-efficiency": "hemat token biaya ai save tokens",
+  "ai-video-production": "video iklan promosi storyboard prompt",
+  "mcp-workspace": "phone komputer laptop desktop aplikasi otomatis otomasi",
+  "ai-llm-engineering": "chatbot asisten assistant ai bot",
+  "deep-research-council": "berita fakta sumber hoaks riset cek klaim validasi fact evidence",
+  "natural-writing": "email surat undangan bahasa tulisan edit caption",
+};
+
 // Index the same task names and aliases for the picker and the catalog.
 const index = catalog.map(({ id, name, group, descriptions }) => ({
   id, name,
   keywords: [
     name, id, ...Object.values(tasks[id]), ...Object.values(descriptions),
-    ...Object.values(groups[group]), searchTerms[id],
+    ...Object.values(groups[group]), searchTerms[id], extra[id],
   ].join(" ").toLowerCase(),
 }));
 
 const lookup = new Map(index.map(({ id, keywords }) => [id, keywords]));
 
 export function matchesSkill(id: SkillId, terms: string[]) {
-  return matchesTerms(lookup.get(id)!, terms);
+  const text = lookup.get(id)!;
+  if (matchesTerms(text, terms)) return true;
+  const words = simplified(terms);
+  return words.length > 0 && matchesTerms(text, words);
 }
 
 export function matchesTerms(text: string, terms: string[]) {

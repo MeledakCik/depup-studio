@@ -1,0 +1,466 @@
+{
+  "deep-research-council": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ]
+  ],
+  "web-ui-design": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Desain antarmuka web",
+      "Web UI design"
+    ],
+    [
+      "08a55640aea3fd1c0caed22da4bc5ff5abcaff57",
+      "2026-12-10",
+      "Desain antarmuka web",
+      "Web UI design"
+    ]
+  ],
+  "software-testing": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Pengujian perangkat lunak",
+      "Software testing"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Pengujian perangkat lunak",
+      "Software testing"
+    ]
+  ],
+  "application-security": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ]
+  ],
+  "mcp-workspace": [
+    [
+      "8a650b34d28fc10996bdbaef364eb019c21ac62e",
+      "2026-12-28",
+      "Alat ruang kerja",
+      "Workspace tools"
+    ],
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Interaksi komputer dan ponsel",
+      "Computer and phone actions"
+    ]
+  ],
+  "research-data-analysis": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Alur pengolahan data",
+      "Data pipelines"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Alur pengolahan data",
+      "Data pipelines"
+    ]
+  ],
+  "academic-writing": [
+    [
+      "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+      "2026-12-28",
+      "Metode riset",
+      "Research methods"
+    ],
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Metode riset",
+      "Research methods"
+    ]
+  ],
+  "natural-writing": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Penyuntingan tulisan",
+      "Writing and editing"
+    ],
+    [
+      "6308a9c3575c550f03c805f4e6d9b424d55e355e",
+      "2026-11-19",
+      "Penyuntingan tulisan",
+      "Writing and editing"
+    ]
+  ],
+  "ai-llm-engineering": [
+    [
+      "47aacee661914cdaf3c27e5255e862a7db9d1099",
+      "2026-12-28",
+      "Evaluasi agen",
+      "Agent evaluation"
+    ],
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Aplikasi AI",
+      "AI applications"
+    ]
+  ],
+  "product-discovery-and-specs": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ]
+  ],
+  "ui-component-motion": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Desain antarmuka web",
+      "Web UI design"
+    ],
+    [
+      "08a55640aea3fd1c0caed22da4bc5ff5abcaff57",
+      "2026-12-10",
+      "Desain antarmuka web",
+      "Web UI design"
+    ]
+  ],
+  "ai-video-production": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Produksi video Dreamina",
+      "Dreamina video workflow"
+    ],
+    [
+      "6308a9c3575c550f03c805f4e6d9b424d55e355e",
+      "2026-11-19",
+      "Produksi video Dreamina",
+      "Dreamina video workflow"
+    ]
+  ],
+  "android-compose": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Arsitektur Android",
+      "Android architecture"
+    ],
+    [
+      "baba67fd1719b7629b442c0c439c63d9fe703b3c",
+      "2026-11-21",
+      "Penanganan kegagalan",
+      "Error handling"
+    ]
+  ],
+  "project-scaffolding": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Penghematan token",
+      "Token efficiency"
+    ],
+    [
+      "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+      "2026-12-28",
+      "Perbaikan kode lama",
+      "Refactoring legacy code"
+    ]
+  ],
+  "platform-migration": [
+    [
+      "6b1689c84e7fad99375e398f124844a1ae792a87",
+      "2026-11-28",
+      "Adaptasi tata letak responsif",
+      "Responsive layouts"
+    ],
+    [
+      "ce01ea96ed2567f339f3a7a9afbc779fc2082b86",
+      "2026-11-22",
+      "Migrasi aplikasi",
+      "Application migration"
+    ]
+  ],
+  "database-and-storage": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Alur pengolahan data",
+      "Data pipelines"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Alur pengolahan data",
+      "Data pipelines"
+    ]
+  ],
+  "api-backend-architecture": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Arsitektur API",
+      "API architecture"
+    ]
+  ],
+  "debugging-and-observability": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Diagnosis kesalahan",
+      "Debugging"
+    ]
+  ],
+  "mcp-server-development": [
+    [
+      "8a650b34d28fc10996bdbaef364eb019c21ac62e",
+      "2026-12-28",
+      "Perangkat dan izin MCP",
+      "MCP tools and permissions"
+    ],
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Perangkat dan izin MCP",
+      "MCP tools and permissions"
+    ]
+  ],
+  "technical-docs-and-adr": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Dokumentasi keputusan",
+      "Decision records"
+    ]
+  ],
+  "infrastructure-iac": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ]
+  ],
+  "release-engineering": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ]
+  ],
+  "performance-and-cost-engineering": [
+    [
+      "8686b23105145ba411dae38194f711fa573c768f",
+      "2026-12-25",
+      "Performa dan biaya",
+      "Performance and cost"
+    ],
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Performa dan biaya",
+      "Performance and cost"
+    ]
+  ],
+  "incident-response-and-forensics": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Kerja lintas skill",
+      "Cross-skill workflows"
+    ]
+  ],
+  "skill-security-audit": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Audit keamanan skill",
+      "Skill security review"
+    ],
+    [
+      "baba67fd1719b7629b442c0c439c63d9fe703b3c",
+      "2026-11-21",
+      "Penanganan kegagalan",
+      "Error handling"
+    ]
+  ],
+  "codebase-memory": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Penghematan token",
+      "Token efficiency"
+    ],
+    [
+      "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+      "2026-12-28",
+      "Memori proyek",
+      "Project memory"
+    ]
+  ],
+  "hermes-agent": [
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Pengaturan Hermes",
+      "Hermes configuration"
+    ],
+    [
+      "08a55640aea3fd1c0caed22da4bc5ff5abcaff57",
+      "2026-12-10",
+      "Pengaturan Hermes",
+      "Hermes configuration"
+    ]
+  ],
+  "skill-development-and-evaluation": [
+    [
+      "8051f4630a9b12d47b7368e47bf3425d59a8da54",
+      "2026-12-28",
+      "Pembuatan dan pengujian skill",
+      "Skill development and evaluation"
+    ],
+    [
+      "8686b23105145ba411dae38194f711fa573c768f",
+      "2026-12-25",
+      "Pembuatan dan pengujian skill",
+      "Skill development and evaluation"
+    ]
+  ],
+  "agent-evaluation-observability": [
+    [
+      "47aacee661914cdaf3c27e5255e862a7db9d1099",
+      "2026-12-28",
+      "Evaluasi agen",
+      "Agent evaluation"
+    ],
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Evaluasi agen",
+      "Agent evaluation"
+    ]
+  ],
+  "token-efficiency": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Penghematan token",
+      "Token efficiency"
+    ],
+    [
+      "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+      "2026-12-28",
+      "Penalaran dan efisiensi",
+      "Reasoning and efficiency"
+    ]
+  ],
+  "ios-development": [
+    [
+      "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+      "2026-12-28",
+      "Pemulihan tampilan iOS",
+      "iOS state recovery"
+    ]
+  ],
+  "desktop-development": [
+    [
+      "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+      "2026-12-28",
+      "Jendela dan proses desktop",
+      "Desktop windows and processes"
+    ]
+  ],
+  "accessibility-engineering": [
+    [
+      "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+      "2026-12-28",
+      "Aksesibilitas alur pengguna",
+      "Accessible journeys"
+    ]
+  ],
+  "document-intelligence": [
+    [
+      "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+      "2026-12-28",
+      "Pemeriksaan hasil ekstraksi",
+      "Document reconciliation"
+    ]
+  ],
+  "business-intelligence": [
+    [
+      "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+      "2026-12-28",
+      "Metrik dan dasbor",
+      "KPIs and dashboards"
+    ]
+  ],
+  "localization-engineering": [
+    [
+      "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+      "2026-12-28",
+      "Lokalisasi dan format",
+      "Localization and formatting"
+    ]
+  ],
+  "usage-limit-recovery": [
+    [
+      "4f579677be69a151aae1c0dfc6af59742957faf7",
+      "2026-12-28",
+      "Penghematan token",
+      "Token efficiency"
+    ],
+    [
+      "d184f655abfb69b8f7634f1cd20cb16d74a23012",
+      "2026-12-24",
+      "Penghematan token",
+      "Token efficiency"
+    ]
+  ]
+}

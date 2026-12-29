@@ -5,6 +5,7 @@ import { useId, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Download, Play, X } from "lucide-react";
 import { localePath, type Lang } from "@/lib/i18n";
 import { catalog, type SkillId } from "./catalog";
+import practice from "./practice.json";
 import recordings from "./screen-recordings.json";
 import scenes from "./video-scenes.json";
 import examples from "./recorded-examples.json";
@@ -12,18 +13,39 @@ import { SkillExample } from "./SkillExamples";
 
 type Clip = { skill: SkillId; lang: Lang };
 type Recording = keyof typeof recordings;
-const beat = 6;
+type Edition = "preview" | "practice" | "tutorial";
 
-function Player({ lang, skill, recording, startOpen = false }: Clip & { recording?: Recording; startOpen?: boolean }) {
+function Player({ lang, skill, recording, edition = "preview", startOpen = false }: Clip & { edition?: Edition; recording?: Recording; startOpen?: boolean }) {
   const id = lang === "id";
   const name = recording ? (recording === "guide-data" ? "JupyterLab" : "Depup Studio") : catalog.find(item => item.id === skill)!.name;
-  const source = "/skill-videos/" + lang + "/" + (recording ?? skill);
+  const source = "/skill-videos/" + lang + "/" + (recording ?? (edition === "preview" ? skill : edition + "/" + skill));
   const [active, setActive] = useState(-1);
   const [failed, setFailed] = useState(false);
   const movie = useRef<HTMLVideoElement>(null);
   const transcript = useId();
-  const labels = recording ? recordings[recording][lang][0] : id ? ["Kasus", "Tindakan", "Pemeriksaan"] : ["Scenario", "Action", "Verification"];
-  const descriptions = (recording ? recordings[recording] : scenes[skill])[lang][1];
+  const extended = edition !== "preview";
+  const full = edition === "tutorial";
+  const [topic, first, , second] = practice[skill][lang];
+  const times = full ? [0, 16, 32, 48, 80, 112] : extended ? [0, 16, 32] : [0, 6, 12];
+  const labels = recording ? recordings[recording][lang][0] : extended ?
+    (id ? ["Tugas", "Langkah pertama", "Hasil", "Prompt", "Pemasangan", "Evaluasi"] : ["Task", "First step", "Result", "Prompt", "Setup", "Evaluation"])
+    : id ? ["Kasus", "Tindakan", "Pemeriksaan"] : ["Scenario", "Action", "Verification"];
+  const descriptions = extended ? [topic, first, second, ...(id ? ["Sesuaikan instruksi", "Uji di aplikasi Anda", "Periksa bukti"] :
+    ["Customize instructions", "Test in your app", "Inspect evidence"])].slice(0, times.length)
+    : (recording ? recordings[recording] : scenes[skill])[lang][1];
+  const duration = full ? 128 : extended ? 48 : 18;
+  const stamp = (seconds: number) => Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  const [speed, setSpeed] = useState(1);
+  const [lines, setLines] = useState<string[]>([]);
+  async function transcriptText() {
+    try {
+      const response = await fetch(source + ".vtt");
+      if (!response.ok) throw new Error();
+      setLines((await response.text()).trim().split(/\r?\n\r?\n/).slice(1).map(cue => cue.split(/\r?\n/).slice(1).join(" ")));
+    } catch {
+      setLines([id ? "Transkrip belum bisa dimuat. Buka berkas takarir." : "Transcript unavailable. Open the caption file."]);
+    }
+  }
   const prompt = [
     (id ? "Gunakan " : "Use ") + name + " (" + skill + ").",
     examples[skill][lang][0],
@@ -36,7 +58,9 @@ function Player({ lang, skill, recording, startOpen = false }: Clip & { recordin
     if (!el || failed) return;
     // A poster is enough until the user presses play or picks a chapter.
     if (!el.hasAttribute("src")) el.src = source + ".mp4";
-    el.currentTime = index * beat;
+    el.currentTime = times[index];
+    el.defaultPlaybackRate = speed;
+    el.playbackRate = speed;
     setActive(index);
     el.play().catch(error => {
       if (error.name === "NotSupportedError") setFailed(true);
@@ -53,20 +77,20 @@ function Player({ lang, skill, recording, startOpen = false }: Clip & { recordin
   return <figure className="skill-film">
     <div className="film-window">
       <video ref={movie} width={1152} height={648} controls={active >= 0} preload="none" playsInline
-        poster={source + ".webp"} aria-label={(recording ? (id ? "Rekaman layar " : "Screen recording of ") : id ? "Simulasi " : "Simulation of ") + name} aria-describedby={transcript}
+        poster={source + ".webp"} aria-label={(recording || extended ? (id ? "Rekaman layar " : "Screen recording of ") : id ? "Simulasi " : "Simulation of ") + name} aria-describedby={transcript}
         onPlay={event => {
           // Only the requested demo should keep playing when opening the catalog dialog.
           document.querySelectorAll<HTMLVideoElement>(".skill-film video").forEach(other => {
             if (event.currentTarget !== other) other.pause();
           });
         }}
-        onTimeUpdate={event => setActive(Math.min(2, Math.floor(event.currentTarget.currentTime / beat)))}
+        onTimeUpdate={event => setActive(times.filter(time => time <= event.currentTarget.currentTime).length - 1)}
         onError={() => setFailed(true)}>
         <track kind="captions" srcLang={lang} label={id ? "Bahasa Indonesia" : "English"} src={source + ".vtt"} />
       </video>
       {active < 0 && !failed && <button type="button" className="film-play"
         aria-label={(id ? "Putar video " : "Play video for ") + name} onClick={() => { play(0); movie.current?.focus(); }}>
-        <span><Play size={17} fill="currentColor" aria-hidden />{id ? "Putar video" : "Play video"} <time dateTime="PT18S">0:18</time></span>
+        <span><Play size={17} fill="currentColor" aria-hidden />{id ? "Putar video" : "Play video"} <time dateTime={"PT" + duration + "S"}>{stamp(duration)}</time></span>
       </button>}
       {failed && <p className="film-error" role="status">{id ? "Video belum bisa diputar. Baca ringkasan atau unduh berkas MP4." : "Playback is unavailable. Read the summary or download the MP4."}</p>}
     </div>
@@ -79,11 +103,23 @@ function Player({ lang, skill, recording, startOpen = false }: Clip & { recordin
       {descriptions.map((description, index) =>
         <button type="button" key={index} className="film-beat" disabled={failed}
           aria-current={active === index ? "step" : undefined} onClick={() => play(index)}>
-          <span><time dateTime={"PT" + index * beat + "S"}>{["0:00", "0:06", "0:12"][index]}</time>{labels[index]}</span>
+          <span><time dateTime={"PT" + times[index] + "S"}>{stamp(times[index])}</time>{labels[index]}</span>
           {description}
         </button>)}
-      <small>{recording ? (id ? "Rekaman layar" : "Screen recording") : (id ? "Simulasi kasus uji" : "Test case simulation")} · {id ? "Narasi sintetis dan takarir Indonesia" : "Synthetic narration and English captions"}</small>
-      {!recording && <details className="film-prompt">
+      <div className="movie-speed" role="group" aria-label={id ? "Kecepatan" : "Playback speed"}>
+        {[.75, 1, 1.25, 1.5, 2].map(rate => <button key={rate} type="button" aria-pressed={rate === speed} onClick={() => {
+          setSpeed(rate);
+          if (movie.current) movie.current.playbackRate = movie.current.defaultPlaybackRate = rate;
+        }}>{rate}×</button>)}
+      </div>
+      <small>{extended ? (id ? "Rekaman latihan Depup Studio dengan data contoh" : "Screen capture of Depup Studio practice with sample data") : recording ? (id ? "Rekaman layar" : "Screen recording") : (id ? "Simulasi kasus uji" : "Test case simulation")} · {id ? "Narasi sintetis dan takarir Indonesia" : "Synthetic narration and English captions"}</small>
+      <details className="film-prompt film-transcript" onToggle={e => {
+        if (e.currentTarget.open && !lines.length) void transcriptText();
+      }}><summary>{id ? "Baca transkrip" : "Read transcript"}</summary>
+        <ol>{lines.map((line,index) => <li key={index}>{line}</li>)}</ol>
+        <a className="skill-inline" download href={source + ".vtt"}>{id ? "Unduh takarir" : "Download captions"} · VTT</a>
+      </details>
+      {!recording && !extended && <details className="film-prompt">
         <summary>{id ? "Coba kasus ini dengan prompt" : "Try this case with a prompt"}</summary>
         <SkillExample lang={lang} title={id ? "Prompt simulasi" : "Simulation prompt"} prompt={prompt} />
       </details>}
@@ -115,8 +151,22 @@ export function SkillDemos({ lang, showRoles }: { lang: Lang; showRoles: () => v
   </section>;
 }
 
-export function SkillVideo(props: Clip) {
-  return <Player key={props.lang + props.skill} {...props} />;
+export function SkillVideo({ startOpen = false, ...props }: Clip & { startOpen?: boolean }) {
+  const [edition, setEdition] = useState<Edition>("preview");
+  const id = props.lang === "id";
+  const versions: [Edition, string, string][] = [
+    ["preview", id ? "Simulasi" : "Preview", "0:18"],
+    ["practice", id ? "Praktik" : "Practice", "0:48"],
+    ["tutorial", "Tutorial", "2:08"],
+  ];
+  return <div className="movie-series">
+    <div className="edition-picker" role="group" aria-label={id ? "Jenis video" : "Video type"}>
+      {versions.map(([value,label,time]) => <button type="button" key={value} aria-pressed={edition === value} onClick={() => setEdition(value)}>
+        {label} <span>{time}</span>
+      </button>)}
+    </div>
+    <Player key={props.lang + props.skill + edition} {...props} edition={edition} startOpen={startOpen && edition === "preview"} />
+  </div>;
 }
 
 export function VideoDialog({ lang, skill, onClose }: Clip & { onClose: () => void }) {
@@ -140,7 +190,7 @@ export function VideoDialog({ lang, skill, onClose }: Clip & { onClose: () => vo
       <header><h2 id="film-title">{name}</h2>
         <button type="button" aria-label={id ? "Tutup video" : "Close video"} onClick={onClose}><X size={21} /></button>
       </header>
-      <Player lang={lang} skill={skill} startOpen />
+      <SkillVideo lang={lang} skill={skill} startOpen />
       <Link className="skill-inline" href={localePath("/skills/" + skill, lang)} onNavigate={onClose}>
         {id ? "Buka panduan skill" : "Open skill guide"} <ArrowUpRight size={16} aria-hidden />
       </Link>

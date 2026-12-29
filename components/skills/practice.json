@@ -1,0 +1,594 @@
+{
+  "deep-research-council": {
+    "id": [
+      "Harga bulanan",
+      "Cocokkan batas anggaran",
+      "Paket B melebihi anggaran.",
+      "Periksa harga perpanjangan",
+      "Harga promo belum menjamin biaya tahun depan."
+    ],
+    "en": [
+      "Monthly price",
+      "Check the budget limit",
+      "Plan B is over budget.",
+      "Check renewal pricing",
+      "A discount cannot establish next year's cost."
+    ]
+  },
+  "web-ui-design": {
+    "id": [
+      "Pratinjau pembayaran",
+      "Tampilkan total sebelum bayar",
+      "Pengguna belum melihat total saat menekan Bayar.",
+      "Sesuaikan lebar untuk ponsel",
+      "Tombol terpotong pada lebar 360 piksel."
+    ],
+    "en": [
+      "Checkout preview",
+      "Show total before payment",
+      "The total is hidden at payment time.",
+      "Fit the mobile viewport",
+      "The button is clipped at 360 pixels."
+    ]
+  },
+  "software-testing": {
+    "id": [
+      "Uji kirim ulang",
+      "Ulangi setelah koneksi putus",
+      "Kasus koneksi putus belum diuji.",
+      "Cocokkan nomor dan pembayaran",
+      "Dua pembayaran bisa memiliki nomor pesanan yang sama."
+    ],
+    "en": [
+      "Retry test",
+      "Retry after disconnecting",
+      "The disconnect case is untested.",
+      "Match order and payment",
+      "Two payments could share an order number."
+    ]
+  },
+  "application-security": {
+    "id": [
+      "Matriks izin",
+      "Periksa pemilik di server",
+      "Tampilan saja belum membuktikan izin baca.",
+      "Uji dua akun contoh",
+      "Perlu bukti bahwa akun kedua ditolak."
+    ],
+    "en": [
+      "Access matrix",
+      "Check ownership on the server",
+      "The interface alone cannot prove read permission.",
+      "Test two sample accounts",
+      "The second account must be denied."
+    ]
+  },
+  "mcp-workspace": {
+    "id": [
+      "Draf pesan",
+      "Konfirmasi akun aktif",
+      "Draf bisa tersimpan di akun yang keliru.",
+      "Buka ulang draf tanpa mengirim",
+      "Isi draf belum diverifikasi."
+    ],
+    "en": [
+      "Message draft",
+      "Confirm the active account",
+      "The draft may be saved under the wrong account.",
+      "Reopen without sending",
+      "The draft content is unverified."
+    ]
+  },
+  "research-data-analysis": {
+    "id": [
+      "Rasio gabungan",
+      "Tambahkan kelompok kedua",
+      "Hanya sepuluh kunjungan yang dihitung.",
+      "Periksa kunjungan ganda",
+      "Penyebut belum diperiksa untuk duplikasi."
+    ],
+    "en": [
+      "Combined rate",
+      "Include the second group",
+      "Only ten visits are counted.",
+      "Check for duplicate visits",
+      "The denominator is unchecked for duplicates."
+    ]
+  },
+  "academic-writing": {
+    "id": [
+      "Kerangka metode",
+      "Jelaskan pemilihan sampel",
+      "Pembaca belum tahu siapa yang diteliti.",
+      "Catat instrumen dan batas survei",
+      "Kesimpulan berisiko terlalu luas."
+    ],
+    "en": [
+      "Methods outline",
+      "Describe sample selection",
+      "The reader cannot identify the sample.",
+      "Describe instrument and limits",
+      "Conclusions could be too broad."
+    ]
+  },
+  "natural-writing": {
+    "id": [
+      "Pesan pengingat",
+      "Gunakan kalimat aktif",
+      "Tindakan utama tersembunyi dalam kalimat pasif.",
+      "Pertahankan tenggat Jumat",
+      "Versi pendek kehilangan tenggat."
+    ],
+    "en": [
+      "Reminder",
+      "Use an active verb",
+      "The action is buried in passive wording.",
+      "Keep the Friday deadline",
+      "The shorter draft omits the deadline."
+    ]
+  },
+  "ai-llm-engineering": {
+    "id": [
+      "Jawaban bersumber",
+      "Cari bagian panduan",
+      "Jawaban belum terhubung ke panduan.",
+      "Batasi jawaban pada bukti",
+      "Jika bukti kurang, minta penjelasan."
+    ],
+    "en": [
+      "Grounded reply",
+      "Locate the relevant section",
+      "The answer has no supporting passage.",
+      "Limit claims to evidence",
+      "Ask for clarification if evidence is missing."
+    ]
+  },
+  "product-discovery-and-specs": {
+    "id": [
+      "Kriteria penerimaan",
+      "Batasi pada pemulihan draf",
+      "Tujuan fitur belum bisa diuji.",
+      "Tutup dan buka ulang tab",
+      "Draf yang terlihat belum tentu tersimpan."
+    ],
+    "en": [
+      "Acceptance criteria",
+      "Scope to draft recovery",
+      "The feature goal is not testable yet.",
+      "Close and reopen the tab",
+      "A visible draft may not be saved."
+    ]
+  },
+  "ui-component-motion": {
+    "id": [
+      "Panel filter",
+      "Tutup dengan Escape",
+      "Pengguna keyboard perlu cara menutup panel.",
+      "Kembalikan fokus ke Filter",
+      "Fokus bisa hilang setelah panel ditutup."
+    ],
+    "en": [
+      "Filter panel",
+      "Close with Escape",
+      "Keyboard users need a way to close the panel.",
+      "Return focus to Filter",
+      "Focus could be lost after closing."
+    ]
+  },
+  "ai-video-production": {
+    "id": [
+      "Storyboard 15 detik",
+      "Alokasikan waktu untuk masalah",
+      "Penonton belum tahu tujuan fitur.",
+      "Sisakan empat detik untuk hasil",
+      "Demo berakhir sebelum hasil terlihat."
+    ],
+    "en": [
+      "15-second storyboard",
+      "Set time for the problem",
+      "Viewers need to know the goal.",
+      "Reserve four seconds for the result",
+      "The demo ends before showing the result."
+    ]
+  },
+  "android-compose": {
+    "id": [
+      "Status setelah rotasi",
+      "Pertahankan draf saat rotasi",
+      "Rotasi menghapus isi draf.",
+      "Abaikan revisi yang lebih lama",
+      "Respons lama bisa menimpa teks baru."
+    ],
+    "en": [
+      "State after rotation",
+      "Keep the draft on rotation",
+      "Rotation clears the draft.",
+      "Ignore older revisions",
+      "A late reply may overwrite the latest text."
+    ]
+  },
+  "project-scaffolding": {
+    "id": [
+      "Daftar tugas",
+      "Buat alur tambah dan baca",
+      "Belum ada tugas yang bisa dibuka.",
+      "Uji simpan dan muat ulang",
+      "Penyimpanan belum teruji."
+    ],
+    "en": [
+      "Task list",
+      "Add a create and read flow",
+      "There is no task to open yet.",
+      "Save and reload the task",
+      "Storage has not been tested."
+    ]
+  },
+  "platform-migration": {
+    "id": [
+      "Keputusan migrasi",
+      "Uji satu berkas lokal",
+      "Akses berkas desktop belum terbukti.",
+      "Tinjau izin dan proses rilis",
+      "Jadwal belum bisa ditetapkan."
+    ],
+    "en": [
+      "Migration decision",
+      "Test a local file",
+      "Desktop file access remains uncertain.",
+      "Review permissions and delivery",
+      "The schedule is still uncertain."
+    ]
+  },
+  "database-and-storage": {
+    "id": [
+      "Rekonsiliasi cadangan",
+      "Pulihkan ke lokasi terpisah",
+      "Pemulihan harus terpisah dari data aktif.",
+      "Bandingkan jumlah dan total",
+      "Jumlah baris saja belum cukup."
+    ],
+    "en": [
+      "Backup reconciliation",
+      "Restore to a separate location",
+      "Keep recovery separate from live data.",
+      "Compare counts and totals",
+      "Row counts alone are insufficient."
+    ]
+  },
+  "api-backend-architecture": {
+    "id": [
+      "Riwayat permintaan",
+      "Simpan identitas operasi",
+      "Percobaan ulang bisa dianggap pesanan baru.",
+      "Kembalikan pesanan semula",
+      "Respons kedua belum cocok dengan pesanan awal."
+    ],
+    "en": [
+      "Request history",
+      "Save the operation ID",
+      "A retry could create a new order.",
+      "Return the original order",
+      "The retry response may differ from the original."
+    ]
+  },
+  "debugging-and-observability": {
+    "id": [
+      "Waktu respons",
+      "Ukur sebelum dan sesudah rilis",
+      "Belum ada pembanding untuk lonjakan ini.",
+      "Pisahkan waktu kueri dan jaringan",
+      "Total waktu belum menunjukkan letak hambatan."
+    ],
+    "en": [
+      "Response time",
+      "Measure before and after release",
+      "The spike has no baseline.",
+      "Separate query and network time",
+      "Total time cannot isolate the bottleneck."
+    ]
+  },
+  "mcp-server-development": {
+    "id": [
+      "Kartu stok",
+      "Batasi gudang sesuai izin",
+      "Izin gudang belum diperiksa.",
+      "Sertakan waktu pembaruan",
+      "Usia informasi stok belum diketahui."
+    ],
+    "en": [
+      "Stock record",
+      "Limit access by warehouse",
+      "Warehouse access is unverified.",
+      "Include the update time",
+      "The age of the inventory figure is unknown."
+    ]
+  },
+  "technical-docs-and-adr": {
+    "id": [
+      "Catatan keputusan",
+      "Jelaskan manfaat antrean",
+      "Alasan keputusan belum tercatat.",
+      "Tulis biaya dan penanganan gagal",
+      "Dampak operasi belum dibahas."
+    ],
+    "en": [
+      "Decision record",
+      "Describe the queue benefit",
+      "The rationale is missing.",
+      "Include costs and failure handling",
+      "Operational impact is missing."
+    ]
+  },
+  "infrastructure-iac": {
+    "id": [
+      "Rencana perubahan",
+      "Periksa perubahan di lingkungan uji",
+      "Dampak konfigurasi belum terlihat.",
+      "Tetapkan kapan harus pulih",
+      "Belum ada syarat menghentikan pembaruan."
+    ],
+    "en": [
+      "Change plan",
+      "Review the staging changes",
+      "The configuration impact is unknown.",
+      "Define rollback conditions",
+      "There is no condition for stopping the rollout."
+    ]
+  },
+  "release-engineering": {
+    "id": [
+      "Pemeriksaan rilis",
+      "Cocokkan versi paket",
+      "Versi paket berbeda dari catatan rilis.",
+      "Uji jalur pemulihan",
+      "Rencana pemulihan belum diuji."
+    ],
+    "en": [
+      "Release checks",
+      "Match the package version",
+      "The package and release notes disagree.",
+      "Test the rollback path",
+      "Rollback has not been tested."
+    ]
+  },
+  "performance-and-cost-engineering": {
+    "id": [
+      "Biaya per ekspor",
+      "Masukkan biaya keseluruhan",
+      "Angka biaya belum lengkap.",
+      "Hitung hanya ekspor sukses",
+      "Ekspor yang gagal ikut dihitung."
+    ],
+    "en": [
+      "Cost per export",
+      "Include the full cost",
+      "The cost figure is incomplete.",
+      "Count successful exports only",
+      "Failed exports are in the denominator."
+    ]
+  },
+  "incident-response-and-forensics": {
+    "id": [
+      "Linimasa insiden",
+      "Catat waktu dan pemilik bukti",
+      "Asal peringatan belum bisa dilacak.",
+      "Pisahkan fakta dan dugaan",
+      "Peringatan belum membuktikan akses."
+    ],
+    "en": [
+      "Incident timeline",
+      "Record time and evidence owner",
+      "The alert is not traceable yet.",
+      "Separate facts from hypotheses",
+      "An alert does not prove access."
+    ]
+  },
+  "skill-security-audit": {
+    "id": [
+      "Tinjauan izin",
+      "Petakan batas folder proyek",
+      "Batas akses plugin belum jelas.",
+      "Tunda izin yang belum dijelaskan",
+      "Tujuan akses tambahan belum diketahui."
+    ],
+    "en": [
+      "Permission review",
+      "Identify the project folder boundary",
+      "The plugin access boundary is unclear.",
+      "Defer unexplained permissions",
+      "Extra access has no stated purpose."
+    ]
+  },
+  "codebase-memory": {
+    "id": [
+      "Catatan proyek",
+      "Simpan keputusan dan sumber",
+      "Alasan perubahan tidak bisa dilacak.",
+      "Periksa revisi terakhir",
+      "Catatan bisa kedaluwarsa."
+    ],
+    "en": [
+      "Project note",
+      "Save the decision and source",
+      "The reason for the change is missing.",
+      "Check the latest revision",
+      "The note may be stale."
+    ]
+  },
+  "hermes-agent": {
+    "id": [
+      "Profil aktif",
+      "Cocokkan folder dengan profil",
+      "Profil aktif memakai folder berbeda.",
+      "Periksa daftar di sesi baru",
+      "Daftar lama bisa tersimpan di sesi."
+    ],
+    "en": [
+      "Active profile",
+      "Match folder to profile",
+      "The active profile uses another folder.",
+      "Check the list in a fresh session",
+      "The old list may persist in the session."
+    ]
+  },
+  "skill-development-and-evaluation": {
+    "id": [
+      "Pemetaan tugas",
+      "Uji kerangka tesis",
+      "Contoh yang tepat belum diuji.",
+      "Bedakan dari undangan",
+      "Tugas lain bisa memicu skill ini."
+    ],
+    "en": [
+      "Task routing",
+      "Test a thesis outline",
+      "The positive example is untested.",
+      "Distinguish an invitation",
+      "An unrelated task could activate this skill."
+    ]
+  },
+  "agent-evaluation-observability": {
+    "id": [
+      "Ringkasan evaluasi",
+      "Samakan kasus dan izin",
+      "Kedua agen diuji dengan kondisi berbeda.",
+      "Pisahkan bukti yang hilang",
+      "Kasus tanpa bukti belum bisa dihitung lulus."
+    ],
+    "en": [
+      "Evaluation summary",
+      "Match cases and permissions",
+      "The two agents have different conditions.",
+      "Separate missing evidence",
+      "Cases without evidence cannot count as passes."
+    ]
+  },
+  "token-efficiency": {
+    "id": [
+      "Ukuran konteks",
+      "Gabungkan instruksi berulang",
+      "Pengulangan menambah panjang konteks.",
+      "Cek keputusan dan sumber",
+      "Ringkasan bisa kehilangan bukti penting."
+    ],
+    "en": [
+      "Context size",
+      "Merge repeated instructions",
+      "Repeated instructions increase context length.",
+      "Check decisions and sources",
+      "The summary might omit important evidence."
+    ]
+  },
+  "ios-development": {
+    "id": [
+      "Hasil pencarian",
+      "Pilih B setelah A",
+      "Pilihan terbaru belum diuji.",
+      "Abaikan respons lama A",
+      "Respons A menggantikan hasil pilihan B."
+    ],
+    "en": [
+      "Search result",
+      "Select B after A",
+      "The latest selection has not been tested.",
+      "Ignore the late reply for A",
+      "The response for A replaces the selection of B."
+    ]
+  },
+  "desktop-development": {
+    "id": [
+      "Draf jendela",
+      "Tampilkan pilihan saat menutup",
+      "Draf bisa hilang saat jendela ditutup.",
+      "Uji tombol Batal",
+      "Isi draf setelah pembatalan belum jelas."
+    ],
+    "en": [
+      "Window draft",
+      "Offer choices before closing",
+      "Closing the window could discard the draft.",
+      "Test Cancel",
+      "The draft state after cancellation is unknown."
+    ]
+  },
+  "accessibility-engineering": {
+    "id": [
+      "Urutan fokus",
+      "Uji perpindahan dengan Tab",
+      "Tombol Daftar tidak terjangkau.",
+      "Hubungkan pesan kesalahan",
+      "Pengguna belum tahu bagian yang salah."
+    ],
+    "en": [
+      "Focus sequence",
+      "Check the Tab order",
+      "The registration button is unreachable.",
+      "Associate the error message",
+      "The field with the error is unclear."
+    ]
+  },
+  "document-intelligence": {
+    "id": [
+      "Ekstraksi faktur",
+      "Tandai halaman asal",
+      "Baris total tidak bisa ditelusuri.",
+      "Biarkan angka buram kosong",
+      "Angka yang ditebak bisa salah."
+    ],
+    "en": [
+      "Invoice extraction",
+      "Mark the source page",
+      "The total row cannot be traced.",
+      "Leave the unclear figure blank",
+      "A guessed value may be wrong."
+    ]
+  },
+  "business-intelligence": {
+    "id": [
+      "Rekonsiliasi omzet",
+      "Samakan zona waktu",
+      "Dua transaksi masuk hari yang berbeda.",
+      "Kurangi pengembalian dana",
+      "Laporan masih memakai omzet kotor."
+    ],
+    "en": [
+      "Revenue reconciliation",
+      "Align time zones",
+      "Two transactions fall on different days.",
+      "Deduct refunds",
+      "The report still uses gross revenue."
+    ]
+  },
+  "localization-engineering": {
+    "id": [
+      "Teks unduhan",
+      "Sesuaikan bentuk tunggal",
+      "Satu berkas masih memakai bentuk jamak.",
+      "Uji nol dan jamak",
+      "Jumlah nol belum diuji."
+    ],
+    "en": [
+      "Download labels",
+      "Handle the singular form",
+      "One file still has a plural label.",
+      "Check zero and plural",
+      "Zero has not been tested."
+    ]
+  },
+  "usage-limit-recovery": {
+    "id": [
+      "Catatan lanjutan",
+      "Simpan status terakhir",
+      "Sesi berikutnya bisa mengulang pekerjaan.",
+      "Tulis dua tautan yang tertunda",
+      "Langkah selanjutnya masih samar."
+    ],
+    "en": [
+      "Resume note",
+      "Save the latest state",
+      "The next session might repeat work.",
+      "List the two pending links",
+      "The next step is unclear."
+    ]
+  }
+}

@@ -7,10 +7,10 @@ import { STUDIO } from "@/lib/products";
 import { SKILL_DETAIL_IDS } from "@/lib/skills";
 import { absUrl, jsonLdString } from "@/lib/seo";
 import { SkillExample } from "./SkillExamples";
-import { SkillCatalog } from "./SkillCatalog";
 import { SkillArtwork } from "./SkillArtwork";
 import { SkillWalkthrough } from "./SkillGuides";
 import { catalog } from "./catalog";
+import { HubFold, Quality } from "./SkillInsights";
 import { SkillWorkspace } from "./SkillWorkspace";
 import { SkillQuestions } from "./SkillQuestions";
 import "../studio/studio.css";
@@ -21,7 +21,7 @@ const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as co
 const skill = "deep-research-council";
 const copy = {
   id: {
-    intro: "Pilih satu dari 37 skill untuk riset, desain, atau pengujian aplikasi. Tonton simulasi 18 detik, coba prompt, lalu periksa hasilnya.",
+    intro: "Skill adalah panduan kerja untuk AI. Pilih tugas, coba langkahnya di browser, lalu buat prompt untuk aplikasi Anda.",
     steps: [["Pilih dan pasang satu skill", "Lihat contoh hasil, lalu ikuti langkah pemasangan untuk aplikasi Anda."], ["Jelaskan tugasnya", "Mulai sesi baru. Sebutkan nama skill, tujuan, dan batasan Anda. Gunakan contoh prompt sebagai titik awal."], ["Periksa hasilnya", "Cocokkan jawaban dengan sumber atau hasil pengujian. Pastikan setiap tindakan sesuai izin Anda."]],
     catalogTitle: "Katalog {count} skill AI",
     catalogIntro: "Pilih panduan berdasarkan hasil yang ingin Anda capai.",
@@ -86,7 +86,7 @@ const copy = {
     all: "Katalog skill", allDetail: "Seluruh skill dalam Deep Research Domain Council",
   },
   en: {
-    intro: "Choose from 37 AI skills for research, design and software testing. Watch an 18-second demo, try the prompt and check the result.",
+    intro: "A skill gives AI a method for a task. Pick one, try the steps in your browser, then build a prompt for your app.",
     steps: [["Pick and install one skill", "Review a sample result and follow the setup steps for your app."], ["Describe your task", "Start a new session. Name the skill, your goal and any constraints. Use the sample prompt as a starting point."], ["Verify the result", "Check the sources or test results. Make sure every action stays within your permissions."]],
     catalogTitle: "Catalog of {count} AI skills",
     catalogIntro: "Choose a guide based on what you want to accomplish.",
@@ -286,13 +286,12 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             </h1>
             <p>{t.intro}</p>
             <div className="skill-actions">
-              <a className="skill-btn primary" href="#start">{id ? "Temukan skill" : "Find your skill"} <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="skill-btn primary" href="#start">{id ? "Mulai latihan" : "Try a skill"} <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="skill-btn" href="#catalog">{id ? "Lihat 37 skill" : "Browse 37 skills"}</a>
             </div>
           </div>
         </div>
         <SkillWorkspace lang={lang}>
-          <SkillCatalog lang={lang} />
           <section className="skill-band" id="how-it-works">
             <div className="skill-width skill-split">
               <div>
@@ -307,6 +306,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             </div>
           </section>
         </SkillWorkspace>
+        <HubFold title={id ? "Latihan dan dokumentasi" : "Practice and documentation"} note={id ? "Proyek, kuis, panduan teknis, dan sumber" : "Projects, quizzes, technical guides and sources"}>
         <section className="skill-band" id="learning-paths">
           <div className="skill-width skill-resources">
             <h2>{id ? "Latihan dan evaluasi" : "Practice and evaluation"}</h2>
@@ -344,6 +344,10 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
             </div>
           </div>
         </section>
+        </HubFold>
+        <HubFold title={id ? "Hasil pengujian" : "Test results"} note={id ? "Nilai, waktu pengerjaan dan pemakaian token" : "Scores, task duration and token usage"}>
+          <Quality lang={lang} />
+        </HubFold>
         <SkillQuestions lang={lang} />
       </main>
       <footer className="skill-width skill-credit">

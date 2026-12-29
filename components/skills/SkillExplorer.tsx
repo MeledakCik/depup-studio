@@ -9,13 +9,15 @@ import examples from "./recorded-examples.json";
 import { catalog, type SkillId } from "./catalog";
 import { SkillIcon } from "./SkillIcon";
 import { SkillExample } from "./SkillExamples";
+import { SaveText } from "./SkillShelf";
+import { Practice } from "./SkillPractice";
 import { SkillVideo } from "./SkillVideo";
 import { SkillSelect } from "./SkillSelect";
 import { projects } from "./skill-projects";
 
 const source = "https://github.com/MeledakCik/skill-ai-deepresearch/blob/47aacee661914cdaf3c27e5255e862a7db9d1099/evals/";
 const nameOf = (key: SkillId) => catalog.find(item => item.id === key)!.name;
-type Selection = { lang: Lang; skill: SkillId; onSelect: (skill: SkillId) => void };
+type Selection = { preferred: number; setPreferred: (project: number) => void; lang: Lang; skill: SkillId; onSelect: (skill: SkillId) => void };
 
 function RecordedAnswer({ lang, skill }: Pick<Selection, "lang" | "skill">) {
   const id = lang === "id";
@@ -69,9 +71,8 @@ function RecordedAnswer({ lang, skill }: Pick<Selection, "lang" | "skill">) {
   </div>;
 }
 
-function ProjectPlan({ lang, skill, onSelect }: Selection) {
+function ProjectPlan({ lang, skill, onSelect, preferred, setPreferred }: Selection) {
   const id = lang === "id";
-  const [preferred, setPreferred] = useState(0);
   const includes = (project: typeof projects[number]) => project.steps.some(([key]) => key === skill);
   const index = includes(projects[preferred]) ? preferred : projects.findIndex(includes);
   const project = projects[index];
@@ -106,26 +107,25 @@ function ProjectPlan({ lang, skill, onSelect }: Selection) {
     </ol>
     <details key={index}><summary>{id ? "Lihat dan salin prompt untuk tiga tahap" : "View and copy the three-step prompt"}</summary>
       <SkillExample title={project[lang]} prompt={plan} lang={lang} />
+      <SaveText lang={lang} text={plan} project={index} skill={skill} />
     </details>
   </div>;
 }
 
-type View = "video" | "preview" | "projects";
+type View = "playground" | "video" | "preview" | "projects";
 
-export function SkillExplorer(props: Selection) {
+export function SkillExplorer(props: Selection & { onUse: () => void }) {
   const id = props.lang === "id";
-  const [view, setView] = useState<View>("video");
+  const [view, setView] = useState<View>("playground");
   function switchView(next: View) {
     setView(next);
-    if (["#start", "#video", "#projects", "#preview"].includes(location.hash)) {
-      window.history.replaceState(window.history.state, "", "#" + next);
-    }
+    window.history.replaceState(window.history.state, "", "#" + next);
   }
   useEffect(() => {
     function followLink() {
       const hash = location.hash.slice(1);
-      if (hash === "projects" || hash === "preview" || hash === "video") setView(hash);
-      if (hash === "start") setView("video");
+      if (hash === "playground" || hash === "projects" || hash === "preview" || hash === "video") setView(hash);
+      if (hash === "start") setView("playground");
     }
     followLink();
     window.addEventListener("hashchange", followLink);
@@ -133,18 +133,22 @@ export function SkillExplorer(props: Selection) {
   }, []);
 
   return <section className="skill-explorer skill-width" id="preview" aria-label={id ? "Coba skill" : "Explore the skill"}>
+    <div id="playground" />
     <div className="explorer-bar" id="projects">
       <div role="group" id="video" aria-label={id ? "Pilih tampilan" : "Choose a view"}>
+        <button type="button" aria-controls="explore-content" aria-pressed={view === "playground"} onClick={() => switchView("playground")}>
+          <CheckCheck size={18} aria-hidden />{id ? "Coba" : "Try it"}</button>
         <button type="button" aria-controls="explore-content" aria-pressed={view === "video"} onClick={() => switchView("video")}>
           <CirclePlay size={18} aria-hidden />Video</button>
         <button type="button" aria-controls="explore-content" id="show-results" aria-pressed={view === "preview"} onClick={() => switchView("preview")}>
-          <BookOpenCheck size={18} aria-hidden />{id ? "Hasil & berkas" : "Results & files"}</button>
+          <BookOpenCheck size={18} aria-hidden />{id ? "Hasil uji" : "Results"}</button>
         <button type="button" aria-controls="explore-content" aria-pressed={view === "projects"} onClick={() => switchView("projects")}>
-          <Layers size={18} aria-hidden />{id ? "Kombinasi skill" : "Skill combinations"}</button>
+          <Layers size={18} aria-hidden />{id ? "Proyek" : "Projects"}</button>
       </div>
       <a className="skill-inline" href="#installation">{id ? "Pasang dan coba" : "Set up and try"} <ArrowDown size={15} /></a>
     </div>
     <div id="explore-content">
+      <div hidden={view !== "playground"}><Practice key={props.skill} {...props} /></div>
       {view === "video" && <>
         <SkillVideo lang={props.lang} skill={props.skill} />
         <div className="film-links">
