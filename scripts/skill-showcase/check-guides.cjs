@@ -78,6 +78,16 @@ async function verify(page) {
     assert.equal(await page.locator(".foundation-instruction p").textContent(), check[lang]);
     assert((await page.locator(".foundation-prior small").textContent()).includes(check.case));
     assert.equal(await page.locator(".foundation-instruction a").first().getAttribute("href"), prefix + "/skills/business-intelligence");
+    const precision = require("../../components/skills/precision.json");
+    await click(".precision-results summary");
+    const filters = page.locator(".precision-filter button");
+    for (const [index, category] of ["all", "id", "en", "near"].entries()) {
+      await filters.nth(index).click();
+      const report = precision.models.mini.groups[category];
+      assert((await page.locator(".precision-results caption").textContent()).includes(String(report.adaptive.attempts)));
+      assert.equal(await page.locator(".precision-results tbody tr:first-child td:last-child").textContent(), String(report.adaptive.first));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
     await open("builder");
     await click(".fill-sample");
     const field = page.locator(".prompt-check input");
@@ -95,9 +105,22 @@ async function verify(page) {
     await click(".fill-sample");
     await click('.builder-grid button[type=submit]');
     assert(!(await page.locator("#generated-prompt").innerText()).includes(sample));
+    await field.check();
+    const tips = release.skills["software-testing"];
+    for (const level of [0, 1, 2, 3]) {
+      await click("#builder-depth");
+      await click("#builder-depth-option-" + level);
+      const expected = level === 0 ? tips.quick[lang] : level === 1 ? tips[lang] : tips.deep[lang];
+      assert((await page.locator("#check-sample").textContent()).includes(expected));
+      await click('.builder-grid button[type=submit]');
+      const prompt = await page.locator("#generated-prompt").innerText();
+      assert(prompt.includes(expected));
+      if (level === 3) assert(prompt.includes(lang === "en" ? "independently" : "independen"));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
     await open("start");
     await click(".proof-example summary");
-    assert.equal(await page.locator(".proof-example p").textContent(), release.skills["software-testing"][lang]);
+    assert.equal(await page.locator(".proof-example p span").textContent(), release.skills["software-testing"][lang]);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     if (width < 700) await page.locator(".skill-dock a").first().waitFor();
     console.log(width, "guided search, apps, comparison, filters, transcripts and evaluation OK");

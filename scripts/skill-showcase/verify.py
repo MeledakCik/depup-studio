@@ -25,6 +25,14 @@ def verify_packages(keys):
     digests = load(folder / "sha256.json")
     foundation = load(DATA / "foundation.json")
     assert foundation["version"] == packages["release"]
+    precision = load(DATA / "precision.json")
+    assert precision["version"] == packages["release"] and precision["skills"].keys() == keys.keys()
+    assert sum(precision["planner"].values()) == precision["scenarios"]
+    for model, result in precision["models"].items():
+        for mode, overall in result["groups"]["all"].items():
+            assert overall["attempts"] == precision["scenarios"]
+            assert overall["first"] == sum(row["routing"][model][mode] for row in precision["skills"].values())
+            assert overall["first"] <= overall["top3"] <= overall["attempts"]
     previous = load(ROOT / "lib/skill-evidence.json")
     assert foundation["skills"].keys() == keys.keys() == previous.keys()
     assert sum(row["controls"] for row in foundation["skills"].values()) == foundation["controls"]
@@ -39,6 +47,8 @@ def verify_packages(keys):
         with ZipFile(archive) as z:
             assert z.testzip() is None and "LICENSE" in z.namelist()
             doc = z.read("skills/" + key + "/SKILL.md").decode("utf-8-sig")
+            for depth in ("quick", "deep"):
+                assert check[depth]["id"].strip() and check[depth]["en"] in doc
             assert check["en"] in doc and check["id"].strip() and check["next"] in keys
             assert 'version: "' + packages["release"] + '"' in doc
             if key in ("mcp-workspace", "token-efficiency"):

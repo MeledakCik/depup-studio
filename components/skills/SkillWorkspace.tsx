@@ -44,6 +44,7 @@ const levels = [
   ["Ringkas", "Brief", "Utamakan kesimpulan dan satu cara untuk memeriksanya.", "Lead with the conclusion and one way to verify it."],
   ["Standar", "Standard", "Jelaskan langkah utama, bukti, dan batas hasil.", "Explain the main steps, evidence and limitations."],
   ["Mendalam", "In depth", "Bandingkan alternatif, uji asumsi, dan sertakan bukti, ketidakpastian, serta langkah verifikasi.", "Compare alternatives, test assumptions and include evidence, uncertainty and verification steps."],
+  ["Kritis", "Critical", "Periksa izin dan tujuan sebelum bertindak. Verifikasi hasil penting dengan bukti independen. Jika ada konflik, hentikan perubahan dan jelaskan apa yang perlu dipastikan.", "Check authorization and destination before acting. Verify critical outcomes independently. Pause changes on conflicting evidence and explain what remains unresolved."],
 ];
 const formats = [["Ringkasan", "Summary"], ["Tabel perbandingan", "Comparison table"], ["Panduan langkah demi langkah", "Step-by-step guide"], ["Daftar periksa", "Checklist"], ["Laporan", "Report"]];
 
@@ -62,6 +63,9 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
   const [result, setResult] = useState("");
   const skill = catalog.find(item => item.id === selection)!;
   const example = scenarios[selection][lang];
+  const guide = foundation.skills[selection];
+  const tip = depth === 0 ? guide.quick[lang] : depth === 1 ? guide[lang] : guide.deep[lang];
+  const verification = depth < 2 ? tip : tip + " " + guide[lang];
   const find = id ? "Cari tugas…" : "Find a task…";
 
   useEffect(() => {
@@ -124,7 +128,7 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
       (id ? "Format hasil — " : "Output format — ") + formats[form.format][id ? 0 : 1] + ".",
       levels[depth][id ? 2 : 3],
       (id ? "Pastikan bahan berikut tersedia sebelum menyimpulkan. " : "Confirm the following inputs before drawing conclusions. ") + example.inputs + ".",
-      form.includeCheck && (id ? "Sesuaikan contoh pemeriksaan ini dengan tugas saya. " : "Adapt this example check to my task. ") + foundation.skills[selection][lang],
+      form.includeCheck && (id ? "Sesuaikan contoh pemeriksaan ini dengan tugas saya. " : "Adapt this example check to my task. ") + verification,
       id ? "Jika bukti kurang, sebutkan apa yang belum bisa dipastikan." : "If evidence is missing, explain what remains uncertain.",
     ].filter(Boolean).join("\n");
     if (selection === "document-intelligence" && trial && !trial.built) {
@@ -259,15 +263,21 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
           <label>{id ? "Teknologi" : "Technology"}<input name="tech" maxLength={250} placeholder="PDF, Excel, React…" value={form.tech} onChange={event => edit({ tech: event.target.value })} /></label>
           <label>{id ? "Batasan" : "Constraints"}<input name="limits" maxLength={650} placeholder={id ? "Biaya, izin, waktu…" : "Budget, permissions, time…"} value={form.limits} onChange={event => edit({ limits: event.target.value })} /></label>
           <SkillSelect lang={lang} id="builder-depth" label={id ? "Kedalaman" : "Depth"} value={depth}
-            options={levels.map((row, value) => ({ value, label: row[id ? 0 : 1] }))} onChange={depth => edit({ depth })} />
+            options={levels.map((row, value) => ({ value, label: row[id ? 0 : 1], detail: (id
+              ? ["Kesimpulan dan satu bukti", "Langkah, bukti, dan batasan", "Alternatif dan asumsi", "Izin dan verifikasi independen"]
+              : ["Conclusion and one check", "Steps, evidence and limits", "Alternatives and assumptions", "Permission and independent checks"])[value] }))} onChange={depth => edit({ depth })} />
           <SkillSelect lang={lang} id="builder-format" label={id ? "Format hasil" : "Output format"} value={form.format}
             options={formats.map((row, value) => ({ value, label: row[id ? 0 : 1] }))} onChange={format => edit({ format })} />
           <div className="wide prompt-check">
+            <div className="depth-note" aria-live="polite">
+              <strong>{levels[depth][id ? 0 : 1]}</strong>
+              <span>{levels[depth][id ? 2 : 3]}</span>
+            </div>
             <label>
               <input type="checkbox" checked={form.includeCheck} aria-describedby="check-sample" onChange={event => edit({ includeCheck: event.target.checked })} />
               {id ? "Sertakan cara memeriksa hasil" : "Include a verification step"}
             </label>
-            <p id="check-sample">{foundation.skills[selection][lang]}</p>
+            <p id="check-sample" aria-live="polite">{verification}</p>
           </div>
           <div className="skill-actions wide">
             <button className="skill-btn primary" type="submit" disabled={!form.goal.trim()}>{id ? "Buat prompt" : "Generate prompt"} <ArrowRight size={17} /></button>

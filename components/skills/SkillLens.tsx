@@ -31,7 +31,11 @@ export function SkillLens({lang,skill,pro=false}:Props & {pro?:boolean}) {
         <p>{sample.boundary}</p></>}
       <details key={skill} className="proof-example">
         <summary>{id ? "Cara memeriksa hasil" : "How to verify the result"}</summary>
-        <p>{foundation.skills[skill][lang]}</p>
+        <dl className="depth-example">
+          <div><dt>{id ? "Mulai dari sini" : "Start here"}</dt><dd>{foundation.skills[skill].quick[lang]}</dd></div>
+          <div><dt>{id ? "Uji lebih lanjut" : "Go deeper"}</dt><dd>{foundation.skills[skill].deep[lang]}</dd></div>
+        </dl>
+        <p><strong>{id ? "Contoh" : "Example"} · </strong><span>{foundation.skills[skill][lang]}</span></p>
       </details>
     </div>
   </div>;

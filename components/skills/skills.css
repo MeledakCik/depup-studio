@@ -1367,3 +1367,31 @@ body:has(.skill-finder[open]) { overflow:hidden; }
   .foundation-instruction { padding-top: 1.15rem; border-top: 1px solid var(--line); }
   .builder-grid .prompt-check p { margin-left: 0; }
 }
+
+.depth-note { display: grid; gap: .25rem; margin-bottom: .65rem; padding-bottom: .85rem; border-bottom: 1px solid var(--line); }
+.depth-note strong { color: var(--blue); font-size: .9rem; }
+.depth-note span, .depth-example { font-size: .92rem; line-height: 1.6; }
+.depth-example { display: grid; gap: .75rem; margin-bottom: .85rem; }
+.depth-example dt { font-weight: 600; }
+.depth-example dd { margin: 0; color: var(--muted); }
+.skill-start .depth-example dd { color: #dceaff; }
+.precision-results { margin-block: 1.1rem 1.6rem; padding: .25rem clamp(.85rem, 2vw, 1.35rem); border-radius: 1.2rem; background: var(--soft); }
+.precision-results[open] { padding-bottom: 1.25rem; }
+.precision-results summary { font-weight: 600; padding-block: .85rem; color: var(--blue); }
+.precision-results p { font-size: .95rem; line-height: 1.62; max-width: 78ch; margin: .85rem 0; color: var(--muted); }
+.precision-results .precision-filter { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+.precision-filter button { padding: .55rem .95rem; min-height: 2.7rem; background: var(--paper); border-radius: 2rem; font-size: .91rem; font-weight: 550; }
+.precision-filter button[aria-pressed=true] { color: var(--paper); background: var(--blue); }
+.precision-results table { margin: 1rem 0; max-width: 43rem; width: 100%; }
+.precision-results caption { padding-block: .5rem; text-align: left; font-weight: 550; }
+.precision-results td:last-child { color: var(--blue); font-weight: 650; }
+@media (max-width: 490px) {
+  .precision-results table { table-layout: fixed; overflow-wrap: anywhere; font-size: .8rem; }
+  .precision-results th:first-child { width: 22%; }
+  .precision-results th:nth-child(2) { width: 17%; }
+  .precision-results :is(th,td) { padding-inline: .12rem; font-size: .77rem; }
+  .precision-filter button { font-size: .84rem; padding-inline: .75rem; }
+}
+@media (max-width: 450px) {
+  .precision-results .precision-filter { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

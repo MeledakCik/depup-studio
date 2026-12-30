@@ -37,6 +37,7 @@ const copy = {
       "Hasil pengujian sintetis hanya berlaku untuk kasus yang diuji.",
     ],
     trainingLinks: [
+      ["25 latihan efisiensi dan ketepatan v18.6", "Coba empat tingkat pemeriksaan, pemilihan skill, dan pemulihan pekerjaan.", "blob/main/training/agent-capabilities/precision-v18.6.md"],
       ["20 latihan fondasi v18.5", "Latih cara merencanakan tugas, menghemat biaya, dan memeriksa bukti.", "blob/main/training/agent-capabilities/foundation-v18.5.md"],
       ["Evaluasi tindakan alat v18.2", "Perbandingan baseline, skill lengkap dan panduan selektif dengan replay.", "tree/main/evals/tool-runtime"],
       ["Routing beberapa skill", "Presisi, recall dan tinjauan label yang ambigu.", "tree/main/evals/skill-routing/multi"],
@@ -103,6 +104,7 @@ const copy = {
       "Synthetic evaluations cover the tested cases; they are not a security certification or a general performance guarantee.",
     ],
     trainingLinks: [
+      ["25 efficiency and accuracy exercises v18.6", "Try four depths of verification, skill selection and recovery. In Indonesian.", "blob/main/training/agent-capabilities/precision-v18.6.md"],
       ["20 foundation exercises v18.5", "Practice planning, managing costs and verifying evidence. Available in Indonesian.", "blob/main/training/agent-capabilities/foundation-v18.5.md"],
       ["Tool action evaluation v18.2", "Compare baseline, full skill and selective guidance with replay.", "tree/main/evals/tool-runtime"],
       ["Multi-skill routing", "Precision, recall and review of ambiguous labels.", "tree/main/evals/skill-routing/multi"],

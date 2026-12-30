@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ClipboardCheck } from "lucide-react";
 import { localePath, type Lang } from "@/lib/i18n";
 import { catalog, type SkillId } from "./catalog";
+import { PrecisionResults } from "./PrecisionResults";
 import foundation from "./foundation.json";
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
@@ -45,11 +46,12 @@ export function FoundationReview({ lang }: { lang: Lang }) {
         </div>
       </div>
     </div>
+    <PrecisionResults lang={lang} skill={skill} name={catalog.find(row => row.id === skill)!.name} />
     <p className="foundation-note">{id
-      ? `Pemeriksa otomatis lulus ${foundation.controls} uji pada ${catalog.length} contoh catatan bukti. Uji ini mencakup data yang sesuai, hilang, bertentangan, atau salah tipe. Kualitas jawaban AI versi ini belum diukur ulang.`
-      : `The automated checker passed ${foundation.controls} tests across ${catalog.length} sample records. Tests covered matching, missing, conflicting and mistyped values. AI response quality has yet to be reassessed for this release.`}</p>
+      ? `Dalam pengujian terpisah, pemeriksa bukti lulus ${foundation.controls} uji pada ${catalog.length} contoh catatan bukti. Uji ini mencakup data yang sesuai, hilang, bertentangan, atau salah tipe. Kualitas jawaban AI versi ini belum diukur ulang.`
+      : `In a separate evaluation, the evidence checker passed ${foundation.controls} tests across ${catalog.length} sample records. Tests covered matching, missing, conflicting and mistyped values. AI response quality has yet to be reassessed for this release.`}</p>
     <div className="film-links">
-      <a className="skill-inline" href={source + "/training/agent-capabilities/foundation-v18.5.md"}>{id ? "20 latihan praktik" : "20 exercises in Indonesian"} ↗</a>
+      <a className="skill-inline" href={source + "/training/agent-capabilities/precision-v18.6.md"}>{id ? "25 latihan praktik" : "25 exercises in Indonesian"} ↗</a>
       <a className="skill-inline" href={source + "/evals/foundation/report.json"}>{id ? "Laporan per skill" : "Per-skill report"} ↗</a>
       <a className="skill-inline" href={`/skill-downloads/${foundation.version}/sha256.json`}>SHA-256 ↗</a>
     </div>

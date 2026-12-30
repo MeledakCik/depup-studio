@@ -113,7 +113,12 @@ export function SkillContext({ lang, skill }: { lang: Lang; skill: SkillId }) {
     <details><summary>{id ? "Perubahan referensi skill" : "Skill reference history"}</summary>
       <a className="history-link" href={repo+"/commit/"+foundation.revision}>
         <time dateTime={foundation.date}>{foundation.date}</time>
-        <span>{id ? "Tindakan, verifikasi dan skill terkait" : "Action, verification and related skills"} · v{foundation.version}</span>
+        <span>{id ? "Panduan ringkas dan pemeriksaan mendalam" : "Quick guidance and in-depth checks"} · v{foundation.version}</span>
+        <ArrowUpRight size={16} />
+      </a>
+      <a className="history-link" href={repo+"/commit/d3340bebd835ac46d5799cb3ffc0e9618542881d"} >
+        <time dateTime="2026-12-30">2026-12-30</time>
+        <span>{id ? "Tindakan, verifikasi dan skill terkait" : "Action, verification and related skills"} · v18.5.0</span>
         <ArrowUpRight size={16} />
       </a>
       {history[skill].map(([sha,date,indo,en]) => <a className="history-link" key={sha} href={repo+"/commit/"+sha}>

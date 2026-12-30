@@ -1,0 +1,793 @@
+{
+  "version": "18.6.0",
+  "baseline": "18.5.0",
+  "scenarios": 370,
+  "families": 148,
+  "planner": {
+    "confirm_current_state": 111,
+    "reuse": 37,
+    "resolve_conflict": 37,
+    "reconcile": 37,
+    "clarify": 37,
+    "switch_route": 37,
+    "stop_denied": 37,
+    "checkpoint": 37
+  },
+  "models": {
+    "mini": {
+      "model": "Xenova/all-MiniLM-L6-v2",
+      "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+      "groups": {
+        "all": {
+          "name": {
+            "attempts": 370,
+            "first": 141,
+            "top3": 214
+          },
+          "full": {
+            "attempts": 370,
+            "first": 168,
+            "top3": 251
+          },
+          "adaptive": {
+            "attempts": 370,
+            "first": 214,
+            "top3": 270
+          }
+        },
+        "id": {
+          "name": {
+            "attempts": 111,
+            "first": 28,
+            "top3": 41
+          },
+          "full": {
+            "attempts": 111,
+            "first": 29,
+            "top3": 48
+          },
+          "adaptive": {
+            "attempts": 111,
+            "first": 43,
+            "top3": 53
+          }
+        },
+        "en": {
+          "name": {
+            "attempts": 259,
+            "first": 113,
+            "top3": 173
+          },
+          "full": {
+            "attempts": 259,
+            "first": 139,
+            "top3": 203
+          },
+          "adaptive": {
+            "attempts": 259,
+            "first": 171,
+            "top3": 217
+          }
+        },
+        "near": {
+          "name": {
+            "attempts": 37,
+            "first": 21,
+            "top3": 33
+          },
+          "full": {
+            "attempts": 37,
+            "first": 26,
+            "top3": 32
+          },
+          "adaptive": {
+            "attempts": 37,
+            "first": 30,
+            "top3": 35
+          }
+        }
+      },
+      "index_tokens": {
+        "name": {
+          "id": 193,
+          "en": 193
+        },
+        "full": {
+          "id": 2465,
+          "en": 2465
+        },
+        "adaptive": {
+          "id": 647,
+          "en": 487
+        }
+      }
+    },
+    "multi": {
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+      "groups": {
+        "all": {
+          "name": {
+            "attempts": 370,
+            "first": 141,
+            "top3": 202
+          },
+          "full": {
+            "attempts": 370,
+            "first": 161,
+            "top3": 250
+          },
+          "adaptive": {
+            "attempts": 370,
+            "first": 213,
+            "top3": 277
+          }
+        },
+        "id": {
+          "name": {
+            "attempts": 111,
+            "first": 45,
+            "top3": 61
+          },
+          "full": {
+            "attempts": 111,
+            "first": 44,
+            "top3": 71
+          },
+          "adaptive": {
+            "attempts": 111,
+            "first": 68,
+            "top3": 86
+          }
+        },
+        "en": {
+          "name": {
+            "attempts": 259,
+            "first": 96,
+            "top3": 141
+          },
+          "full": {
+            "attempts": 259,
+            "first": 117,
+            "top3": 179
+          },
+          "adaptive": {
+            "attempts": 259,
+            "first": 145,
+            "top3": 191
+          }
+        },
+        "near": {
+          "name": {
+            "attempts": 37,
+            "first": 19,
+            "top3": 23
+          },
+          "full": {
+            "attempts": 37,
+            "first": 20,
+            "top3": 30
+          },
+          "adaptive": {
+            "attempts": 37,
+            "first": 29,
+            "top3": 32
+          }
+        }
+      },
+      "index_tokens": {
+        "name": {
+          "id": 202,
+          "en": 202
+        },
+        "full": {
+          "id": 2847,
+          "en": 2847
+        },
+        "adaptive": {
+          "id": 488,
+          "en": 570
+        }
+      }
+    }
+  },
+  "agreement": {
+    "same": 185,
+    "correct": 161
+  },
+  "review": 209,
+  "skills": {
+    "academic-writing": {
+      "previous": 4016,
+      "current": 3365,
+      "routing": {
+        "mini": {
+          "name": 1,
+          "full": 4,
+          "adaptive": 5
+        },
+        "multi": {
+          "name": 4,
+          "full": 6,
+          "adaptive": 8
+        }
+      }
+    },
+    "accessibility-engineering": {
+      "previous": 2692,
+      "current": 2041,
+      "routing": {
+        "mini": {
+          "name": 4,
+          "full": 7,
+          "adaptive": 6
+        },
+        "multi": {
+          "name": 1,
+          "full": 3,
+          "adaptive": 6
+        }
+      }
+    },
+    "agent-evaluation-observability": {
+      "previous": 3483,
+      "current": 2844,
+      "routing": {
+        "mini": {
+          "name": 6,
+          "full": 4,
+          "adaptive": 5
+        },
+        "multi": {
+          "name": 9,
+          "full": 6,
+          "adaptive": 8
+        }
+      }
+    },
+    "ai-llm-engineering": {
+      "previous": 3315,
+      "current": 2682,
+      "routing": {
+        "mini": {
+          "name": 1,
+          "full": 1,
+          "adaptive": 3
+        },
+        "multi": {
+          "name": 1,
+          "full": 0,
+          "adaptive": 1
+        }
+      }
+    },
+    "ai-video-production": {
+      "previous": 3449,
+      "current": 2807,
+      "routing": {
+        "mini": {
+          "name": 9,
+          "full": 8,
+          "adaptive": 10
+        },
+        "multi": {
+          "name": 7,
+          "full": 6,
+          "adaptive": 10
+        }
+      }
+    },
+    "android-compose": {
+      "previous": 3494,
+      "current": 2845,
+      "routing": {
+        "mini": {
+          "name": 5,
+          "full": 5,
+          "adaptive": 6
+        },
+        "multi": {
+          "name": 3,
+          "full": 3,
+          "adaptive": 3
+        }
+      }
+    },
+    "api-backend-architecture": {
+      "previous": 2811,
+      "current": 2166,
+      "routing": {
+        "mini": {
+          "name": 4,
+          "full": 2,
+          "adaptive": 0
+        },
+        "multi": {
+          "name": 4,
+          "full": 3,
+          "adaptive": 5
+        }
+      }
+    },
+    "application-security": {
+      "previous": 3823,
+      "current": 3192,
+      "routing": {
+        "mini": {
+          "name": 2,
+          "full": 2,
+          "adaptive": 8
+        },
+        "multi": {
+          "name": 4,
+          "full": 5,
+          "adaptive": 6
+        }
+      }
+    },
+    "business-intelligence": {
+      "previous": 2762,
+      "current": 2122,
+      "routing": {
+        "mini": {
+          "name": 2,
+          "full": 2,
+          "adaptive": 4
+        },
+        "multi": {
+          "name": 1,
+          "full": 3,
+          "adaptive": 6
+        }
+      }
+    },
+    "codebase-memory": {
+      "previous": 3114,
+      "current": 2700,
+      "routing": {
+        "mini": {
+          "name": 1,
+          "full": 6,
+          "adaptive": 5
+        },
+        "multi": {
+          "name": 3,
+          "full": 7,
+          "adaptive": 4
+        }
+      }
+    },
+    "database-and-storage": {
+      "previous": 2918,
+      "current": 2268,
+      "routing": {
+        "mini": {
+          "name": 0,
+          "full": 6,
+          "adaptive": 6
+        },
+        "multi": {
+          "name": 2,
+          "full": 2,
+          "adaptive": 4
+        }
+      }
+    },
+    "debugging-and-observability": {
+      "previous": 2841,
+      "current": 2210,
+      "routing": {
+        "mini": {
+          "name": 4,
+          "full": 4,
+          "adaptive": 7
+        },
+        "multi": {
+          "name": 1,
+          "full": 3,
+          "adaptive": 5
+        }
+      }
+    },
+    "deep-research-council": {
+      "previous": 9450,
+      "current": 9022,
+      "routing": {
+        "mini": {
+          "name": 1,
+          "full": 2,
+          "adaptive": 3
+        },
+        "multi": {
+          "name": 1,
+          "full": 2,
+          "adaptive": 2
+        }
+      }
+    },
+    "desktop-development": {
+      "previous": 2762,
+      "current": 2115,
+      "routing": {
+        "mini": {
+          "name": 5,
+          "full": 5,
+          "adaptive": 6
+        },
+        "multi": {
+          "name": 5,
+          "full": 7,
+          "adaptive": 7
+        }
+      }
+    },
+    "document-intelligence": {
+      "previous": 2687,
+      "current": 2028,
+      "routing": {
+        "mini": {
+          "name": 6,
+          "full": 9,
+          "adaptive": 10
+        },
+        "multi": {
+          "name": 5,
+          "full": 8,
+          "adaptive": 8
+        }
+      }
+    },
+    "hermes-agent": {
+      "previous": 3027,
+      "current": 2590,
+      "routing": {
+        "mini": {
+          "name": 9,
+          "full": 10,
+          "adaptive": 10
+        },
+        "multi": {
+          "name": 7,
+          "full": 10,
+          "adaptive": 9
+        }
+      }
+    },
+    "incident-response-and-forensics": {
+      "previous": 3061,
+      "current": 2432,
+      "routing": {
+        "mini": {
+          "name": 5,
+          "full": 6,
+          "adaptive": 6
+        },
+        "multi": {
+          "name": 6,
+          "full": 7,
+          "adaptive": 7
+        }
+      }
+    },
+    "infrastructure-iac": {
+      "previous": 4113,
+      "current": 3480,
+      "routing": {
+        "mini": {
+          "name": 2,
+          "full": 5,
+          "adaptive": 5
+        },
+        "multi": {
+          "name": 3,
+          "full": 3,
+          "adaptive": 3
+        }
+      }
+    },
+    "ios-development": {
+      "previous": 2750,
+      "current": 2098,
+      "routing": {
+        "mini": {
+          "name": 6,
+          "full": 9,
+          "adaptive": 7
+        },
+        "multi": {
+          "name": 0,
+          "full": 9,
+          "adaptive": 6
+        }
+      }
+    },
+    "localization-engineering": {
+      "previous": 2744,
+      "current": 2105,
+      "routing": {
+        "mini": {
+          "name": 2,
+          "full": 6,
+          "adaptive": 7
+        },
+        "multi": {
+          "name": 1,
+          "full": 7,
+          "adaptive": 5
+        }
+      }
+    },
+    "mcp-server-development": {
+      "previous": 3139,
+      "current": 2511,
+      "routing": {
+        "mini": {
+          "name": 8,
+          "full": 8,
+          "adaptive": 9
+        },
+        "multi": {
+          "name": 10,
+          "full": 9,
+          "adaptive": 10
+        }
+      }
+    },
+    "mcp-workspace": {
+      "previous": 3779,
+      "current": 3364,
+      "routing": {
+        "mini": {
+          "name": 2,
+          "full": 1,
+          "adaptive": 3
+        },
+        "multi": {
+          "name": 1,
+          "full": 1,
+          "adaptive": 4
+        }
+      }
+    },
+    "natural-writing": {
+      "previous": 4121,
+      "current": 3486,
+      "routing": {
+        "mini": {
+          "name": 2,
+          "full": 1,
+          "adaptive": 4
+        },
+        "multi": {
+          "name": 1,
+          "full": 3,
+          "adaptive": 5
+        }
+      }
+    },
+    "performance-and-cost-engineering": {
+      "previous": 2917,
+      "current": 2266,
+      "routing": {
+        "mini": {
+          "name": 1,
+          "full": 2,
+          "adaptive": 5
+        },
+        "multi": {
+          "name": 5,
+          "full": 4,
+          "adaptive": 2
+        }
+      }
+    },
+    "platform-migration": {
+      "previous": 6120,
+      "current": 5474,
+      "routing": {
+        "mini": {
+          "name": 6,
+          "full": 6,
+          "adaptive": 4
+        },
+        "multi": {
+          "name": 4,
+          "full": 4,
+          "adaptive": 2
+        }
+      }
+    },
+    "product-discovery-and-specs": {
+      "previous": 2942,
+      "current": 2301,
+      "routing": {
+        "mini": {
+          "name": 1,
+          "full": 3,
+          "adaptive": 3
+        },
+        "multi": {
+          "name": 0,
+          "full": 6,
+          "adaptive": 4
+        }
+      }
+    },
+    "project-scaffolding": {
+      "previous": 4443,
+      "current": 3788,
+      "routing": {
+        "mini": {
+          "name": 0,
+          "full": 4,
+          "adaptive": 8
+        },
+        "multi": {
+          "name": 2,
+          "full": 1,
+          "adaptive": 5
+        }
+      }
+    },
+    "release-engineering": {
+      "previous": 2793,
+      "current": 2168,
+      "routing": {
+        "mini": {
+          "name": 4,
+          "full": 4,
+          "adaptive": 4
+        },
+        "multi": {
+          "name": 3,
+          "full": 3,
+          "adaptive": 5
+        }
+      }
+    },
+    "research-data-analysis": {
+      "previous": 3421,
+      "current": 2771,
+      "routing": {
+        "mini": {
+          "name": 3,
+          "full": 1,
+          "adaptive": 4
+        },
+        "multi": {
+          "name": 6,
+          "full": 0,
+          "adaptive": 10
+        }
+      }
+    },
+    "skill-development-and-evaluation": {
+      "previous": 3158,
+      "current": 2525,
+      "routing": {
+        "mini": {
+          "name": 8,
+          "full": 4,
+          "adaptive": 8
+        },
+        "multi": {
+          "name": 7,
+          "full": 1,
+          "adaptive": 6
+        }
+      }
+    },
+    "skill-security-audit": {
+      "previous": 3480,
+      "current": 2857,
+      "routing": {
+        "mini": {
+          "name": 4,
+          "full": 7,
+          "adaptive": 9
+        },
+        "multi": {
+          "name": 4,
+          "full": 6,
+          "adaptive": 9
+        }
+      }
+    },
+    "software-testing": {
+      "previous": 4304,
+      "current": 3670,
+      "routing": {
+        "mini": {
+          "name": 4,
+          "full": 3,
+          "adaptive": 5
+        },
+        "multi": {
+          "name": 9,
+          "full": 3,
+          "adaptive": 9
+        }
+      }
+    },
+    "technical-docs-and-adr": {
+      "previous": 2785,
+      "current": 2147,
+      "routing": {
+        "mini": {
+          "name": 4,
+          "full": 2,
+          "adaptive": 8
+        },
+        "multi": {
+          "name": 3,
+          "full": 3,
+          "adaptive": 4
+        }
+      }
+    },
+    "token-efficiency": {
+      "previous": 5790,
+      "current": 5149,
+      "routing": {
+        "mini": {
+          "name": 6,
+          "full": 8,
+          "adaptive": 7
+        },
+        "multi": {
+          "name": 4,
+          "full": 3,
+          "adaptive": 8
+        }
+      }
+    },
+    "ui-component-motion": {
+      "previous": 3115,
+      "current": 3246,
+      "routing": {
+        "mini": {
+          "name": 4,
+          "full": 3,
+          "adaptive": 3
+        },
+        "multi": {
+          "name": 2,
+          "full": 2,
+          "adaptive": 2
+        }
+      }
+    },
+    "usage-limit-recovery": {
+      "previous": 4608,
+      "current": 3970,
+      "routing": {
+        "mini": {
+          "name": 7,
+          "full": 7,
+          "adaptive": 7
+        },
+        "multi": {
+          "name": 8,
+          "full": 10,
+          "adaptive": 9
+        }
+      }
+    },
+    "web-ui-design": {
+      "previous": 4401,
+      "current": 4550,
+      "routing": {
+        "mini": {
+          "name": 2,
+          "full": 1,
+          "adaptive": 4
+        },
+        "multi": {
+          "name": 4,
+          "full": 2,
+          "adaptive": 6
+        }
+      }
+    }
+  }
+}

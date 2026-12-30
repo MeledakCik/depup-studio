@@ -50,8 +50,10 @@ Set `DEPUP_LAB` to an empty working directory. Export the versioned downloads fr
 node scripts/skill-showcase/inputs.cjs
 python -B scripts/skill-showcase/evaluate.py --check
 python -B scripts/skill-showcase/discovery.py
-python -B scripts/skill-showcase/foundation.py ../deep-research-domain-council-plugin d3340bebd835ac46d5799cb3ffc0e9618542881d
+python -B scripts/skill-showcase/foundation.py ../deep-research-domain-council-plugin 15118042eadf9304191a7f5565f9158f65c73969
 python -B scripts/skill-showcase/verify.py
 ~~~
 
 The foundation report measures synthetic record checks. The case IDs and action or verification gaps come from the previous model evaluation. Preserve the original clips, rankings and scores until a new evaluation is published.
+
+The current guide import includes the bilingual quick and deep steps and precision.json. The precision figures represent two local routing models. The examples, historical grades, planner checks and routing measurements have distinct denominators. Validate the guide text against the downloadable ZIP and the per-skill ranking totals with verify.py before publication.
