@@ -20,6 +20,7 @@ import { LANG_META, localePath, type Lang } from "@/lib/i18n";
 import { STUDIO } from "@/lib/products";
 import { absUrl, jsonLdString } from "@/lib/seo";
 import { SkillExample } from "./SkillExamples";
+import { SkillLens, SkillDock } from "./SkillLens";
 import { SkillHeader } from "./SkillHeader";
 import { SkillIcon } from "./SkillIcon";
 import { catalog, groups } from "./catalog";
@@ -226,6 +227,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0">
+            {current && <SkillLens skill={current.id} lang={lang}/>}
             {current && <section id="video" className="skill-video-detail">
               <h2 className="font-editorial-xl text-2xl tracking-tight sm:text-3xl">{lang === "id" ? "Video dan tutorial" : "Videos and tutorials"}</h2>
               <SkillVideo skill={current.id} lang={lang} />
@@ -387,6 +389,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
         </div>
       </article>
 
+      {current && <SkillDock skill={current.id} detail lang={lang}/>}
       <ProductFooter lang={lang} />
     </main>
   );

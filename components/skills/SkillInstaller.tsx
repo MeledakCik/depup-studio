@@ -11,7 +11,7 @@ import { catalog, type SkillId } from "./catalog";
 import type { Lang } from "@/lib/i18n";
 
 const repo = "https://github.com/MeledakCik/skill-ai-deepresearch";
-const platforms = [
+export const platforms = [
   ["Codex", "codex", ".agents", "https://developers.openai.com/codex/skills/"],
   ["Claude Code", "claude", ".claude", "https://code.claude.com/docs/en/skills"],
   ["Gemini CLI", "gemini", ".gemini", "https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md"],
@@ -21,9 +21,8 @@ const platforms = [
   ["ChatGPT", "chatgpt", "", "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"],
 ] as const;
 
-export function SkillInstaller({ lang, skill, onSelect }: { lang: Lang; skill: SkillId; onSelect: (key: SkillId) => void }) {
+export function SkillInstaller({ lang, skill, onSelect, index, setIndex }: { index:number; setIndex:(next:number)=>void; lang: Lang; skill: SkillId; onSelect: (key: SkillId) => void }) {
   const id = lang === "id";
-  const [index, setIndex] = useState(0);
   const [name, key, root, docs] = platforms[index];
   const chat = key === "chatgpt";
   // The Hermes bundle namespaces its own guide to avoid a profile name collision.

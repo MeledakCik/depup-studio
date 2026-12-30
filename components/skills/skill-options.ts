@@ -74,6 +74,12 @@ const searchTerms: Record<string, string> = {
 
 // Use the same vocabulary for the task picker and catalog. Preserve exact skill names.
 const aliases: Record<string, string> = {
+  ngga:"",gak:"",nggak:"",biar:"",nih:"",bikinan:"",dong:"",lagi:"",application:"app",appku:"app",aplikasiku:"aplikasi",
+  websitenya:"website",webku:"website",webnya:"website",tokoku:"toko",laporanmu:"laporan",nulis:"tulisan",ngirit:"hemat",
+  ngehang:"hang",lemot:"lambat",memperlambat:"lambat",berita:"fakta",chatbots:"chatbot",
+  powerpoint:"presentasi",mac:"macos",smartphone:"phone",mengetes:"testing",mengatur:"atur",ngecekkin:"cek",
+  improving:"improve",designing:"design",fixing:"fix",building:"build",writing:"write",analysing:"analisis",
+
   skripsiku:"skripsi", skripsian:"skripsi", thesis:"tesis", disertasi:"tesis",
   situs:"website", webiste:"website", webpage:"website", laman:"website", dasbor:"dashboard",
   tagihan:"faktur", invoice:"faktur", struk:"faktur", invois:"faktur", errornya:"error",
@@ -85,8 +91,8 @@ const filler = new Set(("aku saya kami kita ingin mau pengen lagi tolong dong ca
   "how can i my do to a an the please help me want with of on for need is would like").split(" "));
 function simplified(terms: string[]) {
   const words = terms.join(" ").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word && !filler.has(word));
-  const primary = words.filter(word => !["buat","membuat","bikin","cek","check","build","create","use","pakai","using","menulis","write","read","baca","membaca"].includes(word));
-  return (primary.length ? primary : words).map(word => aliases[word] ?? word);
+  const primary = words.filter(word => !["buat","membuat","bikin","cek","check","build","create","use","pakai","using","menulis","write","draft","read","baca","membaca"].includes(word));
+  return (primary.length ? primary : words).map(word => Object.hasOwn(aliases,word) ? aliases[word] : word).filter(Boolean);
 }
 const extra: Partial<Record<SkillId, string>> = {
   "academic-writing": "tesis proposal jurnal kuliah makalah bab metodologi referensi paper",
@@ -105,22 +111,115 @@ const extra: Partial<Record<SkillId, string>> = {
   "natural-writing": "email surat undangan bahasa tulisan edit caption",
 };
 
+const intent:Partial<Record<SkillId,string>> = {
+  "web-ui-design":"shop ecommerce toko usaha profil company checkout mobile portofolio portfolio navbar responsive berantakan sempit terpotong mockup redesign landing layout",
+  "academic-writing":"bab penelitian pustaka kutipan referensi citation bibliography dissertation journal manuscript literature",
+  "research-data-analysis":"korelasi regresi signifikan hipotesis correlation regression responses questionnaire outlier sampel",
+  "business-intelligence":"rekonsiliasi profit laba dasbor grafik omzet metrik metrics charts reports measure growth pertumbuhan refund refunds retur",
+  "document-intelligence":"ekstrak extraction kuitansi receipt nota foto difoto tabel gambar pindai scans convert",
+  "natural-writing":"humanize polish rewrite paragraf kalimat kaku manusiawi halus copywriting",
+  "software-testing":"tests otomatis automation automated testcase e2e acceptance playwright vitest regression regresi skenario scenarios cakupan coverage",
+  "debugging-and-observability":"website freezes freezing startup unresponsive force close stuck macet blank exception trace logs log hang debug stacktrace crash",
+  "performance-and-cost-engineering":"jobs faster optimize loading lola lemot latency tagihan speed slow bundle runtime boros performa website web app aplikasi",
+  "ai-llm-engineering":"rag retrieval chatbots hallucination halusinasi embeddings llm agents bot",
+  "mcp-workspace":"klik mouse akses layar spreadsheet kendalikan kontrol smartphone perangkat operate automate",
+  "mcp-server-development":"server transport protokol resource schema stdio",
+  "token-efficiency":"ringkas compress compression context konteks tokens panjang",
+  "codebase-memory":"remember ingat mengingat repo catatan lintas sesi",
+  "database-and-storage":"indeks index tabel schema skema relasi cadangan pemulihan sql migration",
+  "infrastructure-iac":"cloud terraform kubernetes infra cluster provisioning",
+  "technical-docs-and-adr":"guide manuals tutorial developers developer documentation runbook docs rfc adr diagram onboarding readme",
+  "platform-migration":"porting pindah migrasi convert port platform",
+  "skill-security-audit":"aman unduhan plugin mencurigakan safety trust",
+  "usage-limit-recovery":"lanjut habis interrupted kuota resume exceeded exhausted",
+  "application-security":"keamanan privasi izin permissions access login risks auth",
+  "product-discovery-and-specs":"prd fitur scope kebutuhan requirements user stories",
+  "release-engineering":"deployment rollback publish version changelog versi",
+  "accessibility-engineering":"page web screenreader blind disabilitas tab fokus focus aksesibel",
+  "ui-component-motion":"animasi animate button tombol hover dropdown component komponen",
+  "ai-video-production":"short product sinematik durasi shots kamera clip video reels",
+  "agent-evaluation-observability":"efektivitas mengukur ai measure penilaian evaluasi benchmark akurasi accuracy tracing",
+  "skill-development-and-evaluation":"buat skill sendiri author authoring trigger pemicu",
+  "project-scaffolding":"baru inisialisasi template boilerplate struktur setup starter",
+  "incident-response-and-forensics":"kebocoran insiden bocor forensic breach compromised pemulihan",
+  "desktop-development":"windows macos tray notifikasi desktop",
+  "android-compose":"apk android kotlin jetpack",
+  "ios-development":"iphone ipad ios swiftui",
+  "hermes-agent":"hermes profil profile",
+  "localization-engineering":"multibahasa translate app aplikasi multilingual localization terjemahkan penerjemahan",
+  "api-backend-architecture":"endpoint rest pagination retries idempotency backend",
+  "deep-research-council":"bandingkan layanan bukti perbandingan compare providers sumber hoax benar",
+};
+
 // Index the same task names and aliases for the picker and the catalog.
 const index = catalog.map(({ id, name, group, descriptions }) => ({
   id, name,
   keywords: [
     name, id, ...Object.values(tasks[id]), ...Object.values(descriptions),
-    ...Object.values(groups[group]), searchTerms[id], extra[id],
+    ...Object.values(groups[group]), searchTerms[id], extra[id], intent[id],
   ].join(" ").toLowerCase(),
 }));
 
-const lookup = new Map(index.map(({ id, keywords }) => [id, keywords]));
+// Score words once per query. Short acronyms require exact matches.
+// Allow a single typo (including transposed letters) only in longer words.
+function closeWord(a:string,b:string) {
+  if (a.length < 5 || b.length < 5 || Math.abs(a.length-b.length)>1) return false;
+  let i=0;
+  while (i<a.length && a[i]===b[i]) i++;
+  if (a.length!==b.length) return a.length>b.length ? a.slice(i+1)===b.slice(i) : a.slice(i)===b.slice(i+1);
+  return a.slice(i+1)===b.slice(i+1) ||
+    (a[i+1]===b[i] && a[i]===b[i+1] && a.slice(i+2)===b.slice(i+2));
+}
 
-export function matchesSkill(id: SkillId, terms: string[]) {
-  const text = lookup.get(id)!;
-  if (matchesTerms(text, terms)) return true;
-  const words = simplified(terms);
-  return words.length > 0 && matchesTerms(text, words);
+const wordsOf = (text:string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// In mixed queries an explicit task is more informative than the platform it runs on.
+const operations:Partial<Record<SkillId, string[]>> = {
+  "debugging-and-observability":["error","exception","crash","freeze","debug","galat"],
+  "localization-engineering":["translate","terjemahkan","i18n","multibahasa"],
+  "agent-evaluation-observability":["efektivitas","benchmark","evaluasi","evaluate"],
+  "document-intelligence":["ocr","scan","difoto","extract","ekstrak"],
+  "accessibility-engineering":["accessibility","aksesibilitas","wcag"],
+  "software-testing":["testing","regression","regresi","testcase"],
+};
+const vocab = index.map(({id,name,keywords}) => {
+  const primary = new Set(wordsOf([name,...Object.values(tasks[id]),searchTerms[id],extra[id],intent[id]].join(" ")));
+  return { id, name:name.toLowerCase(), primary, all:new Set(wordsOf(keywords)) };
+});
+const dictionary = [...new Set(vocab.flatMap(item=>[...item.all]))];
+const frequency = new Map(dictionary.map(term=>[term,vocab.filter(v=>v.all.has(term)).length]));
+
+export function rankSkills(query:string) {
+  const raw = query.toLowerCase().trim();
+  if (!raw) return catalog.map(s=>s.id);
+  if (raw.length===1) return index.filter(entry=>entry.name.toLowerCase().startsWith(raw)).map(entry=>entry.id);
+  const tokens = [...new Set(simplified([raw.slice(0,512)]))].slice(0,24);
+  const hints = tokens.map(term=>{
+    const exact = frequency.get(term);
+    const candidates = exact ? [term] : dictionary.filter(w=>term.length>2 && w.startsWith(term));
+    const fuzzy = !candidates.length && term.length>=5;
+    const possible = fuzzy ? dictionary.filter(w=>closeWord(w,term)) : candidates;
+    return {term, possible, fuzzy, weight: Math.log2(42 / (1 + (exact ?? 3)))};
+  });
+  const available = hints.filter(h=>h.possible.length);
+  const ranked = vocab.map(({id,name,primary,all})=>{
+    if (raw===name || raw===id || Object.values(tasks[id]).some(t=>raw===t.toLowerCase())) return {id,score:1000};
+    let matched=0,score=0;
+    for(const hint of available){
+      const hits=hint.possible.filter(w=>all.has(w));
+      if(!hits.length) continue;
+      matched++;
+      score+=hint.weight * (hits.some(w=>primary.has(w))?2:1) * (hint.fuzzy ? .65 : 1);
+    }
+    // A rare task word can still be useful when two possible intents compete.
+    if (matched < Math.ceil(available.length*.6)) {
+      score = matched>=2 || score>=7 ? score*.5 : 0;
+    }
+    if(matched===1 && available.length===1 && tokens.length>1 && (frequency.get(available[0].term)??0)>8) score=0;
+    if(score && matched===available.length) score+=5;
+    if(score && tokens.some(t=>operations[id]?.includes(t))) score+=8;
+    return {id,score};
+  }).filter(row=>row.score>0);
+  return ranked.sort((a,b)=>b.score-a.score).map(row=>row.id);
 }
 
 export function matchesTerms(text: string, terms: string[]) {
@@ -135,7 +234,8 @@ export function matchesTerms(text: string, terms: string[]) {
 }
 
 export function skillOptions(lang: Lang, byTask = false) {
-  return index.map(({ id, name, keywords }) => ({
+  return index.map(({ id, name, keywords },i) => ({
+    group:groups[catalog[i].group][lang],
     value: id,
     label: byTask ? tasks[id][lang] : name,
     detail: byTask ? name : tasks[id][lang],

@@ -1145,3 +1145,197 @@ body:has(.skill-finder[open]) { overflow:hidden; }
 .review-labels { margin:1rem 0; font-size:.85rem; color:var(--muted); }
 .model-gallery :is(h3,details)[id] { scroll-margin-top:1rem; }
 .result-columns .related-use { margin-top:.7rem; font-size:.9rem; }
+
+/* Keep the studio sky, with a working example close to the headline. */
+.skill-docs .skill-hero-text { padding-block:clamp(3rem,5.2vw,5rem) 2.1rem; }
+.skill-docs .skill-hero h1 { font-size:clamp(3rem,7.25vw,6.65rem); margin:1.1rem auto 1.35rem; }
+.skill-hero .skill-actions { margin-top:1.5rem; }
+.skill-nav #guide-links { column-gap:clamp(1rem,2.2vw,2.3rem); }
+.skill-nav a { font-size:.9rem; }
+.skill-docs .story-stage {
+  position:relative; max-width:64rem; padding:clamp(1.15rem,2.7vw,2.2rem);
+  background:var(--paper); box-shadow:var(--shadow); border:1px solid var(--line);
+  border-radius:2rem; margin-bottom:1.5rem; font-variant-numeric:tabular-nums;
+}
+.story-picker,.story-picker button,.story-survey [role=group],.story-adjust,.story-adjust label,
+.story-shop > div,.shop-product,.shop-counter,.story-sales span,.app-choice a,.learn-links,.learn-links a {
+  display:flex; align-items:center; gap:.55rem;
+}
+.story-picker,.story-survey [role=group] { width:fit-content; max-width:100%; margin:auto; background:var(--wash); padding:.24rem; border-radius:2rem; gap:.2rem; }
+.story-picker button,.story-survey button {
+  justify-content:center; padding:.55rem 1.1rem; min-height:2.65rem; border-radius:2rem; font-size:.91rem; color:var(--muted); font-weight:550;
+}
+.story-picker button[aria-pressed=true] { background:var(--blue); color:white; }
+.story-picker button:hover:not([aria-pressed=true]),.story-survey button:is(:hover,[aria-pressed=true]) { color:var(--blue); background:var(--soft); }
+.story-body { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:clamp(2rem,4vw,4rem); margin-top:1.55rem; }
+.story-copy { padding-left:.6rem; }
+.story-copy h2 { margin-top:.55rem; }
+.story-copy p { font-size:1rem; margin:.72rem 0 .35rem; }
+.story-output { border-radius:1.4rem; padding:1.2rem 1.45rem; background:var(--wash); min-height:16.5rem; }
+.story-output > small { display:block; margin-bottom:.8rem; color:var(--muted); font-size:.81rem; }
+.story-shop > div,.story-sales span { justify-content:space-between; }
+.story-shop > div { padding:.55rem 0; font-size:.94rem; }
+.story-shop > div:last-child { margin-top:.55rem; padding-top:.85rem; border-top:1px solid var(--line); font-size:1.12rem; }
+.story-output output { font-weight:600; color:var(--blue); }
+.shop-product { font-weight:600; }
+.shop-product svg { color:var(--blue); }
+.shop-counter { border-radius:2rem; background:var(--paper); border:1px solid var(--line); flex-shrink:0; }
+.shop-counter button { width:2.65rem; height:2.65rem; display:grid; place-items:center; color:var(--blue); }
+.shop-counter button:disabled { color:var(--muted); opacity:.5; }
+.story-sales > div:not(.story-adjust) > div { margin:.45rem 0 .9rem; height:.6rem; background:var(--line); border-radius:1rem; }
+.story-sales i { display:block; height:100%; border-radius:inherit; background:var(--blue); }
+.story-sales > div:nth-child(2) i { background:var(--ink); }
+.story-sales span { font-size:.9rem; }
+.story-adjust { flex-wrap:wrap; gap:.2rem 1.2rem; margin-bottom:.5rem; }
+.story-adjust label { min-height:2.65rem; cursor:pointer; font-size:.9rem; }
+.story-adjust input { width:1.1rem; height:1.1rem; accent-color:var(--blue); }
+.story-survey [role=group] { background:var(--paper); margin:0; }
+.story-survey button { padding-inline:.85rem; font-size:.85rem; }
+.survey-dots { display:grid; grid-template-columns:repeat(20,minmax(0,1fr)); align-content:start; gap:clamp(.16rem,.45vw,.32rem); margin:1.05rem 0; min-height:2.5rem; }
+.survey-dots i { width:100%; min-width:0; border-radius:50%; aspect-ratio:1; background:var(--line); }
+.survey-dots i[data-yes=true] { background:var(--blue); }
+.story-survey small { display:block; font-size:.8rem; line-height:1.5; color:var(--muted); margin-top:.42rem; }
+.story-notes { padding-top:.95rem; margin-top:1.25rem; border-top:1px solid var(--line); }
+.story-notes summary { font-size:.93rem; font-weight:550; color:var(--blue); padding:.6rem 0; }
+.story-notes dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.35rem; margin:1.1rem 0; }
+.story-notes dt { font-weight:600; }
+.story-notes dd { color:var(--muted); margin-top:.4rem; font-size:.93rem; line-height:1.55; }
+.app-choice { display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end; margin-top:1rem; }
+.app-choice .skill-choice { flex:1; min-width:min(100%,13rem); }
+.skill-start .app-choice label { color:white; }
+.app-choice a { color:#dceaff; font-size:.88rem; min-height:2.85rem; }
+.app-choice a:hover,.learn-links a:hover { text-decoration:underline; text-underline-offset:.25rem; }
+.learn-links { flex-wrap:wrap; padding:1.5rem 0; gap:.4rem 1.5rem; }
+.learn-links h2 { margin-right:auto; }
+.learn-links a { color:var(--blue); font-size:.93rem; min-height:2.75rem; font-weight:550; }
+.film-transcript ol { list-style:none; padding:0; }
+.skill-film .film-transcript li { padding:.1rem 0; }
+.film-transcript li button { display:flex; text-align:left; gap:.65rem; line-height:1.5; padding:.6rem; min-height:2.8rem; width:100%; border-radius:.75rem; }
+.film-transcript li button time { font-size:.79rem; color:var(--blue); padding-top:.1rem; }
+.film-transcript li button:is(:hover,[aria-current]) { color:var(--ink); background:var(--soft); }
+@media(max-width:780px) {
+  .story-body { grid-template-columns:minmax(0,1fr); gap:.8rem; margin-top:1.3rem; }
+  .story-copy { padding-left:0; }
+  .story-output { padding:1rem; min-height:0; }
+  .story-picker button { min-height:2.75rem; padding:.45rem .72rem; font-size:.84rem; gap:.34rem; }
+  .story-notes dl { grid-template-columns:minmax(0,1fr); gap:.9rem; }
+  .learn-links h2 { width:100%; }
+  .app-choice { gap:.2rem .7rem; }
+}
+@media(max-width:430px) {
+  .story-picker button svg { display:none; }
+  .skill-docs .story-stage { border-radius:1.5rem; }
+  .story-picker,.story-survey [role=group] { width:100%; justify-content:space-evenly; }
+  .story-picker button,.story-survey button { flex:1; font-size:.8rem; padding:.45rem .35rem; }
+  .shop-product svg { display:none; }
+  .shop-counter { gap:.05rem; }
+  .story-adjust { column-gap:.68rem; }
+  .story-adjust label { font-size:.81rem; }
+  .story-shop > div { font-size:.85rem; }
+  .story-shop > div:last-child { font-size:1rem; }
+  .skill-hero .skill-actions { gap:.55rem; }
+}
+
+/* Shared controls for the catalogue, recommendation and detail guide. */
+.choice-section { padding:.8rem .78rem .45rem; font-size:.78rem; font-weight:600; color:var(--blue); letter-spacing:.015em; }
+.choice-panel .choice-options [role=option] > span:not(.skill-symbol,.choice-count) { min-width:0; overflow-wrap:anywhere; }
+.choice-panel .choice-options small { line-height:1.4; }
+.intent-choices,.intent-choices button,.film-filter,.skill-lens [role=group],.skill-dock a { display:flex; align-items:center; gap:.55rem; }
+.intent-choices { flex-wrap:wrap; background:var(--paper); padding:.8rem 1rem; border-radius:1.1rem; margin:1rem 0; font-size:.87rem; }
+.intent-choices button { background:var(--soft); color:var(--blue); border-radius:2rem; font-weight:550; min-height:2.65rem; padding:.55rem .9rem; text-align:left; }
+.intent-choices button:hover { background:var(--blue); color:white; }
+.skill-lens { margin:1rem 0; }
+.skill-lens [role=group] { flex-wrap:wrap; gap:.32rem; margin-bottom:.75rem; }
+.skill-lens button { color:var(--muted); font-size:.88rem; font-weight:550; min-height:2.65rem; padding:.45rem .95rem; border-radius:2rem; }
+.skill-lens button:is(:hover,[aria-pressed=true]) { color:var(--blue); background:var(--soft); }
+.skill-lens p,.skill-lens ol { font-size:.94rem; line-height:1.6; margin:.38rem 0; color:var(--muted); }
+.skill-lens ol { list-style:decimal; padding-left:1.5rem; }
+.skill-detail .skill-lens { background:var(--paper); border:1px solid var(--line); border-radius:1.25rem; padding:1.1rem; margin-bottom:2rem; }
+.skill-start .skill-lens button { color:white; background:#ffffff10; }
+.skill-start .skill-lens button:is(:hover,[aria-pressed=true]) { background:white; color:var(--ink); }
+.skill-start .skill-lens :is(ol,p) { color:#dceaff; }
+.skill-start .skill-lens button:focus-visible { outline-color:white; }
+.related-projects { margin:1.15rem 0 .5rem; display:flex; align-items:baseline; gap:.6rem 1.5rem; flex-wrap:wrap; }
+.related-projects h3 { font-size:1.06rem; }
+.related-projects a { display:block; line-height:1.5; font-size:.91rem; color:var(--blue); padding:.45rem 0; }
+.related-projects a:hover strong { text-decoration:underline; text-underline-offset:.25rem; }
+.related-projects span { display:block; color:var(--muted); margin-top:.15rem; font-size:.85rem; }
+.catalog-grid[data-view=films] { align-items:stretch; }
+.film-filter { gap:1.3rem; margin-top:.85rem; flex-wrap:wrap; }
+.film-filter .skill-choice { width:min(100%,16rem); }
+.film-filter p { max-width:46ch; font-size:.9rem; }
+.film-card { background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow); border-radius:1.2rem; display:flex; flex-direction:column; align-items:stretch; }
+.film-card button { display:flex; flex-direction:column; gap:.36rem; text-align:left; padding:.7rem .7rem .35rem; }
+.film-card button > :not(.film-cover) { margin-inline:.6rem; }
+.film-card .skill-inline { margin:auto 1.3rem .65rem; width:fit-content; }
+.film-card strong { font:600 1.15rem/1.35 var(--font-display); letter-spacing:-.02em; }
+.film-card button > span:last-child { font-size:.9rem; line-height:1.5; color:var(--muted); }
+.film-cover { position:relative; display:block; width:100%; border-radius:.91rem; overflow:hidden; border:1px solid var(--line); background:var(--wash); }
+.film-cover + span { font-size:.8rem; color:var(--blue); font-weight:550; margin-top:.6rem; }
+.film-cover img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+.film-cover :is(time,svg) { position:absolute; bottom:.7rem; background:var(--ink); color:white; }
+.film-cover time { right:.7rem; padding:.24rem .45rem; border-radius:.46rem; font:500 .78rem/1.4 var(--font-obs-mono); }
+.film-cover svg { left:.7rem; border-radius:50%; padding:.2rem; }
+.film-card button:hover .film-cover svg { background:var(--blue); }
+.film-card button:hover strong { color:var(--blue); }
+.skill-dock { display:none; }
+@media(max-width:700px) {
+  .skill-docs .catalog-view { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:1.35rem; gap:.3rem; }
+  .skill-docs .catalog-view button { min-height:2.75rem; }
+  .skill-docs .quick-rail { grid-template-columns:repeat(6,minmax(0,1fr)); display:grid; gap:.35rem; }
+  .skill-docs .quick-rail a { grid-column:span 2; font-size:.81rem; text-align:center; margin:0; flex-direction:column; justify-content:center; min-width:0; }
+  .skill-docs .quick-rail a:nth-last-child(-n+2) { display:flex; grid-column:span 3; flex-direction:row; color:var(--blue); }
+  .skill-lens button { font-size:.82rem; padding:.4rem .68rem; }
+  .film-filter { gap:.5rem; }
+  .film-filter .skill-choice { width:100%; }
+  .skill-docs main #learn,.skill-docs main .story-stage { scroll-margin-top:.55rem; }
+  .skill-dock {
+    display:flex; align-items:center; justify-content:space-evenly; gap:.2rem; padding:.34rem;
+    position:fixed; z-index:29; bottom:max(.6rem,env(safe-area-inset-bottom)); background:var(--paper);
+    border:1px solid var(--line); border-radius:2rem; box-shadow:0 6px 35px #0a246328;
+    left:50%; transform:translateX(-50%); width:min(96vw,24rem);
+  }
+  .skill-dock a { color:var(--ink); font-size:.85rem; gap:.3rem; font-weight:550; min-height:2.75rem; justify-content:center; padding-inline:.5rem; border-radius:2rem; }
+  .skill-dock a:last-child { background:var(--blue); color:white; padding-inline:.9rem; }
+  body:has(.skill-tour,.skill-nav [data-open=true],dialog[open],.choice-panel,input:focus,textarea:focus,video:focus) .skill-dock { display:none; }
+  html:has(.skill-dock) { scroll-padding-bottom:5.2rem; }
+  .skill-dock a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+}
+@media(max-width:375px) {
+  .skill-dock a { font-size:.8rem; }
+  .skill-dock svg { display:none; }
+  .skill-lens [role=group] { gap:.25rem; }
+  .skill-lens button { font-size:.78rem; padding-inline:.53rem; }
+}
+
+.story-picker button { white-space:nowrap; }
+.project-next { display:flex; flex-wrap:wrap; gap:.2rem 1.2rem; margin-bottom:.65rem; }
+.film-filter { margin-bottom:1.25rem; align-items:flex-end; }
+.film-filter p { padding-bottom:.25rem; }
+.skill-catalog[data-mode=films] :is(.catalog-library[data-filtered=false],.learning-progress) { display:none; }
+.skill-catalog[data-mode=films] .catalog-groups { margin-bottom:.6rem; }
+@media (max-width:700px) {
+ .skill-catalog[data-mode=films] .film-filter p { display:none; }
+ .skill-catalog[data-mode=films] .film-filter { margin-top:1rem; }
+ .skill-docs .quick-rail { align-items:start; }
+ .skill-docs .quick-rail a:nth-child(3) { padding-inline:.05rem; }
+ .story-picker button { flex:1 1 auto; }
+}
+@media (max-width:370px) {
+ .story-picker button { padding-inline:.25rem; font-size:.76rem; }
+ .skill-docs .quick-rail a { font-size:.75rem; }
+}
+
+.film-group { display:none; }
+@media(min-width:701px) {
+  .quick-rail a:nth-last-child(2) { margin-left:auto; color:var(--blue); }
+  .quick-rail a:last-child { margin-left:0; }
+}
+@media(max-width:700px) {
+  .skill-catalog[data-mode=films] .catalog-groups { display:none; }
+  .film-group { display:block; }
+  .film-filter { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  .film-filter .skill-choice .choice-trigger { font-size:.85rem; padding-inline:.65rem; gap:.4rem; }
+  .film-filter .skill-choice label { font-size:.84rem; }
+  .film-filter .skill-choice .choice-trigger > span { overflow-wrap:anywhere; }
+}

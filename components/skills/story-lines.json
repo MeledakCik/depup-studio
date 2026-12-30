@@ -1,0 +1,38 @@
+{
+  "web-ui-design": {
+    "id": [
+      "Periksa harga satu tas dan ongkos kirim sebelum membayar.",
+      "Tambah satu tas. Total harus menjadi dua ratus dua puluh lima ribu rupiah.",
+      "Kurangi jumlahnya lagi. Pastikan ongkir hanya dihitung sekali."
+    ],
+    "en": [
+      "Check the cost of one bag and the delivery charge.",
+      "Add a second bag. The total should be twenty-two dollars and fifty cents.",
+      "Remove one bag. Confirm delivery is only charged once."
+    ]
+  },
+  "business-intelligence": {
+    "id": [
+      "Bandingkan omzet toko dengan laporan keuangan.",
+      "Samakan zona waktu. Selisih tersisa seratus ribu rupiah.",
+      "Kurangi retur. Kedua laporan kini menunjukkan satu juta rupiah."
+    ],
+    "en": [
+      "Compare store revenue with the finance report.",
+      "Align time zones. The remaining difference is one hundred dollars.",
+      "Deduct refunds. Both reports now show one thousand dollars."
+    ]
+  },
+  "academic-writing": {
+    "id": [
+      "Dari empat puluh responden, enam puluh persen menyatakan puas.",
+      "Periksa kelas A. Lima belas dari dua puluh responden puas.",
+      "Di kelas B hanya sembilan yang puas. Batasi kesimpulan pada sampel."
+    ],
+    "en": [
+      "Sixty percent of forty respondents reported satisfaction.",
+      "Check class A. Fifteen out of twenty respondents were satisfied.",
+      "Only nine in class B were satisfied. Limit the claim to the sample."
+    ]
+  }
+}

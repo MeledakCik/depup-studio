@@ -94,6 +94,20 @@ def main():
                                   and s["checks"] == ["pass", "pass"] for s in code)
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(verify_film, films))
+    walkthroughs = load(DATA / "story-lines.json")
+    assert len(walkthroughs) == 3
+    for key, scripts in walkthroughs.items():
+        for lang in ("id", "en"):
+            clip = ROOT / "public" / "skill-videos" / lang / "story" / (key + ".mp4")
+            probe = json.loads(subprocess.check_output([
+                "ffprobe", "-v", "error", "-of", "json", "-show_streams", "-show_format", str(clip)
+            ]))
+            assert abs(float(probe["format"]["duration"]) - 18) < .1, clip
+            assert {s["codec_name"] for s in probe["streams"]} == {"aac", "h264"}
+            assert clip.with_suffix(".webp").read_bytes()[8:12] == b"WEBP"
+            captions = clip.with_suffix(".vtt").read_text("utf8")
+            assert captions.count("-->") == 3 and all(line in captions for line in scripts[lang])
+    print("Six interactive example videos verified.")
     print("6 archives, 37 skills, 370 queries, 74 worksheets, 74 narrated clips and 6 code pairs verified.")
     print({k: sum(row[k] for row in summary["skills"].values()) for k in ("base", "scope", "top3", "id")})
 

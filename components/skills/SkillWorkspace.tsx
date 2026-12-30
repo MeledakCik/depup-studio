@@ -15,7 +15,9 @@ import { SkillCatalog } from "./SkillCatalog";
 import { Finder, Orientation, ProfileNote, Terms } from "./SkillJourney";
 import { SkillExplorer } from "./SkillExplorer";
 import { SkillTryout, type Trial } from "./SkillTryout";
-import { SkillInstaller } from "./SkillInstaller";
+import { SkillLens, RelatedProjects, SkillDock } from "./SkillLens";
+import { SkillStories } from "./SkillStories";
+import { platforms, SkillInstaller } from "./SkillInstaller";
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
 
@@ -46,6 +48,7 @@ const formats = [["Ringkasan", "Summary"], ["Tabel perbandingan", "Comparison ta
 
 export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang; intro: string; artwork: ReactNode; children: ReactNode }) {
   const id = lang === "id";
+  const [app, setApp] = useState(0);
   const [pro, setPro] = useState(false);
   const [selection, setSelection] = useState<SkillId>("deep-research-council");
   const [preferred, setPreferred] = useState(0);
@@ -58,15 +61,28 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
   const [result, setResult] = useState("");
   const skill = catalog.find(item => item.id === selection)!;
   const example = scenarios[selection][lang];
-  const find = id ? "Cari tugas atau skill…" : "Search tasks or skills…";
+  const find = id ? "Cari tugas…" : "Find a task…";
 
   useEffect(() => {
     try { setPro(localStorage.getItem("depup.skills.mode") === "pro"); } catch { /* Optional preference. */ }
-    const param = new URLSearchParams(location.search).get("skill");
+    const params = new URLSearchParams(location.search);
+    const param = params.get("skill");
+    try {
+      const selected = platforms.findIndex(([,key]) => key === (params.get("app") ?? localStorage.getItem("depup.skills.app")));
+      if (selected >= 0) setApp(selected);
+    } catch { /* This session still works. */ }
     const match = catalog.find(item => item.id === param);
     if (match) setSelection(match.id);
   }, []);
 
+  function chooseApp(index:number) {
+    setApp(index);
+    const key = platforms[index][1];
+    const url = new URL(location.href);
+    url.searchParams.set("app", key);
+    window.history.replaceState(window.history.state, "", url);
+    try { localStorage.setItem("depup.skills.app", key); } catch { /* Optional preference. */ }
+  }
   function showRoles() {
     if (role) return;
     const match = roles.findIndex(item => item.skills.includes(selection));
@@ -117,6 +133,7 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
   }
 
   return <>
+    <SkillDock lang={lang} skill={selection} onPrompt={useExample}/>
     <div className="skill-hero">
       {artwork}
       <div className="skill-width skill-hero-text">
@@ -128,11 +145,12 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
         <p>{intro}</p>
         <div className="skill-actions">
           <Finder lang={lang} onSelect={select} />
-          <a className="skill-btn" href="#playground">{id ? "Coba tanpa instalasi" : "Try without installing"}</a>
+          <a className="skill-btn" href="#stories">{id ? "Lihat contoh hasil" : "See what you can make"}</a>
         </div>
         <a className="hero-index" href="#catalog">{id ? "Jelajahi 37 skill" : "Browse all 37 skills"} <ArrowDown size={15}/></a>
       </div>
     </div>
+    <SkillStories lang={lang} onSelect={(key,index)=>{setPreferred(index);select(key);}}/>
     <Orientation lang={lang} professional={pro} change={value=>{
       setPro(value);
       if (form.depth === null) setResult("");
@@ -146,6 +164,7 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
     <div className="quick-rail skill-width" id="start">
       {([["#start", id ? "Pilih tugas" : "Pick a task"], ["#playground", id ? "Coba latihan" : "Try it"], ["#builder", id ? "Buat prompt" : "Build a prompt"]] as const).map(([url, label],i) =>
         <a key={url} href={url} onClick={i === 2 ? useExample : undefined}><b>{i+1}</b>{label}</a>)}
+      <a href="#films">{id?"Galeri video":"Video gallery"}</a>
       <a href="#gallery">{id ? "Galeri hasil" : "Sample gallery"} <ArrowDown size={15} /></a>
     </div>
     <section className="skill-start skill-width" aria-labelledby="start-heading">
@@ -168,12 +187,17 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
           <a className="role-jump" href="#roadmap">{id ? "Lihat jalur profesi" : "View your role path"} ↓</a>
         </> : <SkillSelect lang={lang} id="task-choice" label={id ? "Pilih tugas" : "Choose a task"} hideLabel
           value={selection} options={skillOptions(lang, true)} onChange={select} search={find} />}
+        <div className="app-choice">
+          <SkillSelect lang={lang} id="app-choice" label={id?"Aplikasi Anda":"Your app"} value={app}
+            options={platforms.map(([name,key],value)=>({value,label:name,detail:key==="chatgpt"?(id?"Instruksi proyek":"Project instructions"):(id?"Paket skill":"Skill package")}))} onChange={chooseApp}/>
+          <a href="#installation">{id?"Panduan":"Setup"} {platforms[app][0]} <ArrowDown size={14}/></a>
+        </div>
       </div>
       <div className="guide-match" aria-live="polite">
         <span className="guide-eyebrow">{id ? "Rekomendasi skill" : "Recommended skill"}</span>
         <h3>{skill.name}</h3>
-        <p key={skill.id} className="match-copy">{skill.descriptions[lang]}</p>
-        {pro ? <p className="pro-scope">{example.inputs}. {example.boundary}</p> :
+        <SkillLens key={selection+String(pro)} lang={lang} skill={selection} pro={pro}/>
+        {!pro &&
           <details className="why-choice"><summary>{id?"Mengapa skill ini?":"Why this skill?"}</summary>
             <p>{example.audience} · {example.inputs}. {example.boundary}</p>
           </details>}
@@ -187,7 +211,13 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
       </div>
     </section>
     <SkillExplorer pro={pro} useGoal={goal=>edit({goal})} preferred={preferred} setPreferred={setPreferred} lang={lang} skill={selection} onSelect={select} onUse={useExample} />
-    <SkillCatalog lang={lang} onTry={select} />
+    <div className="skill-width"><RelatedProjects lang={lang} skill={selection} choose={setPreferred}/></div>
+    <SkillCatalog lang={lang} onTry={select} selected={selection} />
+    <nav id="learn" aria-label={id?"Belajar":"Learn"} className="skill-width learn-links">
+      <h2>{id?"Belajar":"Learn"}</h2>
+      {([["builder","Prompt","Prompt"],["installation","Pasang","Setup"],["roadmap","Profesi","Careers"],["learning-paths","Latihan","Practice"],["faq","Bantuan","Help"]] as const).map(([key,indo,en])=>
+        <a key={key} href={"#"+key}>{id?indo:en} <ArrowDown size={14}/></a>)}
+    </nav>
     <HubFold title={id ? "Jalur belajar profesi" : "Career learning paths"} note={id ? "15 profesi · 3 tahap dengan latihan dan kriteria hasil" : "15 roles · 3 stages with hands-on checks"}>
       <section id="roadmap" className="skill-width skill-section">
         <h2>{id ? "Belajar sesuai profesi" : "Learn by role"}</h2>
@@ -240,7 +270,7 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
             <div className="builder-hint"><span className="guide-eyebrow">{id ? "Sebelum mulai" : "Before you start"}</span>
               <h3>{skill.name}</h3><p>{example.inputs}.</p><p>{id ? "Teks disusun di perangkat ini. Jangan masukkan kata sandi atau data pribadi." : "Your prompt is built on this device. Leave out passwords and personal data."}</p></div>}
           {result && <SaveText lang={lang} skill={selection} text={result} />}
-          <a className="skill-inline" href="#installation">{id ? "Pasang skill ini" : "Install this skill"} <ArrowDown size={16} /></a>
+          <a className="skill-inline" href="#installation">{id ? "Gunakan di " : "Use in "}{platforms[app][0]} <ArrowDown size={16} /></a>
         </div>
       </div>
     </section>
@@ -248,7 +278,7 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
     <HubFold title={id ? "Panduan dan pemasangan" : "Guides and setup"} note={id ? "Contoh, rekaman layar, unduhan, dan langkah pemasangan" : "Examples, screen recordings, downloads and installation"}>
     {children}
     <SkillDemos lang={lang} showRoles={showRoles} />
-    <SkillInstaller lang={lang} skill={selection} onSelect={select} />
+    <SkillInstaller index={app} setIndex={chooseApp} lang={lang} skill={selection} onSelect={select} />
     <SkillTryout lang={lang} trial={trial} onChange={setTrial} />
     </HubFold>
     <HubFold title={id ? "Koleksi saya" : "My library"} note={id ? "Lanjutkan latihan atau buka prompt dan proyek tersimpan" : "Resume practice or open saved prompts and projects"}>

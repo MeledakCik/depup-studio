@@ -1,10 +1,10 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { Fragment, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { Check, ChevronDown, Search, SearchX } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import { SkillIcon } from "./SkillIcon";
-import { matchesTerms, matchesSkill } from "./skill-options";
+import { matchesTerms, rankSkills } from "./skill-options";
 import type { SkillId } from "./catalog";
 
 type Option<T> = {
@@ -12,6 +12,7 @@ type Option<T> = {
   label: string;
   icon?: SkillId;
   detail?: string;
+  group?: string;
   keywords?: string;
   disabled?: boolean;
   count?: number;
@@ -123,10 +124,13 @@ export function SkillSelect<T extends string | number>({
   const [cursor, setCursor] = useState(0);
   const chosen = options.find(item => item.value === value)!;
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const groups = [...new Set(options.map(item=>item.group))];
+  const ranked = terms.length && options.some(opt=>opt.icon) ? rankSkills(query) : [];
   const matches = terms.length ? options.filter(item => {
     const text = item.keywords ?? item.label.toLowerCase();
-    return item.icon ? matchesSkill(item.icon, terms) : matchesTerms(text.toLowerCase(), terms);
-  }) : options;
+    return item.icon ? ranked.includes(item.icon) : matchesTerms(text.toLowerCase(), terms);
+  }).sort((a,b)=>ranked.indexOf(a.icon!) - ranked.indexOf(b.icon!))
+    : groups.length>1 ? [...options].sort((a,b)=>groups.indexOf(a.group)-groups.indexOf(b.group)) : options;
   const enabled = matches.filter(item => !item.disabled);
   const active = enabled[cursor] ?? enabled[0];
   const total = options.filter(item => item.value !== "").length;
@@ -136,7 +140,7 @@ export function SkillSelect<T extends string | number>({
 
   function show(text = "") {
     setQuery(text);
-    setCursor(text ? 0 : options.filter(item => !item.disabled).indexOf(chosen));
+    setCursor(text ? 0 : enabled.indexOf(chosen));
     setOpen(true);
   }
   function close() {
@@ -218,14 +222,16 @@ export function SkillSelect<T extends string | number>({
       </div>}
       <div role="listbox" ref={list} className="choice-options" id={key + "-list"} aria-label={label}
         tabIndex={-1} aria-activedescendant={activeId}>
-        {matches.map(item => <div key={item.value} id={key + "-option-" + item.value} role="option"
+        {matches.map((item,i) => <Fragment key={item.value}>
+          {!terms.length && item.group && item.group!==matches[i-1]?.group && <div role="presentation" className="choice-section">{item.group}</div>}
+          <div id={key + "-option-" + item.value} role="option"
           aria-selected={item.value === value} aria-disabled={item.disabled || undefined}
           data-active={item === active} onMouseDown={event => event.preventDefault()} onClick={() => choose(item)}>
           {item.icon && <SkillIcon id={item.icon} />}
           <span>{item.label}{item.detail && <small>{item.detail}</small>}</span>
           {item.count !== undefined && <span className="choice-count">{item.count}</span>}
           {item.value === value && <Check aria-hidden="true" size={18} />}
-        </div>)}
+        </div></Fragment>)}
       </div>
       {!matches.length && <div className="choice-empty" role="status"><SearchX size={19} />
         {indo ? "Tidak ada yang cocok. Coba kata lain." : "No matches. Try another word."}

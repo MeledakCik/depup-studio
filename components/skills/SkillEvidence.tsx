@@ -1,5 +1,6 @@
 import type { Lang } from "@/lib/i18n";
 import { catalog, type SkillId } from "./catalog";
+import { both as search } from "./search-snapshot.json";
 import result from "./model-audit.json";
 import packages from "./package-audit.json";
 import discovery from "./discovery.json";
@@ -52,7 +53,12 @@ export function ModelGallery({lang}:{lang:Lang}){
   const count=rows.reduce((n,r)=>n+r.scope,0);
   const baseline=rows.reduce((n,r)=>n+r.base,0);
   return <div className="model-gallery">
-    <h3>{id?"Ketepatan pemilihan skill":"Skill matching accuracy"}</h3>
+    <h3>{id?"Pencarian di katalog":"Catalogue search"}</h3>
+    <p>{id?`Dari ${search.total} masukan arsip, pencarian dengan kata kunci dan sinonim menemukan skill yang dituju di posisi pertama untuk ${search.top1} masukan dan di tiga besar untuk ${search.top3} masukan. Jika ada beberapa kemungkinan, pilih tugas yang paling sesuai.`:
+      `Across ${search.total} archived inputs, keyword and synonym search placed the intended skill first for ${search.top1} inputs and in the top three for ${search.top3}. If you see several possibilities, choose the task closest to your goal.`}</p>
+    <p>{id?"Arsip memuat lima contoh per skill dalam dua bahasa. Hasil ini berasal dari pengujian internal dengan data contoh.":"The archive contains five examples per skill in two languages. These internal checks use sample data."}</p>
+    <a className="skill-inline" href="https://github.com/MeledakCik/depup-studio/blob/main/scripts/skill-showcase/search.cjs">{id?"Metode uji pencarian":"Search test method"} ↗</a>
+    <h3>{id?"Eksperimen model lokal":"Local model experiment"}</h3>
     <p>{id?`Pilihan pertama sesuai target pada ${count} dari ${total} masukan dengan deskripsi skill dan ${baseline} dengan nama saja. Lima contoh per skill dicoba dalam bahasa Indonesia dan Inggris. Gunakan hasil ini sebagai uji pencarian katalog.`:
       `First choice matched the target on ${count} of ${total} inputs with descriptions and ${baseline} with names alone. Five examples per skill were run in Indonesian and English. This measures catalogue retrieval.`}</p>
     <p>{id?"Pemandu tugas di halaman ini memakai pilihan Anda. Skor model tidak menentukan rekomendasi.":"The task finder uses your choices. Model scores do not determine your recommendation."}</p>

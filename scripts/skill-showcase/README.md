@@ -32,3 +32,11 @@ Each skill has five related inputs in both Indonesian and English. These are the
 The model ranks 37 precomputed candidates using cosine similarity with the mean of the token embeddings. The two candidate sets contain either names alone or names with descriptions from the v18.4 packages. Runtime covers encoding the query and ranking both sets on the local CPU. Input tokens count the encoded sequence once, including special tokens. Timing varies across machines. Per-skill data is in `public/skill-examples/evidence`.
 
 These scores measure retrieval. They cannot establish the quality of a generated answer, the execution of a full agent workflow or human approval. The on-page finder uses explicit choices independently of these scores.
+
+## Guided discovery and example projects
+
+Run `node scripts/skill-showcase/search.cjs` to check indexed names, the 114 bilingual development examples and the separate 370-input archive against the search snapshot. The development set includes examples used to refine matching and is intended for regression testing. The archive also comes from the catalogue and cannot estimate success on real user queries. The script only writes the snapshot with `--write`. Review the first and top-three counts separately whenever the ranking rules change.
+
+With the server and Chromium set up as above, run `node scripts/skill-showcase/check-guides.cjs` for the guided search, comparison, app handoff and video transcript flows. Run `node scripts/skill-showcase/stories.cjs` to verify the three interactive examples and their sample calculations in both languages at two widths. The examples use simulated data. The browser checks establish how the page behaves. Evaluating an agent’s work requires a separate review.
+
+To refresh the narrated recordings, set DEPUP_LAB to a new temporary folder, run `node scripts/skill-showcase/stories.cjs --capture` followed by `python -B -X utf8 scripts/skill-showcase/story-clips.py` in the Windows narration environment. The clips use screenshots of the tested interface held for the duration of each explanation. Keep the videos, posters, text tracks and story lines together.

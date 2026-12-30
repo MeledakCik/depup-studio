@@ -14,12 +14,13 @@ export function SkillNavigation({ lang, hub }: { lang: Lang; hub: string }) {
 
   useEffect(() => {
     if (hub) return;
-    const sections = ["start", "catalog", "builder", "how-it-works", "installation", "workspace", "learning-paths", "quality", "faq"]
+    const sections = ["start", "catalog", "learn", "roadmap", "builder", "how-it-works", "installation", "workspace", "learning-paths", "quality", "faq"]
       .map(anchor => document.getElementById(anchor)).filter((el): el is HTMLElement => !!el);
     function track() {
       const current = sections.filter(el => !el.closest("details:not([open])") && el.getBoundingClientRect().top <= 110).at(-1);
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
-      setActive(atEnd ? "faq" : current?.id ?? "overview");
+      const key = current?.id ?? "start";
+      setActive(atEnd || key === "faq" ? "quality" : ["start","catalog","workspace","quality"].includes(key) ? key : "learn");
     }
     track();
     window.addEventListener("scroll", track, { passive: true });
@@ -48,13 +49,10 @@ export function SkillNavigation({ lang, hub }: { lang: Lang; hub: string }) {
         {[
           ["start", id ? "Mulai" : "Start"],
           ["catalog", id ? "Katalog" : "Catalog"],
-          ["builder", "Prompt"],
-          ["how-it-works", id ? "Panduan" : "Guide"],
+          ["learn", id ? "Belajar" : "Learn"],
           ["workspace", id ? "Koleksi" : "Library"],
-          ["learning-paths", id ? "Latihan" : "Practice"],
           ["quality", id ? "Evaluasi" : "Results"],
-          ["faq", id ? "Bantuan" : "Help"],
-        ].map(([anchor, label]) => <a key={anchor} aria-current={(active === anchor || (active === "overview" && anchor === "start") || (active === "installation" && anchor === "how-it-works")) ? "location" : undefined} href={hub + "#" + anchor} onClick={() => setOpen(false)}>{label}</a>)}
+        ].map(([anchor, label]) => <a key={anchor} aria-current={(active === anchor || (active === "overview" && anchor === "start")) ? "location" : undefined} href={hub + "#" + anchor} onClick={() => setOpen(false)}>{label}</a>)}
       </div>
     </nav>
   );

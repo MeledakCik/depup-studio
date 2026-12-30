@@ -108,6 +108,15 @@ function ProjectPlan({ lang, skill, onSelect, preferred, setPreferred }: Selecti
         </button>
       </li>)}
     </ol>
+    <div className="project-next">
+      <a href="#playground" className="skill-inline">{id?"Latihan tahap ini":"Practice this step"} →</a>
+      <a href="#toolkit" className="skill-inline">{id?"Periksa hasil tahap ini":"Check this result"} →</a>
+      {project.steps.at(-1)?.[0]!==skill && <button type="button" className="skill-inline" onClick={()=>{
+        const next=project.steps.findIndex(([key])=>key===skill)+1;
+        setPreferred(index);
+        onSelect(project.steps[next][0]);
+      }}>{id?"Tahap berikutnya":"Next step"} →</button>}
+    </div>
     <details key={index}><summary>{id ? "Lihat dan salin prompt untuk tiga tahap" : "View and copy the three-step prompt"}</summary>
       <SkillExample title={project[lang]} prompt={plan} lang={lang} />
       <SaveText lang={lang} text={plan} project={index} skill={skill} />
