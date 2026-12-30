@@ -25,6 +25,14 @@ def verify_packages(keys):
     digests = load(folder / "sha256.json")
     foundation = load(DATA / "foundation.json")
     assert foundation["version"] == packages["release"]
+    actions = load(DATA / "action-benchmark.json")
+    assert actions["version"] == packages["release"] and actions["skills"].keys() == keys.keys()
+    assert len(actions["runs"]) == 8 and actions["tasks"] >= 100
+    for series in ("base", "guided"):
+        runs = [r for r in actions["runs"] if r["condition"] == series]
+        assert len(runs) == 4 and sum(r["first"] for r in runs) == sum(v[series] for v in actions["skills"].values())
+        assert all(0 <= r["first"] <= r["top3"] <= actions["tasks"] for r in runs)
+    assert sum(v["selected"] for v in actions["skills"].values()) == actions["tasks"] * 4
     precision = load(DATA / "precision.json")
     assert precision["version"] == packages["release"] and precision["skills"].keys() == keys.keys()
     assert sum(precision["planner"].values()) == precision["scenarios"]

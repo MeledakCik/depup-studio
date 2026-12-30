@@ -1,5 +1,5 @@
 {
-  "version": "18.6.0",
+  "version": "19.0.0",
   "baseline": "18.5.0",
   "scenarios": 370,
   "families": 148,
@@ -199,7 +199,7 @@
   "skills": {
     "academic-writing": {
       "previous": 4016,
-      "current": 3365,
+      "current": 3310,
       "routing": {
         "mini": {
           "name": 1,
@@ -215,7 +215,7 @@
     },
     "accessibility-engineering": {
       "previous": 2692,
-      "current": 2041,
+      "current": 1970,
       "routing": {
         "mini": {
           "name": 4,
@@ -231,7 +231,7 @@
     },
     "agent-evaluation-observability": {
       "previous": 3483,
-      "current": 2844,
+      "current": 2783,
       "routing": {
         "mini": {
           "name": 6,
@@ -247,7 +247,7 @@
     },
     "ai-llm-engineering": {
       "previous": 3315,
-      "current": 2682,
+      "current": 2620,
       "routing": {
         "mini": {
           "name": 1,
@@ -263,7 +263,7 @@
     },
     "ai-video-production": {
       "previous": 3449,
-      "current": 2807,
+      "current": 2746,
       "routing": {
         "mini": {
           "name": 9,
@@ -279,7 +279,7 @@
     },
     "android-compose": {
       "previous": 3494,
-      "current": 2845,
+      "current": 2790,
       "routing": {
         "mini": {
           "name": 5,
@@ -295,7 +295,7 @@
     },
     "api-backend-architecture": {
       "previous": 2811,
-      "current": 2166,
+      "current": 2103,
       "routing": {
         "mini": {
           "name": 4,
@@ -311,7 +311,7 @@
     },
     "application-security": {
       "previous": 3823,
-      "current": 3192,
+      "current": 3143,
       "routing": {
         "mini": {
           "name": 2,
@@ -327,7 +327,7 @@
     },
     "business-intelligence": {
       "previous": 2762,
-      "current": 2122,
+      "current": 2047,
       "routing": {
         "mini": {
           "name": 2,
@@ -343,7 +343,7 @@
     },
     "codebase-memory": {
       "previous": 3114,
-      "current": 2700,
+      "current": 2628,
       "routing": {
         "mini": {
           "name": 1,
@@ -359,7 +359,7 @@
     },
     "database-and-storage": {
       "previous": 2918,
-      "current": 2268,
+      "current": 2196,
       "routing": {
         "mini": {
           "name": 0,
@@ -375,7 +375,7 @@
     },
     "debugging-and-observability": {
       "previous": 2841,
-      "current": 2210,
+      "current": 2137,
       "routing": {
         "mini": {
           "name": 4,
@@ -391,7 +391,7 @@
     },
     "deep-research-council": {
       "previous": 9450,
-      "current": 9022,
+      "current": 8953,
       "routing": {
         "mini": {
           "name": 1,
@@ -407,7 +407,7 @@
     },
     "desktop-development": {
       "previous": 2762,
-      "current": 2115,
+      "current": 2054,
       "routing": {
         "mini": {
           "name": 5,
@@ -423,7 +423,7 @@
     },
     "document-intelligence": {
       "previous": 2687,
-      "current": 2028,
+      "current": 1969,
       "routing": {
         "mini": {
           "name": 6,
@@ -439,7 +439,7 @@
     },
     "hermes-agent": {
       "previous": 3027,
-      "current": 2590,
+      "current": 2532,
       "routing": {
         "mini": {
           "name": 9,
@@ -455,7 +455,7 @@
     },
     "incident-response-and-forensics": {
       "previous": 3061,
-      "current": 2432,
+      "current": 2374,
       "routing": {
         "mini": {
           "name": 5,
@@ -471,7 +471,7 @@
     },
     "infrastructure-iac": {
       "previous": 4113,
-      "current": 3480,
+      "current": 3423,
       "routing": {
         "mini": {
           "name": 2,
@@ -487,7 +487,7 @@
     },
     "ios-development": {
       "previous": 2750,
-      "current": 2098,
+      "current": 2034,
       "routing": {
         "mini": {
           "name": 6,
@@ -503,7 +503,7 @@
     },
     "localization-engineering": {
       "previous": 2744,
-      "current": 2105,
+      "current": 2037,
       "routing": {
         "mini": {
           "name": 2,
@@ -519,7 +519,7 @@
     },
     "mcp-server-development": {
       "previous": 3139,
-      "current": 2511,
+      "current": 2454,
       "routing": {
         "mini": {
           "name": 8,
@@ -535,7 +535,7 @@
     },
     "mcp-workspace": {
       "previous": 3779,
-      "current": 3364,
+      "current": 3306,
       "routing": {
         "mini": {
           "name": 2,
@@ -551,7 +551,7 @@
     },
     "natural-writing": {
       "previous": 4121,
-      "current": 3486,
+      "current": 3416,
       "routing": {
         "mini": {
           "name": 2,
@@ -567,7 +567,7 @@
     },
     "performance-and-cost-engineering": {
       "previous": 2917,
-      "current": 2266,
+      "current": 2194,
       "routing": {
         "mini": {
           "name": 1,
@@ -583,7 +583,7 @@
     },
     "platform-migration": {
       "previous": 6120,
-      "current": 5474,
+      "current": 5408,
       "routing": {
         "mini": {
           "name": 6,
@@ -599,7 +599,7 @@
     },
     "product-discovery-and-specs": {
       "previous": 2942,
-      "current": 2301,
+      "current": 2242,
       "routing": {
         "mini": {
           "name": 1,
@@ -615,7 +615,7 @@
     },
     "project-scaffolding": {
       "previous": 4443,
-      "current": 3788,
+      "current": 3728,
       "routing": {
         "mini": {
           "name": 0,
@@ -631,7 +631,7 @@
     },
     "release-engineering": {
       "previous": 2793,
-      "current": 2168,
+      "current": 2108,
       "routing": {
         "mini": {
           "name": 4,
@@ -647,7 +647,7 @@
     },
     "research-data-analysis": {
       "previous": 3421,
-      "current": 2771,
+      "current": 2703,
       "routing": {
         "mini": {
           "name": 3,
@@ -663,7 +663,7 @@
     },
     "skill-development-and-evaluation": {
       "previous": 3158,
-      "current": 2525,
+      "current": 2464,
       "routing": {
         "mini": {
           "name": 8,
@@ -679,7 +679,7 @@
     },
     "skill-security-audit": {
       "previous": 3480,
-      "current": 2857,
+      "current": 2789,
       "routing": {
         "mini": {
           "name": 4,
@@ -695,7 +695,7 @@
     },
     "software-testing": {
       "previous": 4304,
-      "current": 3670,
+      "current": 3618,
       "routing": {
         "mini": {
           "name": 4,
@@ -711,7 +711,7 @@
     },
     "technical-docs-and-adr": {
       "previous": 2785,
-      "current": 2147,
+      "current": 2076,
       "routing": {
         "mini": {
           "name": 4,
@@ -727,7 +727,7 @@
     },
     "token-efficiency": {
       "previous": 5790,
-      "current": 5149,
+      "current": 5085,
       "routing": {
         "mini": {
           "name": 6,
@@ -743,7 +743,7 @@
     },
     "ui-component-motion": {
       "previous": 3115,
-      "current": 3246,
+      "current": 3192,
       "routing": {
         "mini": {
           "name": 4,
@@ -759,7 +759,7 @@
     },
     "usage-limit-recovery": {
       "previous": 4608,
-      "current": 3970,
+      "current": 3915,
       "routing": {
         "mini": {
           "name": 7,
@@ -775,7 +775,7 @@
     },
     "web-ui-design": {
       "previous": 4401,
-      "current": 4550,
+      "current": 4479,
       "routing": {
         "mini": {
           "name": 2,

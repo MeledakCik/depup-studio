@@ -1,0 +1,418 @@
+{
+  "version": "19.0.0",
+  "tasks": 111,
+  "evaluation": "closed-set action retrieval",
+  "tasks_sha256": "a012fba84b0f00664f0102ea6916dff362563ab2f4142ced72b277710c03e901",
+  "runs": [
+    {
+      "model": "mini",
+      "host": "codex",
+      "condition": "base",
+      "first": 35,
+      "top3": 51,
+      "mrr3": 0.3799,
+      "query_tokens": 1739,
+      "index_tokens": 794,
+      "build_ms": 245.6,
+      "query_ms": 624.007,
+      "api_cost_usd": 0,
+      "compute_cost_usd": null
+    },
+    {
+      "model": "mini",
+      "host": "codex",
+      "condition": "guided",
+      "first": 80,
+      "top3": 94,
+      "mrr3": 0.7748,
+      "query_tokens": 1739,
+      "index_tokens": 2369,
+      "build_ms": 554.659,
+      "query_ms": 603.368,
+      "api_cost_usd": 0,
+      "compute_cost_usd": null
+    },
+    {
+      "model": "mini",
+      "host": "claude",
+      "condition": "base",
+      "first": 35,
+      "top3": 51,
+      "mrr3": 0.3799,
+      "query_tokens": 1739,
+      "index_tokens": 794,
+      "build_ms": 232.569,
+      "query_ms": 614.232,
+      "api_cost_usd": 0,
+      "compute_cost_usd": null
+    },
+    {
+      "model": "mini",
+      "host": "claude",
+      "condition": "guided",
+      "first": 80,
+      "top3": 94,
+      "mrr3": 0.7748,
+      "query_tokens": 1739,
+      "index_tokens": 2369,
+      "build_ms": 547.29,
+      "query_ms": 600.111,
+      "api_cost_usd": 0,
+      "compute_cost_usd": null
+    },
+    {
+      "model": "multi",
+      "host": "codex",
+      "condition": "base",
+      "first": 29,
+      "top3": 48,
+      "mrr3": 0.3303,
+      "query_tokens": 2043,
+      "index_tokens": 942,
+      "build_ms": 565.092,
+      "query_ms": 1288.574,
+      "api_cost_usd": 0,
+      "compute_cost_usd": null
+    },
+    {
+      "model": "multi",
+      "host": "codex",
+      "condition": "guided",
+      "first": 61,
+      "top3": 82,
+      "mrr3": 0.6351,
+      "query_tokens": 2043,
+      "index_tokens": 2744,
+      "build_ms": 1179.273,
+      "query_ms": 1259.61,
+      "api_cost_usd": 0,
+      "compute_cost_usd": null
+    },
+    {
+      "model": "multi",
+      "host": "claude",
+      "condition": "base",
+      "first": 29,
+      "top3": 48,
+      "mrr3": 0.3303,
+      "query_tokens": 2043,
+      "index_tokens": 942,
+      "build_ms": 543.401,
+      "query_ms": 1334.499,
+      "api_cost_usd": 0,
+      "compute_cost_usd": null
+    },
+    {
+      "model": "multi",
+      "host": "claude",
+      "condition": "guided",
+      "first": 61,
+      "top3": 82,
+      "mrr3": 0.6351,
+      "query_tokens": 2043,
+      "index_tokens": 2744,
+      "build_ms": 1160.932,
+      "query_ms": 1338.477,
+      "api_cost_usd": 0,
+      "compute_cost_usd": null
+    }
+  ],
+  "skills": {
+    "academic-writing": {
+      "base": 12,
+      "guided": 12,
+      "attempts_per_condition": 12,
+      "guided_ms": 108.921,
+      "guided_tokens": 218,
+      "selected": 12
+    },
+    "accessibility-engineering": {
+      "base": 0,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 103.783,
+      "guided_tokens": 202,
+      "selected": 12
+    },
+    "agent-evaluation-observability": {
+      "base": 0,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 101.255,
+      "guided_tokens": 200,
+      "selected": 8
+    },
+    "ai-llm-engineering": {
+      "base": 0,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 102.952,
+      "guided_tokens": 204,
+      "selected": 24
+    },
+    "ai-video-production": {
+      "base": 0,
+      "guided": 12,
+      "attempts_per_condition": 12,
+      "guided_ms": 97.38,
+      "guided_tokens": 188,
+      "selected": 18
+    },
+    "android-compose": {
+      "base": 2,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 99.056,
+      "guided_tokens": 196,
+      "selected": 12
+    },
+    "api-backend-architecture": {
+      "base": 4,
+      "guided": 8,
+      "attempts_per_condition": 12,
+      "guided_ms": 103.658,
+      "guided_tokens": 206,
+      "selected": 8
+    },
+    "application-security": {
+      "base": 10,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 102.542,
+      "guided_tokens": 206,
+      "selected": 12
+    },
+    "business-intelligence": {
+      "base": 0,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 100.31,
+      "guided_tokens": 194,
+      "selected": 6
+    },
+    "codebase-memory": {
+      "base": 4,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 105.139,
+      "guided_tokens": 208,
+      "selected": 14
+    },
+    "database-and-storage": {
+      "base": 4,
+      "guided": 4,
+      "attempts_per_condition": 12,
+      "guided_ms": 103.287,
+      "guided_tokens": 208,
+      "selected": 8
+    },
+    "debugging-and-observability": {
+      "base": 6,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 99.016,
+      "guided_tokens": 188,
+      "selected": 12
+    },
+    "deep-research-council": {
+      "base": 8,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 111.23,
+      "guided_tokens": 232,
+      "selected": 12
+    },
+    "desktop-development": {
+      "base": 0,
+      "guided": 4,
+      "attempts_per_condition": 12,
+      "guided_ms": 92.551,
+      "guided_tokens": 176,
+      "selected": 12
+    },
+    "document-intelligence": {
+      "base": 2,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 100.0,
+      "guided_tokens": 200,
+      "selected": 8
+    },
+    "hermes-agent": {
+      "base": 4,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 91.797,
+      "guided_tokens": 176,
+      "selected": 20
+    },
+    "incident-response-and-forensics": {
+      "base": 2,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 106.136,
+      "guided_tokens": 216,
+      "selected": 14
+    },
+    "infrastructure-iac": {
+      "base": 4,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 109.138,
+      "guided_tokens": 208,
+      "selected": 10
+    },
+    "ios-development": {
+      "base": 2,
+      "guided": 12,
+      "attempts_per_condition": 12,
+      "guided_ms": 94.753,
+      "guided_tokens": 188,
+      "selected": 16
+    },
+    "localization-engineering": {
+      "base": 12,
+      "guided": 12,
+      "attempts_per_condition": 12,
+      "guided_ms": 100.043,
+      "guided_tokens": 196,
+      "selected": 14
+    },
+    "mcp-server-development": {
+      "base": 0,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 101.807,
+      "guided_tokens": 196,
+      "selected": 14
+    },
+    "mcp-workspace": {
+      "base": 0,
+      "guided": 2,
+      "attempts_per_condition": 12,
+      "guided_ms": 103.133,
+      "guided_tokens": 210,
+      "selected": 6
+    },
+    "natural-writing": {
+      "base": 6,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 100.873,
+      "guided_tokens": 184,
+      "selected": 8
+    },
+    "performance-and-cost-engineering": {
+      "base": 8,
+      "guided": 4,
+      "attempts_per_condition": 12,
+      "guided_ms": 104.397,
+      "guided_tokens": 208,
+      "selected": 6
+    },
+    "platform-migration": {
+      "base": 0,
+      "guided": 2,
+      "attempts_per_condition": 12,
+      "guided_ms": 117.463,
+      "guided_tokens": 258,
+      "selected": 4
+    },
+    "product-discovery-and-specs": {
+      "base": 0,
+      "guided": 4,
+      "attempts_per_condition": 12,
+      "guided_ms": 97.129,
+      "guided_tokens": 188,
+      "selected": 4
+    },
+    "project-scaffolding": {
+      "base": 2,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 105.763,
+      "guided_tokens": 212,
+      "selected": 10
+    },
+    "release-engineering": {
+      "base": 0,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 103.104,
+      "guided_tokens": 204,
+      "selected": 10
+    },
+    "research-data-analysis": {
+      "base": 0,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 102.805,
+      "guided_tokens": 206,
+      "selected": 12
+    },
+    "skill-development-and-evaluation": {
+      "base": 10,
+      "guided": 8,
+      "attempts_per_condition": 12,
+      "guided_ms": 105.651,
+      "guided_tokens": 228,
+      "selected": 18
+    },
+    "skill-security-audit": {
+      "base": 2,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 104.407,
+      "guided_tokens": 222,
+      "selected": 10
+    },
+    "software-testing": {
+      "base": 2,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 102.111,
+      "guided_tokens": 204,
+      "selected": 16
+    },
+    "technical-docs-and-adr": {
+      "base": 2,
+      "guided": 4,
+      "attempts_per_condition": 12,
+      "guided_ms": 105.641,
+      "guided_tokens": 216,
+      "selected": 4
+    },
+    "token-efficiency": {
+      "base": 0,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 110.943,
+      "guided_tokens": 218,
+      "selected": 6
+    },
+    "ui-component-motion": {
+      "base": 8,
+      "guided": 6,
+      "attempts_per_condition": 12,
+      "guided_ms": 105.259,
+      "guided_tokens": 216,
+      "selected": 10
+    },
+    "usage-limit-recovery": {
+      "base": 6,
+      "guided": 12,
+      "attempts_per_condition": 12,
+      "guided_ms": 97.981,
+      "guided_tokens": 188,
+      "selected": 24
+    },
+    "web-ui-design": {
+      "base": 6,
+      "guided": 10,
+      "attempts_per_condition": 12,
+      "guided_ms": 100.152,
+      "guided_tokens": 196,
+      "selected": 30
+    }
+  }
+}

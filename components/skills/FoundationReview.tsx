@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ClipboardCheck } from "lucide-react";
 import { localePath, type Lang } from "@/lib/i18n";
 import { catalog, type SkillId } from "./catalog";
+import { ActionBenchmark } from "./ActionBenchmark";
 import { PrecisionResults } from "./PrecisionResults";
 import foundation from "./foundation.json";
 import { SkillSelect } from "./SkillSelect";
@@ -46,6 +47,7 @@ export function FoundationReview({ lang }: { lang: Lang }) {
         </div>
       </div>
     </div>
+    <ActionBenchmark lang={lang} skill={skill} choose={setSkill} />
     <PrecisionResults lang={lang} skill={skill} name={catalog.find(row => row.id === skill)!.name} />
     <p className="foundation-note">{id
       ? `Dalam pengujian terpisah, pemeriksa bukti lulus ${foundation.controls} uji pada ${catalog.length} contoh catatan bukti. Uji ini mencakup data yang sesuai, hilang, bertentangan, atau salah tipe. Kualitas jawaban AI versi ini belum diukur ulang.`

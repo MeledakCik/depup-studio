@@ -17,6 +17,9 @@ def main(source, ref):
     report = json.loads(git("show", revision + ":evals/foundation/report.json"))
     focus = json.loads(git("show", revision + ":scripts/skill_focus.json"))
     precision = json.loads(git("show", revision + ":evals/precision/report.json"))
+    benchmark = json.loads(git("show", revision + ":evals/release19/report.json"))
+    if benchmark["version"] != report["version"] or benchmark["skills"].keys() != guides.keys():
+        raise ValueError("Unmatched action benchmark")
     cases = report.pop("skills")
     if focus.keys() != cases.keys() or precision["version"] != report["version"] or precision["skills"].keys() != cases.keys():
         raise ValueError("Mismatched focus guides or precision report")
@@ -31,6 +34,7 @@ def main(source, ref):
         records[name]["quick"] = dict(id=tip["quick_id"], en=tip["quick"])
         records[name]["deep"] = dict(id=tip["deep_id"], en=tip["deep"])
     data = dict(**report, revision=revision, date=date, skills=records)
+    (DATA / "action-benchmark.json").write_text(json.dumps(benchmark, indent=2) + "\n", encoding="utf8")
     (DATA / "precision.json").write_text(json.dumps(precision, indent=2) + "\n", encoding="utf8")
     (DATA / "foundation.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
 

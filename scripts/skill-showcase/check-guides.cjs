@@ -78,6 +78,25 @@ async function verify(page) {
     assert.equal(await page.locator(".foundation-instruction p").textContent(), check[lang]);
     assert((await page.locator(".foundation-prior small").textContent()).includes(check.case));
     assert.equal(await page.locator(".foundation-instruction a").first().getAttribute("href"), prefix + "/skills/business-intelligence");
+    const actions = require("../../components/skills/action-benchmark.json");
+    for (const [modelIdx,model] of ["mini","multi"].entries()) {
+      await page.locator(".action-bench > .bench-controls [role=group]").first().locator("button").nth(modelIdx).click();
+      for (const [hostIdx,host] of ["codex","claude"].entries()) {
+        await page.locator(".action-bench > .bench-controls [role=group]").last().locator("button").nth(hostIdx).click();
+        const values = actions.runs.filter(r => r.model === model && r.host === host);
+        for (const [i, row] of values.entries()) {
+          const label = await page.locator(".bench-compare strong").nth(i).innerText();
+          assert(label.startsWith(String(row.first) + " / " + actions.tasks));
+        }
+      }
+    }
+    await click(".action-bench summary");
+    await click(".action-bench details [role=group] button:last-child");
+    assert.equal(await page.locator(".action-bench li").count(), 5);
+    await click(".action-bench li button");
+    const selectedName = await page.locator(".action-bench li button span").first().textContent();
+    assert.equal(await page.locator(".bench-focus strong").textContent(), selectedName);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     const precision = require("../../components/skills/precision.json");
     await click(".precision-results summary");
     const filters = page.locator(".precision-filter button");
