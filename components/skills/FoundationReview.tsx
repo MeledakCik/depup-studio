@@ -1,0 +1,57 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ClipboardCheck } from "lucide-react";
+import { localePath, type Lang } from "@/lib/i18n";
+import { catalog, type SkillId } from "./catalog";
+import foundation from "./foundation.json";
+import { SkillSelect } from "./SkillSelect";
+import { skillOptions } from "./skill-options";
+
+const source = "https://github.com/MeledakCik/skill-ai-deepresearch/blob/" + foundation.revision;
+
+export function FoundationReview({ lang }: { lang: Lang }) {
+  const id = lang === "id";
+  const [skill, setSkill] = useState<SkillId>("software-testing");
+  const item = foundation.skills[skill];
+  const target = catalog.find(row => row.id === item.next)!;
+  const gaps: string[] = item.gaps;
+  const previous = !gaps.length ? (id ? "Lengkap" : "Complete")
+    : gaps.length === 2 ? (id ? "Tindakan dan verifikasi belum lengkap" : "Action and verification incomplete")
+    : gaps.includes("action") ? (id ? "Tindakan belum lengkap" : "Action incomplete")
+    : (id ? "Verifikasi belum lengkap" : "Verification incomplete");
+
+  return <div className="foundation-review">
+    <span className="guide-eyebrow">v{foundation.version} · {id ? "Pemeriksaan otomatis" : "Automated checks"}</span>
+    <h2>{id ? "Apa yang perlu diperiksa?" : "What should you verify?"}</h2>
+    <p>{id ? "Pilih skill untuk melihat contoh pemeriksaan hasil dan bagian yang perlu diperhatikan dari uji sebelumnya."
+      : "Choose a skill to see how to check the result and what the earlier evaluation found."}</p>
+    <div className="foundation-sample">
+      <div>
+        <SkillSelect<SkillId> id="foundation-choice" lang={lang} label={id ? "Pilih skill" : "Choose a skill"}
+          value={skill} options={skillOptions(lang)} onChange={setSkill} search={id ? "Cari skill atau tugas…" : "Find a skill or task…"} />
+        <div className="foundation-prior" aria-live="polite">
+          <small>{id ? "Jawaban sebelumnya" : "Previous response"} · v{foundation.baseline} · {item.case}</small>
+          <strong>{previous}</strong>
+        </div>
+      </div>
+      <div aria-live="polite" className="foundation-instruction">
+        <strong><ClipboardCheck size={19} aria-hidden="true" />{id ? "Contoh verifikasi" : "Example check"}</strong>
+        <p>{item[lang]}</p>
+        <div className="film-links">
+          <Link className="skill-inline" href={localePath("/skills/" + skill, lang)}>{id ? "Buka panduan" : "Open guide"} →</Link>
+          <Link className="skill-inline" href={localePath("/skills/" + target.id, lang)}>{id ? "Terkait" : "Related"} · {target.name} ↗</Link>
+        </div>
+      </div>
+    </div>
+    <p className="foundation-note">{id
+      ? `Pemeriksa otomatis lulus ${foundation.controls} uji pada ${catalog.length} contoh catatan bukti. Uji ini mencakup data yang sesuai, hilang, bertentangan, atau salah tipe. Kualitas jawaban AI versi ini belum diukur ulang.`
+      : `The automated checker passed ${foundation.controls} tests across ${catalog.length} sample records. Tests covered matching, missing, conflicting and mistyped values. AI response quality has yet to be reassessed for this release.`}</p>
+    <div className="film-links">
+      <a className="skill-inline" href={source + "/training/agent-capabilities/foundation-v18.5.md"}>{id ? "20 latihan praktik" : "20 exercises in Indonesian"} ↗</a>
+      <a className="skill-inline" href={source + "/evals/foundation/report.json"}>{id ? "Laporan per skill" : "Per-skill report"} ↗</a>
+      <a className="skill-inline" href={`/skill-downloads/${foundation.version}/sha256.json`}>SHA-256 ↗</a>
+    </div>
+  </div>;
+}

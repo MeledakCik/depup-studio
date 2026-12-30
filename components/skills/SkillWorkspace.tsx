@@ -1,5 +1,6 @@
 "use client";
 
+import foundation from "./foundation.json";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
 import Link from "next/link";
@@ -55,7 +56,7 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
   const completed = useLibrary("completed");
   const [roleIndex, setRoleIndex] = useState<number | null>(null);
   const role = roleIndex === null ? null : roles[roleIndex];
-  const [form, setForm] = useState({ goal: "", context: "", tech: "", limits: "", depth: null as number | null, format: 0 });
+  const [form, setForm] = useState({ includeCheck: false, goal: "", context: "", tech: "", limits: "", depth: null as number | null, format: 0 });
   const depth = form.depth ?? (pro ? 2 : 1);
   const [trial, setTrial] = useState<Trial | null>(null);
   const [result, setResult] = useState("");
@@ -104,7 +105,7 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
     window.history.replaceState(window.history.state, "", url);
     setSelection(next);
     setResult("");
-    setForm(current => current.goal === example.task ? { ...current, goal: "" } : current);
+    setForm(current => ({ ...current, includeCheck: false, goal: current.goal === example.task ? "" : current.goal }));
   }
   function edit(changes: Partial<typeof form>) {
     setForm({ ...form, ...changes });
@@ -123,6 +124,7 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
       (id ? "Format hasil — " : "Output format — ") + formats[form.format][id ? 0 : 1] + ".",
       levels[depth][id ? 2 : 3],
       (id ? "Pastikan bahan berikut tersedia sebelum menyimpulkan. " : "Confirm the following inputs before drawing conclusions. ") + example.inputs + ".",
+      form.includeCheck && (id ? "Sesuaikan contoh pemeriksaan ini dengan tugas saya. " : "Adapt this example check to my task. ") + foundation.skills[selection][lang],
       id ? "Jika bukti kurang, sebutkan apa yang belum bisa dipastikan." : "If evidence is missing, explain what remains uncertain.",
     ].filter(Boolean).join("\n");
     if (selection === "document-intelligence" && trial && !trial.built) {
@@ -137,7 +139,7 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
     <div className="skill-hero">
       {artwork}
       <div className="skill-width skill-hero-text">
-        <div className="skill-kicker">Depup Studio · Deep Research Council · v18.4.0</div>
+        <div className="skill-kicker">Depup Studio · Deep Research Council · v{foundation.version}</div>
         <h1>{id ? "Skill AI untuk" : "AI skills for"}{" "}
           <span>{(id ? ["setiap", "tugas."] : ["every", "task."]).map((word, index) =>
             <i key={word} className="st-shimmer">{index ? " " : ""}{word}</i>)}</span>
@@ -260,9 +262,16 @@ export function SkillWorkspace({ lang, intro, artwork, children }: { lang: Lang;
             options={levels.map((row, value) => ({ value, label: row[id ? 0 : 1] }))} onChange={depth => edit({ depth })} />
           <SkillSelect lang={lang} id="builder-format" label={id ? "Format hasil" : "Output format"} value={form.format}
             options={formats.map((row, value) => ({ value, label: row[id ? 0 : 1] }))} onChange={format => edit({ format })} />
+          <div className="wide prompt-check">
+            <label>
+              <input type="checkbox" checked={form.includeCheck} aria-describedby="check-sample" onChange={event => edit({ includeCheck: event.target.checked })} />
+              {id ? "Sertakan cara memeriksa hasil" : "Include a verification step"}
+            </label>
+            <p id="check-sample">{foundation.skills[selection][lang]}</p>
+          </div>
           <div className="skill-actions wide">
             <button className="skill-btn primary" type="submit" disabled={!form.goal.trim()}>{id ? "Buat prompt" : "Generate prompt"} <ArrowRight size={17} /></button>
-            <button type="button" className="skill-btn" onClick={() => edit({ goal: "", context: "", tech: "", limits: "", depth: null, format: 0 })}><RotateCcw size={15} /> Reset</button>
+            <button type="button" className="skill-btn" onClick={() => edit({ includeCheck: false, goal: "", context: "", tech: "", limits: "", depth: null, format: 0 })}><RotateCcw size={15} /> Reset</button>
           </div>
         </form>
         <div id="generated-prompt" tabIndex={-1} aria-live="polite">

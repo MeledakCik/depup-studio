@@ -10,6 +10,7 @@ Use Python 3.11+ and ffprobe for the first check. Run the browser checks with Pl
 python -B -X utf8 scripts/skill-showcase/verify.py
 node scripts/skill-videos/check-practice.cjs
 node scripts/skill-showcase/check-templates.cjs
+node scripts/skill-showcase/check-guides.cjs
 ```
 
 The verifier recalculates each skill's metrics, checks the six platform archives against their local digests and validates the 74 worksheets and 74 narrated matching clips. The browser checks cover the four states of each exercise and five prompt presets per skill in both languages.
@@ -40,3 +41,17 @@ Run `node scripts/skill-showcase/search.cjs` to check indexed names, the 114 bil
 With the server and Chromium set up as above, run `node scripts/skill-showcase/check-guides.cjs` for the guided search, comparison, app handoff and video transcript flows. Run `node scripts/skill-showcase/stories.cjs` to verify the three interactive examples and their sample calculations in both languages at two widths. The examples use simulated data. The browser checks establish how the page behaves. Evaluating an agent’s work requires a separate review.
 
 To refresh the narrated recordings, set DEPUP_LAB to a new temporary folder, run `node scripts/skill-showcase/stories.cjs --capture` followed by `python -B -X utf8 scripts/skill-showcase/story-clips.py` in the Windows narration environment. The clips use screenshots of the tested interface held for the duration of each explanation. Keep the videos, posters, text tracks and story lines together.
+
+## Refresh the skill release
+
+Set `DEPUP_LAB` to an empty working directory. Export the versioned downloads from the skill repository and set `RELEASE` in evaluate.py. Keep `ROUTING_RELEASE` on the release that produced the archived ranking results. These checks use the local Codex CLI for discovery and read the committed guidance from a sibling checkout. No model turn runs.
+
+~~~sh
+node scripts/skill-showcase/inputs.cjs
+python -B scripts/skill-showcase/evaluate.py --check
+python -B scripts/skill-showcase/discovery.py
+python -B scripts/skill-showcase/foundation.py ../deep-research-domain-council-plugin d3340bebd835ac46d5799cb3ffc0e9618542881d
+python -B scripts/skill-showcase/verify.py
+~~~
+
+The foundation report measures synthetic record checks. The case IDs and action or verification gaps come from the previous model evaluation. Preserve the original clips, rankings and scores until a new evaluation is published.

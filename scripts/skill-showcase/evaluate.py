@@ -2,20 +2,22 @@
 import os, sys, json, pathlib, zipfile, hashlib, statistics, time, re, datetime
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "components/skills"
-DOWNLOADS = ROOT / "public/skill-downloads/18.4.0"
+DOWNLOADS = ROOT / "public/skill-downloads"
+RELEASE = "18.5.0"
+ROUTING_RELEASE = "18.4.0"  # Keep the recorded ranking experiment reproducible.
 LAB = pathlib.Path(os.environ["DEPUP_LAB"])
 PUBLIC = ROOT / "public/skill-examples/evidence"
 PUBLIC.mkdir(exist_ok=True, parents=True)
 read = lambda f: json.loads(f.read_text(encoding="utf8"))
 items = read(LAB / "inputs.json")
 records = read(DATA / "recorded-examples.json")
-hashes = read(DOWNLOADS / "sha256.json")
 keys = list(items)
 today = datetime.date.today().isoformat()
 
 
-def bundle(name):
-    archive = DOWNLOADS / (name + ".zip")
+def bundle(name, version=ROUTING_RELEASE):
+    hashes = read(DOWNLOADS / version / "sha256.json")
+    archive = DOWNLOADS / version / (name + ".zip")
     with archive.open("rb") as stream:
         assert hashlib.file_digest(stream, "sha256").hexdigest() == hashes[archive.name]
     z = zipfile.ZipFile(archive)
@@ -34,7 +36,7 @@ def description(z, key):
 def package_checks():
     rows = {}
     for platform in ["codex", "claude", "gemini", "copilot", "opencode", "hermes"]:
-        with bundle("platform-"+platform) as z:
+        with bundle("platform-"+platform, RELEASE) as z:
             prefix = {"copilot":".github/", "opencode":".opencode/", "gemini":".gemini/"}.get(platform,"")
             verified = []
             for key in keys:
@@ -46,7 +48,7 @@ def package_checks():
             rows[platform] = verified
             assert verified == keys, platform
             print(platform,len(verified),flush=True)
-    (DATA/"package-audit.json").write_text(json.dumps({"date":today,"release":"18.4.0","packages":rows}, indent=2)+"\n",encoding="utf8")
+    (DATA/"package-audit.json").write_text(json.dumps({"date":today,"release":RELEASE,"packages":rows}, indent=2)+"\n",encoding="utf8")
 
 
 def scenarios(key):
@@ -100,7 +102,7 @@ def rank():
             q["ms"]=round((time.perf_counter_ns()-start)/1e6,3)
             q["tokens"]=int(count)
             rows.append(q)
-        report={"skill":key,"version":"18.4.0","date":today,"model":"all-MiniLM-L6-v2 INT8",
+        report={"skill":key,"version":ROUTING_RELEASE,"date":today,"model":"all-MiniLM-L6-v2 INT8",
                 "source":"https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9",
                 "engine":"ONNX Runtime "+ort.__version__,"scope":"Nearest skill by cosine similarity. Candidate vectors precomputed. 5 paired bilingual examples. Not a test of generated answers.",
                 "description":scopes[keys.index(key)],"rows":rows}

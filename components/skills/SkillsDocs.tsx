@@ -37,6 +37,7 @@ const copy = {
       "Hasil pengujian sintetis hanya berlaku untuk kasus yang diuji.",
     ],
     trainingLinks: [
+      ["20 latihan fondasi v18.5", "Latih cara merencanakan tugas, menghemat biaya, dan memeriksa bukti.", "blob/main/training/agent-capabilities/foundation-v18.5.md"],
       ["Evaluasi tindakan alat v18.2", "Perbandingan baseline, skill lengkap dan panduan selektif dengan replay.", "tree/main/evals/tool-runtime"],
       ["Routing beberapa skill", "Presisi, recall dan tinjauan label yang ambigu.", "tree/main/evals/skill-routing/multi"],
       ["Lab pendalaman v18.2", "Computer/Phone Use, MCP HTTP, memori, keamanan dan testing.", "blob/main/training/agent-capabilities/field-labs-v18.2.md"],
@@ -102,6 +103,7 @@ const copy = {
       "Synthetic evaluations cover the tested cases; they are not a security certification or a general performance guarantee.",
     ],
     trainingLinks: [
+      ["20 foundation exercises v18.5", "Practice planning, managing costs and verifying evidence. Available in Indonesian.", "blob/main/training/agent-capabilities/foundation-v18.5.md"],
       ["Tool action evaluation v18.2", "Compare baseline, full skill and selective guidance with replay.", "tree/main/evals/tool-runtime"],
       ["Multi-skill routing", "Precision, recall and review of ambiguous labels.", "tree/main/evals/skill-routing/multi"],
       ["Field labs v18.2", "Computer and phone use, MCP HTTP, memory, security and testing.", "blob/main/training/agent-capabilities/field-labs-v18.2.md"],
@@ -330,7 +332,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
           </div>
         </section>
         </HubFold>
-        <HubFold title={id ? "Hasil pengujian" : "Test results"} note={id ? "Nilai, waktu pengerjaan dan pemakaian token" : "Scores, task duration and token usage"}>
+        <HubFold title={id ? "Hasil pengujian" : "Test results"} note={id ? "Pemeriksaan per skill, nilai jawaban, waktu dan token" : "Skill checks, response scores, time and tokens"}>
           <Quality lang={lang} />
         </HubFold>
         <SkillQuestions lang={lang} />

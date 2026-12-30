@@ -23,6 +23,26 @@ def verify_packages(keys):
     assert set(bundles) == {"claude", "codex", "gemini", "opencode", "hermes", "copilot"}
     folder = ROOT / "public" / "skill-downloads" / packages["release"]
     digests = load(folder / "sha256.json")
+    foundation = load(DATA / "foundation.json")
+    assert foundation["version"] == packages["release"]
+    previous = load(ROOT / "lib/skill-evidence.json")
+    assert foundation["skills"].keys() == keys.keys() == previous.keys()
+    assert sum(row["controls"] for row in foundation["skills"].values()) == foundation["controls"]
+    assert set(digests) == {key + ".zip" for key in keys} | {"platform-" + host + ".zip" for host in bundles}
+    for key, check in foundation["skills"].items():
+        assert (check["case"], check["prior"]) == (previous[key]["case"], previous[key]["outcome"])
+        assert (check["prior"] == "pass") == (not check["gaps"])
+        assert set(check["gaps"]) <= {"action", "verification"}
+        archive = folder / (key + ".zip")
+        with archive.open("rb") as stream:
+            assert hashlib.file_digest(stream, "sha256").hexdigest() == digests[archive.name]
+        with ZipFile(archive) as z:
+            assert z.testzip() is None and "LICENSE" in z.namelist()
+            doc = z.read("skills/" + key + "/SKILL.md").decode("utf-8-sig")
+            assert check["en"] in doc and check["id"].strip() and check["next"] in keys
+            assert 'version: "' + packages["release"] + '"' in doc
+            if key in ("mcp-workspace", "token-efficiency"):
+                assert "skills/" + key + "/scripts/task_plan.py" in z.namelist()
     for host, names in bundles.items():
         assert sorted(names) == sorted(keys)
         archive = folder / ("platform-" + host + ".zip")
@@ -35,7 +55,10 @@ def verify_packages(keys):
                 prefix = {"copilot": ".github/", "opencode": ".opencode/", "gemini": ".gemini/"}.get(host, "")
                 doc = z.read(prefix + "skills/" + name + "/SKILL.md").decode("utf-8-sig").replace("\r", "")
                 assert "name: " + name + "\n" in doc and "description:" in doc
+                assert foundation["skills"][key]["en"] in doc
+                assert 'version: "' + packages["release"] + '"' in doc
     discovery = load(DATA / "discovery.json")
+    assert discovery["release"] == packages["release"]
     assert sorted(keys) == discovery["skills"] and discovery["version"].startswith("codex-cli ")
 
 
@@ -108,7 +131,7 @@ def main():
             captions = clip.with_suffix(".vtt").read_text("utf8")
             assert captions.count("-->") == 3 and all(line in captions for line in scripts[lang])
     print("Six interactive example videos verified.")
-    print("6 archives, 37 skills, 370 queries, 74 worksheets, 74 narrated clips and 6 code pairs verified.")
+    print("43 archives, 37 skills, 370 queries, 74 worksheets, 74 narrated clips and 6 code pairs verified.")
     print({k: sum(row[k] for row in summary["skills"].values()) for k in ("base", "scope", "top3", "id")})
 
 

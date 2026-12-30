@@ -1,5 +1,6 @@
 "use client";
 
+import foundation from "./foundation.json";
 import { Compatibility } from "./SkillEvidence";
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
@@ -41,7 +42,7 @@ export function SkillInstaller({ lang, skill, onSelect, index, setIndex }: { ind
           <SkillSelect lang={lang} label="Skill" id="setup-skill" value={skill}
             options={skillOptions(lang)} onChange={onSelect} search={id ? "Cari tugas atau skill…" : "Search tasks or skills…"} />
           {chat ? <a className="skill-btn primary" target="_blank" rel="noopener noreferrer" href={repo + "/blob/main/skills/" + skill + "/SKILL.md"}>{id ? "Buka instruksi" : "Open instructions"} <ArrowUpRight size={16} /></a> :
-            <a className="skill-btn primary" href={"/skill-downloads/18.4.0/" + (hermesGuide ? "platform-hermes" : skill) + ".zip"} download><Download size={17} />{hermesGuide ? (id ? "Unduh paket Hermes" : "Download Hermes bundle") : (id ? "Unduh skill" : "Download skill")}</a>}
+            <a className="skill-btn primary" href={`/skill-downloads/${foundation.version}/` + (hermesGuide ? "platform-hermes" : skill) + ".zip"} download><Download size={17} />{hermesGuide ? (id ? "Unduh paket Hermes" : "Download Hermes bundle") : (id ? "Unduh skill" : "Download skill")}</a>}
           <a className="skill-inline" href={docs} target="_blank" rel="noopener noreferrer">{id ? "Panduan resmi " + name : "Official " + name + " guide"} <ArrowUpRight size={15} /></a>
         </div>
         <FirstRun key={key + skill} name={name} skill={skill} lang={lang} codex={key === "codex"} chat={chat}>
@@ -67,8 +68,8 @@ export function SkillInstaller({ lang, skill, onSelect, index, setIndex }: { ind
         <summary>{id ? "Unduh koleksi lengkap untuk enam platform" : "Download the full collection for six platforms"}</summary>
         <div className="skill-packages">
           {platforms.filter(([, slug]) => slug !== "chatgpt").map(([title, slug]) =>
-            <a key={slug} href={`/skill-downloads/18.4.0/platform-${slug}.zip`} download>
-              <span>{title}<small>ZIP · v18.4.0</small></span><Download size={19} aria-hidden="true" />
+            <a key={slug} href={`/skill-downloads/${foundation.version}/platform-${slug}.zip`} download>
+              <span>{title}<small>ZIP · v{foundation.version}</small></span><Download size={19} aria-hidden="true" />
             </a>)}
         </div>
         <div className="skill-actions">

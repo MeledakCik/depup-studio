@@ -1,11 +1,11 @@
 """Test discovery in a fresh Codex home, without starting a model turn."""
 import time, subprocess, json, os, pathlib, zipfile, tempfile, shutil
-from evaluate import ROOT, DATA, keys, bundle, today
+from evaluate import ROOT, DATA, keys, bundle, today, RELEASE
 from pathlib import Path
 
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
     home = Path(folder).resolve()
-    with bundle("platform-codex") as z:
+    with bundle("platform-codex", RELEASE) as z:
         for name in z.namelist():
             if name.startswith("skills/") and ".." not in Path(name).parts:
                 z.extract(name,home)
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
             print(version,len(set(found)),len(result["data"][0].get("errors",[])))
             if set(found)!=set(keys):
                 raise RuntimeError("Incomplete discovery. Retain the previous dated record until rechecked.")
-            (DATA/"discovery.json").write_text(json.dumps(dict(version=version,date=today,skills=sorted(set(found))),indent=2)+"\n","utf8")
+            (DATA/"discovery.json").write_text(json.dumps(dict(version=version,release=RELEASE,date=today,skills=sorted(set(found))),indent=2)+"\n","utf8")
         finally:
             proc.stdin.close()
             try: proc.wait(timeout=6)

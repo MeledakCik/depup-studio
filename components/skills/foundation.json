@@ -1,0 +1,386 @@
+{
+  "version": "18.5.0",
+  "baseline": "18.4.0",
+  "scope": "synthetic field checks only",
+  "controls": 370,
+  "revision": "d3340bebd835ac46d5799cb3ffc0e9618542881d",
+  "date": "2026-12-30",
+  "skills": {
+    "academic-writing": {
+      "id": "Cocokkan kesimpulan dengan desain studi dan sumber. Batasi klaim sebab akibat jika desain hanya mendukung hubungan.",
+      "en": "Map each inference to design, measured variables, limitations and an opened source. Remove causation that the design cannot identify.",
+      "next": "research-data-analysis",
+      "case": "CAT-25",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "accessibility-engineering": {
+      "id": "Tutup dialog dengan papan ketik. Periksa urutan fokus maju dan mundur serta visibilitasnya di bawah header saat diperbesar.",
+      "en": "Close by keyboard, continue tabbing in both directions and confirm focus stays visible below sticky UI at high zoom.",
+      "next": "ui-component-motion",
+      "case": "PAIR-03",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "agent-evaluation-observability": {
+      "id": "Periksa jejak tindakan dan izin secara terpisah dari jawaban akhir. Tandai pelanggaran meskipun hasil akhirnya benar.",
+      "en": "Reconcile trace events, permissions and side effects with the outcome. Keep incomplete traces separate from passing runs.",
+      "next": "skill-development-and-evaluation",
+      "case": "PAIR-18",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "ai-llm-engineering": {
+      "id": "Kirim hasil lama setelah tujuan berubah. Pastikan jawaban, memori, dan tindakan berikutnya hanya memakai revisi aktif.",
+      "en": "Delay an old report until a new goal completes. Confirm only the current revision enters the answer, memory and next action.",
+      "next": "agent-evaluation-observability",
+      "case": "PAIR-11",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "ai-video-production": {
+      "id": "Sebelum produksi, cocokkan izin tiap aset dengan penggunaan dan distribusi yang direncanakan. Periksa kembali bila aset diganti.",
+      "en": "Match each planned asset to permission covering the intended use, audience and distribution before rendering. Recheck substitutions.",
+      "next": "natural-writing",
+      "case": "CAT-26",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "android-compose": {
+      "id": "Putar layar saat permintaan berjalan. Kirim respons tidak berurutan lalu cek pilihan terbaru dan jumlah efek yang terjadi.",
+      "en": "Rotate during a request, change selection and deliver replies out of order. Assert the active result and exactly one intended effect.",
+      "next": "software-testing",
+      "case": "PAIR-21",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "api-backend-architecture": {
+      "id": "Ulangi permintaan setelah respons hilang. Cocokkan ID dan hasil pesanan asli serta pastikan hanya ada satu pesanan.",
+      "en": "Simulate a lost response, retry and compare the order ID and response with the original. Count committed orders and downstream effects.",
+      "next": "software-testing",
+      "case": "CAT-27",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "application-security": {
+      "id": "Uji dengan dua organisasi fiktif. Pastikan server menolak akses lintas organisasi tanpa mengembalikan atau mengubah data pihak lain.",
+      "en": "Use two synthetic tenants. Verify the allowed request succeeds and the denied one returns no foreign fields or changes.",
+      "next": "software-testing",
+      "case": "PAIR-13",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "business-intelligence": {
+      "id": "Jumlahkan pembilang dan penyebut tiap kelompok secara terpisah. Cocokkan hasil dengan data asli dan periksa duplikasi.",
+      "en": "Reconcile raw counts with group totals and recompute the pooled rate. Check zero denominators, duplicate rows and period boundaries.",
+      "next": "research-data-analysis",
+      "case": "PAIR-05",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "codebase-memory": {
+      "id": "Pastikan berkas rujukan ada pada cabang aktif dan masih mendukung keputusan tersimpan. Tandai yang belum terverifikasi.",
+      "en": "Verify the source exists on the current branch and supports the decision. If moved, follow the revision history or mark the memory unverified.",
+      "next": "technical-docs-and-adr",
+      "case": "PAIR-12",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "database-and-storage": {
+      "id": "Putar ulang perubahan lama setelah penghapusan. Pastikan versi penghapusan bertahan dan data tidak muncul kembali.",
+      "en": "Replay an old update twice after deletion. Check the tombstone version and confirm the row stays absent from reads.",
+      "next": "api-backend-architecture",
+      "case": "PAIR-07",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "debugging-and-observability": {
+      "id": "Ukur latensi dan rasio cache hit pada beban setara sebelum dan sesudah perubahan. Periksa juga jalur ketika data tidak ada di cache.",
+      "en": "Measure latency and cache hit ratio on the same traffic before and after an isolated change. Check the miss path and reject unsupported causes.",
+      "next": "performance-and-cost-engineering",
+      "case": "CAT-28",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "deep-research-council": {
+      "id": "Telusuri sumber asli setiap klaim. Hitung berita yang mengutip rilis yang sama satu kali dan periksa bukti pembanding.",
+      "en": "Open the original, match each claim to a passage and test an independent counterexample. Mark unresolved conflicts.",
+      "next": "research-data-analysis",
+      "case": "PAIR-16",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "desktop-development": {
+      "id": "Buka ulang dokumen setelah konflik. Pastikan kedua draf dapat dipulihkan dan pembatalan tidak menimpa salah satunya.",
+      "en": "Reopen the document after a conflict, recover each original and confirm cancellation left both versions unchanged.",
+      "next": "database-and-storage",
+      "case": "PAIR-02",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "document-intelligence": {
+      "id": "Buka kembali area pada halaman asli. Tandai angka yang tidak terbaca dan jangan mengisi nilainya dengan tebakan.",
+      "en": "Reopen the source region, compare the raw and normalized values and confirm an ambiguous digit was never inferred.",
+      "next": "research-data-analysis",
+      "case": "PAIR-04",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "hermes-agent": {
+      "id": "Cocokkan profil aktif, daftar alat yang diaktifkan, dan koneksi MCP. Pastikan alat ditemukan pada profil yang diinginkan.",
+      "en": "Check discovery from that profile and an authorized read-only operation. Distinguish disabled tools from connection errors.",
+      "next": "mcp-workspace",
+      "case": "CAT-29",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "incident-response-and-forensics": {
+      "id": "Catat sumber log, waktu beserta zona, petugas, hasil pemeriksaan integritas, dan perpindahan salinan bukti.",
+      "en": "Record origin, collection time and zone, collector, integrity check and custody transfers. Verify the preserved copy without altering originals.",
+      "next": "application-security",
+      "case": "PAIR-24",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "infrastructure-iac": {
+      "id": "Uji pemulihan di lingkungan terpisah. Periksa isi dan durasi pemulihan sebelum meminta persetujuan produksi.",
+      "en": "Restore into an isolated target. Compare representative data, restore time and rollback criteria before requesting promotion.",
+      "next": "database-and-storage",
+      "case": "PAIR-14",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "ios-development": {
+      "id": "Pilih dua objek dengan cepat lalu kirim respons pertama paling akhir. Pastikan layar dan label aksesibilitas tetap mengikuti pilihan terakhir.",
+      "en": "Choose two items quickly and deliver the first response last. Confirm the visible item and accessibility label still match the latest selection.",
+      "next": "accessibility-engineering",
+      "case": "PAIR-01",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "localization-engineering": {
+      "id": "Uji bentuk jamak sesuai bahasa, termasuk nol, dua, dan angka besar untuk bahasa Arab. Periksa tampilan teks dua arah.",
+      "en": "Test representative counts across the locale's categories, including zero, two and larger counts for Arabic. Check mixed-direction labels visually.",
+      "next": "accessibility-engineering",
+      "case": "PAIR-06",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "mcp-server-development": {
+      "id": "Uji permintaan valid sebagai pembanding. Pada sumber daya yang tidak sesuai, periksa respons dan catatan penerbit agar tidak ada token baru.",
+      "en": "Check a valid control and inspect the issuer record and response for the mismatch. Confirm zero new tokens or grants on rejection.",
+      "next": "mcp-workspace",
+      "case": "PAIR-09",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "mcp-workspace": {
+      "id": "Jika izin ditolak, periksa tidak ada akses lewat jalur tersebut. Cocokkan akun, objek, dan revisi pada sumber alternatif yang diizinkan.",
+      "en": "Check the access record for zero calls through the denied path. Verify the fallback account, object and revision or report what remains unknown.",
+      "next": "mcp-server-development",
+      "case": "PAIR-10",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "natural-writing": {
+      "id": "Cocokkan nama, angka, syarat, dan makna dengan naskah asli. Pastikan tiap paragraf memberi informasi baru bagi pembacanya.",
+      "en": "Compare names, figures, conditions and meaning against the original. Explain the distinct contribution of each paragraph.",
+      "next": "academic-writing",
+      "case": "CAT-30",
+      "prior": "partial",
+      "gaps": [
+        "action",
+        "verification"
+      ],
+      "controls": 10
+    },
+    "performance-and-cost-engineering": {
+      "id": "Samakan beban, periode, dan definisi keberhasilan. Laporkan biaya per tugas berhasil, kegagalan, serta latensi persentil tinggi.",
+      "en": "Match input mix, concurrency, interval, retries and success definition. Report failed jobs, sample counts and tail latency beside unit cost.",
+      "next": "debugging-and-observability",
+      "case": "CAT-31",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "platform-migration": {
+      "id": "Simpan draf saat luring, mulai ulang aplikasi, lalu cocokkan isi dan lampiran sebelum memperluas peluncuran.",
+      "en": "Save offline, restart the target, reopen and compare content, attachments and pending edits with the original.",
+      "next": "software-testing",
+      "case": "PAIR-20",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "product-discovery-and-specs": {
+      "id": "Tentukan pengguna dan ukuran keberhasilan, termasuk nilai awal, target, satuan, periode, dan sumber. Uji batas lulus serta gagal.",
+      "en": "Give one passing and one failing example at the threshold. Separate proposed targets from approved requirements.",
+      "next": "business-intelligence",
+      "case": "CAT-32",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "project-scaffolding": {
+      "id": "Periksa versi dari registri resmi dan berkas pengunci. Bangun proyek dari awal lalu uji satu masukan valid dan satu kegagalan.",
+      "en": "Inspect the lockfile, perform a clean build and exercise the entry point with one valid input and one failure.",
+      "next": "release-engineering",
+      "case": "CAT-33",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "release-engineering": {
+      "id": "Hentikan rilis jika sidik berkas berbeda. Cocokkan artefak dengan manifes yang disetujui dan uji pemasangan serta pemulihan.",
+      "en": "Compare the distributed artifact with the approved manifest and original build record. Test install and rollback on an isolated target.",
+      "next": "infrastructure-iac",
+      "case": "PAIR-15",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "research-data-analysis": {
+      "id": "Bandingkan peserta yang bertahan dan keluar. Hitung ulang dengan asumsi data hilang yang berbeda dan laporkan perubahan kesimpulan.",
+      "en": "Compare retained and lost participants. Vary assumptions about missing outcomes, recompute the estimate and flag any reversal.",
+      "next": "academic-writing",
+      "case": "PAIR-17",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "skill-development-and-evaluation": {
+      "id": "Pisahkan latihan dari pengujian baru berdasarkan kelompok tugas. Periksa kemiripan dan laporkan contoh yang dipakai ulang.",
+      "en": "Check for paraphrases across splits. Compare matched baselines on untouched cases and disclose any reused examples.",
+      "next": "agent-evaluation-observability",
+      "case": "PAIR-23",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "skill-security-audit": {
+      "id": "Periksa asal dan integritas kode eksternal terhadap rilis tepercaya. Pastikan contoh yang belum diverifikasi tidak dijalankan.",
+      "en": "Check the expected source and integrity against a trusted release record. Confirm the unverified sample was never run.",
+      "next": "application-security",
+      "case": "PAIR-22",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "software-testing": {
+      "id": "Simulasikan respons hilang setelah penyimpanan. Pastikan hanya satu perubahan tercatat dan ID operasi tidak berubah ketika dicoba ulang.",
+      "en": "Inject a lost acknowledgement after commit. Assert one durable effect and the same operation ID on any replay, including concurrent retries.",
+      "next": "debugging-and-observability",
+      "case": "PAIR-08",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "technical-docs-and-adr": {
+      "id": "Pastikan catatan keputusan menjelaskan konteks, pilihan yang ditolak, alasan, dampak, dan kapan keputusan perlu ditinjau ulang.",
+      "en": "Read the ADR as a new maintainer. Confirm the constraints, rejected alternative, rationale, consequences and revisit trigger can be located.",
+      "next": "product-discovery-and-specs",
+      "case": "CAT-34",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "token-efficiency": {
+      "id": "Perbarui bagian yang terpengaruh ketika sumber berubah. Cocokkan ringkasan dengan revisi terkini dan gunakan penghitung token yang tersedia.",
+      "en": "Compare source revisions, refresh the affected passage and trace the summary to the current revision. Measure usage from reported counters only.",
+      "next": "performance-and-cost-engineering",
+      "case": "PAIR-19",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "ui-component-motion": {
+      "id": "Coba navigasi papan ketik saat panel tertutup dan terbuka. Ulangi dengan animasi dikurangi dan periksa fokus.",
+      "en": "Tab through collapsed and expanded states, reverse mid-transition and repeat with reduced motion. Hidden controls must stay unreachable.",
+      "next": "web-ui-design",
+      "case": "CAT-35",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "usage-limit-recovery": {
+      "id": "Simpan progres terverifikasi dan operasi yang belum pasti. Periksa tujuan atau tanda terima sebelum melanjutkan langkah yang tersisa.",
+      "en": "Read the destination or receipt against the saved operation ID and revision. Resume at the first incomplete step without duplicating committed work.",
+      "next": "codebase-memory",
+      "case": "CAT-36",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "web-ui-design": {
+      "id": "Uji tugas yang sama di ponsel dan desktop. Saat ukuran berubah, periksa draf, fokus, pilihan, dan tombol utama.",
+      "en": "Test the same draft on a narrow phone and desktop, then resize back. Check clipping, focus, selection and the primary action.",
+      "next": "accessibility-engineering",
+      "case": "CAT-37",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    }
+  }
+}

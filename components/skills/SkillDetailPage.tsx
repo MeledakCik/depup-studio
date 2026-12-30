@@ -1,3 +1,4 @@
+import foundation from "./foundation.json";
 import Link from "next/link";
 import { FIELD_LABS } from "@/lib/skill-field-labs";
 import {
@@ -203,7 +204,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
           <h1>{skill.name}</h1>
           <p>{skill.intro[lang]}</p>
           <div className="skill-actions">
-            <a className="skill-btn primary" href={`/skill-downloads/18.4.0/${skill.id}.zip`} download>
+            <a className="skill-btn primary" href={`/skill-downloads/${foundation.version}/${skill.id}.zip`} download>
               <Download size={17} aria-hidden="true" /> {lang === "id" ? "Unduh skill" : "Download skill"}
             </a>
             <a className="skill-btn" href="#install">
@@ -213,7 +214,7 @@ export function SkillDetailPage({ skill, lang }: { skill: SkillDetail; lang: Lan
             {current && <DetailActions lang={lang} skill={current.id} />}
           </div>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-text-secondary">
-            <a className="hover:underline" href={REPO + "/blob/main/CHANGELOG.md"}>v18.4.0</a>
+            <a className="hover:underline" href={REPO + "/blob/main/CHANGELOG.md"}>v{foundation.version}</a>
             <a className="hover:underline" href={REPO + "/blob/main/LICENSE"}>MIT · Cikawan (Kasyaf) &amp; Ival Ramzi</a>
             <span className="inline-flex items-center gap-1.5 font-obs-mono">
               <Folder className="h-3.5 w-3.5" aria-hidden="true" /> {skill.id}

@@ -1,3 +1,4 @@
+import foundation from "./foundation.json";
 import type { Lang } from "@/lib/i18n";
 
 const repo = "https://github.com/MeledakCik/skill-ai-deepresearch";
@@ -52,7 +53,7 @@ export function SkillQuestions({ lang }: { lang: Lang }) {
       </details>
     </div>
     <div className="skill-actions">
-      <span>Deep Research Domain Council · v18.4.0</span>
+      <span>Deep Research Domain Council · v{foundation.version}</span>
       <a className="skill-inline" href={repo + "/blob/main/CHANGELOG.md"}>{id ? "Riwayat perubahan" : "Change log"}</a>
       <a className="skill-inline" href={repo + "/actions"}>{id ? "Riwayat pengujian" : "Test history"}</a>
       <a className="skill-inline" href="#semantic-grading">{id ? "Hasil evaluasi" : "Evaluation results"}</a>

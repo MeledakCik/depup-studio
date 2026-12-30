@@ -31,7 +31,7 @@ export function RoutingScore({lang,skill}:{lang:Lang;skill:SkillId}){
   return <details className="routing-score">
     <summary>{id?"Uji pemilihan skill":"Skill matching test"} · {row.scope}/10</summary>
     <span className="proof-tag">{id?"Uji otomatis lokal":"Automated local test"}</span>
-    <p>{result.model} · {result.date}</p>
+    <p>v18.4.0 · {result.model} · {result.date}</p>
     <p>{id?"Model mengurutkan 37 skill untuk lima contoh tugas dalam dua bahasa. Angka ini mengukur kecocokan pilihan pertama. Mutu jawaban perlu dinilai secara terpisah.":"The model ranks 37 skills for five sample prompts in two languages. These scores measure first-choice matches. Answer quality requires separate evaluation."}</p>
     <dl>{[
       [id?"Nama saja":"Name only",row.base+"/10"],

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { scenarios } from "@/lib/skill-scenarios";
 import { catalog, type SkillId } from "./catalog";
+import foundation from "./foundation.json";
 import practice from "./practice.json";
 import { projects } from "./skill-projects";
 
@@ -28,6 +29,10 @@ export function SkillLens({lang,skill,pro=false}:Props & {pro?:boolean}) {
         <p><strong>{id?"Uji":"Check"} · {title}</strong></p>
         <ol><li>{first}</li><li>{second}</li></ol>
         <p>{sample.boundary}</p></>}
+      <details key={skill} className="proof-example">
+        <summary>{id ? "Cara memeriksa hasil" : "How to verify the result"}</summary>
+        <p>{foundation.skills[skill][lang]}</p>
+      </details>
     </div>
   </div>;
 }

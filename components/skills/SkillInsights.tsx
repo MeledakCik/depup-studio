@@ -8,6 +8,8 @@ import { ModelGallery, Compatibility } from "./SkillEvidence";
 import scores from "@/lib/skill-evidence.json";
 import benchmark from "@/lib/skill-benchmark.json";
 import { catalog, type SkillId } from "./catalog";
+import { FoundationReview } from "./FoundationReview";
+import foundation from "./foundation.json";
 import history from "./skill-history.json";
 import base from "./baseline-examples.json";
 import { projects } from "./skill-projects";
@@ -48,7 +50,8 @@ const changes = catalog.map(({id}) => Math.sign(ranks.indexOf(scores[id].outcome
 export function Quality({ lang }: { lang: Lang }) {
   const id = lang === "id";
   return <section className="skill-width skill-section quality-board" id="quality">
-    <span className="guide-eyebrow">v18.4.0 · 28 {id ? "Desember" : "December"} 2026</span>
+    <FoundationReview lang={lang} />
+    <span className="guide-eyebrow">{id ? "Evaluasi jawaban" : "Response evaluation"} · v18.4.0 · 28 {id ? "Desember" : "December"} 2026</span>
     <h2>{id ? "Seberapa sering nilai berubah?" : "How often did scores change?"}</h2>
     <p>{id ? "Satu kasus simulasi per skill, dengan dua jawaban untuk pertanyaan yang sama. Model yang menulis juga menilai. Belum ada penilaian independen." :
       "One synthetic case per skill, with two responses to the same question. The same model wrote and graded them. No independent review yet."}</p>
@@ -108,9 +111,14 @@ export function SkillContext({ lang, skill }: { lang: Lang; skill: SkillId }) {
         <Link className="skill-inline" href={localePath("/skills/"+key, lang)}>{catalog.find(item => item.id === key)!.name} ↗</Link> · {id ? indo : en}</p>)}
     </details>}
     <details><summary>{id ? "Perubahan referensi skill" : "Skill reference history"}</summary>
+      <a className="history-link" href={repo+"/commit/"+foundation.revision}>
+        <time dateTime={foundation.date}>{foundation.date}</time>
+        <span>{id ? "Tindakan, verifikasi dan skill terkait" : "Action, verification and related skills"} · v{foundation.version}</span>
+        <ArrowUpRight size={16} />
+      </a>
       {history[skill].map(([sha,date,indo,en]) => <a className="history-link" key={sha} href={repo+"/commit/"+sha}>
         <time dateTime={date}>{date}</time><span>{id ? indo : en} · {sha.slice(0,7)}</span><ArrowUpRight size={16} /></a>)}
-      <a className="skill-inline" href={repo+"/commits/"+revision+"/skills/"+skill}>{id ? "Semua revisi" : "All revisions"} ↗</a>
+      <a className="skill-inline" href={repo+"/commits/"+foundation.revision+"/skills/"+skill}>{id ? "Semua revisi" : "All revisions"} ↗</a>
     </details>
   </div>;
 }

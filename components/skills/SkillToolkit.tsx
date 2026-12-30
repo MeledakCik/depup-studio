@@ -1,5 +1,6 @@
 "use client";
 
+import foundation from "./foundation.json";
 import { useState } from "react";
 import { CheckCircle, Download, ArrowRight, Star } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
@@ -21,7 +22,7 @@ export function Feedback({lang,skill}:Props){
   const [comment,setComment]=useState("");
   const issues=id?["Pilih jenis masukan","Panduan kurang jelas","Contoh kurang sesuai","Video atau tautan bermasalah","Masalah aksesibilitas","Saran lain"]:
     ["Choose a topic","Instructions unclear","Example does not fit","Broken link or video","Accessibility issue","Other feedback"];
-  const body=[skill,"v18.4.0",rating ? rating+"/5" : "",problem,comment.trim()].filter(Boolean).join("\n");
+  const body=[skill,"v" + foundation.version,rating ? rating+"/5" : "",problem,comment.trim()].filter(Boolean).join("\n");
   const issue="https://github.com/MeledakCik/depup-studio/issues/new?"+new URLSearchParams({title:"[AI Skills] "+skill,body}).toString();
   return <details className="skill-feedback">
     <summary>{id?"Seberapa membantu skill ini?":"How helpful was this skill?"}</summary>
