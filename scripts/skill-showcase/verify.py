@@ -25,6 +25,20 @@ def verify_packages(keys):
     digests = load(folder / "sha256.json")
     foundation = load(DATA / "foundation.json")
     assert foundation["version"] == packages["release"]
+    field = load(DATA / "field-results.json")
+    assert len(set(row["name"] for row in field["platforms"])) == 9
+    assert len(field["runs"]) == 2 and len(field["revision"]) == 40
+    for series in [*field["runs"], field["sql"]]:
+        for mode in ("guide", "base"):
+            row = series[mode]
+            assert field["cases"] == row["attempts"] == 108
+            assert row["correct"] == sum(row["by_topic"].values())
+            assert len(row["by_topic"]) == 6 and all(0 <= n <= 18 for n in row["by_topic"].values())
+    for series in field["runs"]:
+        pair = series["paired"]
+        assert sum(pair.values()) == field["cases"]
+        assert pair["gains"] + pair["both"] == series["guide"]["correct"]
+        assert pair["losses"] + pair["both"] == series["base"]["correct"]
     actions = load(DATA / "action-benchmark.json")
     assert actions["version"] == packages["release"] and actions["skills"].keys() == keys.keys()
     assert len(actions["runs"]) == 8 and actions["tasks"] >= 100

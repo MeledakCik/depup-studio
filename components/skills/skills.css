@@ -1420,3 +1420,45 @@ body:has(.skill-finder[open]) { overflow:hidden; }
   .bench-controls [role=group] { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .bench-controls button { font-size: .8rem; padding: .45rem .35rem; }
 }
+
+.field-report {
+  padding: clamp(1rem, 3.2vw, 2.35rem);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 1.45rem;
+  scroll-margin-top: 5rem;
+  margin: 0 0 2.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.field-report > :is(h2,h3) { font-size: clamp(1.48rem, 2.85vw, 2.1rem); line-height: 1.2; letter-spacing: -.04em; margin: .6rem 0; }
+.field-report p { font-size: .96rem; line-height: 1.6; max-width: 78ch; color: var(--muted); margin: .55rem 0 1.2rem; }
+.field-report .bench-controls { margin-block: 1.4rem; }
+.field-model { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.field-outcome { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.field-outcome > div { border-radius: 1rem; background: var(--soft); padding: clamp(1rem,2vw,1.5rem); }
+.field-outcome span { font-size: .95rem; font-weight: 600; }
+.field-outcome strong { font-size: 2.3rem; line-height: 1.28; letter-spacing: -.045em; display: block; margin: .4rem 0; }
+.field-outcome small { font-size: .86rem; font-weight: 500; letter-spacing: normal; color: var(--muted); }
+.field-outcome > div:nth-child(2) .bench-meter i { background: var(--blue); }
+.field-outcome p { grid-column: 1 / -1; margin: .5rem 0 .85rem; }
+.field-outcome b { color: var(--blue); }
+.field-report summary { display: flex; align-items: center; justify-content: space-between; gap: .55rem; cursor: pointer; font-size: .95rem; font-weight: 600; min-height: 3rem; padding: .75rem 0; list-style: none; }
+.field-report summary::-webkit-details-marker { display:none; }
+.field-report details[open] summary svg { transform: rotate(180deg); }
+.field-report summary svg { flex: none; }
+.field-report details { border-top: 1px solid var(--line); }
+.field-report .field-caption, .field-report details p, .field-report caption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
+.field-report table { margin: .35rem 0 .85rem; }
+.field-report caption { text-align:left; margin-bottom: .65rem; }
+.field-breakdown summary, .field-host[open] summary { color: var(--blue); }
+.field-host summary span:nth-child(2) { margin-left: auto; color: var(--muted); font-size: .83rem; font-weight: 500; text-align: right; }
+.field-host:last-of-type { margin-bottom: 1rem; }
+@media (max-width: 615px) {
+  .field-outcome { grid-template-columns: minmax(0, 1fr); }
+  .field-report .bench-controls button { font-size: .77rem; padding-inline: .25rem; }
+  .field-report table { table-layout: fixed; overflow-wrap: anywhere; }
+  .field-report th:first-child { width: 40%; }
+  .field-host summary { display: grid; grid-template-columns: 1fr auto; gap: .15rem; }
+  .field-host summary span:nth-child(2) { margin:0; text-align:left; grid-column:1; }
+  .field-host summary svg { grid-area: 1 / 2 / 3 / 3; }
+}

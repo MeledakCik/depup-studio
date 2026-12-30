@@ -1,0 +1,270 @@
+{
+  "cases_sha256": "456d647434fc6dda233f5b9abec4f507aea4c485346e03ba770843570aa3d17c",
+  "cases": 108,
+  "batch_size": 9,
+  "runs": [
+    {
+      "model": "gpt-5.6-luna",
+      "cli": "codex-cli 0.180.0-alpha.5.1",
+      "base": {
+        "correct": 98,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 279062,
+        "tokens": 140068,
+        "usage_records": 12,
+        "retries": 1,
+        "by_topic": {
+          "diff": 18,
+          "pairs": 13,
+          "zip": 18,
+          "ci": 18,
+          "deps": 13,
+          "budget": 18
+        },
+        "median_batch_ms": 18281.0,
+        "tokens_per_correct": null
+      },
+      "guide": {
+        "correct": 94,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 256765,
+        "tokens": 146248,
+        "usage_records": 12,
+        "retries": 0,
+        "by_topic": {
+          "diff": 17,
+          "pairs": 8,
+          "zip": 18,
+          "ci": 18,
+          "deps": 15,
+          "budget": 18
+        },
+        "median_batch_ms": 19312.5,
+        "tokens_per_correct": 1556
+      },
+      "paired": {
+        "gains": 3,
+        "losses": 7,
+        "both": 91,
+        "neither": 7
+      },
+      "billed_cost": null
+    },
+    {
+      "model": "gpt-6-luna",
+      "cli": "codex-cli 0.180.0-alpha.5.1",
+      "base": {
+        "correct": 47,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 75016,
+        "tokens": 132169,
+        "usage_records": 12,
+        "retries": 0,
+        "by_topic": {
+          "diff": 11,
+          "pairs": 3,
+          "zip": 3,
+          "ci": 18,
+          "deps": 8,
+          "budget": 4
+        },
+        "median_batch_ms": 6015.5,
+        "tokens_per_correct": 2812
+      },
+      "guide": {
+        "correct": 37,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 81296,
+        "tokens": 138858,
+        "usage_records": 12,
+        "retries": 0,
+        "by_topic": {
+          "diff": 6,
+          "pairs": 0,
+          "zip": 4,
+          "ci": 18,
+          "deps": 4,
+          "budget": 5
+        },
+        "median_batch_ms": 6179.5,
+        "tokens_per_correct": 3753
+      },
+      "paired": {
+        "gains": 5,
+        "losses": 15,
+        "both": 32,
+        "neither": 56
+      },
+      "billed_cost": null
+    }
+  ],
+  "sql_model": "gpt-6-luna",
+  "sql": {
+    "base": {
+      "correct": 90,
+      "attempts": 108,
+      "queries": 6,
+      "elapsed_ms": 35593,
+      "tokens": 63531,
+      "by_topic": {
+        "ci": 18,
+        "diff": 18,
+        "deps": 0,
+        "zip": 18,
+        "budget": 18,
+        "pairs": 18
+      }
+    },
+    "guide": {
+      "correct": 108,
+      "attempts": 108,
+      "queries": 6,
+      "elapsed_ms": 36281,
+      "tokens": 66927,
+      "by_topic": {
+        "ci": 18,
+        "diff": 18,
+        "deps": 18,
+        "zip": 18,
+        "budget": 18,
+        "pairs": 18
+      }
+    }
+  },
+  "revision": "f17c4b2ee5045a04b469046aaf0598b896c5429e",
+  "platforms": [
+    {
+      "name": "Codex",
+      "version": "CLI 0.180.0-alpha.5.1",
+      "status": "paired",
+      "level": [
+        "Uji berpasangan",
+        "Paired tests"
+      ],
+      "note": [
+        "Dua model mengerjakan 108 kasus tanpa alat. Satu model juga menulis kueri SQLite. Panduan dimasukkan ke prompt. Penemuan 37 skill diuji terpisah.",
+        "Two models solved 108 cases without tools. One also wrote SQLite queries. Prompts included the guide. Discovery of all 37 skills was tested separately."
+      ]
+    },
+    {
+      "name": "ChatGPT",
+      "version": "Web",
+      "status": "correct",
+      "level": [
+        "Contoh tepat",
+        "Example correct"
+      ],
+      "note": [
+        "Sesi tamu dengan kutipan panduan menghitung 31,53%, 72,07% dan +40,54 poin persentase dengan tepat. Pemilihan rencana belum membuktikan kualitas jawaban.",
+        "A guest session with a guide excerpt returned 31.53%, 72.07% and +40.54 percentage points. It distinguished plan selection from final answer quality."
+      ]
+    },
+    {
+      "name": "Claude Code",
+      "version": "CLI 2.1.340",
+      "status": "incorrect",
+      "level": [
+        "Jawaban meleset",
+        "Incorrect answer"
+      ],
+      "note": [
+        "Panduan diberikan langsung lewat prompt. Qwen lokal menjawab 35% dan 45%. Sesi Claude kedaluwarsa, jadi model Claude belum diuji.",
+        "With the guide supplied explicitly, local Qwen returned 35% and 45%. The Claude session had expired, so Claude models were not tested."
+      ]
+    },
+    {
+      "name": "Gemini CLI",
+      "version": "CLI 0.74.1",
+      "status": "incorrect",
+      "level": [
+        "Jawaban meleset",
+        "Incorrect answer"
+      ],
+      "note": [
+        "CLI mengenali 37 skill. Adaptor lokal meneruskan soal dan panduan ke Qwen, yang menjawab 35% dan 80%. Model Google belum diuji.",
+        "The CLI discovered all 37 skills. A local adapter passed the task and guide to Qwen, which returned 35% and 80%. Google models were not tested."
+      ]
+    },
+    {
+      "name": "OpenCode",
+      "version": "CLI 1.19.6",
+      "status": "incorrect",
+      "level": [
+        "Jawaban meleset",
+        "Incorrect answer"
+      ],
+      "note": [
+        "Deskripsi skill masuk ke permintaan model. Qwen lokal menghitung angka kedua sebagai 72,63%. Pemuatan panduan lengkap belum terbukti.",
+        "The request included the skill description. Local Qwen gave 72.63% for the second figure. Full guide loading was not verified."
+      ]
+    },
+    {
+      "name": "Cline",
+      "version": "CLI 3.0.77",
+      "status": "incorrect",
+      "level": [
+        "Jawaban meleset",
+        "Incorrect answer"
+      ],
+      "note": [
+        "Permintaan berisi 37 jalur panduan dari aturan proyek. Qwen lokal menjawab 31,53% dan 72,63%. Angka kedua seharusnya 72,07%.",
+        "The request contained 37 paths from the project rules. Local Qwen returned 31.53% and 72.63%. The second value should be 72.07%."
+      ]
+    },
+    {
+      "name": "Roo Code",
+      "version": "VS Code · 3.54.0",
+      "status": "partial",
+      "level": [
+        "Respons sebagian",
+        "Partial response"
+      ],
+      "note": [
+        "Ekstensi mengirim 37 jalur. Adaptor memilih panduan untuk Qwen lokal. Jawaban 35% dan 80% salah. Permintaan lanjutan dihentikan oleh batas uji.",
+        "The extension sent 37 paths. The adapter selected the guide for local Qwen. It returned 35% and 80%, both incorrect. The test limit blocked the next request."
+      ]
+    },
+    {
+      "name": "Cursor",
+      "version": "3.37.7",
+      "status": "editor",
+      "level": [
+        "Editor saja",
+        "Editor only"
+      ],
+      "note": [
+        "Uji di dalam editor membuka aturan .mdc dan 37 berkas panduan. Penggunaan aturan oleh agen Cursor belum teruji.",
+        "An in-editor test opened the .mdc rule and all 37 guides. Cursor agent use of the rule remains unverified."
+      ]
+    },
+    {
+      "name": "Windsurf",
+      "version": "Devin Desktop 3.18.13",
+      "status": "successor",
+      "level": [
+        "Editor penerus",
+        "Successor editor"
+      ],
+      "note": [
+        "Paket Windsurf lama tidak tersedia. Editor Devin membuka aturan .windsurf dan 37 panduan melalui pengujian ekstensi. Cascade belum diuji.",
+        "The legacy download was unavailable. An extension test in Devin opened the .windsurf rule and all 37 guides. Cascade remains untested."
+      ]
+    }
+  ]
+}

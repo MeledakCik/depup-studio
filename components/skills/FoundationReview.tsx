@@ -50,8 +50,8 @@ export function FoundationReview({ lang }: { lang: Lang }) {
     <ActionBenchmark lang={lang} skill={skill} choose={setSkill} />
     <PrecisionResults lang={lang} skill={skill} name={catalog.find(row => row.id === skill)!.name} />
     <p className="foundation-note">{id
-      ? `Dalam pengujian terpisah, pemeriksa bukti lulus ${foundation.controls} uji pada ${catalog.length} contoh catatan bukti. Uji ini mencakup data yang sesuai, hilang, bertentangan, atau salah tipe. Kualitas jawaban AI versi ini belum diukur ulang.`
-      : `In a separate evaluation, the evidence checker passed ${foundation.controls} tests across ${catalog.length} sample records. Tests covered matching, missing, conflicting and mistyped values. AI response quality has yet to be reassessed for this release.`}</p>
+      ? `Dalam pengujian terpisah, pemeriksa bukti lulus ${foundation.controls} uji pada ${catalog.length} contoh catatan bukti. Uji ini mencakup data yang sesuai, hilang, bertentangan, atau salah tipe.`
+      : `In a separate evaluation, the evidence checker passed ${foundation.controls} tests across ${catalog.length} sample records. Tests covered matching, missing, conflicting and mistyped values.`}</p>
     <div className="film-links">
       <a className="skill-inline" href={source + "/training/agent-capabilities/precision-v18.6.md"}>{id ? "25 latihan praktik" : "25 exercises in Indonesian"} ↗</a>
       <a className="skill-inline" href={source + "/evals/foundation/report.json"}>{id ? "Laporan per skill" : "Per-skill report"} ↗</a>

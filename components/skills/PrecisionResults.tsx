@@ -46,8 +46,8 @@ export function PrecisionResults({ lang, skill, name }: { lang: Lang; skill: Ski
       : `Across all 10 scenarios for ${name}, summaries gave ${local.routing.mini.adaptive} correct first choices on L6 and ${local.routing.multi.adaptive} on L12. One scenario requires choosing another skill.`}</p>
     <p>{id ? `Total ${precision.scenarios} skenario berasal dari ${precision.families} kelompok tugas. Kedua model sepakat ${precision.agreement.same} kali dan sama-sama salah ${precision.agreement.same - precision.agreement.correct} kali. Periksa kembali tujuan sebelum memakai saran.`
       : `The ${precision.scenarios} scenarios span ${precision.families} task families. The models agreed ${precision.agreement.same} times, including ${precision.agreement.same - precision.agreement.correct} shared errors. Check the goal before accepting a suggestion.`}</p>
-    <p>{id ? `Panjang total panduan inti turun dari ${fmt(totals.previous)} menjadi ${fmt(totals.current)} karakter. Pemakaian token jawaban dan waktu penyelesaian tugas belum diukur untuk versi ini.`
-      : `The combined length of the core guides fell from ${fmt(totals.previous)} to ${fmt(totals.current)} characters. Answer token use and task completion time have yet to be measured for this release.`}</p>
+    <p>{id ? `Panjang total panduan inti turun dari ${fmt(totals.previous)} menjadi ${fmt(totals.current)} karakter. Pengukuran ini hanya mencakup teks panduan.`
+      : `The combined length of the core guides fell from ${fmt(totals.previous)} to ${fmt(totals.current)} characters. This measurement covers guide text only.`}</p>
     <div className="film-links">
       <a className="skill-inline" href={report + "report.json"}>{id ? "Data pemilihan skill" : "Routing data"} ↗</a>
       <a className="skill-inline" href={report + "review.json"}>{precision.review} {id ? "kasus untuk ditinjau" : "cases for review"} ↗</a>

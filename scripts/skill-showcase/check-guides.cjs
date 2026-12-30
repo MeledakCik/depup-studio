@@ -78,6 +78,33 @@ async function verify(page) {
     assert.equal(await page.locator(".foundation-instruction p").textContent(), check[lang]);
     assert((await page.locator(".foundation-prior small").textContent()).includes(check.case));
     assert.equal(await page.locator(".foundation-instruction a").first().getAttribute("href"), prefix + "/skills/business-intelligence");
+    {
+      const field = require("../../components/skills/field-results.json");
+      const options = page.locator("#field-results .bench-controls [role=group]");
+      const verifyCounts = async row => {
+        const expected = [row.base.correct, row.guide.correct];
+        const actual = await page.locator(".field-outcome strong").allTextContents();
+        assert.deepEqual(actual.map(x=>parseInt(x)), expected);
+        assert.equal(await page.locator(".field-breakdown tbody tr").count(),6);
+      };
+      await click(".field-breakdown summary");
+      for (const [i, row] of field.runs.entries()) {
+        await options.last().locator("button").nth(i).click();
+        await verifyCounts(row);
+      }
+      await options.first().locator("button").last().click();
+      await verifyCounts(field.sql);
+      await click(".field-breakdown summary");
+      const apps = page.locator(".field-host");
+      assert.equal(await apps.count(), 9);
+      for (const [i, app] of field.platforms.entries()) {
+        await apps.nth(i).locator("summary").click();
+        const detail = await apps.nth(i).locator("p").innerText();
+        assert(detail.includes(app.note[prefix?1:0]));
+        await apps.nth(i).locator("summary").click();
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
     const actions = require("../../components/skills/action-benchmark.json");
     for (const [modelIdx,model] of ["mini","multi"].entries()) {
       await page.locator(".action-bench > .bench-controls [role=group]").first().locator("button").nth(modelIdx).click();

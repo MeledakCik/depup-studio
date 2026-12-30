@@ -336,7 +336,7 @@ export function SkillsDocs({ lang }: { lang: Lang }) {
           </div>
         </section>
         </HubFold>
-        <HubFold title={id ? "Hasil pengujian" : "Test results"} note={id ? "Pemeriksaan per skill, nilai jawaban, waktu dan token" : "Skill checks, response scores, time and tokens"}>
+        <HubFold title={id ? "Hasil pengujian" : "Test results"} note={id ? "108 kasus dari repo, uji aplikasi, waktu dan token" : "108 repository cases, app checks, time and tokens"}>
           <Quality lang={lang} />
         </HubFold>
         <SkillQuestions lang={lang} />
