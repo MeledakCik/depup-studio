@@ -30,20 +30,31 @@ def verify_packages(keys):
     assert len(field["runs"]) == 2 and len(field["revision"]) == 40
     assert field["revision"] == foundation["revision"] and field["version"] == packages["release"]
     assert field["skills"].keys() == keys.keys() and len(keys) == 37
-    assert field["checks"] == sum(r["checks"] for r in field["skills"].values()) == 407
-    assert 0 < field["guide_chars"]["focused"] < field["guide_chars"]["full"]
-    helpers = {"scripts/" + name + ".py" for name in ("task_plan", "tool_policy", "number_check")}
-    for series in [*field["runs"], *(r["sql"] for r in field["runs"])]:
+    assert field["checks"] == sum(r["checks"] for r in field["skills"].values()) == 1110
+    assert field["fields"] == field["cases"] * 3 == 1512
+    for item in field["skills"].values():
+        assert item["manual"] == 19 and len(item["examples"]) == 2
+        assert all(0 <= example[k] <= 3 for example in item["examples"] for k in ("guide", "base"))
+    assert field["medium"]["project"]["guide"]["cases"] == 108
+    helpers = {"scripts/" + name + ".py" for name in ("task_plan", "tool_policy", "number_check", "mental_math")}
+    for series in [r["sql"] for r in field["runs"]]:
         for mode in ("guide", "base"):
             row = series[mode]
-            assert field["cases"] == row["attempts"] == 108
+            assert row["attempts"] == 108
             assert row["correct"] == sum(row["by_topic"].values())
             assert len(row["by_topic"]) == 6 and all(0 <= n <= 18 for n in row["by_topic"].values())
     for series in field["runs"]:
-        pair = series["paired"]
-        assert sum(pair.values()) == field["cases"]
-        assert pair["gains"] + pair["both"] == series["guide"]["correct"]
-        assert pair["losses"] + pair["both"] == series["base"]["correct"]
+        assert series["calibration"]["attempts"] == 72 and len(series["topic"]) == 17
+        assert [s["size"] for s in series["batches"]] == [1, 3, 5, 9, 12]
+        for scope in [series["overall"], *series["split"].values()]:
+            assert scope["gains"] - scope["losses"] == scope["guide"]["correct"] - scope["base"]["correct"]
+            for row in [scope["guide"], scope["base"]]:
+                assert row["correct"] + sum(row["errors"].values()) == row["cases"]
+                assert row["correct"] * 3 <= sum(row["per_field"]) == row["fields"] <= row["cases"] * 3
+        for mode in ("guide", "base"):
+            for grouping in ("topic", "split", "language"):
+                assert sum(s[mode]["cases"] for s in series[grouping].values()) == field["cases"]
+                assert sum(s[mode]["correct"] for s in series[grouping].values()) == series["overall"][mode]["correct"]
     actions = load(DATA / "action-benchmark.json")
     assert actions["version"] == packages["release"] and actions["skills"].keys() == keys.keys()
     assert len(actions["runs"]) == 8 and actions["tasks"] >= 100
@@ -75,6 +86,8 @@ def verify_packages(keys):
             assert helpers <= set(z.namelist())
             assert z.testzip() is None and "LICENSE" in z.namelist()
             doc = z.read("skills/" + key + "/SKILL.md").decode("utf-8-sig")
+            assert field["skills"][key]["cue"] in doc
+            assert "skills/" + key + "/references/math.md" in z.namelist()
             for depth in ("quick", "deep"):
                 assert check[depth]["id"].strip() and check[depth]["en"] in doc
             assert check["en"] in doc and check["id"].strip() and check["next"] in keys

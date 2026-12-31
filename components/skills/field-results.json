@@ -1,216 +1,1535 @@
 {
-  "version": "19.1.0",
-  "cases_sha256": "456d647434fc6dda233f5b9abec4f507aea4c485346e03ba770843570aa3d17c",
-  "cases": 108,
-  "batch_size": 9,
-  "queries_per_mode": 6,
-  "checks": 407,
-  "skills": {
-    "deep-research-council": {
-      "capability": "source",
-      "checks": 11
+  "version": "19.2.0",
+  "previous_version": "19.1.0",
+  "cases": 504,
+  "fields": 1512,
+  "medium": {
+    "model": "gpt-6-luna",
+    "cli": "codex-cli 0.180.0-alpha.5.1",
+    "project": {
+      "base": {
+        "correct": 56,
+        "cases": 108,
+        "fields": 245,
+        "per_field": [
+          94,
+          69,
+          82
+        ],
+        "errors": {
+          "one_field": 17,
+          "multiple_fields": 19,
+          "off_by_one": 16
+        },
+        "tokens": 134247,
+        "elapsed_ms": 95921,
+        "retries": 0,
+        "tokens_per_correct": 2397.3
+      },
+      "guide": {
+        "correct": 49,
+        "cases": 108,
+        "fields": 220,
+        "per_field": [
+          85,
+          66,
+          69
+        ],
+        "errors": {
+          "one_field": 14,
+          "multiple_fields": 33,
+          "off_by_one": 11,
+          "permutation": 1
+        },
+        "tokens": 133259,
+        "elapsed_ms": 66453,
+        "retries": 0,
+        "tokens_per_correct": 2719.6
+      },
+      "gains": 11,
+      "losses": 18
     },
-    "platform-migration": {
-      "capability": "source",
-      "checks": 11
-    },
-    "research-data-analysis": {
-      "capability": "query",
-      "checks": 11
-    },
-    "web-ui-design": {
-      "capability": "browser",
-      "checks": 11
-    },
-    "ui-component-motion": {
-      "capability": "browser",
-      "checks": 11
-    },
-    "natural-writing": {
-      "capability": "document",
-      "checks": 11
-    },
-    "academic-writing": {
-      "capability": "source",
-      "checks": 11
-    },
-    "project-scaffolding": {
-      "capability": "test",
-      "checks": 11
-    },
-    "infrastructure-iac": {
-      "capability": "artifact",
-      "checks": 11
-    },
-    "database-and-storage": {
-      "capability": "query",
-      "checks": 11
-    },
-    "api-backend-architecture": {
-      "capability": "test",
-      "checks": 11
-    },
-    "debugging-and-observability": {
-      "capability": "trace",
-      "checks": 11
-    },
-    "ai-llm-engineering": {
-      "capability": "trace",
-      "checks": 11
-    },
-    "release-engineering": {
-      "capability": "artifact",
-      "checks": 11
-    },
-    "performance-and-cost-engineering": {
-      "capability": "query",
-      "checks": 11
-    },
-    "incident-response-and-forensics": {
-      "capability": "trace",
-      "checks": 11
-    },
-    "technical-docs-and-adr": {
-      "capability": "document",
-      "checks": 11
-    },
-    "product-discovery-and-specs": {
-      "capability": "document",
-      "checks": 11
-    },
-    "android-compose": {
-      "capability": "test",
-      "checks": 11
-    },
-    "skill-development-and-evaluation": {
-      "capability": "trace",
-      "checks": 11
-    },
-    "agent-evaluation-observability": {
-      "capability": "trace",
-      "checks": 11
-    },
-    "skill-security-audit": {
-      "capability": "artifact",
-      "checks": 11
-    },
-    "application-security": {
-      "capability": "artifact",
-      "checks": 11
-    },
-    "software-testing": {
-      "capability": "test",
-      "checks": 11
-    },
-    "ai-video-production": {
-      "capability": "document",
-      "checks": 11
-    },
-    "token-efficiency": {
-      "capability": "trace",
-      "checks": 11
-    },
-    "mcp-server-development": {
-      "capability": "test",
-      "checks": 11
-    },
-    "mcp-workspace": {
-      "capability": "structured",
-      "checks": 11
-    },
-    "codebase-memory": {
-      "capability": "artifact",
-      "checks": 11
-    },
-    "hermes-agent": {
-      "capability": "artifact",
-      "checks": 11
-    },
-    "ios-development": {
-      "capability": "test",
-      "checks": 11
-    },
-    "desktop-development": {
-      "capability": "test",
-      "checks": 11
-    },
-    "accessibility-engineering": {
-      "capability": "browser",
-      "checks": 11
-    },
-    "document-intelligence": {
-      "capability": "document",
-      "checks": 11
-    },
-    "business-intelligence": {
-      "capability": "query",
-      "checks": 11
-    },
-    "localization-engineering": {
-      "capability": "browser",
-      "checks": 11
-    },
-    "usage-limit-recovery": {
-      "capability": "trace",
-      "checks": 11
+    "topic": {
+      "budget": {
+        "base": {
+          "correct": 6,
+          "cases": 18,
+          "fields": 36,
+          "per_field": [
+            18,
+            8,
+            10
+          ],
+          "errors": {
+            "one_field": 5,
+            "multiple_fields": 6,
+            "off_by_one": 1
+          },
+          "tokens": 22181,
+          "elapsed_ms": 10234,
+          "retries": 0,
+          "tokens_per_correct": 3696.8
+        },
+        "guide": {
+          "correct": 3,
+          "cases": 18,
+          "fields": 31,
+          "per_field": [
+            18,
+            6,
+            7
+          ],
+          "errors": {
+            "one_field": 7,
+            "multiple_fields": 8
+          },
+          "tokens": 22280,
+          "elapsed_ms": 10422,
+          "retries": 0,
+          "tokens_per_correct": 7426.7
+        },
+        "gains": 1,
+        "losses": 4
+      },
+      "ci": {
+        "base": {
+          "correct": 18,
+          "cases": 18,
+          "fields": 54,
+          "per_field": [
+            18,
+            18,
+            18
+          ],
+          "errors": {},
+          "tokens": 21813,
+          "elapsed_ms": 10968,
+          "retries": 0,
+          "tokens_per_correct": 1211.8
+        },
+        "guide": {
+          "correct": 18,
+          "cases": 18,
+          "fields": 54,
+          "per_field": [
+            18,
+            18,
+            18
+          ],
+          "errors": {},
+          "tokens": 21917,
+          "elapsed_ms": 11641,
+          "retries": 0,
+          "tokens_per_correct": 1217.6
+        },
+        "gains": 0,
+        "losses": 0
+      },
+      "deps": {
+        "base": {
+          "correct": 9,
+          "cases": 18,
+          "fields": 42,
+          "per_field": [
+            16,
+            13,
+            13
+          ],
+          "errors": {
+            "multiple_fields": 2,
+            "off_by_one": 4,
+            "one_field": 3
+          },
+          "tokens": 23533,
+          "elapsed_ms": 33688,
+          "retries": 0,
+          "tokens_per_correct": 2614.8
+        },
+        "guide": {
+          "correct": 9,
+          "cases": 18,
+          "fields": 35,
+          "per_field": [
+            14,
+            9,
+            12
+          ],
+          "errors": {
+            "multiple_fields": 6,
+            "off_by_one": 3
+          },
+          "tokens": 22318,
+          "elapsed_ms": 9703,
+          "retries": 0,
+          "tokens_per_correct": 2479.8
+        },
+        "gains": 2,
+        "losses": 2
+      },
+      "diff": {
+        "base": {
+          "correct": 12,
+          "cases": 18,
+          "fields": 45,
+          "per_field": [
+            15,
+            12,
+            18
+          ],
+          "errors": {
+            "multiple_fields": 3,
+            "one_field": 2,
+            "off_by_one": 1
+          },
+          "tokens": 21606,
+          "elapsed_ms": 10110,
+          "retries": 0,
+          "tokens_per_correct": 1800.5
+        },
+        "guide": {
+          "correct": 13,
+          "cases": 18,
+          "fields": 46,
+          "per_field": [
+            14,
+            16,
+            16
+          ],
+          "errors": {
+            "off_by_one": 1,
+            "one_field": 2,
+            "multiple_fields": 2
+          },
+          "tokens": 21976,
+          "elapsed_ms": 14218,
+          "retries": 0,
+          "tokens_per_correct": 1690.5
+        },
+        "gains": 4,
+        "losses": 3
+      },
+      "pairs": {
+        "base": {
+          "correct": 8,
+          "cases": 18,
+          "fields": 37,
+          "per_field": [
+            12,
+            11,
+            14
+          ],
+          "errors": {
+            "off_by_one": 6,
+            "multiple_fields": 3,
+            "one_field": 1
+          },
+          "tokens": 22536,
+          "elapsed_ms": 20000,
+          "retries": 0,
+          "tokens_per_correct": 2817.0
+        },
+        "guide": {
+          "correct": 1,
+          "cases": 18,
+          "fields": 19,
+          "per_field": [
+            4,
+            8,
+            7
+          ],
+          "errors": {
+            "multiple_fields": 12,
+            "one_field": 1,
+            "permutation": 1,
+            "off_by_one": 3
+          },
+          "tokens": 22076,
+          "elapsed_ms": 10140,
+          "retries": 0,
+          "tokens_per_correct": 22076.0
+        },
+        "gains": 0,
+        "losses": 7
+      },
+      "zip": {
+        "base": {
+          "correct": 3,
+          "cases": 18,
+          "fields": 31,
+          "per_field": [
+            15,
+            7,
+            9
+          ],
+          "errors": {
+            "multiple_fields": 5,
+            "one_field": 6,
+            "off_by_one": 4
+          },
+          "tokens": 22578,
+          "elapsed_ms": 10921,
+          "retries": 0,
+          "tokens_per_correct": 7526.0
+        },
+        "guide": {
+          "correct": 5,
+          "cases": 18,
+          "fields": 35,
+          "per_field": [
+            17,
+            9,
+            9
+          ],
+          "errors": {
+            "multiple_fields": 5,
+            "one_field": 4,
+            "off_by_one": 4
+          },
+          "tokens": 22692,
+          "elapsed_ms": 10329,
+          "retries": 0,
+          "tokens_per_correct": 4538.4
+        },
+        "gains": 4,
+        "losses": 2
+      }
     }
   },
+  "checks": 1110,
+  "skills": {
+    "deep-research-council": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Match denominators across sources.",
+      "capability": "source",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 2,
+          "invalid": []
+        }
+      ]
+    },
+    "platform-migration": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Count overlaps once per phase.",
+      "capability": "source",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "research-data-analysis": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Recheck weights and missing rows.",
+      "capability": "query",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 0,
+          "base": 3,
+          "invalid": [
+            "guide"
+          ]
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 0,
+          "base": 0,
+          "invalid": [
+            "base",
+            "guide"
+          ]
+        }
+      ]
+    },
+    "web-ui-design": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Fit gaps and widths to the viewport.",
+      "capability": "browser",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "ui-component-motion": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Include delay in total duration.",
+      "capability": "browser",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "natural-writing": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Preserve quantities and units.",
+      "capability": "document",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "academic-writing": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Reconcile sample sizes per table.",
+      "capability": "source",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "project-scaffolding": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Exclude generated files from counts.",
+      "capability": "test",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "infrastructure-iac": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Check peak and steady capacity.",
+      "capability": "artifact",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "database-and-storage": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Check join multiplicity by key.",
+      "capability": "query",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 2,
+          "invalid": []
+        }
+      ]
+    },
+    "api-backend-architecture": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Count unique IDs across pages.",
+      "capability": "test",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 3,
+          "base": 1,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 1,
+          "base": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "debugging-and-observability": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Check overlapping span times.",
+      "capability": "trace",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 3,
+          "base": 2,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "ai-llm-engineering": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Separate cached and billed tokens.",
+      "capability": "trace",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 0,
+          "base": 3,
+          "invalid": [
+            "guide"
+          ]
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 0,
+          "base": 0,
+          "invalid": [
+            "base",
+            "guide"
+          ]
+        }
+      ]
+    },
+    "release-engineering": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Reconcile changes per file.",
+      "capability": "artifact",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 2,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "performance-and-cost-engineering": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Match billing units and intervals.",
+      "capability": "query",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 0,
+          "base": 1,
+          "invalid": [
+            "guide"
+          ]
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 0,
+          "base": 0,
+          "invalid": [
+            "base",
+            "guide"
+          ]
+        }
+      ]
+    },
+    "incident-response-and-forensics": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Normalize times to UTC first.",
+      "capability": "trace",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 2,
+          "base": 2,
+          "invalid": []
+        }
+      ]
+    },
+    "technical-docs-and-adr": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Recheck example outputs.",
+      "capability": "document",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 2,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "product-discovery-and-specs": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "State the baseline and target window.",
+      "capability": "document",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "android-compose": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Check density before converting dp.",
+      "capability": "test",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "skill-development-and-evaluation": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Separate gains and regressions.",
+      "capability": "trace",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 2,
+          "guide": 2,
+          "invalid": []
+        }
+      ]
+    },
+    "agent-evaluation-observability": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Pair scores by case ID.",
+      "capability": "trace",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "skill-security-audit": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Count distinct findings per scope.",
+      "capability": "artifact",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "application-security": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Group findings by affected control.",
+      "capability": "artifact",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "software-testing": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Separate skips from passes.",
+      "capability": "test",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "ai-video-production": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Check frame rate and cut lengths.",
+      "capability": "document",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "token-efficiency": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Label estimates and rounding level.",
+      "capability": "trace",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 0,
+          "base": 3,
+          "invalid": [
+            "guide"
+          ]
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 0,
+          "base": 0,
+          "invalid": [
+            "base",
+            "guide"
+          ]
+        }
+      ]
+    },
+    "mcp-server-development": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Pair request and response IDs.",
+      "capability": "test",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 2,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "mcp-workspace": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Count confirmed actions once.",
+      "capability": "structured",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 3,
+          "base": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "codebase-memory": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Count only current revisions.",
+      "capability": "artifact",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 0,
+          "invalid": []
+        }
+      ]
+    },
+    "hermes-agent": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Separate usage per active profile.",
+      "capability": "artifact",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "ios-development": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Distinguish points from pixels.",
+      "capability": "test",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 0,
+          "base": 3,
+          "invalid": [
+            "guide"
+          ]
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 0,
+          "base": 0,
+          "invalid": [
+            "base",
+            "guide"
+          ]
+        }
+      ]
+    },
+    "desktop-development": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Recheck scale per display.",
+      "capability": "test",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 0,
+          "base": 3,
+          "invalid": [
+            "guide"
+          ]
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 0,
+          "base": 0,
+          "invalid": [
+            "base",
+            "guide"
+          ]
+        }
+      ]
+    },
+    "accessibility-engineering": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Check contrast before rounding.",
+      "capability": "browser",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 1,
+          "base": 2,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 2,
+          "base": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "document-intelligence": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Match line totals to invoice totals.",
+      "capability": "document",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "business-intelligence": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Pool counts before dividing.",
+      "capability": "query",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "guide": 0,
+          "base": 3,
+          "invalid": [
+            "guide"
+          ]
+        },
+        {
+          "model": "gpt-6-luna",
+          "guide": 0,
+          "base": 0,
+          "invalid": [
+            "base",
+            "guide"
+          ]
+        }
+      ]
+    },
+    "localization-engineering": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Confirm decimal and group marks.",
+      "capability": "browser",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    },
+    "usage-limit-recovery": {
+      "checks": 30,
+      "manual": 19,
+      "cue": "Check reset zone and remaining quota.",
+      "capability": "trace",
+      "examples": [
+        {
+          "model": "gpt-5.6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        },
+        {
+          "model": "gpt-6-luna",
+          "base": 3,
+          "guide": 3,
+          "invalid": []
+        }
+      ]
+    }
+  },
+  "cases_sha256": "b57538d96fb8469010066ef4a541ca5a02b346b95048a0967d2fcabe6f806fda",
   "runs": [
     {
       "model": "gpt-5.6-luna",
       "cli": "codex-cli 0.180.0-alpha.5.1",
-      "base": {
-        "correct": 100,
-        "attempts": 108,
-        "ungraded": 0,
-        "invalid": 0,
-        "policy": 0,
-        "batches": 12,
-        "elapsed_ms": 274094,
-        "tokens": 140424,
-        "usage_records": 12,
-        "retries": 0,
-        "by_topic": {
-          "diff": 18,
-          "pairs": 14,
-          "zip": 17,
-          "ci": 18,
-          "deps": 15,
-          "budget": 18
+      "profile": "compact",
+      "overall": {
+        "base": {
+          "correct": 464,
+          "cases": 504,
+          "fields": 1444,
+          "per_field": [
+            476,
+            471,
+            497
+          ],
+          "errors": {
+            "multiple_fields": 14,
+            "off_by_one": 12,
+            "one_field": 4,
+            "permutation": 10
+          },
+          "tokens": 512049,
+          "elapsed_ms": 2125422,
+          "retries": 0,
+          "tokens_per_correct": 1103.6
         },
-        "median_batch_ms": 19187.5,
-        "tokens_per_correct": 1404
-      },
-      "guide": {
-        "correct": 99,
-        "attempts": 108,
-        "ungraded": 0,
-        "invalid": 0,
-        "policy": 0,
-        "batches": 12,
-        "elapsed_ms": 278547,
-        "tokens": 141072,
-        "usage_records": 12,
-        "retries": 0,
-        "by_topic": {
-          "diff": 16,
-          "pairs": 16,
-          "zip": 17,
-          "ci": 18,
-          "deps": 14,
-          "budget": 18
+        "guide": {
+          "correct": 486,
+          "cases": 504,
+          "fields": 1488,
+          "per_field": [
+            499,
+            496,
+            493
+          ],
+          "errors": {
+            "off_by_one": 11,
+            "multiple_fields": 3,
+            "one_field": 4
+          },
+          "tokens": 513959,
+          "elapsed_ms": 2220545,
+          "retries": 0,
+          "tokens_per_correct": 1057.5
         },
-        "median_batch_ms": 19117.0,
-        "tokens_per_correct": 1425
+        "gains": 31,
+        "losses": 9
       },
-      "paired": {
-        "gains": 4,
-        "losses": 5,
-        "both": 95,
-        "neither": 4
+      "split": {
+        "project": {
+          "base": {
+            "correct": 93,
+            "cases": 108,
+            "fields": 307,
+            "per_field": [
+              105,
+              99,
+              103
+            ],
+            "errors": {
+              "multiple_fields": 2,
+              "off_by_one": 9,
+              "one_field": 4
+            },
+            "tokens": 140710,
+            "elapsed_ms": 689110,
+            "retries": 0,
+            "tokens_per_correct": 1513.0
+          },
+          "guide": {
+            "correct": 93,
+            "cases": 108,
+            "fields": 306,
+            "per_field": [
+              106,
+              101,
+              99
+            ],
+            "errors": {
+              "multiple_fields": 3,
+              "off_by_one": 8,
+              "one_field": 4
+            },
+            "tokens": 141687,
+            "elapsed_ms": 651188,
+            "retries": 0,
+            "tokens_per_correct": 1523.5
+          },
+          "gains": 7,
+          "losses": 7
+        },
+        "reserved": {
+          "base": {
+            "correct": 72,
+            "cases": 72,
+            "fields": 216,
+            "per_field": [
+              72,
+              72,
+              72
+            ],
+            "errors": {},
+            "tokens": 66295,
+            "elapsed_ms": 241781,
+            "retries": 0,
+            "tokens_per_correct": 920.8
+          },
+          "guide": {
+            "correct": 72,
+            "cases": 72,
+            "fields": 216,
+            "per_field": [
+              72,
+              72,
+              72
+            ],
+            "errors": {},
+            "tokens": 66487,
+            "elapsed_ms": 280860,
+            "retries": 0,
+            "tokens_per_correct": 923.4
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "synthetic": {
+          "base": {
+            "correct": 299,
+            "cases": 324,
+            "fields": 921,
+            "per_field": [
+              299,
+              300,
+              322
+            ],
+            "errors": {
+              "multiple_fields": 12,
+              "off_by_one": 3,
+              "permutation": 10
+            },
+            "tokens": 305044,
+            "elapsed_ms": 1194531,
+            "retries": 0,
+            "tokens_per_correct": 1020.2
+          },
+          "guide": {
+            "correct": 321,
+            "cases": 324,
+            "fields": 966,
+            "per_field": [
+              321,
+              323,
+              322
+            ],
+            "errors": {
+              "off_by_one": 3
+            },
+            "tokens": 305785,
+            "elapsed_ms": 1288497,
+            "retries": 0,
+            "tokens_per_correct": 952.6
+          },
+          "gains": 24,
+          "losses": 2
+        }
       },
-      "billed_cost": null,
-      "previous_guide": 94,
+      "topic": {
+        "budget": {
+          "base": {
+            "correct": 18,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 18,
+            "cases": 18
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "ceil": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "ci": {
+          "base": {
+            "correct": 18,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 18,
+            "cases": 18
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "cut": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "deps": {
+          "base": {
+            "correct": 11,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 9,
+            "cases": 18
+          },
+          "gains": 1,
+          "losses": 3
+        },
+        "diff": {
+          "base": {
+            "correct": 17,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 17,
+            "cases": 18
+          },
+          "gains": 1,
+          "losses": 1
+        },
+        "distinct": {
+          "base": {
+            "correct": 24,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 34,
+            "cases": 36
+          },
+          "gains": 12,
+          "losses": 2
+        },
+        "locale": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "mean": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "net": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "pairs": {
+          "base": {
+            "correct": 12,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 14,
+            "cases": 18
+          },
+          "gains": 4,
+          "losses": 2
+        },
+        "ranks": {
+          "base": {
+            "correct": 25,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 35,
+            "cases": 36
+          },
+          "gains": 10,
+          "losses": 0
+        },
+        "ratio": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "stock": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "time": {
+          "base": {
+            "correct": 34,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 2,
+          "losses": 0
+        },
+        "weighted": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "zip": {
+          "base": {
+            "correct": 17,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 17,
+            "cases": 18
+          },
+          "gains": 1,
+          "losses": 1
+        }
+      },
+      "language": {
+        "en": {
+          "base": {
+            "correct": 212,
+            "cases": 240
+          },
+          "guide": {
+            "correct": 225,
+            "cases": 240
+          },
+          "gains": 20,
+          "losses": 7
+        },
+        "id": {
+          "base": {
+            "correct": 132,
+            "cases": 132
+          },
+          "guide": {
+            "correct": 131,
+            "cases": 132
+          },
+          "gains": 0,
+          "losses": 1
+        },
+        "mix": {
+          "base": {
+            "correct": 120,
+            "cases": 132
+          },
+          "guide": {
+            "correct": 130,
+            "cases": 132
+          },
+          "gains": 11,
+          "losses": 1
+        }
+      },
+      "batches": [
+        {
+          "size": 1,
+          "stable": 1,
+          "results": [
+            1,
+            1
+          ]
+        },
+        {
+          "size": 3,
+          "stable": 3,
+          "results": [
+            3,
+            3
+          ]
+        },
+        {
+          "size": 5,
+          "stable": 4,
+          "results": [
+            4,
+            5
+          ]
+        },
+        {
+          "size": 9,
+          "stable": 8,
+          "results": [
+            9,
+            8
+          ]
+        },
+        {
+          "size": 12,
+          "stable": 11,
+          "results": [
+            12,
+            11
+          ]
+        }
+      ],
+      "previous": {
+        "base": 100,
+        "guide": 99
+      },
       "sql": {
         "base": {
           "correct": 108,
@@ -242,63 +1561,492 @@
             "pairs": 18
           }
         }
-      }
+      },
+      "calibration": {
+        "model": "gpt-5.6-luna",
+        "attempts": 72,
+        "valid": 60,
+        "correct": 60,
+        "high_confidence_errors": 0,
+        "mean_confidence": 100.0,
+        "brier": 0.0
+      },
+      "history": [
+        94,
+        99,
+        93
+      ]
     },
     {
       "model": "gpt-6-luna",
       "cli": "codex-cli 0.180.0-alpha.5.1",
-      "base": {
-        "correct": 44,
-        "attempts": 108,
-        "ungraded": 0,
-        "invalid": 0,
-        "policy": 0,
-        "batches": 12,
-        "elapsed_ms": 68454,
-        "tokens": 132165,
-        "usage_records": 12,
-        "retries": 0,
-        "by_topic": {
-          "diff": 9,
-          "pairs": 1,
-          "zip": 5,
-          "ci": 18,
-          "deps": 8,
-          "budget": 3
+      "profile": "audit",
+      "overall": {
+        "base": {
+          "correct": 328,
+          "cases": 504,
+          "fields": 1201,
+          "per_field": [
+            418,
+            359,
+            424
+          ],
+          "errors": {
+            "one_field": 41,
+            "multiple_fields": 32,
+            "off_by_one": 76,
+            "permutation": 3,
+            "invalid": 24
+          },
+          "tokens": 490546,
+          "elapsed_ms": 291781,
+          "retries": 0,
+          "tokens_per_correct": 1495.6
         },
-        "median_batch_ms": 5609.5,
-        "tokens_per_correct": 3004
-      },
-      "guide": {
-        "correct": 44,
-        "attempts": 108,
-        "ungraded": 0,
-        "invalid": 0,
-        "policy": 0,
-        "batches": 12,
-        "elapsed_ms": 73611,
-        "tokens": 132840,
-        "usage_records": 12,
-        "retries": 0,
-        "by_topic": {
-          "diff": 7,
-          "pairs": 1,
-          "zip": 3,
-          "ci": 18,
-          "deps": 8,
-          "budget": 7
+        "guide": {
+          "correct": 328,
+          "cases": 504,
+          "fields": 1199,
+          "per_field": [
+            428,
+            371,
+            400
+          ],
+          "errors": {
+            "multiple_fields": 59,
+            "off_by_one": 73,
+            "one_field": 29,
+            "permutation": 3,
+            "invalid": 12
+          },
+          "tokens": 493159,
+          "elapsed_ms": 306098,
+          "retries": 0,
+          "tokens_per_correct": 1503.5
         },
-        "median_batch_ms": 5922.0,
-        "tokens_per_correct": 3019
+        "gains": 45,
+        "losses": 45
       },
-      "paired": {
-        "gains": 7,
-        "losses": 7,
-        "both": 37,
-        "neither": 57
+      "split": {
+        "project": {
+          "base": {
+            "correct": 48,
+            "cases": 108,
+            "fields": 229,
+            "per_field": [
+              87,
+              61,
+              81
+            ],
+            "errors": {
+              "multiple_fields": 23,
+              "one_field": 17,
+              "off_by_one": 20
+            },
+            "tokens": 132385,
+            "elapsed_ms": 67454,
+            "retries": 0,
+            "tokens_per_correct": 2758.0
+          },
+          "guide": {
+            "correct": 47,
+            "cases": 108,
+            "fields": 214,
+            "per_field": [
+              87,
+              67,
+              60
+            ],
+            "errors": {
+              "off_by_one": 15,
+              "multiple_fields": 37,
+              "one_field": 9
+            },
+            "tokens": 132994,
+            "elapsed_ms": 75125,
+            "retries": 0,
+            "tokens_per_correct": 2829.7
+          },
+          "gains": 5,
+          "losses": 6
+        },
+        "reserved": {
+          "base": {
+            "correct": 57,
+            "cases": 72,
+            "fields": 175,
+            "per_field": [
+              60,
+              57,
+              58
+            ],
+            "errors": {
+              "one_field": 1,
+              "multiple_fields": 2,
+              "invalid": 12
+            },
+            "tokens": 64834,
+            "elapsed_ms": 42828,
+            "retries": 0,
+            "tokens_per_correct": 1137.4
+          },
+          "guide": {
+            "correct": 61,
+            "cases": 72,
+            "fields": 194,
+            "per_field": [
+              72,
+              61,
+              61
+            ],
+            "errors": {
+              "multiple_fields": 11
+            },
+            "tokens": 65008,
+            "elapsed_ms": 38343,
+            "retries": 0,
+            "tokens_per_correct": 1065.7
+          },
+          "gains": 7,
+          "losses": 3
+        },
+        "synthetic": {
+          "base": {
+            "correct": 223,
+            "cases": 324,
+            "fields": 797,
+            "per_field": [
+              271,
+              241,
+              285
+            ],
+            "errors": {
+              "off_by_one": 56,
+              "multiple_fields": 7,
+              "permutation": 3,
+              "one_field": 23,
+              "invalid": 12
+            },
+            "tokens": 293327,
+            "elapsed_ms": 181499,
+            "retries": 0,
+            "tokens_per_correct": 1315.4
+          },
+          "guide": {
+            "correct": 220,
+            "cases": 324,
+            "fields": 791,
+            "per_field": [
+              269,
+              243,
+              279
+            ],
+            "errors": {
+              "off_by_one": 58,
+              "multiple_fields": 11,
+              "permutation": 3,
+              "one_field": 20,
+              "invalid": 12
+            },
+            "tokens": 295157,
+            "elapsed_ms": 192630,
+            "retries": 0,
+            "tokens_per_correct": 1341.6
+          },
+          "gains": 33,
+          "losses": 36
+        }
       },
-      "billed_cost": null,
-      "previous_guide": 37,
+      "topic": {
+        "budget": {
+          "base": {
+            "correct": 6,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 4,
+            "cases": 18
+          },
+          "gains": 1,
+          "losses": 3
+        },
+        "ceil": {
+          "base": {
+            "correct": 5,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 7,
+            "cases": 36
+          },
+          "gains": 5,
+          "losses": 3
+        },
+        "ci": {
+          "base": {
+            "correct": 18,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 18,
+            "cases": 18
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "cut": {
+          "base": {
+            "correct": 29,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 29,
+            "cases": 36
+          },
+          "gains": 5,
+          "losses": 5
+        },
+        "deps": {
+          "base": {
+            "correct": 8,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 8,
+            "cases": 18
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "diff": {
+          "base": {
+            "correct": 11,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 11,
+            "cases": 18
+          },
+          "gains": 1,
+          "losses": 1
+        },
+        "distinct": {
+          "base": {
+            "correct": 6,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 5,
+            "cases": 36
+          },
+          "gains": 3,
+          "losses": 4
+        },
+        "locale": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "mean": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "net": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 24,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 12
+        },
+        "pairs": {
+          "base": {
+            "correct": 0,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 1,
+            "cases": 18
+          },
+          "gains": 1,
+          "losses": 0
+        },
+        "ranks": {
+          "base": {
+            "correct": 16,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 11,
+            "cases": 36
+          },
+          "gains": 7,
+          "losses": 12
+        },
+        "ratio": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "stock": {
+          "base": {
+            "correct": 36,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 0,
+          "losses": 0
+        },
+        "time": {
+          "base": {
+            "correct": 23,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 36,
+            "cases": 36
+          },
+          "gains": 13,
+          "losses": 0
+        },
+        "weighted": {
+          "base": {
+            "correct": 21,
+            "cases": 36
+          },
+          "guide": {
+            "correct": 25,
+            "cases": 36
+          },
+          "gains": 7,
+          "losses": 3
+        },
+        "zip": {
+          "base": {
+            "correct": 5,
+            "cases": 18
+          },
+          "guide": {
+            "correct": 5,
+            "cases": 18
+          },
+          "gains": 2,
+          "losses": 2
+        }
+      },
+      "language": {
+        "en": {
+          "base": {
+            "correct": 148,
+            "cases": 240
+          },
+          "guide": {
+            "correct": 141,
+            "cases": 240
+          },
+          "gains": 10,
+          "losses": 17
+        },
+        "id": {
+          "base": {
+            "correct": 81,
+            "cases": 132
+          },
+          "guide": {
+            "correct": 97,
+            "cases": 132
+          },
+          "gains": 26,
+          "losses": 10
+        },
+        "mix": {
+          "base": {
+            "correct": 99,
+            "cases": 132
+          },
+          "guide": {
+            "correct": 90,
+            "cases": 132
+          },
+          "gains": 9,
+          "losses": 18
+        }
+      },
+      "batches": [
+        {
+          "size": 1,
+          "stable": 0,
+          "results": [
+            0,
+            1
+          ]
+        },
+        {
+          "size": 3,
+          "stable": 0,
+          "results": [
+            0,
+            2
+          ]
+        },
+        {
+          "size": 5,
+          "stable": 1,
+          "results": [
+            0,
+            1
+          ]
+        },
+        {
+          "size": 9,
+          "stable": 0,
+          "results": [
+            0,
+            1
+          ]
+        },
+        {
+          "size": 12,
+          "stable": 0,
+          "results": [
+            2,
+            4
+          ]
+        }
+      ],
+      "previous": {
+        "base": 44,
+        "guide": 44
+      },
       "sql": {
         "base": {
           "correct": 90,
@@ -330,14 +2078,37 @@
             "pairs": 18
           }
         }
-      }
+      },
+      "calibration": {
+        "model": "gpt-6-luna",
+        "attempts": 72,
+        "valid": 60,
+        "correct": 44,
+        "high_confidence_errors": 16,
+        "mean_confidence": 99.77,
+        "brier": 0.26369
+      },
+      "history": [
+        37,
+        44,
+        47
+      ]
     }
   ],
-  "guide_chars": {
-    "full": 32640,
-    "focused": 3356
+  "context": {
+    "previous": {
+      "revision": "854bdbec744477faed07efc9bdce8be7e82e9197",
+      "quick": 80134,
+      "standard": 84094,
+      "files": 102176
+    },
+    "current": {
+      "quick": 58770,
+      "standard": 62730,
+      "files": 101788
+    }
   },
-  "revision": "854bdbec744477faed07efc9bdce8be7e82e9197",
+  "revision": "6c1c1338134d1bb709b10d47f12eece747b2ba09",
   "platforms": [
     {
       "name": "Codex",

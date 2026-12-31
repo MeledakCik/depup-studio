@@ -13,6 +13,45 @@ import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
 
 const source = "https://github.com/MeledakCik/skill-ai-deepresearch/blob/" + foundation.revision;
+const numberChecks: Record<SkillId, string> = {
+  "deep-research-council": "Cocokkan penyebut antar sumber.",
+  "academic-writing": "Cocokkan jumlah sampel di tiap tabel.",
+  "platform-migration": "Hitung bagian yang tumpang tindih sekali per tahap.",
+  "document-intelligence": "Cocokkan penjumlahan tiap baris dengan total faktur.",
+  "natural-writing": "Pertahankan nilai dan satuan asli.",
+  "technical-docs-and-adr": "Hitung ulang hasil pada contoh.",
+  "product-discovery-and-specs": "Tentukan nilai awal dan periode target.",
+  "ai-video-production": "Cocokkan laju bingkai dan durasi tiap potongan.",
+  "research-data-analysis": "Periksa bobot dan baris yang hilang.",
+  "database-and-storage": "Periksa jumlah baris per kunci setelah penggabungan.",
+  "business-intelligence": "Jumlahkan pembilang dan penyebut sebelum membagi.",
+  "performance-and-cost-engineering": "Samakan satuan dan periode tagihan.",
+  "web-ui-design": "Cocokkan jumlah lebar dan jarak dengan lebar layar.",
+  "ui-component-motion": "Masukkan jeda dalam durasi total.",
+  "accessibility-engineering": "Periksa rasio kontras sebelum pembulatan.",
+  "localization-engineering": "Pastikan tanda desimal dan pemisah ribuan.",
+  "software-testing": "Pisahkan tes yang dilewati dari tes yang lulus.",
+  "android-compose": "Periksa kerapatan layar sebelum mengonversi dp.",
+  "ios-development": "Bedakan satuan poin dan piksel.",
+  "desktop-development": "Periksa skala di tiap monitor.",
+  "api-backend-architecture": "Hitung ID unik lintas halaman.",
+  "mcp-server-development": "Cocokkan ID permintaan dengan ID respons.",
+  "project-scaffolding": "Kecualikan berkas yang dibuat otomatis.",
+  "agent-evaluation-observability": "Pasangkan skor berdasarkan ID kasus.",
+  "debugging-and-observability": "Periksa durasi yang saling tumpang tindih.",
+  "incident-response-and-forensics": "Samakan zona waktu ke UTC sebelum menghitung.",
+  "ai-llm-engineering": "Pisahkan token dalam cache dan token yang ditagihkan.",
+  "token-efficiency": "Tandai estimasi dan tahap pembulatan.",
+  "usage-limit-recovery": "Periksa zona waktu pembaruan dan sisa kuota.",
+  "skill-development-and-evaluation": "Pisahkan perbaikan dari penurunan hasil.",
+  "release-engineering": "Cocokkan jumlah perubahan per berkas.",
+  "skill-security-audit": "Hitung temuan unik per cakupan.",
+  "application-security": "Kelompokkan temuan menurut kontrol yang terdampak.",
+  "infrastructure-iac": "Periksa kapasitas saat beban normal dan puncak.",
+  "codebase-memory": "Hitung hanya revisi yang masih berlaku.",
+  "hermes-agent": "Pisahkan pemakaian per profil aktif.",
+  "mcp-workspace": "Hitung setiap tindakan yang terkonfirmasi sekali.",
+};
 const tools: Record<string, [string, string]> = {
   source: ["Sumber primer", "Primary sources"],
   document: ["Dokumen asli", "Source document"],
@@ -53,7 +92,16 @@ export function FoundationReview({ lang }: { lang: Lang }) {
       <div aria-live="polite" className="foundation-instruction">
         <strong><ClipboardCheck size={19} aria-hidden="true" />{id ? "Contoh verifikasi" : "Example check"}</strong>
         <p>{item[lang]}</p>
+        <div className="math-cue">{id ? numberChecks[skill] : tool.cue}</div>
         <small className="foundation-tool">{id ? "Contoh alat atau sumber" : "Example tool or source"} · {tools[tool.capability][id ? 0 : 1]} · {tool.checks} {id ? "uji otomatis" : "automated checks"}</small>
+        <details className="math-example">
+          <summary>{id ? "Hasil satu soal hitung untuk skill ini" : "One calculation tested for this skill"}</summary>
+          <small>{id ? "Angka tepat dari tiga hasil, tanpa alat. Satu soal belum mengukur mutu seluruh skill." : "Correct numbers out of three without tools. One example cannot measure overall skill quality."}</small>
+          {tool.examples.map(row=><div key={row.model}>
+            <b>{row.model.toUpperCase()}</b>
+            <span>{id?"Tanpa panduan":"Without guide"} {(row.invalid as string[]).includes("base") ? (id?"format salah":"invalid format") : row.base+"/3"} · {id?"Dengan panduan":"With guide"} {(row.invalid as string[]).includes("guide") ? (id?"format salah":"invalid format") : row.guide+"/3"}</span>
+          </div>)}
+        </details>
         <div className="film-links">
           <Link className="skill-inline" href={localePath("/skills/" + skill, lang)}>{id ? "Buka panduan" : "Open guide"} →</Link>
           <Link className="skill-inline" href={localePath("/skills/" + target.id, lang)}>{id ? "Terkait" : "Related"} · {target.name} ↗</Link>
@@ -68,6 +116,7 @@ export function FoundationReview({ lang }: { lang: Lang }) {
     <div className="film-links">
       <a className="skill-inline" href={source + "/training/agent-capabilities/precision-v18.6.md"}>{id ? "25 latihan praktik" : "25 exercises in Indonesian"} ↗</a>
       <a className="skill-inline" href={source + "/evals/foundation/report.json"}>{id ? "Laporan per skill" : "Per-skill report"} ↗</a>
+      <a className="skill-inline" href={source + "/evals/math19/domain.py"}>{id ? "37 soal hitung" : "37 calculation examples"} ↗</a>
       <a className="skill-inline" href={`/skill-downloads/${foundation.version}/sha256.json`}>SHA-256 ↗</a>
     </div>
   </div>;

@@ -85,25 +85,40 @@ async function verify(page) {
     {
       const field = require("../../components/skills/field-results.json");
       const options = page.locator("#field-results .bench-controls [role=group]");
-      const verifyCounts = async row => {
+      const verifyCounts = async (row, topics) => {
         const expected = [row.base.correct, row.guide.correct];
         const actual = await page.locator(".field-outcome strong").allTextContents();
         assert.deepEqual(actual.map(x=>parseInt(x)), expected);
-        assert.equal(await page.locator(".field-breakdown tbody tr").count(),6);
+        assert.equal(await page.locator(".field-breakdown tbody tr").count(),topics);
       };
       await click(".field-breakdown summary");
-      for (const [i, row] of field.runs.entries()) {
-        await options.last().locator("button").nth(i).click();
-        await verifyCounts(row);
+      await click(".math-groups summary");
+      assert.equal(await page.locator(".math-groups tbody tr").count(),3);
+      await click(".math-groups summary");
+      for (const mode of [0, 1, 2]) {
+        await options.first().locator("button").nth(mode).click();
+        for (const [i, row] of field.runs.entries()) {
+          await options.last().locator("button").nth(i).click();
+          await verifyCounts([row.overall, row.split.project, row.sql][mode], mode === 0 ? 17 : 6);
+        }
       }
-      await options.first().locator("button").last().click();
-      for (const [i, row] of field.runs.entries()) {
-        await options.last().locator("button").nth(i).click();
-        await verifyCounts(row.sql);
-      }
-      assert.match(await page.locator(".foundation-tool").innerText(), /11/);
-      assert.match(await page.locator("#field-results .field-caption").innerText(), /407/);
+      assert.match(await page.locator(".foundation-tool").innerText(), /30/);
+      await click(".math-example summary");
+      assert.equal(await page.locator(".math-example div").count(), 2);
+      await click(".math-example summary");
+      assert.match(await page.locator("#field-results .field-caption").innerText(), /1[,.]110/);
       await click(".field-breakdown summary");
+      await click(".math-practice summary");
+      for (const [idx, expected] of [[3,2,2], [25,5,4], [5,2,2]].entries()) {
+        await page.locator(".math-practice > .math-options button").nth(idx).click();
+        const inputs = page.locator(".math-fields input");
+        for (const [i,n] of expected.entries()) await inputs.nth(i).fill(String(n));
+        await click(".math-practice [type=submit]");
+        assert.match(await page.locator(".math-practice [role=status]").textContent(), /3\/3/);
+        await inputs.last().fill("0");
+        assert.equal(await page.locator(".math-fields [aria-invalid=true]").count(),1);
+      }
+      await click(".math-practice summary");
       const apps = page.locator(".field-host");
       assert.equal(await apps.count(), 9);
       for (const [i, app] of field.platforms.entries()) {
