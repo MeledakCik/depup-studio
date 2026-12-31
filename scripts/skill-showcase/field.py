@@ -13,12 +13,14 @@ def export(repo, revision):
         raise ValueError("Use the full public revision")
     def read(name):
         return json.loads(subprocess.check_output(
-            ["git", "-C", repo, "show", revision + ":evals/field19/" + name + ".json"]))
-    data = read("report")
-    data.update(revision=revision, platforms=read("platforms"))
+            ["git", "-C", repo, "show", revision + ":evals/" + name + ".json"]))
+    data = read("focus19/report")
+    if data["cases_sha256"] != read("field19/report")["cases_sha256"]:
+        raise ValueError("The previous comparison used a different case set")
+    data.update(revision=revision, platforms=read("field19/platforms"), platform_version="19.0.0")
     if len(data["runs"]) != 2 or len(data["platforms"]) != 9 or data["cases"] != 108:
         raise ValueError("Unexpected evaluation scope")
-    for run in [*data["runs"], data["sql"]]:
+    for run in [*data["runs"], *(r["sql"] for r in data["runs"])]:
         for mode in ("base", "guide"):
             stats = run[mode]
             if stats["attempts"] != data["cases"] or stats["correct"] != sum(stats["by_topic"].values()):

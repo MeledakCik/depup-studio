@@ -31,6 +31,10 @@ async function verify(page) {
     await click("#setup-host");
     await click("#setup-host-option-1");
     assert.equal(await page.locator("#app-choice-value").textContent(), "Claude Code");
+    await click(".run-check summary");
+    assert.match(await page.locator(".run-check code").innerText(), /number_check\.py --auto/);
+    assert.match(await page.locator(".run-check a").getAttribute("href"), /focus19\/example\.json$/);
+    await click(".run-check summary");
     await open("start");
     await click(".skill-lens button:nth-child(3)");
     await page.locator(".skill-lens li").first().waitFor();
@@ -93,7 +97,12 @@ async function verify(page) {
         await verifyCounts(row);
       }
       await options.first().locator("button").last().click();
-      await verifyCounts(field.sql);
+      for (const [i, row] of field.runs.entries()) {
+        await options.last().locator("button").nth(i).click();
+        await verifyCounts(row.sql);
+      }
+      assert.match(await page.locator(".foundation-tool").innerText(), /11/);
+      assert.match(await page.locator("#field-results .field-caption").innerText(), /407/);
       await click(".field-breakdown summary");
       const apps = page.locator(".field-host");
       assert.equal(await apps.count(), 9);

@@ -1,153 +1,343 @@
 {
+  "version": "19.1.0",
   "cases_sha256": "456d647434fc6dda233f5b9abec4f507aea4c485346e03ba770843570aa3d17c",
   "cases": 108,
   "batch_size": 9,
+  "queries_per_mode": 6,
+  "checks": 407,
+  "skills": {
+    "deep-research-council": {
+      "capability": "source",
+      "checks": 11
+    },
+    "platform-migration": {
+      "capability": "source",
+      "checks": 11
+    },
+    "research-data-analysis": {
+      "capability": "query",
+      "checks": 11
+    },
+    "web-ui-design": {
+      "capability": "browser",
+      "checks": 11
+    },
+    "ui-component-motion": {
+      "capability": "browser",
+      "checks": 11
+    },
+    "natural-writing": {
+      "capability": "document",
+      "checks": 11
+    },
+    "academic-writing": {
+      "capability": "source",
+      "checks": 11
+    },
+    "project-scaffolding": {
+      "capability": "test",
+      "checks": 11
+    },
+    "infrastructure-iac": {
+      "capability": "artifact",
+      "checks": 11
+    },
+    "database-and-storage": {
+      "capability": "query",
+      "checks": 11
+    },
+    "api-backend-architecture": {
+      "capability": "test",
+      "checks": 11
+    },
+    "debugging-and-observability": {
+      "capability": "trace",
+      "checks": 11
+    },
+    "ai-llm-engineering": {
+      "capability": "trace",
+      "checks": 11
+    },
+    "release-engineering": {
+      "capability": "artifact",
+      "checks": 11
+    },
+    "performance-and-cost-engineering": {
+      "capability": "query",
+      "checks": 11
+    },
+    "incident-response-and-forensics": {
+      "capability": "trace",
+      "checks": 11
+    },
+    "technical-docs-and-adr": {
+      "capability": "document",
+      "checks": 11
+    },
+    "product-discovery-and-specs": {
+      "capability": "document",
+      "checks": 11
+    },
+    "android-compose": {
+      "capability": "test",
+      "checks": 11
+    },
+    "skill-development-and-evaluation": {
+      "capability": "trace",
+      "checks": 11
+    },
+    "agent-evaluation-observability": {
+      "capability": "trace",
+      "checks": 11
+    },
+    "skill-security-audit": {
+      "capability": "artifact",
+      "checks": 11
+    },
+    "application-security": {
+      "capability": "artifact",
+      "checks": 11
+    },
+    "software-testing": {
+      "capability": "test",
+      "checks": 11
+    },
+    "ai-video-production": {
+      "capability": "document",
+      "checks": 11
+    },
+    "token-efficiency": {
+      "capability": "trace",
+      "checks": 11
+    },
+    "mcp-server-development": {
+      "capability": "test",
+      "checks": 11
+    },
+    "mcp-workspace": {
+      "capability": "structured",
+      "checks": 11
+    },
+    "codebase-memory": {
+      "capability": "artifact",
+      "checks": 11
+    },
+    "hermes-agent": {
+      "capability": "artifact",
+      "checks": 11
+    },
+    "ios-development": {
+      "capability": "test",
+      "checks": 11
+    },
+    "desktop-development": {
+      "capability": "test",
+      "checks": 11
+    },
+    "accessibility-engineering": {
+      "capability": "browser",
+      "checks": 11
+    },
+    "document-intelligence": {
+      "capability": "document",
+      "checks": 11
+    },
+    "business-intelligence": {
+      "capability": "query",
+      "checks": 11
+    },
+    "localization-engineering": {
+      "capability": "browser",
+      "checks": 11
+    },
+    "usage-limit-recovery": {
+      "capability": "trace",
+      "checks": 11
+    }
+  },
   "runs": [
     {
       "model": "gpt-5.6-luna",
       "cli": "codex-cli 0.180.0-alpha.5.1",
       "base": {
-        "correct": 98,
+        "correct": 100,
         "attempts": 108,
         "ungraded": 0,
         "invalid": 0,
         "policy": 0,
         "batches": 12,
-        "elapsed_ms": 279062,
-        "tokens": 140068,
-        "usage_records": 12,
-        "retries": 1,
-        "by_topic": {
-          "diff": 18,
-          "pairs": 13,
-          "zip": 18,
-          "ci": 18,
-          "deps": 13,
-          "budget": 18
-        },
-        "median_batch_ms": 18281.0,
-        "tokens_per_correct": null
-      },
-      "guide": {
-        "correct": 94,
-        "attempts": 108,
-        "ungraded": 0,
-        "invalid": 0,
-        "policy": 0,
-        "batches": 12,
-        "elapsed_ms": 256765,
-        "tokens": 146248,
+        "elapsed_ms": 274094,
+        "tokens": 140424,
         "usage_records": 12,
         "retries": 0,
         "by_topic": {
-          "diff": 17,
-          "pairs": 8,
-          "zip": 18,
+          "diff": 18,
+          "pairs": 14,
+          "zip": 17,
           "ci": 18,
           "deps": 15,
           "budget": 18
         },
-        "median_batch_ms": 19312.5,
-        "tokens_per_correct": 1556
+        "median_batch_ms": 19187.5,
+        "tokens_per_correct": 1404
+      },
+      "guide": {
+        "correct": 99,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 278547,
+        "tokens": 141072,
+        "usage_records": 12,
+        "retries": 0,
+        "by_topic": {
+          "diff": 16,
+          "pairs": 16,
+          "zip": 17,
+          "ci": 18,
+          "deps": 14,
+          "budget": 18
+        },
+        "median_batch_ms": 19117.0,
+        "tokens_per_correct": 1425
       },
       "paired": {
-        "gains": 3,
-        "losses": 7,
-        "both": 91,
-        "neither": 7
+        "gains": 4,
+        "losses": 5,
+        "both": 95,
+        "neither": 4
       },
-      "billed_cost": null
+      "billed_cost": null,
+      "previous_guide": 94,
+      "sql": {
+        "base": {
+          "correct": 108,
+          "attempts": 108,
+          "queries": 6,
+          "elapsed_ms": 60141,
+          "tokens": 64132,
+          "by_topic": {
+            "ci": 18,
+            "diff": 18,
+            "deps": 18,
+            "zip": 18,
+            "budget": 18,
+            "pairs": 18
+          }
+        },
+        "guide": {
+          "correct": 108,
+          "attempts": 108,
+          "queries": 6,
+          "elapsed_ms": 83468,
+          "tokens": 66139,
+          "by_topic": {
+            "ci": 18,
+            "diff": 18,
+            "deps": 18,
+            "zip": 18,
+            "budget": 18,
+            "pairs": 18
+          }
+        }
+      }
     },
     {
       "model": "gpt-6-luna",
       "cli": "codex-cli 0.180.0-alpha.5.1",
       "base": {
-        "correct": 47,
+        "correct": 44,
         "attempts": 108,
         "ungraded": 0,
         "invalid": 0,
         "policy": 0,
         "batches": 12,
-        "elapsed_ms": 75016,
-        "tokens": 132169,
+        "elapsed_ms": 68454,
+        "tokens": 132165,
         "usage_records": 12,
         "retries": 0,
         "by_topic": {
-          "diff": 11,
-          "pairs": 3,
+          "diff": 9,
+          "pairs": 1,
+          "zip": 5,
+          "ci": 18,
+          "deps": 8,
+          "budget": 3
+        },
+        "median_batch_ms": 5609.5,
+        "tokens_per_correct": 3004
+      },
+      "guide": {
+        "correct": 44,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 73611,
+        "tokens": 132840,
+        "usage_records": 12,
+        "retries": 0,
+        "by_topic": {
+          "diff": 7,
+          "pairs": 1,
           "zip": 3,
           "ci": 18,
           "deps": 8,
-          "budget": 4
+          "budget": 7
         },
-        "median_batch_ms": 6015.5,
-        "tokens_per_correct": 2812
-      },
-      "guide": {
-        "correct": 37,
-        "attempts": 108,
-        "ungraded": 0,
-        "invalid": 0,
-        "policy": 0,
-        "batches": 12,
-        "elapsed_ms": 81296,
-        "tokens": 138858,
-        "usage_records": 12,
-        "retries": 0,
-        "by_topic": {
-          "diff": 6,
-          "pairs": 0,
-          "zip": 4,
-          "ci": 18,
-          "deps": 4,
-          "budget": 5
-        },
-        "median_batch_ms": 6179.5,
-        "tokens_per_correct": 3753
+        "median_batch_ms": 5922.0,
+        "tokens_per_correct": 3019
       },
       "paired": {
-        "gains": 5,
-        "losses": 15,
-        "both": 32,
-        "neither": 56
+        "gains": 7,
+        "losses": 7,
+        "both": 37,
+        "neither": 57
       },
-      "billed_cost": null
+      "billed_cost": null,
+      "previous_guide": 37,
+      "sql": {
+        "base": {
+          "correct": 90,
+          "attempts": 108,
+          "queries": 6,
+          "elapsed_ms": 40219,
+          "tokens": 62531,
+          "by_topic": {
+            "ci": 18,
+            "diff": 18,
+            "deps": 0,
+            "zip": 18,
+            "budget": 18,
+            "pairs": 18
+          }
+        },
+        "guide": {
+          "correct": 108,
+          "attempts": 108,
+          "queries": 6,
+          "elapsed_ms": 41750,
+          "tokens": 64312,
+          "by_topic": {
+            "ci": 18,
+            "diff": 18,
+            "deps": 18,
+            "zip": 18,
+            "budget": 18,
+            "pairs": 18
+          }
+        }
+      }
     }
   ],
-  "sql_model": "gpt-6-luna",
-  "sql": {
-    "base": {
-      "correct": 90,
-      "attempts": 108,
-      "queries": 6,
-      "elapsed_ms": 35593,
-      "tokens": 63531,
-      "by_topic": {
-        "ci": 18,
-        "diff": 18,
-        "deps": 0,
-        "zip": 18,
-        "budget": 18,
-        "pairs": 18
-      }
-    },
-    "guide": {
-      "correct": 108,
-      "attempts": 108,
-      "queries": 6,
-      "elapsed_ms": 36281,
-      "tokens": 66927,
-      "by_topic": {
-        "ci": 18,
-        "diff": 18,
-        "deps": 18,
-        "zip": 18,
-        "budget": 18,
-        "pairs": 18
-      }
-    }
+  "guide_chars": {
+    "full": 32640,
+    "focused": 3356
   },
-  "revision": "f17c4b2ee5045a04b469046aaf0598b896c5429e",
+  "revision": "854bdbec744477faed07efc9bdce8be7e82e9197",
   "platforms": [
     {
       "name": "Codex",
@@ -266,5 +456,6 @@
         "The legacy download was unavailable. An extension test in Devin opened the .windsurf rule and all 37 guides. Cascade remains untested."
       ]
     }
-  ]
+  ],
+  "platform_version": "19.0.0"
 }

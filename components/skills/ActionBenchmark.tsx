@@ -27,7 +27,7 @@ export function ActionBenchmark({ lang, skill, choose }: {
   const top = [...catalog].sort((a,b) => value(b.id) - value(a.id)).slice(0, 5);
   const number = (n: number) => n.toLocaleString(id ? "id-ID" : "en-US", {maximumFractionDigits: 1});
   return <section className="action-bench" id="plan-results" aria-labelledby="plan-title">
-    <span className="guide-eyebrow">v{data.version} · {data.tasks} {id ? "tugas simulasi" : "sample tasks"}</span>
+    <span className="guide-eyebrow">v{data.measured_version} · {data.tasks} {id ? "tugas simulasi" : "sample tasks"}</span>
     <h3 id="plan-title">{id ? "Apakah panduan membantu memilih langkah kerja?" : "Do guides help select a plan?"}</h3>
     <p>{id ? "Dua model lokal memilih satu dari 37 rencana. Bandingkan hasil saat model hanya membaca tindakan dengan saat model juga melihat masukan, keluaran, dan cara memeriksa hasil." :
       "Two local models picked one of 37 plans. Compare action text alone with a guide that adds inputs, outputs and checks."}</p>

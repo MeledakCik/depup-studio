@@ -28,7 +28,12 @@ def verify_packages(keys):
     field = load(DATA / "field-results.json")
     assert len(set(row["name"] for row in field["platforms"])) == 9
     assert len(field["runs"]) == 2 and len(field["revision"]) == 40
-    for series in [*field["runs"], field["sql"]]:
+    assert field["revision"] == foundation["revision"] and field["version"] == packages["release"]
+    assert field["skills"].keys() == keys.keys() and len(keys) == 37
+    assert field["checks"] == sum(r["checks"] for r in field["skills"].values()) == 407
+    assert 0 < field["guide_chars"]["focused"] < field["guide_chars"]["full"]
+    helpers = {"scripts/" + name + ".py" for name in ("task_plan", "tool_policy", "number_check")}
+    for series in [*field["runs"], *(r["sql"] for r in field["runs"])]:
         for mode in ("guide", "base"):
             row = series[mode]
             assert field["cases"] == row["attempts"] == 108
@@ -67,6 +72,7 @@ def verify_packages(keys):
         with archive.open("rb") as stream:
             assert hashlib.file_digest(stream, "sha256").hexdigest() == digests[archive.name]
         with ZipFile(archive) as z:
+            assert helpers <= set(z.namelist())
             assert z.testzip() is None and "LICENSE" in z.namelist()
             doc = z.read("skills/" + key + "/SKILL.md").decode("utf-8-sig")
             for depth in ("quick", "deep"):
@@ -81,6 +87,7 @@ def verify_packages(keys):
         with archive.open("rb") as stream:
             assert hashlib.file_digest(stream, "sha256").hexdigest() == digests[archive.name]
         with ZipFile(archive) as z:
+            assert helpers <= set(z.namelist())
             assert z.testzip() is None
             for key in keys:
                 name = "council-hermes-agent" if (host, key) == ("hermes", "hermes-agent") else key

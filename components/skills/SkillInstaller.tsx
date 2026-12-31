@@ -77,6 +77,20 @@ export function SkillInstaller({ lang, skill, onSelect, index, setIndex }: { ind
           <a className="skill-inline" href={repo + "/archive/refs/heads/main.zip"}>{id ? "Unduh repositori ZIP" : "Download repository ZIP"} <Download size={16} /></a>
         </div>
       </details>
+      {!chat && <details className="setup-instructions run-check">
+        <summary>{id ? "Coba pemilihan alat dan verifikasi angka" : "Try tool selection and check a calculation"}</summary>
+        <p>{id
+          ? "Setiap ZIP berisi alat bantu Python di folder scripts. Aplikasi menentukan alat yang tersedia dan izinnya. Perencana memilih yang sesuai dengan tugas dan anggaran. Anda juga bisa menguji contoh ini secara lokal."
+          : "Each ZIP includes Python helpers in the scripts folder. Your app supplies the available tools and permissions. The planner picks one that fits the task and budget. You can also try this example locally."}</p>
+        <p>{id
+          ? "Simpan contoh sebagai example.json di samping folder scripts. Dari folder hasil ekstraksi, jalankan perintah ini di PowerShell dengan Python 3.12."
+          : "Save the sample as example.json next to the scripts folder. From the extracted folder, run this PowerShell command with Python 3.12."}</p>
+        <code>Get-Content example.json -Raw | python scripts/number_check.py --auto</code>
+        <p>{id
+          ? "Perubahan dari 35/111 ke 80/111 adalah 40,54 poin persentase. Hasil yang cocok ditandai matched. Ubah nilai 40.54 menjadi 41.10 untuk melihat hasil reject."
+          : "The change from 35/111 to 80/111 is 40.54 percentage points. The result should say matched. Change 40.54 to 41.10 to see the checker return reject."}</p>
+        <a className="skill-inline" href={repo + "/blob/" + foundation.revision + "/evals/focus19/example.json"}>{id ? "Buka contoh JSON" : "View sample JSON"} <ArrowUpRight size={16} /></a>
+      </details>}
     </div>
   </section>;
 }

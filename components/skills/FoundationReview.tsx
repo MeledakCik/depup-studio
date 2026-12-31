@@ -8,15 +8,27 @@ import { catalog, type SkillId } from "./catalog";
 import { ActionBenchmark } from "./ActionBenchmark";
 import { PrecisionResults } from "./PrecisionResults";
 import foundation from "./foundation.json";
+import field from "./field-results.json";
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
 
 const source = "https://github.com/MeledakCik/skill-ai-deepresearch/blob/" + foundation.revision;
+const tools: Record<string, [string, string]> = {
+  source: ["Sumber primer", "Primary sources"],
+  document: ["Dokumen asli", "Source document"],
+  query: ["Kueri baca saja", "Read-only query"],
+  browser: ["Browser", "Browser"],
+  test: ["Tes terarah", "Targeted test"],
+  trace: ["Log eksekusi", "Execution trace"],
+  artifact: ["Berkas lokal", "Local file"],
+  structured: ["Konektor aplikasi", "App connector"],
+};
 
 export function FoundationReview({ lang }: { lang: Lang }) {
   const id = lang === "id";
   const [skill, setSkill] = useState<SkillId>("software-testing");
   const item = foundation.skills[skill];
+  const tool = field.skills[skill];
   const target = catalog.find(row => row.id === item.next)!;
   const gaps: string[] = item.gaps;
   const previous = !gaps.length ? (id ? "Lengkap" : "Complete")
@@ -41,6 +53,7 @@ export function FoundationReview({ lang }: { lang: Lang }) {
       <div aria-live="polite" className="foundation-instruction">
         <strong><ClipboardCheck size={19} aria-hidden="true" />{id ? "Contoh verifikasi" : "Example check"}</strong>
         <p>{item[lang]}</p>
+        <small className="foundation-tool">{id ? "Contoh alat atau sumber" : "Example tool or source"} · {tools[tool.capability][id ? 0 : 1]} · {tool.checks} {id ? "uji otomatis" : "automated checks"}</small>
         <div className="film-links">
           <Link className="skill-inline" href={localePath("/skills/" + skill, lang)}>{id ? "Buka panduan" : "Open guide"} →</Link>
           <Link className="skill-inline" href={localePath("/skills/" + target.id, lang)}>{id ? "Terkait" : "Related"} · {target.name} ↗</Link>

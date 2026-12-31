@@ -18,7 +18,7 @@ export function Compatibility({lang,skill}:{lang:Lang;skill:SkillId}){
     <table><thead><tr><th>{id?"Aplikasi":"Application"}</th><th>ZIP</th><th>{id?"Terbaca di aplikasi":"Skill discovery"}</th></tr></thead>
       <tbody>{Object.entries(formats).map(([key,label])=><tr key={key}><th scope="row">{label}</th>
         <td>{packages.packages[key as keyof typeof formats].includes(skill)?(id?"Lulus":"Pass"):"—"}</td>
-        <td>{key==="codex"&&discovery.skills.includes(skill)?(id?"Terbaca":"Detected")+" · "+discovery.version+" · "+discovery.date:key==="gemini"?(id?"Terbaca":"Detected")+" · 0.74.1":(id?"Belum terverifikasi":"Unverified")}</td>
+        <td>{key==="codex"&&discovery.skills.includes(skill)?(id?"Terbaca":"Detected")+" · "+discovery.version+" · "+discovery.date:key==="gemini"?(id?"Terbaca":"Detected")+" · 0.74.1 (v19.0.0)":(id?"Belum terverifikasi":"Unverified")}</td>
       </tr>)}<tr><th scope="row">ChatGPT</th><td>—</td><td>{id?"Instruksi manual":"Manual instructions"}</td></tr></tbody>
     </table>
     <p>{id?"Codex mengenali berkas di profil uji. Kemampuan menjalankan tugas tetap bergantung pada izin, alat, dan versi aplikasi.":"Codex detected the files in a test profile. Task execution still depends on permissions, tools and app version."}</p>
