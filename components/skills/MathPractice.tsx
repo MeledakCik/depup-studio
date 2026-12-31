@@ -15,11 +15,11 @@ const examples = [
     labels: [["Total barang", "Kotak terpisah", "Kotak gabungan"], ["Items", "Separate boxes", "Pooled boxes"]],
     solve: (x: number[]) => [x.reduce((a,b)=>a+b), x.reduce((a,b)=>a+Math.ceil(b/7),0), Math.ceil(x.reduce((a,b)=>a+b)/7)],
     tip: ["Bulatkan ke atas untuk setiap kiriman terpisah. Untuk gabungan, jumlahkan dulu.", "Round each separate shipment up. Add before rounding for one pooled shipment."] },
-  { title: ["Kode unik", "Unique codes"], values: [5, 3, 5, 8, 9, 8, 2],
+  { title: ["Kode unik", "Unique codes"], values: [5, 3, 5, 8, 9, 5, 2],
     goal: ["Hitung banyak kode yang berbeda, kemunculan tambahan, dan kode yang muncul lebih dari sekali.", "Count distinct codes, extra occurrences and distinct codes that repeat."],
     labels: [["Kode unik", "Tambahan", "Kode berulang"], ["Distinct", "Extra", "Repeated codes"]],
     solve: (x: number[]) => [new Set(x).size, x.length-new Set(x).size, new Set(x.filter((n,i)=>x.indexOf(n)!==i)).size],
-    tip: ["Tulis tiap kode satu kali lalu hitung berapa kali kode itu muncul.", "Write each code once, then count its occurrences."] },
+    tip: ["Kode 5 muncul tiga kali. Itu satu kode berulang dengan dua kemunculan tambahan.", "Code 5 occurs three times. That makes one repeated code with two extra occurrences."] },
 ];
 
 export function MathPractice({ lang }: {lang: Lang}) {

@@ -43,7 +43,7 @@ export function FieldResults({ lang }: {lang: Lang}) {
   return <>
     <section id="field-results" className="field-report" aria-labelledby="field-heading">
       <span className="guide-eyebrow">v{sql ? data.previous_version : data.version} · Codex CLI · {total} {id ? "kasus" : "cases"}</span>
-      <h2 id="field-heading">{id ? "Seberapa tepat hasil hitung AI?" : "How accurate are the calculations?"}</h2>
+      <h2 id="field-heading">{id ? "Arsip perbandingan model" : "Earlier model comparisons"}</h2>
       <p>{id ? "Satu kasus lulus jika ketiga angkanya tepat. Bandingkan 504 kasus tanpa alat, atau pilih Proyek dan SQLite untuk melihat 108 kasus yang sama dengan dua cara hitung."
         : "A case passes when all three numbers match. Explore 504 cases without tools, or switch between Project and SQLite to compare two methods on the same 108 cases."}</p>
       <div className="bench-controls">

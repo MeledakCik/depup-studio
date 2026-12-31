@@ -53,6 +53,16 @@ def export(repo, revision):
             batch["results"] = [r["correct"] for r in batch.pop("runs")]
     latest.update(revision=revision, platforms=data["platforms"], platform_version=data["platform_version"])
     DEST.write_bytes((json.dumps(latest, indent=2, ensure_ascii=False) + "\n").encode())
+    counts = read("count19/report")
+    counts["revision"] = revision
+    for row in counts["runs"]:
+        del row["topics"]
+        for pair in row["sections"].values():
+            for mode in ("base", "guide"):
+                stats = pair[mode]
+                for name in ("errors", "tokens_per_correct", "per_field"):
+                    del stats[name]
+    DEST.with_name("count-results.json").write_bytes((json.dumps(counts, indent=2) + "\n").encode())
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 {
-  "version": "19.2.0",
+  "version": "19.3.0",
   "baseline": "18.4.0",
   "scope": "synthetic field checks only",
   "controls": 370,
-  "revision": "6c1c1338134d1bb709b10d47f12eece747b2ba09",
+  "revision": "9f50e0462b922e0dacb5c7bf499285e54edd439e",
   "date": "2026-12-31",
   "skills": {
     "academic-writing": {

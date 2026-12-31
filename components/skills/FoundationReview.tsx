@@ -9,6 +9,7 @@ import { ActionBenchmark } from "./ActionBenchmark";
 import { PrecisionResults } from "./PrecisionResults";
 import foundation from "./foundation.json";
 import field from "./field-results.json";
+import counts from "./count-results.json";
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
 
@@ -94,8 +95,21 @@ export function FoundationReview({ lang }: { lang: Lang }) {
         <p>{item[lang]}</p>
         <div className="math-cue">{id ? numberChecks[skill] : tool.cue}</div>
         <small className="foundation-tool">{id ? "Contoh alat atau sumber" : "Example tool or source"} · {tools[tool.capability][id ? 0 : 1]} · {tool.checks} {id ? "uji otomatis" : "automated checks"}</small>
-        <details className="math-example">
-          <summary>{id ? "Hasil satu soal hitung untuk skill ini" : "One calculation tested for this skill"}</summary>
+        <details className="math-example count-example">
+          <summary>{id ? "Soal hitung untuk skill ini" : "Calculation for this skill"} · v{counts.version}</summary>
+          <small>{id ? "GPT-6 tanpa alat. Skor menunjukkan berapa angka yang tepat dalam satu soal. Hasil ini hanya berlaku untuk soal tersebut." : "GPT-6 without tools. Scores count correct numbers for one question and apply to that question only."}</small>
+          {counts.runs.map(row => {
+            const answer = row.skills[skill].domain;
+            const score = (value: number | null) => value == null ? (id ? "ditolak" : "rejected") : value + "/3";
+            return <div key={row.effort}>
+              <b>{row.effort === "high" ? (id ? "Penalaran tinggi" : "High reasoning") : (id ? "Penalaran rendah" : "Low reasoning")}</b>
+              <span>{id ? "Biasa" : "Plain"} {score(answer.base)} · {id ? "Panduan + format" : "Guide + format"} {score(answer.guide)}</span>
+            </div>;
+          })}
+          <a href="#count-results" className="skill-inline">{id ? "Bandingkan semua hasil" : "Compare all results"} ↑</a>
+        </details>
+        <details className="math-example archive-example">
+          <summary>{id ? "Arsip satu soal per model" : "Archived question by model"} · v{field.version}</summary>
           <small>{id ? "Angka tepat dari tiga hasil, tanpa alat. Satu soal belum mengukur mutu seluruh skill." : "Correct numbers out of three without tools. One example cannot measure overall skill quality."}</small>
           {tool.examples.map(row=><div key={row.model}>
             <b>{row.model.toUpperCase()}</b>

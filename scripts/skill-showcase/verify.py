@@ -28,7 +28,29 @@ def verify_packages(keys):
     field = load(DATA / "field-results.json")
     assert len(set(row["name"] for row in field["platforms"])) == 9
     assert len(field["runs"]) == 2 and len(field["revision"]) == 40
-    assert field["revision"] == foundation["revision"] and field["version"] == packages["release"]
+    assert field["revision"] == foundation["revision"] and field["version"] == "19.2.0"
+    counts = load(DATA / "count-results.json")
+    assert counts["revision"] == foundation["revision"] and counts["version"] == packages["release"]
+    assert [run["effort"] for run in counts["runs"]] == ["high", "low"]
+    for run in counts["runs"]:
+        assert run["skills"].keys() == keys.keys()
+        sections = run["sections"]
+        for name, pair in sections.items():
+            assert pair["guide"]["correct"] - pair["base"]["correct"] == pair["gains"] - pair["losses"]
+            for mode in ("base", "guide"):
+                data = pair[mode]
+                assert 0 <= data["valid"] <= data["batches"] - data["rejected"]
+                assert data["correct"] * 3 <= data["fields"] <= 3 * data["cases"]
+                if name in ("domain", "membership", "limits"):
+                    assert data["cases"] == 37
+                    assert data["correct"] == sum(row[name][mode] == 3 for row in run["skills"].values())
+                if name == "main":
+                    assert data["cases"] == 504 and data["batches"] == 45
+                if name == "new":
+                    assert data["cases"] == 74 and data["batches"] == 10
+    for name, row in counts["follow_up"].items():
+        assert row["single"]["cases"] == row["single"]["batches"] == 37
+        assert row["batch"]["correct"] == counts["runs"][1]["sections"][name]["guide"]["correct"]
     assert field["skills"].keys() == keys.keys() and len(keys) == 37
     assert field["checks"] == sum(r["checks"] for r in field["skills"].values()) == 1110
     assert field["fields"] == field["cases"] * 3 == 1512
@@ -36,7 +58,7 @@ def verify_packages(keys):
         assert item["manual"] == 19 and len(item["examples"]) == 2
         assert all(0 <= example[k] <= 3 for example in item["examples"] for k in ("guide", "base"))
     assert field["medium"]["project"]["guide"]["cases"] == 108
-    helpers = {"scripts/" + name + ".py" for name in ("task_plan", "tool_policy", "number_check", "mental_math")}
+    helpers = {"scripts/" + name + ".py" for name in ("task_plan", "tool_policy", "number_check", "mental_math", "counting")}
     for series in [r["sql"] for r in field["runs"]]:
         for mode in ("guide", "base"):
             row = series[mode]
