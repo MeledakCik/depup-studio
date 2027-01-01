@@ -1,0 +1,936 @@
+{
+  "version": "19.4.0",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "holdout_sha256": "803f0145a354da392debae46945dd2e03f5c80bbad6381f4bb6805025374118e",
+  "long_sha256": "25c0ed8dc4d3a899c33a4a68612fe792b1386829ecb82159f1ac9a6484b78aec",
+  "sections": {
+    "main": {
+      "base": {
+        "correct": 478,
+        "cases": 504,
+        "fields": 1479,
+        "per_field": [
+          495,
+          485,
+          499
+        ],
+        "batches": 45,
+        "errors": {
+          "off_by_one": 21,
+          "multiple_fields": 1,
+          "one_field": 4
+        },
+        "tokens_per_correct": null,
+        "valid": 45,
+        "rejected": 0,
+        "tokens": 509485,
+        "elapsed_ms": 731501,
+        "retries": 3
+      },
+      "guide": {
+        "correct": 489,
+        "cases": 504,
+        "fields": 1493,
+        "per_field": [
+          504,
+          491,
+          498
+        ],
+        "batches": 45,
+        "errors": {
+          "one_field": 6,
+          "off_by_one": 5,
+          "multiple_fields": 4
+        },
+        "tokens_per_correct": null,
+        "valid": 45,
+        "rejected": 0,
+        "tokens": 511358,
+        "elapsed_ms": 957607,
+        "retries": 2
+      },
+      "gains": 23,
+      "losses": 12,
+      "comparable": {
+        "cases": 504,
+        "base": 478,
+        "guide": 489
+      }
+    },
+    "project": {
+      "base": {
+        "correct": 97,
+        "cases": 108,
+        "fields": 313,
+        "per_field": [
+          107,
+          98,
+          108
+        ],
+        "batches": 12,
+        "errors": {
+          "off_by_one": 9,
+          "one_field": 2
+        },
+        "tokens_per_correct": null,
+        "valid": 12,
+        "rejected": 0,
+        "tokens": 140356,
+        "elapsed_ms": 248859,
+        "retries": 1
+      },
+      "guide": {
+        "correct": 95,
+        "cases": 108,
+        "fields": 307,
+        "per_field": [
+          108,
+          96,
+          103
+        ],
+        "batches": 12,
+        "errors": {
+          "off_by_one": 4,
+          "one_field": 5,
+          "multiple_fields": 4
+        },
+        "tokens_per_correct": 1476.1,
+        "valid": 12,
+        "rejected": 0,
+        "tokens": 140228,
+        "elapsed_ms": 232014,
+        "retries": 0
+      },
+      "gains": 8,
+      "losses": 10,
+      "comparable": {
+        "cases": 108,
+        "base": 97,
+        "guide": 95
+      }
+    },
+    "fresh": {
+      "base": {
+        "correct": 58,
+        "cases": 74,
+        "fields": 199,
+        "per_field": [
+          72,
+          67,
+          60
+        ],
+        "batches": 16,
+        "errors": {
+          "multiple_fields": 3,
+          "off_by_one": 11,
+          "one_field": 2
+        },
+        "tokens_per_correct": 3053.5,
+        "valid": 16,
+        "rejected": 0,
+        "tokens": 177105,
+        "elapsed_ms": 164673,
+        "retries": 0
+      },
+      "guide": {
+        "correct": 67,
+        "cases": 74,
+        "fields": 212,
+        "per_field": [
+          72,
+          71,
+          69
+        ],
+        "batches": 16,
+        "errors": {
+          "off_by_one": 5,
+          "multiple_fields": 2
+        },
+        "tokens_per_correct": 2659.0,
+        "valid": 16,
+        "rejected": 0,
+        "tokens": 178152,
+        "elapsed_ms": 171968,
+        "retries": 0
+      },
+      "gains": 14,
+      "losses": 5,
+      "comparable": {
+        "cases": 74,
+        "base": 58,
+        "guide": 67
+      }
+    },
+    "membership": {
+      "base": {
+        "correct": 37,
+        "cases": 37,
+        "fields": 111,
+        "per_field": [
+          37,
+          37,
+          37
+        ],
+        "batches": 5,
+        "errors": {},
+        "tokens_per_correct": 1535.8,
+        "valid": 5,
+        "rejected": 0,
+        "tokens": 56823,
+        "elapsed_ms": 70406,
+        "retries": 0
+      },
+      "guide": {
+        "correct": 37,
+        "cases": 37,
+        "fields": 111,
+        "per_field": [
+          37,
+          37,
+          37
+        ],
+        "batches": 5,
+        "errors": {},
+        "tokens_per_correct": 1543.5,
+        "valid": 5,
+        "rejected": 0,
+        "tokens": 57108,
+        "elapsed_ms": 68532,
+        "retries": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "comparable": {
+        "cases": 37,
+        "base": 37,
+        "guide": 37
+      }
+    },
+    "triple": {
+      "base": {
+        "correct": 32,
+        "cases": 37,
+        "fields": 100,
+        "per_field": [
+          35,
+          32,
+          33
+        ],
+        "batches": 8,
+        "errors": {
+          "multiple_fields": 2,
+          "off_by_one": 3
+        },
+        "tokens_per_correct": 2745.8,
+        "valid": 8,
+        "rejected": 0,
+        "tokens": 87867,
+        "elapsed_ms": 69031,
+        "retries": 0
+      },
+      "guide": {
+        "correct": 35,
+        "cases": 37,
+        "fields": 107,
+        "per_field": [
+          37,
+          35,
+          35
+        ],
+        "batches": 8,
+        "errors": {
+          "off_by_one": 1,
+          "multiple_fields": 1
+        },
+        "tokens_per_correct": 2527.6,
+        "valid": 8,
+        "rejected": 0,
+        "tokens": 88466,
+        "elapsed_ms": 75547,
+        "retries": 0
+      },
+      "gains": 5,
+      "losses": 2,
+      "comparable": {
+        "cases": 37,
+        "base": 32,
+        "guide": 35
+      }
+    },
+    "regions": {
+      "base": {
+        "correct": 26,
+        "cases": 37,
+        "fields": 99,
+        "per_field": [
+          37,
+          35,
+          27
+        ],
+        "batches": 8,
+        "errors": {
+          "off_by_one": 8,
+          "multiple_fields": 1,
+          "one_field": 2
+        },
+        "tokens_per_correct": 3432.2,
+        "valid": 8,
+        "rejected": 0,
+        "tokens": 89238,
+        "elapsed_ms": 95642,
+        "retries": 0
+      },
+      "guide": {
+        "correct": 32,
+        "cases": 37,
+        "fields": 105,
+        "per_field": [
+          35,
+          36,
+          34
+        ],
+        "batches": 8,
+        "errors": {
+          "off_by_one": 4,
+          "multiple_fields": 1
+        },
+        "tokens_per_correct": 2802.7,
+        "valid": 8,
+        "rejected": 0,
+        "tokens": 89686,
+        "elapsed_ms": 96421,
+        "retries": 0
+      },
+      "gains": 9,
+      "losses": 3,
+      "comparable": {
+        "cases": 37,
+        "base": 26,
+        "guide": 32
+      }
+    },
+    "long": {
+      "base": {
+        "correct": 29,
+        "cases": 37,
+        "fields": 103,
+        "per_field": [
+          37,
+          32,
+          34
+        ],
+        "batches": 13,
+        "errors": {
+          "off_by_one": 7,
+          "one_field": 1
+        },
+        "tokens_per_correct": 5111.0,
+        "valid": 13,
+        "rejected": 0,
+        "tokens": 148218,
+        "elapsed_ms": 217969,
+        "retries": 0
+      },
+      "guide": {
+        "correct": 28,
+        "cases": 37,
+        "fields": 101,
+        "per_field": [
+          34,
+          33,
+          34
+        ],
+        "batches": 13,
+        "errors": {
+          "off_by_one": 9
+        },
+        "tokens_per_correct": 5349.5,
+        "valid": 13,
+        "rejected": 0,
+        "tokens": 149786,
+        "elapsed_ms": 224173,
+        "retries": 0
+      },
+      "gains": 6,
+      "losses": 7,
+      "comparable": {
+        "cases": 37,
+        "base": 29,
+        "guide": 28
+      }
+    },
+    "domain": {
+      "base": {
+        "correct": 35,
+        "cases": 37,
+        "fields": 109,
+        "per_field": [
+          36,
+          36,
+          37
+        ],
+        "batches": 5,
+        "errors": {
+          "one_field": 2
+        },
+        "tokens_per_correct": 1573.7,
+        "valid": 5,
+        "rejected": 0,
+        "tokens": 55081,
+        "elapsed_ms": 46749,
+        "retries": 0
+      },
+      "guide": {
+        "correct": 35,
+        "cases": 37,
+        "fields": 108,
+        "per_field": [
+          35,
+          37,
+          36
+        ],
+        "batches": 5,
+        "errors": {
+          "one_field": 1,
+          "multiple_fields": 1
+        },
+        "tokens_per_correct": 1569.9,
+        "valid": 5,
+        "rejected": 0,
+        "tokens": 54947,
+        "elapsed_ms": 40359,
+        "retries": 0
+      },
+      "gains": 1,
+      "losses": 1,
+      "comparable": {
+        "cases": 37,
+        "base": 35,
+        "guide": 35
+      }
+    },
+    "limits": {
+      "base": {
+        "correct": 36,
+        "cases": 37,
+        "fields": 110,
+        "per_field": [
+          37,
+          36,
+          37
+        ],
+        "batches": 5,
+        "errors": {
+          "off_by_one": 1
+        },
+        "tokens_per_correct": 1553.1,
+        "valid": 5,
+        "rejected": 0,
+        "tokens": 55911,
+        "elapsed_ms": 60297,
+        "retries": 0
+      },
+      "guide": {
+        "correct": 33,
+        "cases": 37,
+        "fields": 106,
+        "per_field": [
+          37,
+          33,
+          36
+        ],
+        "batches": 5,
+        "errors": {
+          "off_by_one": 3,
+          "permutation": 1
+        },
+        "tokens_per_correct": 1693.2,
+        "valid": 5,
+        "rejected": 0,
+        "tokens": 55877,
+        "elapsed_ms": 57515,
+        "retries": 0
+      },
+      "gains": 1,
+      "losses": 4,
+      "comparable": {
+        "cases": 37,
+        "base": 36,
+        "guide": 33
+      }
+    }
+  },
+  "schema_test": {
+    "gains": 1,
+    "losses": 15,
+    "comparable": {
+      "cases": 37,
+      "text": 28,
+      "schema": 14
+    },
+    "text": {
+      "correct": 28,
+      "cases": 37,
+      "fields": 100,
+      "per_field": [
+        29,
+        36,
+        35
+      ],
+      "batches": 5,
+      "errors": {
+        "multiple_fields": 2,
+        "one_field": 4,
+        "off_by_one": 3
+      },
+      "tokens_per_correct": 2038.5,
+      "valid": 5,
+      "rejected": 0,
+      "tokens": 57079,
+      "elapsed_ms": 68530,
+      "retries": 0
+    },
+    "schema": {
+      "correct": 14,
+      "cases": 37,
+      "fields": 88,
+      "per_field": [
+        14,
+        37,
+        37
+      ],
+      "batches": 5,
+      "errors": {
+        "one_field": 17,
+        "off_by_one": 6
+      },
+      "tokens_per_correct": 4128.5,
+      "valid": 5,
+      "rejected": 0,
+      "tokens": 57799,
+      "elapsed_ms": 68032,
+      "retries": 0
+    }
+  },
+  "follow_up": {
+    "batch": {
+      "correct": 28,
+      "cases": 37,
+      "fields": 101,
+      "per_field": [
+        34,
+        33,
+        34
+      ],
+      "batches": 13,
+      "errors": {
+        "off_by_one": 9
+      },
+      "tokens_per_correct": 5349.5,
+      "valid": 13,
+      "rejected": 0,
+      "tokens": 149786,
+      "elapsed_ms": 224173,
+      "retries": 0
+    },
+    "single": {
+      "correct": 32,
+      "cases": 37,
+      "fields": 105,
+      "per_field": [
+        35,
+        35,
+        35
+      ],
+      "batches": 37,
+      "errors": {
+        "off_by_one": 3,
+        "multiple_fields": 1,
+        "one_field": 1
+      },
+      "tokens_per_correct": 12606.2,
+      "valid": 37,
+      "rejected": 0,
+      "tokens": 403399,
+      "elapsed_ms": 356592,
+      "retries": 0
+    },
+    "gains": 7,
+    "losses": 3
+  },
+  "skills": {
+    "academic-writing": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "accessibility-engineering": {
+      "long": {
+        "base": 2,
+        "guide": 2
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "agent-evaluation-observability": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "ai-llm-engineering": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 2,
+        "guide": 3
+      }
+    },
+    "ai-video-production": {
+      "long": {
+        "base": 3,
+        "guide": 2
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "android-compose": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "api-backend-architecture": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "application-security": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "business-intelligence": {
+      "long": {
+        "base": 2,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "codebase-memory": {
+      "long": {
+        "base": 2,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "database-and-storage": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "debugging-and-observability": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "deep-research-council": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "desktop-development": {
+      "long": {
+        "base": 3,
+        "guide": 2
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "document-intelligence": {
+      "long": {
+        "base": 3,
+        "guide": 2
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "hermes-agent": {
+      "long": {
+        "base": 2,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "incident-response-and-forensics": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "infrastructure-iac": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "ios-development": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "localization-engineering": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "mcp-server-development": {
+      "long": {
+        "base": 3,
+        "guide": 2
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "mcp-workspace": {
+      "long": {
+        "base": 3,
+        "guide": 2
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "natural-writing": {
+      "long": {
+        "base": 2,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "performance-and-cost-engineering": {
+      "long": {
+        "base": 3,
+        "guide": 1
+      },
+      "domain": {
+        "base": 2,
+        "guide": 1
+      }
+    },
+    "platform-migration": {
+      "long": {
+        "base": 2,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "product-discovery-and-specs": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "project-scaffolding": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "release-engineering": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "research-data-analysis": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "skill-development-and-evaluation": {
+      "long": {
+        "base": 3,
+        "guide": 2
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "skill-security-audit": {
+      "long": {
+        "base": 2,
+        "guide": 2
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "software-testing": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "technical-docs-and-adr": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 2
+      }
+    },
+    "token-efficiency": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "ui-component-motion": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "usage-limit-recovery": {
+      "long": {
+        "base": 3,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    },
+    "web-ui-design": {
+      "long": {
+        "base": 2,
+        "guide": 3
+      },
+      "domain": {
+        "base": 3,
+        "guide": 3
+      }
+    }
+  },
+  "revision": "50c0fa7bb8425976bad7e9d9235ec3a398119867"
+}

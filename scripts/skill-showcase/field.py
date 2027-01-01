@@ -63,6 +63,12 @@ def export(repo, revision):
                 for name in ("errors", "tokens_per_correct", "per_field"):
                     del stats[name]
     DEST.with_name("count-results.json").write_bytes((json.dumps(counts, indent=2) + "\n").encode())
+    overlap = read("overlap19/report")
+    overlap["revision"] = revision
+    del overlap["topics"]
+    overlap["skills"] = {name: {key: values[key] for key in ("long","domain")}
+                         for name,values in overlap["skills"].items()}
+    DEST.with_name("overlap-results.json").write_bytes((json.dumps(overlap, indent=2) + "\n").encode())
 
 
 if __name__ == "__main__":

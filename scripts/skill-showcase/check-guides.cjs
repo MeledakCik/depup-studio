@@ -104,12 +104,25 @@ async function verify(page) {
         }
       }
       assert.match(await page.locator(".foundation-tool").innerText(), /30/);
-      for (const name of [".count-example", ".archive-example"]) {
+      assert.equal(await page.locator(".overlap-example a").getAttribute("href"), "#overlap-results");
+      for (const name of [".overlap-example", ".count-example", ".archive-example"]) {
         await click(name+" summary");
         assert.equal(await page.locator(name+" div").count(), 2);
         await click(name+" summary");
       }
       const counts = require("../../components/skills/count-results.json");
+      const overlap = require("../../components/skills/overlap-results.json");
+      const demo = page.locator("#overlap-results");
+      for (const [i, answer] of ["P","01 · Z · p","01 · P · Z · p"].entries()) {
+        await demo.locator("button").nth(i).click();
+        assert.equal(await demo.locator(".overlap-answer span").innerText(), answer);
+        assert.equal(await demo.locator("button[aria-pressed=true]").count(), 1);
+      }
+      for (const [i, name] of ["triple","regions","long","membership","domain","limits","main"].entries()) {
+        const pair = overlap.sections[name];
+        const scores = await demo.locator("tbody tr").nth(i).locator("td b").allTextContents();
+        assert.deepEqual(scores.map(Number),[pair.base.correct,pair.guide.correct]);
+      }
       const countControls = page.locator("#count-results [role=group]");
       for (const [i, run] of counts.runs.entries()) {
         await countControls.last().locator("button").nth(i).click();

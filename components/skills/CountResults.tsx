@@ -38,7 +38,7 @@ export function CountResults({ lang }: { lang: Lang }) {
 
   return <section className="field-report count-report" id="count-results" aria-labelledby="count-heading">
     <span className="guide-eyebrow">v{data.version} · {data.model.toUpperCase()} · Codex CLI</span>
-    <h2 id="count-heading">{id ? "Seberapa tepat GPT-6 menghitung tanpa alat?" : "How accurate is GPT-6 without tools?"}</h2>
+    <h2 id="count-heading">{id ? "Arsip perbandingan tingkat penalaran" : "Earlier reasoning comparisons"}</h2>
     <p>{id ? "Bandingkan jawaban biasa dengan jawaban yang memakai panduan dan format JSON wajib. Ketiga angka harus tepat dan urut agar satu kasus lulus."
       : "Compare a plain request with guidance and an enforced JSON format. All three numbers must be correct and in order for a case to pass."}</p>
     <div className="count-toolbar">

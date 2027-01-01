@@ -15,8 +15,8 @@ const questions = [
     "What stays on my device?", "This browser can remember your app and mode, video positions, progress, last exercise, saved prompts and projects, favorites and last eight guides. Exports contain your private library. Clear history in the catalog. The prompt builder assembles your text locally without sending it to a model."],
   ["Apakah AI otomatis mendapat akses ke data saya?", "Akses bergantung pada aplikasi, alat, dan izin yang sudah aktif. Tinjau instruksi serta skrip sebelum memasang skill. Bagikan hanya data yang diizinkan dan periksa hasil sebelum menjalankan tindakan penting.",
     "Does AI automatically gain access to my data?", "Access depends on the app, tools and permissions already enabled. Review the instructions and scripts before installation. Share only approved data and check results before consequential actions."],
-  ["Bagaimana membaca hasil pengujian?", "Lihat catatan di tiap panduan. Evaluasi v18.4 menilai ulang jawaban tertulis dari v18.3 pada satu kasus sintetis per skill. Model yang menulis juga menilai. Pemeriksaan independen oleh manusia masih diperlukan.",
-    "How should I read the test results?", "See the note on each guide. The v18.4 evaluation rescored v18.3 written answers on one synthetic case per skill. The same model wrote and graded them. Independent human review is still needed."],
+  ["Bagaimana membaca hasil pengujian?", "Di Evaluasi, bandingkan jumlah jawaban tepat pada soal yang sama. Untuk uji hitung GPT-6, pemeriksa terpisah mencocokkan tiga angka beserta urutannya. Hasil satu soal belum mewakili seluruh kemampuan skill.",
+    "How should I read the test results?", "Under Results, compare correct answers to the same questions. For GPT-6 arithmetic, a separate checker verifies three numbers in order. One example does not represent a skill’s full capabilities."],
 ];
 const terms = [
   ["Prompt", "Instruksi atau pertanyaan yang Anda berikan kepada AI.", "An instruction or question you give AI."],

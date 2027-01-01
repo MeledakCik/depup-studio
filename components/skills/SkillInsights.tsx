@@ -10,6 +10,7 @@ import benchmark from "@/lib/skill-benchmark.json";
 import { catalog, type SkillId } from "./catalog";
 import { FieldResults } from "./FieldResults";
 import { CountResults } from "./CountResults";
+import { OverlapResults } from "./OverlapResults";
 import { FoundationReview } from "./FoundationReview";
 import foundation from "./foundation.json";
 import history from "./skill-history.json";
@@ -52,6 +53,7 @@ const changes = catalog.map(({id}) => Math.sign(ranks.indexOf(scores[id].outcome
 export function Quality({ lang }: { lang: Lang }) {
   const id = lang === "id";
   return <section className="skill-width skill-section quality-board" id="quality">
+    <OverlapResults lang={lang} />
     <CountResults lang={lang} />
     <FieldResults lang={lang} />
     <FoundationReview lang={lang} />

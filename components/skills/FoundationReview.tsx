@@ -10,6 +10,7 @@ import { PrecisionResults } from "./PrecisionResults";
 import foundation from "./foundation.json";
 import field from "./field-results.json";
 import counts from "./count-results.json";
+import overlap from "./overlap-results.json";
 import { SkillSelect } from "./SkillSelect";
 import { skillOptions } from "./skill-options";
 
@@ -95,6 +96,20 @@ export function FoundationReview({ lang }: { lang: Lang }) {
         <p>{item[lang]}</p>
         <div className="math-cue">{id ? numberChecks[skill] : tool.cue}</div>
         <small className="foundation-tool">{id ? "Contoh alat atau sumber" : "Example tool or source"} · {tools[tool.capability][id ? 0 : 1]} · {tool.checks} {id ? "uji otomatis" : "automated checks"}</small>
+        <details className="math-example overlap-example">
+          <summary>{id ? "Uji GPT-6 tanpa alat" : "GPT-6 without tools"} · v{overlap.version}</summary>
+          <small>{id ? "Satu soal per jenis, masing-masing meminta tiga angka. Hasil ini hanya mengukur contoh yang diuji." :
+            "One question per task, each with three numbers. Scores apply only to these examples."}</small>
+          {(["domain","long"] as const).map(name => {
+            const result = overlap.skills[skill][name];
+            const score = (n: number | null) => n === null ? (id ? "ditolak" : "rejected") : n+"/3";
+            return <div key={name}>
+              <b>{name === "domain" ? (id ? "Soal bidang" : "Domain task") : (id ? "Tiga daftar panjang" : "Three long lists")}</b>
+              <span>{id ? "Biasa" : "Plain"} {score(result.base)} · {id ? "Panduan" : "Guided"} {score(result.guide)}</span>
+            </div>;
+          })}
+          <a href="#overlap-results" className="skill-inline">{id ? "Lihat uji irisan" : "Explore overlap tests"} ↑</a>
+        </details>
         <details className="math-example count-example">
           <summary>{id ? "Soal hitung untuk skill ini" : "Calculation for this skill"} · v{counts.version}</summary>
           <small>{id ? "GPT-6 tanpa alat. Skor menunjukkan berapa angka yang tepat dalam satu soal. Hasil ini hanya berlaku untuk soal tersebut." : "GPT-6 without tools. Scores count correct numbers for one question and apply to that question only."}</small>

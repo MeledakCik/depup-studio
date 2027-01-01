@@ -30,7 +30,28 @@ def verify_packages(keys):
     assert len(field["runs"]) == 2 and len(field["revision"]) == 40
     assert field["revision"] == foundation["revision"] and field["version"] == "19.2.0"
     counts = load(DATA / "count-results.json")
-    assert counts["revision"] == foundation["revision"] and counts["version"] == packages["release"]
+    assert counts["revision"] == foundation["revision"] and counts["version"] == "19.3.0"
+    overlap = load(DATA / "overlap-results.json")
+    assert overlap["revision"] == foundation["revision"] and overlap["version"] == packages["release"]
+    assert overlap["model"] == "gpt-6-luna" and overlap["effort"] == "high"
+    assert overlap["skills"].keys() == keys.keys()
+    study = overlap["sections"]
+    assert overlap["follow_up"]["batch"] == study["long"]["guide"]
+    assert overlap["follow_up"]["single"]["cases"] == 37
+    for name, n in {"main":504, "project":108, "fresh":74, "domain":37, "membership":37,
+                    "limits":37, "triple":37, "regions":37, "long":37}.items():
+        pair = study[name]
+        assert pair["guide"]["correct"] - pair["base"]["correct"] == pair["gains"] - pair["losses"]
+        for mode in ("base","guide"):
+            result = pair[mode]
+            assert result["cases"] == n
+            assert result["correct"] * 3 <= result["fields"] == sum(result["per_field"]) <= n * 3
+            if name in ("domain","long"):
+                assert result["correct"] == sum(r[name][mode] == 3 for r in overlap["skills"].values())
+            if name == "fresh":
+                assert result["correct"] == sum(study[t][mode]["correct"] for t in ("triple","regions"))
+    for condition in ("text", "schema"):
+        assert overlap["schema_test"][condition]["cases"] == 37
     assert [run["effort"] for run in counts["runs"]] == ["high", "low"]
     for run in counts["runs"]:
         assert run["skills"].keys() == keys.keys()

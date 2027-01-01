@@ -3,7 +3,7 @@ import os, sys, json, pathlib, zipfile, hashlib, statistics, time, re, datetime
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "components/skills"
 DOWNLOADS = ROOT / "public/skill-downloads"
-RELEASE = "19.3.0"
+RELEASE = "19.4.0"
 ROUTING_RELEASE = "18.4.0"  # Keep the recorded ranking experiment reproducible.
 LAB = pathlib.Path(os.environ["DEPUP_LAB"])
 PUBLIC = ROOT / "public/skill-examples/evidence"

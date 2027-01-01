@@ -1,10 +1,10 @@
 {
-  "version": "19.3.0",
+  "version": "19.4.0",
   "baseline": "18.4.0",
   "scope": "synthetic field checks only",
   "controls": 370,
-  "revision": "9f50e0462b922e0dacb5c7bf499285e54edd439e",
-  "date": "2026-12-31",
+  "revision": "50c0fa7bb8425976bad7e9d9235ec3a398119867",
+  "date": "2027-01-01",
   "skills": {
     "academic-writing": {
       "id": "Cocokkan kesimpulan dengan desain studi dan sumber. Batasi klaim sebab akibat jika desain hanya mendukung hubungan.",
